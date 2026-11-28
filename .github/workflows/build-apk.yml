@@ -1,0 +1,60 @@
+name: Dựng APK Trích Văn Bản
+
+on:
+  push:
+    paths:
+      - "TrichVanBan/**"
+      - ".github/workflows/build-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: TrichVanBan
+    env:
+      APK_NAME: TrichVanBan-v1.0.${{ github.run_number }}.apk
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Chuẩn bị Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Chạy kiểm tra và dựng APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace testDebugUnitTest assembleRelease
+
+      - name: Đặt tên tệp APK
+        run: cp app/build/outputs/apk/release/app-release.apk "$APK_NAME"
+
+      - name: Lưu APK vào lần chạy
+        uses: actions/upload-artifact@v4
+        with:
+          name: TrichVanBan-apk
+          path: TrichVanBan/${{ env.APK_NAME }}
+
+      - name: Tạo bản phát hành để tải về
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Trích Văn Bản v1.0.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          files: TrichVanBan/${{ env.APK_NAME }}
+          body: |
+            Ứng dụng Android trích văn bản từ ảnh.
+
+            **Cách cài:** tải tệp `${{ env.APK_NAME }}` ở mục *Assets* bên dưới về điện thoại, mở tệp và chọn *Cài đặt*.
+            Nếu điện thoại hỏi, hãy cho phép "Cài ứng dụng không rõ nguồn gốc" cho trình duyệt hoặc trình quản lý tệp.

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Trích Văn Bản</string>
+    <string name="share_target_label">Trích chữ từ ảnh</string>
+
+    <!-- Nút chính -->
+    <string name="action_pick">Tải ảnh lên</string>
+    <string name="action_camera">Chụp nhanh</string>
+    <string name="action_recrop">Cắt lại ảnh</string>
+    <string name="action_share">Chia sẻ văn bản</string>
+    <string name="action_clear">Xoá ảnh hiện tại</string>
+    <string name="action_copy">Sao chép</string>
+    <string name="action_copy_all">Chép tất cả</string>
+
+    <!-- Tuỳ chọn -->
+    <string name="options_mode">Cách trích văn bản</string>
+    <string name="mode_boxes">Theo từng khung</string>
+    <string name="mode_all">Toàn bộ một lần</string>
+    <string name="options_language">Ngôn ngữ chữ trong ảnh</string>
+    <string name="lang_latin">Việt / Anh</string>
+    <string name="lang_chinese">Trung</string>
+    <string name="lang_japanese">Nhật</string>
+    <string name="lang_korean">Hàn</string>
+    <string name="merge_label">Mức gộp khung: %1$s</string>
+    <string name="merge_less">Tách nhỏ</string>
+    <string name="merge_more">Gộp nhiều</string>
+    <string-array name="merge_levels">
+        <item>Giữ nguyên đoạn máy nhận ra</item>
+        <item>Tách nhỏ</item>
+        <item>Vừa (khuyên dùng)</item>
+        <item>Hơi nhiều</item>
+        <item>Nhiều</item>
+        <item>Rất nhiều</item>
+        <item>Gộp tối đa</item>
+    </string-array>
+    <string name="option_crop">Cắt chọn vùng chữ sau khi tải ảnh lên</string>
+
+    <!-- Trạng thái -->
+    <string name="empty_title">Chưa có ảnh nào</string>
+    <string name="empty_message">Bấm “Tải ảnh lên” để chọn ảnh trong máy, rồi cắt lấy phần có chữ. Hoặc bấm “Chụp nhanh” để chụp và lấy chữ ngay.</string>
+    <string name="recognizing">Đang nhận dạng chữ…</string>
+    <string name="image_hint">Chạm vào một khung trên ảnh để xem văn bản của khung đó.</string>
+    <string name="found_regions">Tìm thấy %1$d khung văn bản</string>
+    <string name="region_title">Khung %1$d</string>
+    <string name="all_text_title">Toàn bộ văn bản</string>
+    <string name="no_text_found">Không tìm thấy chữ nào trong ảnh. Hãy thử cắt sát vào vùng có chữ, chụp rõ hơn, hoặc chọn đúng ngôn ngữ ở phần tuỳ chọn.</string>
+    <string name="copied">Đã sao chép: %1$s</string>
+
+    <!-- Lỗi -->
+    <string name="error_open_image">Không mở được ảnh này. Hãy thử chọn ảnh khác.</string>
+    <string name="error_crop">Không cắt được ảnh. Hãy thử lại.</string>
+    <string name="error_recognize">Không nhận dạng được chữ trong ảnh. Hãy thử lại.</string>
+
+    <!-- Màn hình cắt ảnh -->
+    <string name="crop_title">Kéo khung quanh phần có chữ</string>
+    <string name="crop_done">Trích chữ</string>
+
+    <!-- Màn hình chụp nhanh -->
+    <string name="camera_title">Chụp nhanh</string>
+    <string name="camera_hint">Hướng máy vào phần có chữ, chạm màn hình để lấy nét rồi bấm chụp</string>
+    <string name="camera_close">Đóng</string>
+    <string name="camera_flash">Bật/tắt đèn</string>
+    <string name="camera_shutter">Chụp ảnh</string>
+    <string name="camera_permission_denied">Ứng dụng cần quyền dùng máy ảnh để chụp nhanh. Bạn có thể bật lại trong Cài đặt của điện thoại.</string>
+    <string name="camera_error">Không mở được máy ảnh.</string>
+    <string name="error_capture">Chụp ảnh không thành công, hãy thử lại.</string>
+</resources>
