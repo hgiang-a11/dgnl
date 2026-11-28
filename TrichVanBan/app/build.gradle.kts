@@ -19,9 +19,12 @@ android {
         versionCode = buildNumber
         versionName = "1.0.$buildNumber"
 
-        ndk {
-            // Điện thoại Android thông dụng (bỏ bớt loại máy ảo để tệp APK nhẹ hơn)
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        // Điện thoại Android thông dụng (bỏ bớt loại máy ảo để tệp APK nhẹ hơn).
+        // Khi chạy thử trên máy ảo thì dựng với -PallAbis để giữ đủ mọi loại.
+        if (!project.hasProperty("allAbis")) {
+            ndk {
+                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            }
         }
     }
 
