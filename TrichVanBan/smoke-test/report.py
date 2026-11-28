@@ -10,7 +10,7 @@ from PIL import Image
 out = sys.argv[1]
 
 print("===== CHU TREN MAN HINH =====")
-for name in ("ket_qua_khung", "ket_qua_cuon_xuong", "toan_bo", "sau_khi_chup", "xoay_ngang"):
+for name in ("ket_qua_khung", "ket_qua_cuon_xuong", "toan_bo", "sau_khi_chup", "sau_khi_chup_cuon_xuong", "xoay_ngang"):
     path = os.path.join(out, f"ui_{name}.xml")
     if not os.path.exists(path):
         print(f"[{name}] (khong co)")
@@ -18,8 +18,10 @@ for name in ("ket_qua_khung", "ket_qua_cuon_xuong", "toan_bo", "sau_khi_chup", "
     print(f"[{name}]")
     for node in ET.parse(path).getroot().iter("node"):
         rid = node.get("resource-id", "")
-        if rid.endswith((":id/title", ":id/text", ":id/resultTitle", ":id/noTextMessage")):
+        if rid.endswith((":id/title", ":id/text", ":id/resultTitle", ":id/noTextMessage", ":id/statusText")):
             print("   ", rid.split("/")[-1], "=", repr(node.get("text")))
+        elif rid.endswith((":id/resultImage", ":id/emptyState", ":id/previewView")):
+            print("   ", rid.split("/")[-1], "hien o", node.get("bounds"))
 
 for name in sys.argv[2:]:
     path = os.path.join(out, f"{name}.png")
