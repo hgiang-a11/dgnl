@@ -107,6 +107,9 @@ shot 08_xoay_ngang
 adb shell settings put system user_rotation 0
 sleep 3
 
+python3 smoke-test/report.py "$OUT" 01_mo_ung_dung 02_man_hinh_cat 03_ket_qua_khung 04_ket_qua_cuon_xuong \
+  04b_cham_vao_khung 05_toan_bo 06_man_hinh_chup_nhanh 07_sau_khi_chup 08_xoay_ngang
+
 adb logcat -d > "$OUT/logcat.txt"
 if grep -q "FATAL EXCEPTION" "$OUT/logcat.txt"; then
   echo "ỨNG DỤNG BỊ LỖI:"
