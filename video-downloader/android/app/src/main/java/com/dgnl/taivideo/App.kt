@@ -11,6 +11,7 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         DownloadService.createChannels(this)
+        ItemManager.init(this)
         JobManager.init(this)
         Engine.start(this)
         server = LocalServer(this)

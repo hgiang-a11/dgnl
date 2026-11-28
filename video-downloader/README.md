@@ -4,9 +4,13 @@
 
 Cách dùng rất đơn giản:
 
-1. Dán link video vào ô nhập, chọn chất lượng.
-2. Bấm **Tải** → ngay bên dưới hiện khung xem trước, có vòng tròn báo tiến độ.
-3. Video tạo xong sẽ phát được ngay trong khung. Bên dưới có nút **Tải về máy**.
+1. Dán link video vào ô nhập rồi bấm **Tải**. Ứng dụng **chưa tải gì**, chỉ đọc thông tin: hiện ảnh bìa, tiêu đề và phát xem trước video ngay bên dưới.
+2. Chọn tệp muốn lấy (chọn được nhiều tệp cùng lúc):
+   - **Video có tiếng**, chọn độ phân giải (144p … 4K, có ghi dung lượng dự kiến);
+   - **Video không tiếng**, chỉ có hình;
+   - **Chỉ âm thanh**, dạng MP3 hoặc M4A;
+   - **Ảnh bìa**, dạng JPG.
+3. Bấm **Tải về**. Mỗi tệp có thanh tiến độ riêng (có nút Hủy), xong thì tự lưu vào máy.
 
 Ứng dụng chạy ngay trên máy của bạn: không quảng cáo, không giới hạn số lần tải.
 Có **hai bản**: bản máy tính (Windows / macOS / Linux, mục 1–6) và **bản điện thoại Android (APK, mục 7)**.
@@ -34,16 +38,18 @@ Mọi thứ khác (bộ tải yt-dlp, ffmpeg để ghép hình và tiếng, Deno
 - **Giữ cửa sổ đen (cửa sổ dòng lệnh) mở** trong lúc dùng. Đóng cửa sổ đó là tắt ứng dụng.
 - Mỗi lần mở, bộ tải sẽ tự cập nhật lên bản mới nhất. Nhờ vậy khi YouTube hay Facebook thay đổi, ứng dụng vẫn tải được.
 
-## 3. Chọn chất lượng
+## 3. Chọn tệp và chất lượng
 
 | Lựa chọn | Khi nào nên dùng |
 |---|---|
-| Tốt nhất (tới 4K) | Muốn bản đẹp nhất. Tệp có thể rất nặng. |
-| **Full HD 1080p** (mặc định) | Cân bằng giữa độ đẹp và dung lượng, mở được trên mọi thiết bị. |
-| HD 720p / 480p / 360p | Cần tệp nhẹ để gửi qua tin nhắn hoặc mạng yếu. |
-| Chỉ âm thanh MP3 | Chỉ lấy phần tiếng (nhạc, podcast…). |
+| Video có tiếng – **1080p** (mặc định) | Cân bằng giữa độ đẹp và dung lượng, mở được trên mọi thiết bị. |
+| Video có tiếng – 1440p / 2160p (4K) | Muốn bản đẹp nhất. Tệp rất nặng. |
+| Video có tiếng – 720p / 480p / 360p | Cần tệp nhẹ để gửi qua tin nhắn hoặc mạng yếu. |
+| Video không tiếng | Lấy riêng phần hình để dựng video, chèn nhạc khác… |
+| Chỉ âm thanh – MP3 / M4A | Chỉ lấy phần tiếng (nhạc, podcast…). M4A giữ nguyên chất lượng gốc, MP3 mở được ở mọi nơi. |
+| Ảnh bìa | Lấy ảnh đại diện của video (JPG). |
 
-Video được lưu dạng **MP4** (hình H.264, tiếng AAC – định dạng phổ biến nhất, mở được trên điện thoại, máy tính, TV).
+Danh sách độ phân giải lấy đúng theo những gì video đó có. Video có tiếng được lưu dạng **MP4** (hình H.264, tiếng AAC – định dạng phổ biến nhất, mở được trên điện thoại, máy tính, TV).
 
 ## 4. Video riêng tư hoặc cần đăng nhập
 
@@ -76,9 +82,9 @@ Chỉ làm vậy ở mạng nhà mình, không làm ở Wi-Fi công cộng.
 | Link trước tải được, giờ lỗi | Tắt và mở lại ứng dụng để bộ tải tự cập nhật. |
 | YouTube báo “xác minh bạn không phải máy” | Đợi vài phút rồi thử lại, hoặc dùng `cookies.txt` (mục 4). |
 | “Video riêng tư hoặc cần đăng nhập” | Dùng `cookies.txt` (mục 4). |
-| Không phát thử được trong khung xem trước | Một vài định dạng hiếm trình duyệt không phát được, nhưng nút **Tải về máy** vẫn dùng bình thường. |
+| Khung xem trước báo “Không xem trước được” | Một số trang chỉ phát được qua dạng luồng đặc biệt. Vẫn bấm **Tải về** bình thường; tải xong video sẽ phát trong khung. |
 
-Video tải về được lưu tạm trong thư mục `downloads/` và **tự xóa sau 2 giờ** (hoặc khi mở lại ứng dụng) để không làm đầy ổ đĩa. Tệp bạn đã bấm **Tải về máy** nằm trong thư mục *Tải xuống (Downloads)* của trình duyệt, không bị xóa.
+Video tải về được lưu tạm trong thư mục `downloads/` và **tự xóa sau 2 giờ** (hoặc khi mở lại ứng dụng) để không làm đầy ổ đĩa. Tệp đã tải về máy nằm trong thư mục *Tải xuống (Downloads)* của trình duyệt, không bị xóa.
 
 ## 7. Bản điện thoại Android (APK)
 
@@ -86,8 +92,8 @@ Bản Android chạy độc lập trên điện thoại, **không cần máy tí
 
 ### Cài đặt
 
-1. Tải tệp **`TaiVideo-1.0.0-arm64.apk`** về điện thoại (dùng cho gần như mọi điện thoại từ năm 2017 trở lại đây).
-   Nếu máy báo *“Ứng dụng không tương thích”* (máy rất cũ), hãy dùng bản **`TaiVideo-1.0.0-armv7-may-cu.apk`**.
+1. Tải tệp **`TaiVideo-1.1.0-arm64.apk`** về điện thoại (dùng cho gần như mọi điện thoại từ năm 2017 trở lại đây).
+   Nếu máy báo *“Ứng dụng không tương thích”* (máy rất cũ), hãy dùng bản **`TaiVideo-1.1.0-armv7-may-cu.apk`**.
 2. Mở tệp vừa tải. Nếu điện thoại hỏi, hãy bật **“Cho phép cài ứng dụng từ nguồn này”**.
 3. Nếu Google Play Protect cảnh báo *“ứng dụng không rõ”* (vì ứng dụng không phát hành trên CH Play), bấm **Chi tiết → Vẫn cài đặt**.
 4. Lần mở đầu tiên mất vài giây để chuẩn bị bộ tải. Khi có mạng, ứng dụng tự cập nhật bộ tải lên bản mới nhất.
@@ -96,11 +102,11 @@ Yêu cầu: Android 7.0 trở lên, trống khoảng 250 MB.
 
 ### Cách dùng trên điện thoại
 
-- **Cách nhanh nhất:** trong YouTube, TikTok, Facebook… bấm **Chia sẻ → TảiVideo**. Ứng dụng tự mở và bắt đầu tải.
+- **Cách nhanh nhất:** trong YouTube, TikTok, Facebook… bấm **Chia sẻ → TảiVideo**. Ứng dụng tự mở và tải thông tin video.
 - Hoặc mở TảiVideo, bấm nút **Dán** (biểu tượng bảng kẹp) rồi bấm **Tải**.
-- Xem thử video ngay trong ứng dụng. Ưng ý thì bấm **Lưu vào máy**:
-  video vào thư mục **Movies/TaiVideo** (hiện trong *Thư viện ảnh*), tệp MP3 vào **Music/TaiVideo**.
-- Nút **Chia sẻ** gửi thẳng video sang Zalo, Messenger…
+- Xem thử video, chọn tệp cần lấy rồi bấm **Tải về**. Tệp tải xong tự lưu vào máy:
+  video vào **Movies/TaiVideo** (hiện trong *Thư viện ảnh*), âm thanh vào **Music/TaiVideo**, ảnh bìa vào **Pictures/TaiVideo**.
+- Mỗi tệp đã tải có nút **Chia sẻ** để gửi thẳng sang Zalo, Messenger…
 - Có thể chuyển sang ứng dụng khác trong lúc tải; thanh thông báo hiện tiến độ và báo khi xong.
 
 Giới hạn hiện tại: bản điện thoại chỉ tải được **video công khai**. Video cần đăng nhập hãy dùng bản máy tính kèm `cookies.txt` (mục 4).
@@ -129,7 +135,7 @@ Chỉ tải video của chính bạn, video được phép tải lại, hoặc �
 
 ```
 video-downloader/
-├── app.py            # Máy chủ: nhận link, gọi yt-dlp để tải, trả video về trình duyệt
+├── app.py            # Máy chủ: đọc thông tin video, phát xem trước, tải từng tệp đã chọn
 ├── requirements.txt  # Danh sách thư viện Python cần cài
 ├── run.bat / run.sh  # Tệp mở nhanh cho Windows / macOS-Linux
 ├── static/           # Giao diện dùng chung: index.html, style.css, app.js

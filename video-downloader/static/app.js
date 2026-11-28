@@ -1,30 +1,25 @@
-/* Tải Video – mã giao diện */
+/* Tải Video – mã giao diện (dùng chung cho bản máy tính và ứng dụng Android) */
 (() => {
   "use strict";
 
   const $ = (sel) => document.querySelector(sel);
   const els = {
-    form: $("#form"), field: $("#field"), url: $("#url"), quality: $("#quality"),
-    submit: $("#submitBtn"), paste: $("#pasteBtn"), clear: $("#clearBtn"), detected: $("#detected"),
-    hint: $("#formHint"), result: $("#result"), stage: $("#stage"), stageBg: $("#stageBg"),
-    ring: $("#ring"), ringFill: $("#ringFill"), ringText: $("#ringText"),
-    stageMsg: $("#stageMsg"), stageSub: $("#stageSub"), player: $("#player"),
+    form: $("#form"), url: $("#url"), submit: $("#submitBtn"), paste: $("#pasteBtn"), clear: $("#clearBtn"),
+    detected: $("#detected"), hint: $("#formHint"), result: $("#result"),
+    stage: $("#stage"), stageBg: $("#stageBg"), stageMsg: $("#stageMsg"), stageSub: $("#stageSub"),
+    stageTag: $("#stageTag"), player: $("#player"),
     badge: $("#platformBadge"), meta: $("#metaText"), title: $("#title"), uploader: $("#uploader"),
-    bar: $("#bar"), barFill: $("#barFill"),
     errorBox: $("#errorBox"), errorText: $("#errorText"), errorDetails: $("#errorDetails"), errorDetail: $("#errorDetail"),
-    download: $("#downloadBtn"), fileText: $("#fileText"),
-    retry: $("#retryBtn"), copy: $("#copyBtn"), again: $("#newBtn"), cancel: $("#cancelBtn"),
+    picker: $("#picker"), opts: $("#opts"),
+    download: $("#downloadBtn"), selText: $("#selText"),
+    retry: $("#retryBtn"), copy: $("#copyBtn"), again: $("#newBtn"),
     theme: $("#themeBtn"), toast: $("#toast"), engine: $("#engine"),
-    share: $("#shareBtn"), downloadLabel: $("#downloadLabel"),
   };
 
   // Khi chạy trong ứng dụng Android, phần mã gốc (Kotlin) cung cấp window.TaiVideoApp.
   const NATIVE = window.TaiVideoApp || null;
   const IS_APP = !!NATIVE;
   if (IS_APP) document.documentElement.classList.add("is-app");
-
-  const RING_LEN = 2 * Math.PI * 52;
-  const QUALITY_KEY = "quality";
 
   /* ---------- Nhận diện nền tảng từ link ---------- */
   const PLATFORMS = [
@@ -82,7 +77,7 @@
   function setHint(text, isError) {
     els.hint.classList.toggle("error", !!isError);
     els.hint.innerHTML = text || 'Mẹo: nhấn <kbd>Ctrl</kbd> + <kbd>V</kbd> để dán, rồi <kbd>Enter</kbd> để tải.';
-    if (isError) els.hint.style.display = "block"; else els.hint.style.display = "";
+    els.hint.style.display = isError ? "block" : "";
   }
 
   /* ---------- Định dạng số ---------- */
@@ -105,7 +100,7 @@
     s = Math.max(0, Math.round(s));
     if (s < 60) return `còn ${s} giây`;
     const m = Math.floor(s / 60);
-    if (m < 60) return `còn ${m} phút ${s % 60 ? (s % 60) + " giây" : ""}`.trim();
+    if (m < 60) return `còn ${m} phút`;
     return `còn ${Math.floor(m / 60)} giờ ${m % 60} phút`;
   }
   function fmtCount(n) {
@@ -115,15 +110,6 @@
     if (n >= 1e3) return (n / 1e3).toFixed(1).replace(".0", "") + " nghìn";
     return String(n);
   }
-  function qualityLabel(file) {
-    if (!file) return "";
-    if (file.is_audio) return "Âm thanh";
-    const h = Math.min(file.width || Infinity, file.height || Infinity);
-    if (!isFinite(h)) return "";
-    if (h >= 2160) return "4K";
-    if (h >= 1440) return "2K";
-    return `${h}p`;
-  }
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /* ---------- Thông báo nhỏ ---------- */
@@ -132,7 +118,7 @@
     els.toast.textContent = msg;
     els.toast.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2600);
+    toastTimer = setTimeout(() => els.toast.classList.remove("show"), 2800);
   }
 
   /* ---------- Gọi máy chủ ---------- */
@@ -149,68 +135,150 @@
     try { data = await res.json(); } catch { /* bỏ qua */ }
     if (!res.ok) {
       const d = data && data.detail;
-      throw new Error(typeof d === "string" ? d : "Máy chủ gặp lỗi, hãy thử lại.");
+      const err = new Error(typeof d === "string" ? d : "Máy chủ gặp lỗi, hãy thử lại.");
+      err.detail = data && data.error_detail;
+      throw err;
     }
     return data;
   }
 
-  /* ---------- Trạng thái ---------- */
-  let job = null;        // lượt tải hiện tại
-  let pollTimer = null;
-  let pollFails = 0;
-  let renderedInfoFor = null;
-  let renderedDoneFor = null;
+  /* ---------- Đọc danh sách định dạng (video / âm thanh) do yt-dlp tìm được ---------- */
+  const AUDIO_EXT = new Set(["m4a", "mp3", "opus", "ogg", "oga", "wav", "aac", "flac", "weba", "mka"]);
+  const known = (v) => v != null && v !== "none";
+  function hasV(f) {
+    if (f.vcodec === "none") return false;
+    if (known(f.vcodec) || f.height || f.width) return true;
+    if (known(f.acodec)) return false; // chỉ biết mã âm thanh, không có kích thước: tệp âm thanh
+    return !AUDIO_EXT.has(f.ext);
+  }
+  const hasA = (f) => f.acodec !== "none"; // không rõ thì coi như có tiếng
+  const pOf = (f) => (f.width && f.height ? Math.min(f.width, f.height) : f.height || null);
+  const isH264 = (f) => /^(avc|h264)/i.test(f.vcodec || "");
+  const isAac = (f) => /^(mp4a|aac)/i.test(f.acodec || "");
+  const rankVideo = (a, b) => (b.fps || 0) - (a.fps || 0) || isH264(b) - isH264(a) || (b.tbr || 0) - (a.tbr || 0);
+  function sizeOf(f, dur) {
+    if (!f) return null;
+    const s = f.filesize || f.filesize_approx;
+    if (s) return s;
+    const br = f.tbr || (f.vbr || 0) + (f.abr || 0);
+    return br && dur ? br * 125 * dur : null; // kbit/s -> byte
+  }
+  function bestAudio(fmts) {
+    return fmts.filter((f) => !hasV(f) && hasA(f))
+      .sort((a, b) => isAac(b) - isAac(a) || (b.abr || b.tbr || 0) - (a.abr || a.tbr || 0))[0] || null;
+  }
+  const pLabel = (p) => (p >= 2160 ? "2160p (4K)" : p >= 1440 ? "1440p (2K)" : `${p}p`);
 
-  function stopPolling() { clearTimeout(pollTimer); pollTimer = null; }
+  /** Tạo các lựa chọn: video có tiếng, video không tiếng, âm thanh, ảnh bìa. */
+  function buildOptions(it) {
+    const fmts = it.formats || [];
+    const dur = it.info.duration;
+    const vids = fmts.filter(hasV);
+    const audioBest = bestAudio(fmts);
+    const heights = [...new Set(vids.map(pOf).filter(Boolean))].sort((a, b) => b - a);
+    let video = null, videoOnly = null, def = "best";
+
+    if (vids.length && heights.length) {
+      def = String(heights.find((p) => p <= 1080) || heights[heights.length - 1]);
+      video = heights.map((p) => {
+        const best = vids.filter((f) => pOf(f) === p).sort(rankVideo)[0];
+        let size = sizeOf(best, dur);
+        if (size && !hasA(best)) size = audioBest ? (sizeOf(audioBest, dur) == null ? null : size + sizeOf(audioBest, dur)) : size;
+        return { value: String(p), label: pLabel(p), size, ext: "MP4" };
+      });
+      videoOnly = heights.map((p) => {
+        const at = vids.filter((f) => pOf(f) === p).sort(rankVideo);
+        const best = at.find((f) => !hasA(f)) || at[0];
+        return { value: String(p), label: pLabel(p), size: sizeOf(best, dur), ext: best.ext === "webm" ? "WEBM" : "MP4" };
+      });
+    } else if (vids.length) {
+      const best = vids.slice().sort(rankVideo)[0];
+      video = [{ value: "best", label: "Gốc", size: sizeOf(best, dur), ext: "MP4" }];
+      videoOnly = [{ value: "best", label: "Gốc", size: sizeOf(best, dur), ext: "MP4" }];
+    }
+    const audio = fmts.some(hasA) ? [
+      { value: "mp3", label: "MP3", size: dur ? dur * 24000 : null, ext: "MP3" },
+      { value: "m4a", label: "M4A", size: sizeOf(audioBest, dur), ext: "M4A" },
+    ] : null;
+    const thumbnail = it.info.has_thumbnail ? { width: it.thumbnail && it.thumbnail.width, height: it.thumbnail && it.thumbnail.height } : null;
+    return { video, videoOnly, audio, thumbnail, def };
+  }
+
+  /** Chọn định dạng để xem trước: luồng http có cả hình và tiếng, khoảng 720p trở xuống. */
+  function pickPreview(it) {
+    const fmts = it.formats || [];
+    const http = (f) => f.protocol === "http" || f.protocol === "https";
+    const order = (list) => list.slice().sort((a, b) => {
+      const pa = pOf(a) || 480, pb = pOf(b) || 480;
+      const ua = pa <= 720, ub = pb <= 720;
+      if (ua !== ub) return ub - ua;
+      if (pa !== pb) return ua ? pb - pa : pa - pb;
+      return (b.ext === "mp4") - (a.ext === "mp4");
+    });
+    const vids = fmts.filter((f) => http(f) && hasV(f) && !["flv", "3gp", "f4v"].includes(f.ext));
+    const withAudio = order(vids.filter(hasA));
+    if (withAudio.length) return { format: withAudio[0] };
+    if (vids.length) return { format: order(vids)[0], silent: true };
+    const auds = fmts.filter((f) => http(f) && !hasV(f) && hasA(f)).sort((a, b) => (b.abr || 0) - (a.abr || 0));
+    if (auds.length) return { format: auds[0], audioOnly: true };
+    return null;
+  }
+
+  /* ---------- Trạng thái ---------- */
+  let item = null;          // thông tin video đã phân tích
+  let analyzeSeq = 0;       // để bỏ qua kết quả cũ nếu người dùng dán link mới
+  let rows = [];            // các dòng lựa chọn tệp
+  let previewOk = false;
+  const activeJobs = new Map(); // mã lượt tải -> dòng
+  let pollTimer = null;
+  let slowTimer = null;
 
   function setBusy(busy) {
     els.submit.disabled = busy;
     els.submit.classList.toggle("loading", busy);
-    els.submit.querySelector(".btn-label").textContent = busy ? "Đang xử lý" : "Tải";
+    els.submit.querySelector(".btn-label").textContent = busy ? "Đang tải" : "Tải";
+  }
+
+  function setTag(text) {
+    els.stageTag.textContent = text || "";
+    els.stageTag.hidden = !text;
+  }
+
+  function cancelActiveJobs() {
+    for (const id of activeJobs.keys()) api(`/api/jobs/${id}`, { method: "DELETE" }).catch(() => {});
+    activeJobs.clear();
+    clearTimeout(pollTimer);
+    pollTimer = null;
   }
 
   function resetResult() {
-    renderedInfoFor = null;
-    renderedDoneFor = null;
+    cancelActiveJobs();
+    item = null;
+    rows = [];
+    previewOk = false;
+    clearTimeout(slowTimer);
     els.stage.className = "stage";
     els.stageBg.classList.remove("on");
     els.stageBg.style.backgroundImage = "";
-    els.stage.querySelectorAll(".stage-thumb").forEach((n) => n.remove());
     els.player.innerHTML = "";
-    els.ring.hidden = false;
-    setRing(null);
-    els.stageMsg.textContent = "Đang phân tích link…";
-    els.stageSub.textContent = "";
+    setTag("");
+    els.stageMsg.textContent = "Đang tải thông tin video…";
+    els.stageSub.textContent = "Lấy ảnh bìa, video và âm thanh";
     els.badge.innerHTML = `<svg><use href="#i-globe"/></svg><span>Đang nhận diện…</span>`;
     els.meta.textContent = "";
     els.title.innerHTML = '<span class="skeleton" style="width:72%"></span>';
     els.uploader.innerHTML = '<span class="skeleton" style="width:34%"></span>';
-    els.bar.hidden = false;
-    els.bar.classList.add("indeterminate");
-    els.barFill.style.width = "0";
+    els.uploader.hidden = false;
     els.errorBox.hidden = true;
+    els.picker.hidden = true;
+    els.opts.innerHTML = "";
     els.download.hidden = true;
     els.retry.hidden = true;
     els.copy.hidden = true;
-    els.share.hidden = true;
     els.again.hidden = true;
-    els.cancel.hidden = false;
   }
 
-  function setRing(pct) {
-    if (pct == null) {
-      els.ring.classList.add("indeterminate");
-      els.ringText.textContent = "";
-      els.ringFill.style.strokeDashoffset = "";
-      return;
-    }
-    els.ring.classList.remove("indeterminate");
-    els.ringFill.style.strokeDasharray = RING_LEN;
-    els.ringFill.style.strokeDashoffset = RING_LEN * (1 - Math.min(pct, 100) / 100);
-    els.ringText.textContent = `${Math.floor(pct)}%`;
-  }
-
-  /* ---------- Bắt đầu tải ---------- */
+  /* ---------- Bước 1: bấm "Tải" -> chỉ đọc thông tin, xem trước ---------- */
   async function start(e) {
     if (e) e.preventDefault();
     const url = extractUrl(els.url.value);
@@ -228,111 +296,32 @@
     updateDetected();
     setHint();
 
-    // hủy lượt cũ nếu đang chạy
-    if (job && !["done", "error", "cancelled"].includes(job.state)) {
-      api(`/api/jobs/${job.id}`, { method: "DELETE" }).catch(() => {});
-    }
-    stopPolling();
+    const seq = ++analyzeSeq;
     resetResult();
     els.result.hidden = false;
     setBusy(true);
-    if (IS_APP) { try { NATIVE.onDownloadStarted(); } catch {} }
-    requestAnimationFrame(() => els.result.scrollIntoView({ behavior: "smooth", block: "center" }));
+    requestAnimationFrame(() => els.result.scrollIntoView({ behavior: "smooth", block: "start" }));
+    slowTimer = setTimeout(() => {
+      if (seq === analyzeSeq) els.stageSub.textContent = "Video dài hoặc lần đầu mở có thể mất thêm vài giây…";
+    }, 6000);
 
     try {
-      job = await api("/api/jobs", { method: "POST", body: JSON.stringify({ url, quality: els.quality.value }) });
-      pollFails = 0;
-      render(job);
-      poll();
+      const it = await api("/api/analyze", { method: "POST", body: JSON.stringify({ url }) });
+      if (seq !== analyzeSeq) return;
+      item = it;
+      renderItem(it);
     } catch (err) {
-      job = { state: "error", error: err.message, url };
-      render(job);
+      if (seq !== analyzeSeq) return;
+      renderError(err.message, err.detail, url);
+    } finally {
+      if (seq === analyzeSeq) { setBusy(false); clearTimeout(slowTimer); }
     }
   }
 
-  async function poll() {
-    if (!job || !job.id) return;
-    const id = job.id;
-    try {
-      const data = await api(`/api/jobs/${id}`);
-      if (!job || job.id !== id) return;
-      pollFails = 0;
-      job = data;
-      render(job);
-    } catch (err) {
-      if (!job || job.id !== id) return;
-      if (++pollFails >= 5) {
-        job = { ...job, state: "error", error: err.message };
-        render(job);
-      }
-    }
-    if (job && job.id === id && !["done", "error", "cancelled"].includes(job.state)) {
-      pollTimer = setTimeout(poll, 600);
-    }
-  }
+  const thumbUrl = (it) => `/api/items/${it.id}/thumbnail`;
 
-  /* ---------- Vẽ giao diện theo trạng thái ---------- */
-  function render(j) {
-    if (j.info && renderedInfoFor !== j.id) renderInfo(j);
-
-    const pct = j.progress || 0;
-    switch (j.state) {
-      case "queued": {
-        const msg = j.message || "Đang chờ đến lượt…";
-        els.stageMsg.textContent = msg;
-        els.stageSub.textContent = /khởi động/i.test(msg) ? "Chỉ chậm ở lần mở đầu tiên" : "Đang có video khác được xử lý";
-        setRing(null);
-        break;
-      }
-      case "analyzing":
-        els.stageMsg.textContent = "Đang phân tích link…";
-        els.stageSub.textContent = "Tìm video và chất lượng tốt nhất";
-        setRing(null);
-        break;
-      case "downloading": {
-        const isAudio = j.quality === "audio";
-        els.stageMsg.textContent = isAudio ? "Đang tạo tệp âm thanh…" : "Đang tạo video…";
-        const parts = [];
-        if (j.total) parts.push(`${fmtBytes(j.downloaded)} / ${fmtBytes(j.total)}`);
-        else if (j.downloaded) parts.push(fmtBytes(j.downloaded));
-        if (j.speed) parts.push(`${fmtBytes(j.speed)}/s`);
-        const eta = fmtEta(j.eta);
-        if (eta) parts.push(eta);
-        els.stageSub.textContent = parts.join("  ·  ");
-        setRing(pct);
-        els.bar.classList.remove("indeterminate");
-        els.barFill.style.width = `${pct}%`;
-        break;
-      }
-      case "processing":
-        els.stageMsg.textContent = j.message || "Đang hoàn thiện tệp…";
-        els.stageSub.textContent = "Sắp xong rồi";
-        setRing(99);
-        els.bar.classList.remove("indeterminate");
-        els.barFill.style.width = "99%";
-        break;
-      case "done":
-        if (renderedDoneFor !== j.id) renderDone(j);
-        break;
-      case "error":
-        renderError(j);
-        break;
-      case "cancelled":
-        setBusy(false);
-        break;
-    }
-  }
-
-  function renderMeta(info) {
-    const meta = [];
-    if (info.duration) meta.push(fmtDuration(info.duration));
-    if (info.view_count) meta.push(`${fmtCount(info.view_count)} lượt xem`);
-    els.meta.textContent = meta.join(" · ");
-  }
-
-  function renderInfo(j) {
-    renderedInfoFor = j.id;
-    const info = j.info;
+  function renderItem(it) {
+    const info = it.info;
     const p = PLATFORMS.find((x) => x.name === info.platform);
     els.badge.innerHTML = `<svg><use href="#${p ? p.icon : "i-globe"}"/></svg><span>${esc(info.platform)}</span>`;
     els.title.textContent = info.title || "Video";
@@ -340,85 +329,346 @@
     const by = [info.uploader, info.upload_date].filter(Boolean).join(" · ");
     els.uploader.textContent = by;
     els.uploader.hidden = !by;
-    renderMeta(info);
+    const meta = [];
+    if (info.duration) meta.push(fmtDuration(info.duration));
+    if (info.view_count) meta.push(`${fmtCount(info.view_count)} lượt xem`);
+    els.meta.textContent = meta.join(" · ");
 
     if (info.has_thumbnail) {
-      const src = `/api/jobs/${j.id}/thumbnail`;
       const img = new Image();
-      img.className = "stage-thumb";
-      img.alt = "";
       img.onload = () => {
-        if (renderedInfoFor !== j.id) return;
-        els.stageBg.style.backgroundImage = `url("${src}")`;
+        if (item !== it) return;
+        els.stageBg.style.backgroundImage = `url("${thumbUrl(it)}")`;
         els.stageBg.classList.add("on");
         els.stage.classList.add("has-bg");
-        if (!els.stage.classList.contains("ready")) els.stage.insertBefore(img, els.stage.querySelector(".stage-overlay"));
       };
-      img.src = src;
+      img.src = thumbUrl(it);
     }
+    renderPreview(it);
+    renderOptions(it);
+    els.picker.hidden = false;
+    els.download.hidden = false;
+    els.copy.hidden = false;
+    els.again.hidden = false;
   }
 
-  function renderDone(j) {
-    renderedDoneFor = j.id;
-    setBusy(false);
-    if (j.info) renderMeta(j.info);
-    const f = j.file;
-    const media = `/api/jobs/${j.id}/media`;
-    const poster = j.info && j.info.has_thumbnail ? `/api/jobs/${j.id}/thumbnail` : "";
+  function showStill(it, message) {
+    previewOk = false;
+    els.player.innerHTML = it.info.has_thumbnail
+      ? `<img class="stage-still" src="${thumbUrl(it)}" alt="">`
+      : `<div class="audio-player"><div class="audio-cover"><svg><use href="#i-film"/></svg></div></div>`;
+    setTag(message);
+  }
 
-    if (f.is_audio) {
+  function renderPreview(it) {
+    const pv = pickPreview(it);
+    const poster = it.info.has_thumbnail ? thumbUrl(it) : "";
+    els.stage.classList.add("ready");
+    if (!pv) {
+      showStill(it, "Không xem trước được video này – bạn vẫn tải về được");
+      return;
+    }
+    const src = `/api/items/${it.id}/preview/${encodeURIComponent(pv.format.format_id)}`;
+    previewOk = true;
+    if (pv.audioOnly) {
       els.player.innerHTML = `
         <div class="audio-player">
           ${poster ? `<img class="audio-cover" src="${poster}" alt="">` : `<div class="audio-cover"><svg><use href="#i-music"/></svg></div>`}
-          <audio controls preload="metadata" src="${media}"></audio>
+          <audio controls preload="metadata" src="${src}"></audio>
         </div>`;
-    } else {
-      els.player.innerHTML = `<video controls playsinline preload="metadata" ${poster ? `poster="${poster}"` : ""} src="${media}"></video>`;
-      const v = els.player.querySelector("video");
-      v.addEventListener("error", () => toast("Trình duyệt không phát thử được định dạng này, nhưng bạn vẫn tải về bình thường."), { once: true });
+      setTag("Chỉ có âm thanh");
+      return;
     }
-    els.stage.classList.add("ready");
-    els.stage.querySelectorAll(".stage-thumb").forEach((n) => n.remove());
-
-    els.bar.hidden = true;
-    els.cancel.hidden = true;
-    els.download.href = `/api/jobs/${j.id}/download`;
-    els.download.setAttribute("download", f.filename || "");
-    els.fileText.textContent = [f.ext.toUpperCase(), qualityLabel(f), fmtBytes(f.size)].filter(Boolean).join(" · ");
-    els.download.hidden = false;
-    els.copy.hidden = false;
-    els.share.hidden = !IS_APP;
-    els.again.hidden = false;
-    toast(`Video đã sẵn sàng! Xem thử rồi bấm “${els.downloadLabel.textContent}”.`);
+    els.player.innerHTML = `<video controls playsinline preload="metadata" ${poster ? `poster="${poster}"` : ""} src="${src}"></video>`;
+    els.player.querySelector("video").addEventListener("error", () => {
+      if (item === it) showStill(it, "Không xem trước được video này – bạn vẫn tải về được");
+    }, { once: true });
+    setTag(pv.silent ? "Xem trước không có tiếng" : "");
   }
 
-  function renderError(j) {
-    setBusy(false);
-    stopPolling();
+  function renderError(message, detail, url) {
     els.stage.classList.add("error");
-    els.ring.hidden = true;
     els.stageMsg.textContent = "Không tải được video";
     els.stageSub.textContent = "";
-    els.bar.hidden = true;
-    els.cancel.hidden = true;
-    els.errorText.textContent = j.error || "Đã có lỗi xảy ra.";
-    els.errorDetail.textContent = j.error_detail || "";
-    els.errorDetails.hidden = !j.error_detail;
+    els.errorText.textContent = message || "Đã có lỗi xảy ra.";
+    els.errorDetail.textContent = detail || "";
+    els.errorDetails.hidden = !detail;
     els.errorBox.hidden = false;
+    els.title.textContent = "Không đọc được video";
+    els.uploader.textContent = url || "";
+    els.badge.innerHTML = `<svg><use href="#i-alert"/></svg><span>Lỗi</span>`;
     els.retry.hidden = false;
     els.again.hidden = false;
-    if (renderedInfoFor !== j.id) {
-      els.title.textContent = "Không đọc được video";
-      els.uploader.textContent = j.url || "";
-      els.badge.innerHTML = `<svg><use href="#i-alert"/></svg><span>Lỗi</span>`;
+  }
+
+  /* ---------- Bước 2: chọn tệp ---------- */
+  const KIND_INFO = {
+    video: { icon: "i-film", name: "Video có tiếng" },
+    video_only: { icon: "i-film-mute", name: "Video không tiếng" },
+    audio: { icon: "i-music", name: "Chỉ âm thanh" },
+    thumbnail: { icon: "i-image", name: "Ảnh bìa" },
+  };
+
+  function renderOptions(it) {
+    const o = buildOptions(it);
+    els.opts.innerHTML = "";
+    rows = [];
+    if (o.video) addRow("video", o.video, o.def, true);
+    if (o.videoOnly) addRow("video_only", o.videoOnly, o.def, false);
+    if (o.audio) addRow("audio", o.audio, "mp3", !o.video);
+    if (o.thumbnail) {
+      const dims = o.thumbnail.width && o.thumbnail.height ? ` · ${o.thumbnail.width}×${o.thumbnail.height}` : "";
+      addRow("thumbnail", null, null, false, `JPG${dims}`);
     }
+    updateSelection();
+  }
+
+  function addRow(kind, choices, def, checked, fixedSub) {
+    const k = KIND_INFO[kind];
+    const el = document.createElement("div");
+    el.className = "opt";
+    el.dataset.kind = kind;
+    const select = choices ? `
+      <div class="opt-side">
+        <label class="select"><span class="sr-only">Chọn chất lượng</span>
+          <select class="opt-q">${choices.map((c) => `<option value="${esc(c.value)}">${esc(c.label)}${c.size ? " · " + fmtBytes(c.size) : ""}</option>`).join("")}</select>
+          <svg class="select-chev"><use href="#i-chev"/></svg>
+        </label>
+      </div>` : "";
+    el.innerHTML = `
+      <div class="opt-row">
+        <label class="opt-head">
+          <input type="checkbox" class="opt-check">
+          <span class="opt-box"><svg><use href="#i-check"/></svg></span>
+          <span class="opt-ico"><svg><use href="#${k.icon}"/></svg></span>
+          <span class="opt-main"><span class="opt-name">${k.name}</span><span class="opt-sub"></span></span>
+        </label>
+        ${select}
+      </div>
+      <div class="opt-status" hidden>
+        <div class="opt-bar"><i></i></div>
+        <div class="opt-line"><span class="opt-msg"></span><span class="opt-btns"></span></div>
+      </div>`;
+    const row = {
+      kind, el, choices, fixedSub, state: "idle", jobId: null,
+      check: el.querySelector(".opt-check"), select: el.querySelector(".opt-q"),
+      sub: el.querySelector(".opt-sub"), status: el.querySelector(".opt-status"),
+      bar: el.querySelector(".opt-bar"), barFill: el.querySelector(".opt-bar i"),
+      msg: el.querySelector(".opt-msg"), btns: el.querySelector(".opt-btns"),
+    };
+    if (row.select && def && choices.some((c) => c.value === def)) row.select.value = def;
+    row.check.checked = checked;
+    el.classList.toggle("checked", checked);
+    row.check.addEventListener("change", () => { el.classList.toggle("checked", row.check.checked); updateSelection(); });
+    if (row.select) {
+      row.select.addEventListener("change", () => {
+        if (row.state === "done" || row.state === "failed") setRowIdle(row);
+        if (!row.check.checked) { row.check.checked = true; el.classList.add("checked"); }
+        updateRowSub(row);
+        updateSelection();
+      });
+    }
+    updateRowSub(row);
+    els.opts.appendChild(el);
+    rows.push(row);
+  }
+
+  const currentChoice = (row) => (row.choices ? row.choices.find((c) => c.value === row.select.value) : null);
+
+  function updateRowSub(row) {
+    if (row.fixedSub) { row.sub.textContent = row.fixedSub; return; }
+    const c = currentChoice(row);
+    // Ô chọn đã ghi dung lượng; dòng phụ chỉ ghi định dạng tệp (và dung lượng nếu chỉ có một lựa chọn).
+    row.sub.textContent = c ? `${c.ext}${c.size && row.choices.length === 1 ? " · khoảng " + fmtBytes(c.size) : ""}` : "";
+  }
+
+  function updateSelection() {
+    const chosen = rows.filter((r) => r.check.checked && r.state !== "running");
+    const sizes = chosen.map((r) => (currentChoice(r) || {}).size || 0);
+    const total = sizes.reduce((a, b) => a + b, 0);
+    els.selText.textContent = chosen.length
+      ? `${chosen.length} tệp đã chọn${total ? " · khoảng " + fmtBytes(total) : ""}`
+      : (activeJobs.size ? "Đang tải…" : "Chưa chọn tệp");
+    els.download.disabled = !chosen.length;
+  }
+
+  /* ---------- Bước 3: bấm "Tải về" ---------- */
+  function setRowIdle(row) {
+    row.state = "idle";
+    row.jobId = null;
+    row.el.classList.remove("busy", "done", "failed");
+    row.status.hidden = true;
+    row.check.disabled = false;
+    if (row.select) row.select.disabled = false;
+  }
+
+  function setRowRunning(row, message, pct) {
+    row.state = "running";
+    row.el.classList.add("busy");
+    row.el.classList.remove("done", "failed");
+    row.check.disabled = true;
+    if (row.select) row.select.disabled = true;
+    row.status.hidden = false;
+    row.bar.classList.toggle("indeterminate", pct == null);
+    row.barFill.style.width = pct == null ? "" : `${pct}%`;
+    row.msg.textContent = message;
+    if (!row.btns.querySelector(".cancel")) {
+      row.btns.innerHTML = `<button type="button" class="mini-btn cancel"><svg><use href="#i-x"/></svg>Hủy</button>`;
+      row.btns.querySelector(".cancel").addEventListener("click", () => cancelRow(row));
+    }
+  }
+
+  function setRowFailed(row, message) {
+    row.state = "failed";
+    row.el.classList.remove("busy", "done");
+    row.el.classList.add("failed");
+    row.check.disabled = false;
+    if (row.select) row.select.disabled = false;
+    row.status.hidden = false;
+    row.msg.textContent = message;
+    row.btns.innerHTML = `<button type="button" class="mini-btn"><svg><use href="#i-refresh"/></svg>Thử lại</button>`;
+    row.btns.querySelector("button").addEventListener("click", () => startRow(row));
+  }
+
+  function setRowDone(row, job) {
+    const f = job.file || {};
+    row.state = "done";
+    row.el.classList.remove("busy", "failed");
+    row.el.classList.add("done");
+    row.check.disabled = false;
+    row.check.checked = false;
+    row.el.classList.remove("checked");
+    if (row.select) row.select.disabled = false;
+    row.status.hidden = false;
+    const q = f.is_image || f.is_audio ? "" : (f.width && f.height ? ` · ${Math.min(f.width, f.height)}p` : "");
+    row.msg.textContent = `✓ Đã tải xong · ${(f.ext || "").toUpperCase()}${q} · ${fmtBytes(f.size)}`;
+    row.btns.innerHTML = `
+      <button type="button" class="mini-btn save"><svg><use href="#i-download"/></svg>${IS_APP ? "Lưu lại" : "Tải lại"}</button>
+      ${IS_APP ? `<button type="button" class="mini-btn share"><svg><use href="#i-share"/></svg>Chia sẻ</button>` : ""}`;
+    row.btns.querySelector(".save").addEventListener("click", () => saveFile(job));
+    const share = row.btns.querySelector(".share");
+    if (share) share.addEventListener("click", () => NATIVE.share(job.id));
+    saveFile(job, true);
+    // Nếu không xem trước được từ trang gốc, phát luôn tệp vừa tải.
+    if (!previewOk && (row.kind === "video" || row.kind === "video_only")) {
+      previewOk = true;
+      els.player.innerHTML = `<video controls playsinline preload="metadata" src="/api/jobs/${job.id}/media"></video>`;
+      setTag("");
+    }
+  }
+
+  function saveFile(job, auto) {
+    if (IS_APP) {
+      NATIVE.save(job.id);
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = `/api/jobs/${job.id}/download`;
+    a.download = (job.file && job.file.filename) || "";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if (auto) toast(`Đã tải xong ${KIND_INFO[job.kind].name.toLowerCase()} – đang lưu vào thư mục Tải xuống`);
+  }
+
+  function downloadSelected() {
+    if (!item) return;
+    const chosen = rows.filter((r) => r.check.checked && r.state !== "running");
+    if (!chosen.length) return;
+    if (IS_APP) { try { NATIVE.onDownloadStarted(); } catch {} }
+    chosen.forEach(startRow);
+  }
+
+  async function startRow(row) {
+    const it = item;
+    setRowRunning(row, "Đang chuẩn bị…", null);
+    updateSelection();
+    const body = {
+      item: it.id,
+      kind: row.kind,
+      quality: row.kind === "video" || row.kind === "video_only" ? row.select.value : "best",
+      audio: row.kind === "audio" ? row.select.value : "mp3",
+    };
+    try {
+      const job = await api("/api/jobs", { method: "POST", body: JSON.stringify(body) });
+      if (item !== it) return;
+      row.jobId = job.id;
+      activeJobs.set(job.id, row);
+      renderJob(row, job);
+      schedulePoll();
+    } catch (err) {
+      if (item === it) setRowFailed(row, err.message);
+    }
+    updateSelection();
+  }
+
+  async function cancelRow(row) {
+    const id = row.jobId;
+    activeJobs.delete(id);
+    setRowIdle(row);
+    updateSelection();
+    if (id) { try { await api(`/api/jobs/${id}`, { method: "DELETE" }); } catch {} }
+  }
+
+  function renderJob(row, j) {
+    const pct = j.progress || 0;
+    switch (j.state) {
+      case "queued":
+        setRowRunning(row, j.message || "Đang chờ đến lượt…", null);
+        break;
+      case "downloading": {
+        const parts = [`Đang tải ${Math.floor(pct)}%`];
+        if (j.total) parts.push(`${fmtBytes(j.downloaded)} / ${fmtBytes(j.total)}`);
+        if (j.speed) parts.push(`${fmtBytes(j.speed)}/s`);
+        const eta = fmtEta(j.eta);
+        if (eta) parts.push(eta);
+        setRowRunning(row, parts.join(" · "), pct || null);
+        break;
+      }
+      case "processing":
+        setRowRunning(row, j.message || "Đang hoàn thiện tệp…", 99);
+        break;
+      case "done":
+        activeJobs.delete(j.id);
+        setRowDone(row, j);
+        break;
+      case "error":
+        activeJobs.delete(j.id);
+        setRowFailed(row, j.error || "Không tải được tệp này.");
+        break;
+      case "cancelled":
+        activeJobs.delete(j.id);
+        setRowIdle(row);
+        break;
+    }
+    updateSelection();
+  }
+
+  function schedulePoll() {
+    if (pollTimer || !activeJobs.size) return;
+    pollTimer = setTimeout(poll, 600);
+  }
+
+  async function poll() {
+    pollTimer = null;
+    const entries = [...activeJobs.entries()];
+    await Promise.all(entries.map(async ([id, row]) => {
+      try {
+        const j = await api(`/api/jobs/${id}`);
+        if (activeJobs.get(id) === row) renderJob(row, j);
+      } catch (err) {
+        if (activeJobs.get(id) !== row) return;
+        row.fails = (row.fails || 0) + 1;
+        if (row.fails >= 5) { activeJobs.delete(id); setRowFailed(row, err.message); }
+      }
+    }));
+    schedulePoll();
   }
 
   /* ---------- Sự kiện ---------- */
   els.form.addEventListener("submit", start);
   els.url.addEventListener("input", updateDetected);
   els.url.addEventListener("paste", () => setTimeout(() => { els.url.value = extractUrl(els.url.value); updateDetected(); }, 0));
-
   els.clear.addEventListener("click", () => { els.url.value = ""; updateDetected(); els.url.focus(); });
 
   els.paste.addEventListener("click", async () => {
@@ -435,24 +685,13 @@
     }
   });
 
-  els.quality.addEventListener("change", () => { try { localStorage.setItem(QUALITY_KEY, els.quality.value); } catch {} });
-
-  els.cancel.addEventListener("click", async () => {
-    if (!job || !job.id) return;
-    const id = job.id;
-    stopPolling();
-    job = { ...job, state: "cancelled" };
-    setBusy(false);
-    els.result.hidden = true;
-    toast("Đã hủy");
-    try { await api(`/api/jobs/${id}`, { method: "DELETE" }); } catch {}
-  });
-
+  els.download.addEventListener("click", downloadSelected);
   els.retry.addEventListener("click", () => start());
 
   els.again.addEventListener("click", () => {
-    stopPolling();
-    els.player.innerHTML = "";
+    analyzeSeq++;
+    resetResult();
+    setBusy(false);
     els.result.hidden = true;
     els.url.value = "";
     updateDetected();
@@ -461,24 +700,12 @@
   });
 
   els.copy.addEventListener("click", async () => {
-    const link = (job && job.info && job.info.webpage_url) || (job && job.url) || "";
+    const link = (item && item.info && item.info.webpage_url) || els.url.value || "";
     try {
       if (IS_APP) NATIVE.copyText(link); else await navigator.clipboard.writeText(link);
       toast("Đã sao chép link gốc");
     } catch { toast(link); }
   });
-
-  els.download.addEventListener("click", (e) => {
-    if (IS_APP) {
-      // Trong ứng dụng: lưu thẳng vào Thư viện của điện thoại.
-      e.preventDefault();
-      if (job && job.id) { NATIVE.save(job.id); toast("Đang lưu vào máy…"); }
-      return;
-    }
-    toast("Đang lưu vào thư mục Tải xuống…");
-  });
-
-  els.share.addEventListener("click", () => { if (IS_APP && job && job.id) NATIVE.share(job.id); });
 
   // Giao diện sáng / tối
   function isDark() {
@@ -509,21 +736,13 @@
 
   /* ---------- Khởi tạo ---------- */
   $("#year").textContent = new Date().getFullYear();
-  try {
-    const q = localStorage.getItem(QUALITY_KEY);
-    if (q && [...els.quality.options].some((o) => o.value === q)) els.quality.value = q;
-  } catch {}
-
-  if (IS_APP) {
-    els.downloadLabel.textContent = "Lưu vào máy";
-    syncTheme();
-  }
+  if (IS_APP) syncTheme();
 
   const params = new URLSearchParams(location.search);
   const sharedUrl = params.get("url");
   if (sharedUrl) {
     els.url.value = sharedUrl;
-    // xóa ?url=... khỏi thanh địa chỉ để tải lại trang không bắt đầu tải lần nữa
+    // xóa ?url=... khỏi thanh địa chỉ để tải lại trang không bắt đầu lại
     try { history.replaceState(null, "", location.pathname); } catch {}
   }
   updateDetected();

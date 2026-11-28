@@ -31,6 +31,13 @@ class TextsTest {
     }
 
     @Test
+    fun cookieHeaderFromYtDlpField() {
+        val raw = "tt_chain_token=abc; Domain=.tiktok.com; Path=/; Secure; Expires=1767225600; ttwid=x=y; Domain=.tiktok.com"
+        assertEquals("tt_chain_token=abc; ttwid=x=y", Texts.cookieHeader(raw))
+        assertEquals(null, Texts.cookieHeader(""))
+    }
+
+    @Test
     fun platformAndDate() {
         assertEquals("YouTube", Texts.platformName("Youtube", null))
         assertEquals("X (Twitter)", Texts.platformName("Twitter", null))

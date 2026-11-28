@@ -95,6 +95,20 @@ object Texts {
         return host.removePrefix("www.").ifEmpty { "Trang web" }
     }
 
+    /** Đổi trường "cookies" của yt-dlp (dạng Set-Cookie nối bằng "; ") thành header Cookie. */
+    fun cookieHeader(cookies: String?): String? {
+        if (cookies.isNullOrBlank()) return null
+        val skip = setOf("domain", "path", "expires", "version", "max-age", "comment")
+        val pairs = cookies.split(';').mapNotNull { part ->
+            val p = part.trim()
+            val eq = p.indexOf('=')
+            if (eq <= 0) return@mapNotNull null
+            val key = p.substring(0, eq).trim()
+            if (key.lowercase() in skip) null else "$key=${p.substring(eq + 1).trim()}"
+        }
+        return pairs.joinToString("; ").ifEmpty { null }
+    }
+
     /** "20240131" -> "31/01/2024" */
     fun formatDate(yyyymmdd: String?): String? {
         val d = yyyymmdd ?: return null

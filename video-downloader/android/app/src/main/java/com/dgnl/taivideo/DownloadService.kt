@@ -106,7 +106,7 @@ class DownloadService : Service() {
             val ok = job.state == "done"
             val n = NotificationCompat.Builder(ctx, CHANNEL_DONE)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle(if (ok) "Video đã sẵn sàng" else "Không tải được video")
+                .setContentTitle(if (ok) "Đã tải xong" else "Không tải được tệp")
                 .setContentText(if (ok) job.title else (job.error ?: job.url))
                 .setContentIntent(openApp(ctx))
                 .setAutoCancel(true)
@@ -133,11 +133,11 @@ class DownloadService : Service() {
                 .setContentIntent(openApp(ctx))
                 .setCategory(NotificationCompat.CATEGORY_PROGRESS)
             if (job == null) return b.setContentTitle("Đang chuẩn bị…").setProgress(0, 0, true).build()
-            b.setContentTitle(job.info?.optString("title")?.takeIf { it.isNotEmpty() } ?: job.message)
+            b.setContentTitle(job.title)
             if (job.state == "downloading" && job.progress > 0) {
                 val pct = job.progress.toInt()
                 val speed = job.speed?.let { " · ${formatBytes(it.toLong())}/s" }.orEmpty()
-                b.setContentText("Đang tạo video… $pct%$speed").setProgress(100, pct, false)
+                b.setContentText("Đang tải… $pct%$speed").setProgress(100, pct, false)
             } else {
                 b.setContentText(job.message).setProgress(0, 0, true)
             }

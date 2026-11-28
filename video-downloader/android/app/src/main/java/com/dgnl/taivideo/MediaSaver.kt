@@ -10,7 +10,7 @@ import android.provider.MediaStore
 import java.io.File
 import java.io.IOException
 
-/** Chép video/âm thanh đã tạo vào thư viện chung của máy (Movies/TaiVideo hoặc Music/TaiVideo). */
+/** Chép tệp đã tải vào thư viện chung của máy (Movies/, Music/ hoặc Pictures/TaiVideo). */
 object MediaSaver {
     private const val FOLDER = "TaiVideo"
 
@@ -19,9 +19,14 @@ object MediaSaver {
         val file = job.file ?: throw IOException("Video chưa sẵn sàng")
         val fi = job.fileInfo ?: throw IOException("Video chưa sẵn sàng")
         val isAudio = fi.optBoolean("is_audio")
-        val mime = fi.optString("mime", if (isAudio) "audio/mpeg" else "video/mp4")
+        val isImage = fi.optBoolean("is_image")
+        val mime = fi.optString("mime", if (isImage) "image/jpeg" else if (isAudio) "audio/mpeg" else "video/mp4")
         val name = fi.optString("filename", file.name)
-        val base = if (isAudio) Environment.DIRECTORY_MUSIC else Environment.DIRECTORY_MOVIES
+        val base = when {
+            isImage -> Environment.DIRECTORY_PICTURES
+            isAudio -> Environment.DIRECTORY_MUSIC
+            else -> Environment.DIRECTORY_MOVIES
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             val resolver = ctx.contentResolver
@@ -31,10 +36,10 @@ object MediaSaver {
                 put(MediaStore.MediaColumns.RELATIVE_PATH, "$base/$FOLDER")
                 put(MediaStore.MediaColumns.IS_PENDING, 1)
             }
-            val collection = if (isAudio) {
-                MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
-            } else {
-                MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+            val collection = when {
+                isImage -> MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+                isAudio -> MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+                else -> MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
             }
             var folder = "$base/$FOLDER"
             var uri: Uri? = try { resolver.insert(collection, values) } catch (e: Exception) { null }
