@@ -98,17 +98,18 @@ shot 06_man_hinh_chup_nhanh
 tap_text "Chụp ảnh"
 sleep 12
 shot 07_sau_khi_chup
+ui sau_khi_chup
 
 # 7. Xoay ngang màn hình rồi quay lại để chắc không bị mất kết quả / không lỗi
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 1
 sleep 4
 shot 08_xoay_ngang
+ui xoay_ngang
 adb shell settings put system user_rotation 0
 sleep 3
 
-python3 smoke-test/report.py "$OUT" 01_mo_ung_dung 02_man_hinh_cat 03_ket_qua_khung 04_ket_qua_cuon_xuong \
-  04b_cham_vao_khung 05_toan_bo 06_man_hinh_chup_nhanh 07_sau_khi_chup 08_xoay_ngang
+python3 smoke-test/report.py "$OUT" 03_ket_qua_khung 04_ket_qua_cuon_xuong 06_man_hinh_chup_nhanh
 
 adb logcat -d > "$OUT/logcat.txt"
 if grep -q "FATAL EXCEPTION" "$OUT/logcat.txt"; then

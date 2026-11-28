@@ -10,7 +10,7 @@ from PIL import Image
 out = sys.argv[1]
 
 print("===== CHU TREN MAN HINH =====")
-for name in ("ket_qua_khung", "ket_qua_cuon_xuong", "toan_bo"):
+for name in ("ket_qua_khung", "ket_qua_cuon_xuong", "toan_bo", "sau_khi_chup", "xoay_ngang"):
     path = os.path.join(out, f"ui_{name}.xml")
     if not os.path.exists(path):
         print(f"[{name}] (khong co)")
@@ -26,10 +26,10 @@ for name in sys.argv[2:]:
     if not os.path.exists(path):
         continue
     img = Image.open(path).convert("RGB")
-    w = 400
+    w = 300
     img = img.resize((w, int(img.height * w / img.width)), Image.LANCZOS)
     buf = io.BytesIO()
-    img.save(buf, "JPEG", quality=60)
+    img.save(buf, "JPEG", quality=55)
     data = base64.b64encode(buf.getvalue()).decode()
     print(f"=== ANH {name} ===")
     for i in range(0, len(data), 3000):
