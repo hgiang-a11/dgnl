@@ -79,20 +79,46 @@ jobs:
           print('Đã thêm quyền micro')
           PY
 
-      - name: Đánh số phiên bản và chọn khóa ký
+      # Khóa ký app phải giữ nguyên giữa các lần build thì bản mới mới cài đè lên bản cũ được.
+      # Ưu tiên khóa bí mật HTA_KEYSTORE_B64 (Settings → Secrets and variables → Actions) nếu có;
+      # nếu không, dùng khóa tạo một lần rồi giữ trong bộ nhớ đệm riêng của kho mã (không công khai).
+      - name: Lấy khóa ký đã lưu
+        id: keycache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.hta-signing
+          key: hta-signing-v1
+
+      - name: Tạo khóa ký (chỉ lần đầu)
+        id: keygen
+        if: steps.keycache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.hta-signing
+          keytool -genkeypair -keystore ~/.hta-signing/hta.keystore -storetype PKCS12 -alias androiddebugkey \
+            -storepass android -keypass android -keyalg RSA -keysize 2048 -validity 12000 \
+            -dname "CN=Hoc Tieng Anh, O=Hoc Tieng Anh, C=VN"
+
+      - name: Lưu khóa ký vào bộ nhớ đệm
+        if: steps.keygen.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.hta-signing
+          key: hta-signing-v1
+
+      - name: Đánh số phiên bản và gắn khóa ký
         # Số phiên bản tăng theo mỗi lần build (2.1.N).
-        # Nếu kho mã có khóa bí mật HTA_KEYSTORE_B64 (Settings → Secrets and variables → Actions),
-        # mọi bản build ký cùng khóa đó để cài đè lên bản cũ được. Không có thì dùng khóa thử tạm thời.
         env:
           HTA_KEYSTORE_B64: ${{ secrets.HTA_KEYSTORE_B64 }}
         run: |
           if [ -n "$HTA_KEYSTORE_B64" ]; then
             echo "$HTA_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/hta.keystore"
             export HTA_KEYSTORE="$RUNNER_TEMP/hta.keystore"
-            echo "Ký bằng khóa cố định trong Secrets"
+            echo "Ký bằng khóa trong Secrets"
           else
-            echo "Chưa có khóa HTA_KEYSTORE_B64: dùng khóa thử tạm thời (bản sau không cài đè được)"
+            export HTA_KEYSTORE="$HOME/.hta-signing/hta.keystore"
+            echo "Ký bằng khóa trong bộ nhớ đệm của kho mã"
           fi
+          test -s "$HTA_KEYSTORE"
           python3 - <<'PY'
           import os, pathlib, re
           n = os.environ['GITHUB_RUN_NUMBER']
@@ -100,9 +126,8 @@ jobs:
           s = p.read_text(encoding='utf-8')
           s = re.sub(r'versionCode \d+', 'versionCode ' + n, s, count=1)
           s = re.sub(r'versionName "[^"]*"', 'versionName "2.1.' + n + '"', s, count=1)
-          ks = os.environ.get('HTA_KEYSTORE')
-          if ks:
-              s = s.replace('android {', """android {
+          ks = os.environ['HTA_KEYSTORE']
+          s = s.replace('android {', """android {
               signingConfigs {
                   debug {
                       storeFile file('%s')
@@ -113,7 +138,7 @@ jobs:
               }
           """ % ks, 1)
           p.write_text(s, encoding='utf-8')
-          print(re.findall(r'version(?:Code|Name) .*', s))
+          print(re.findall(r'(?:applicationId|version(?:Code|Name)) .*', s))
           PY
 
       - name: Đóng gói APK
@@ -128,6 +153,24 @@ jobs:
           SIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
           "$SIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk
           unzip -l app/build/outputs/apk/debug/app-debug.apk | grep "assets/public/model/" || true
+
+      # Cài thử APK lên máy Android ảo (Android 14) và mở app, để chắc chắn file cài được trước khi đăng link
+      - name: Bật tăng tốc cho máy ảo Android
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Cài thử và mở app trên máy Android ảo
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          working-directory: english-app
+          script: bash scripts/emulator-smoke.sh android/app/build/outputs/apk/debug/app-debug.apk
 
       - name: Lưu file APK
         uses: actions/upload-artifact@v4

@@ -14,7 +14,9 @@ https://github.com/hgiang-a11/dgnl/releases/download/hoc-tieng-anh-apk/hoc-tieng
 Nếu điện thoại hỏi, bật "Cho phép từ nguồn này". Nếu Google Play Protect cảnh báo, chọn "Chi tiết khác" → "Vẫn cài đặt".
 Mỗi lần mã nguồn được cập nhật, file ở link trên tự được thay bằng bản mới nhất.
 
-Nếu máy đang có bản cũ và báo "gói có vẻ không hợp lệ" (do bản mới được ký bằng khóa khác): mở app cũ → Cài đặt → sao lưu tiến độ (chép mã), gỡ app cũ, cài bản mới rồi dán mã để khôi phục. Để các bản sau luôn cài đè được, chủ kho mã thêm khóa ký vào Settings → Secrets and variables → Actions với tên `HTA_KEYSTORE_B64` (nội dung file keystore dạng base64, bí danh `androiddebugkey`, mật khẩu `android`).
+Từ bản 2.1, app có mã định danh mới (`com.hoctienganh.app`) nên cài được cạnh bản cũ mà không cần gỡ. Chuyển tiến độ: mở app cũ → Cài đặt → Sao lưu và khôi phục → Chép mã; mở app mới → Cài đặt → Dữ liệu → Sao lưu và khôi phục → dán mã → Khôi phục; rồi gỡ app cũ.
+
+Mọi bản build ký cùng một khóa (ưu tiên khóa bí mật `HTA_KEYSTORE_B64` trong Settings → Secrets and variables → Actions nếu có; không thì dùng khóa được tạo một lần và giữ trong bộ nhớ đệm riêng của GitHub Actions), nên bản mới cài đè lên bản cũ và giữ nguyên tiến độ. Bộ nhớ đệm bị xóa nếu hơn 7 ngày không có lần build nào; muốn giữ khóa vĩnh viễn thì thêm khóa bí mật nói trên. Trước khi đăng link, GitHub cài thử APK lên máy Android ảo và mở app để chắc chắn file cài được.
 
 ## 2. Ứng dụng có gì
 

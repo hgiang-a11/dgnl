@@ -320,6 +320,9 @@
     };
     time.addEventListener('change', () => { const [h, m] = time.value.split(':').map(Number); set.remind.h = h; set.remind.m = m; save(); if (set.remind.on) applyRemind(); });
     const engineName = { auto: 'Tự động', android: 'Android', vosk: 'Vosk' }[set.speech || 'auto'];
+    const foot = el('p', { class: 'muted center small foot-note' }, 'Học Tiếng Anh Mỗi Ngày · ' + C.lessons.length + ' bài · ' + INDEX.size + ' từ · chạy trên máy, không cần tài khoản');
+    const A = Native.P.App;
+    if (A && A.getInfo) A.getInfo().then((i) => { foot.textContent += ' · bản ' + i.version; }).catch(() => {});
     return el('section', { class: 'screen fit settings' },
       el('div', { class: 'tab-head' }, el('h1', { class: 'screen-title' }, 'Cài đặt')),
       el('div', { class: 'set-group' },
@@ -332,7 +335,7 @@
       el('div', { class: 'set-group' },
         linkRow('🎙️', 'Giọng nói', 'Bộ nhận giọng: ' + engineName + ' · thử micro', voicePage),
         linkRow('💾', 'Dữ liệu', 'Nạp từ, sao lưu, khôi phục, xóa tiến độ', dataPage)),
-      el('p', { class: 'muted center small foot-note' }, 'Học Tiếng Anh Mỗi Ngày · ' + C.lessons.length + ' bài · ' + INDEX.size + ' từ · chạy trên máy, không cần tài khoản'));
+      foot);
   }
 
   function voicePage() {

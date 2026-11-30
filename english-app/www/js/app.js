@@ -70,6 +70,8 @@
     });
     const A = Native.P.App;
     if (A && A.addListener) A.addListener('backButton', onBack);
+    // Ghi trạng thái bộ nhận giọng nói vào nhật ký (giúp kiểm tra trên máy thật / máy ảo)
+    Voice.listeners.add((st) => console.log('[voice] ' + st + (Voice.lastError ? ' ' + Voice.lastError : '')));
     // Chỉ mở sẵn Vosk (nặng) khi máy không có bộ nhận giọng nói của Android hoặc người học chọn Vosk
     setTimeout(async () => { if (S.set.speech === 'vosk' || (S.set.speech !== 'android' && !(await Voice.nativeReady()))) Voice.model(); }, 4000);
     // Xoay màn hình hoặc đổi cỡ cửa sổ: tính lại kích thước thẻ bài học
