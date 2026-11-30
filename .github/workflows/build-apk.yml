@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # cần để đăng file APK lên trang Releases
 
 jobs:
   apk:
@@ -86,3 +86,21 @@ jobs:
           path: english-app/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+      # Link tải trực tiếp, không cần đăng nhập:
+      # https://github.com/<chủ repo>/<tên repo>/releases/download/apk-moi-nhat/hoc-tieng-anh.apk
+      - name: Đăng APK lên trang Releases (link tải trực tiếp)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk hoc-tieng-anh.apk
+          TAG=apk-moi-nhat
+          NOTES="Bản mới nhất, build từ commit ${GITHUB_SHA::7}. Tải file hoc-tieng-anh.apk, mở trên điện thoại Android để cài."
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" hoc-tieng-anh.apk --clobber --repo "$GITHUB_REPOSITORY"
+            gh release edit "$TAG" --notes "$NOTES" --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" hoc-tieng-anh.apk --target "$GITHUB_SHA" \
+              --title "Học Tiếng Anh - bản mới nhất" --notes "$NOTES" --repo "$GITHUB_REPOSITORY"
+          fi
+          echo "Link tải: https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/hoc-tieng-anh.apk"

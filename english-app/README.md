@@ -7,9 +7,10 @@
 
 ## 1. Cài lên điện thoại
 
-1. Vào GitHub, mở repo `hgiang-a11/dgnl`, chọn tab **Actions**, mở lần chạy mới nhất của "Đóng gói APK Android".
-2. Kéo xuống phần **Artifacts**, tải `hoc-tieng-anh-apk` về máy tính rồi giải nén. Bên trong có file `app-debug.apk`.
-3. Chép file APK sang điện thoại, mở file và cài. Android sẽ hỏi cho phép "cài từ nguồn không xác định" thì bấm cho phép.
+1. Mở link sau ngay trên điện thoại (không cần đăng nhập):
+   https://github.com/hgiang-a11/dgnl/releases/download/apk-moi-nhat/hoc-tieng-anh.apk
+2. Mở file vừa tải và cài. Android sẽ hỏi cho phép "cài từ nguồn không xác định" thì bấm cho phép.
+3. Mỗi lần code mới được đẩy lên, file ở link trên tự được thay bằng bản mới nhất.
 
 Đây là bản thử (gọi là bản debug). Muốn đưa lên CH Play cần bản phát hành có chữ ký riêng.
 
