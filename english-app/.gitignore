@@ -1,6 +1,6 @@
 node_modules/
-android/
-ios/
+/android/
+/ios/
 *.zip
 www/model/*.tar.gz
 www/model/model.json
