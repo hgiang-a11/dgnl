@@ -354,7 +354,7 @@
       try { const p = this.plugin(); if (p && p.stop) p.stop(); } catch (e) { /* bỏ qua */ }
       try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ }
     },
-    // Mô hình được đóng gói khi build (model/model.json + model/model.tar.gz)
+    // Mô hình được đóng gói khi build (model/model.json + model/model.tgz)
     model() {
       if (this._model) return Promise.resolve(this._model);
       if (this.state === 'missing' || this.state === 'error') return Promise.resolve(null);
@@ -380,10 +380,10 @@
         });
         try {
           // Đọc file mô hình trong app trước, rồi đưa cho luồng nhận diện qua đường dẫn tạm (blob)
-          const resp = await fetch('model/model.tar.gz');
+          const resp = await fetch('model/model.tgz');
           if (!resp.ok) throw new Error('fetch');
           const blobUrl = URL.createObjectURL(await resp.blob());
-          try { this._model = await load(blobUrl); } catch (e) { this._model = await load(absUrl('model/model.tar.gz')); }
+          try { this._model = await load(blobUrl); } catch (e) { this._model = await load(absUrl('model/model.tgz')); }
           this.setState('ready');
           return this._model;
         } catch (e) { this.lastError = 'Vosk: ' + e.message; this.setState('error'); return null; }

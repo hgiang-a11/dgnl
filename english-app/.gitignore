@@ -3,4 +3,5 @@ node_modules/
 /ios/
 *.zip
 www/model/*.tar.gz
+www/model/*.tgz
 www/model/model.json

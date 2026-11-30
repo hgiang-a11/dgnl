@@ -14,6 +14,8 @@ https://github.com/hgiang-a11/dgnl/releases/download/hoc-tieng-anh-apk/hoc-tieng
 Nếu điện thoại hỏi, bật "Cho phép từ nguồn này". Nếu Google Play Protect cảnh báo, chọn "Chi tiết khác" → "Vẫn cài đặt".
 Mỗi lần mã nguồn được cập nhật, file ở link trên tự được thay bằng bản mới nhất.
 
+Nếu máy đang có bản cũ và báo "gói có vẻ không hợp lệ" (do bản mới được ký bằng khóa khác): mở app cũ → Cài đặt → sao lưu tiến độ (chép mã), gỡ app cũ, cài bản mới rồi dán mã để khôi phục. Để các bản sau luôn cài đè được, chủ kho mã thêm khóa ký vào Settings → Secrets and variables → Actions với tên `HTA_KEYSTORE_B64` (nội dung file keystore dạng base64, bí danh `androiddebugkey`, mật khẩu `android`).
+
 ## 2. Ứng dụng có gì
 
 Thanh dưới có 5 tab, mỗi tab vừa đúng một màn hình (không phải cuộn): Trang chủ, Ôn tập, Luyện tập, Truyện, Cài đặt.
@@ -90,7 +92,7 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 
 - Cài đặt → Giọng nói có 3 lựa chọn: **Tự động** (mặc định), **Android**, **Vosk**, kèm nút thử micro và lỗi gần nhất nếu có.
 - Bộ nhận giọng của Android (qua plugin mã nguồn mở `@capacitor-community/speech-recognition`): nhanh và chính xác. Cần mạng, trừ khi máy đã tải gói tiếng Anh ngoại tuyến (Cài đặt điện thoại → Google → Giọng nói / Nhận dạng giọng nói ngoại tuyến).
-- Vosk: khi đóng gói, quy trình trên GitHub tải mô hình tiếng Anh nhỏ (khoảng 40 MB) và đưa vào APK, nên chạy không cần mạng; lần đầu mở mất 10–30 giây. Máy chỉ nghe theo bộ từ của khóa học nên nhận đúng hơn với người mới học.
+- Vosk: khi đóng gói, quy trình trên GitHub tải mô hình tiếng Anh nhỏ (khoảng 40 MB, file `model/model.tgz`; không dùng đuôi `.tar.gz` vì công cụ đóng gói Android tự giải nén và đổi tên file `.gz`) và đưa vào APK, nên chạy không cần mạng; lần đầu mở mất 10–30 giây. Máy chỉ nghe theo bộ từ của khóa học nên nhận đúng hơn với người mới học.
 - Chế độ Tự động dùng Android trước, lỗi thì chuyển sang Vosk. Vosk chỉ được mở sẵn khi máy không có bộ nhận của Android, để app không bị nặng.
 - Nếu bản cài không có mô hình hoặc micro bị chặn, phần nói vẫn chạy và cho bạn tự đánh giá "Tôi đọc đúng / Chưa đúng".
 - Đọc to dùng giọng có sẵn của điện thoại. Nên cài gói giọng tiếng Anh (Mỹ) ngoại tuyến trong Cài đặt → Chuyển văn bản thành giọng nói.
