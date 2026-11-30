@@ -28,13 +28,14 @@
     const queue = items.filter(Boolean).map((ex) => ({ ex, attempt: 0 }));
     const results = new Map();
     let done = 0, gem = 0, correct = 0, answers = 0, combo = 0, bestCombo = 0;
+    const shared = { tips: new Set() }; // nhớ trong phiên: hộp ngữ pháp đã xem
     session.active = true;
     try {
       while (queue.length) {
         const it = queue.shift();
         it.attempt++;
         const total = done + queue.length + 1;
-        const res = await window.Ex.render(it.ex, { progress: done / total, gem, combo, onExit, exit: exitP, retry: it.attempt > 1 });
+        const res = await window.Ex.render(it.ex, { progress: done / total, gem, combo, onExit, exit: exitP, retry: it.attempt > 1, shared });
         if (res.exit) return { exited: true, answers, correct, results, bestCombo };
         if (res.info) { done++; continue; }
         answers++;
@@ -195,10 +196,8 @@
   }
 
   async function lesson(les) {
-    const st = lessonState(les);
-    if (st === 'locked') { toast('Hoàn thành các bài trước để mở bài này', '🔒'); return; }
-    if (st === 'tomorrow') { toast('Hôm nay bạn đã học đủ bài mới. Bài này mở vào ngày mai!', '⏰'); return; }
-    if (st === 'done') return lessonReplay(les);
+    // Không khóa: bài nào cũng học được bất cứ lúc nào
+    if (lessonState(les) === 'done') return lessonReplay(les);
     const words = lessonWords(les.no);
     if (!(await chest(les, words))) { closeFlow(); return; }
     introduceLesson(les.no);
@@ -494,14 +493,16 @@
     const text = s.lines.map((l) => l.en).join(' ');
     const ids = shuffle([...new Set(Gen.wordIdsIn(text, learnedWords()))]).slice(0, 4);
     let got = 0;
-    const items = [section('✍️', 'Bước 3/4 · Chép từ', 'Viết lại các từ tiếng Anh có trong truyện.')]
-      .concat(ids.map((id) => Object.assign(make.typeWord(getWord(id)), { title: 'Chép từ trong truyện', tag: 'copy' })))
+    const copy = ids.length ? [section('✍️', 'Bước 3/4 · Chép từ', 'Viết lại các từ tiếng Anh có trong truyện.')]
+      .concat(ids.map((id) => Object.assign(make.typeWord(getWord(id)), { title: 'Chép từ trong truyện', tag: 'copy' }))) : [];
+    const items = copy
       .concat([section('🕵️', 'Bước 4/4 · Phá án', 'Trả lời 4 câu hỏi để giải vụ án!')])
       .concat(s.questions.map((q, i) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer] }, { title: 'Câu hỏi ' + (i + 1) })));
     const r = await runSession(items, { retry: false, onAnswer: (ex, res, first) => { if (first && res.ok) got++; } });
     const changes = applyResults(r.results);
     if (r.exited) { closeFlow(); return; }
-    earned = 2 + got;
+    const asked = ids.length + s.questions.length;
+    earned = 2 + Math.round((8 * got) / asked);
     keep();
     markActive();
     const best = storyStars(s);

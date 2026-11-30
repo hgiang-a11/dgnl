@@ -2,7 +2,7 @@
 
 Ứng dụng học tiếng Anh trên điện thoại Android, đi từ A0 đến C2 (hiện có A0 và A1).
 - Không cần mạng sau khi cài, không cần tài khoản. Tiến độ lưu ngay trên máy.
-- Luyện đủ 4 kỹ năng: nghe, nói, đọc, viết. Nhận diện giọng nói dùng Vosk (mã nguồn mở, chạy trên máy).
+- Luyện đủ 4 kỹ năng: nghe, nói, đọc, viết. Nhận diện giọng nói dùng bộ nhận giọng của Android, dự phòng bằng Vosk (mã nguồn mở, chạy trên máy).
 - Mọi bài đọc, hội thoại, câu hỏi chỉ dùng từ và ngữ pháp bạn đã học.
 
 ## 1. Cài lên điện thoại
@@ -16,14 +16,16 @@ Mỗi lần mã nguồn được cập nhật, file ở link trên tự được
 
 ## 2. Ứng dụng có gì
 
+Thanh dưới có 5 tab, mỗi tab vừa đúng một màn hình (không phải cuộn): Trang chủ, Ôn tập, Luyện tập, Truyện, Cài đặt.
+
 **Trang chủ**
 - Băng chuyền bài học: vuốt ngang để xem các bài. Mỗi bài có 3 sao: 1 sao khi học xong, 2 sao khi mọi từ "Đã ôn", 3 sao khi mọi từ "Đã thuộc".
-- Mỗi ngày mở 1 bài mới (đổi được 1–3 bài trong Cài đặt). Bài mới mở bằng "rương từ vựng": 10 từ cùng chủ đề + 1 điểm ngữ pháp.
-- Chuỗi ngày, 7 ngày trong tuần, mục tiêu thời gian học mỗi ngày, tỷ lệ trả lời đúng.
+- Không khóa bài: bài chưa học chỉ giấu từ vựng (hiện dấu ?), bấm "Học bài này" để học ngay bất cứ lúc nào. Bài mới mở bằng "rương từ vựng": 10 từ cùng chủ đề + 1 điểm ngữ pháp.
+- Chuỗi ngày, 7 ngày trong tuần, mục tiêu thời gian học mỗi ngày, tỷ lệ trả lời đúng. Bấm biểu tượng cú để xem thống kê.
 
 **Bài học mới** gồm: thẻ từ (hình, phiên âm, nghe thường và nghe chậm, câu ví dụ), ghép cặp, chọn nghĩa, nghe ghép, nghe chọn, nhập có gợi ý, viết từ, nghe viết, ghép câu, nói theo.
 
-**Ôn tập 5 mức**: Từ mới → Đã học → Đã ôn → Đã thuộc → Thông thạo.
+**Tab Ôn tập** (5 mức: Từ mới → Đã học → Đã ôn → Đã thuộc → Thông thạo): chọn chế độ, độ khó, số từ rồi bấm "Bắt đầu ôn".
 - Mỗi lần ôn chọn ngẫu nhiên 10 hoặc 20 từ, luôn ưu tiên từ ở mức thấp nhất.
 - Đúng thì lên 1 mức, sai thì giữ nguyên mức. Từ càng thuộc càng được hẹn ôn lâu hơn (1, 3, 14 ngày).
 - Chế độ và độ khó:
@@ -36,15 +38,19 @@ Mỗi lần mã nguồn được cập nhật, file ở link trên tự được
 | Tổng hợp | Chọn nghĩa rồi nói, sau đó phần nghe | Viết từ rồi nói (không nghe mẫu), sau đó phần nghe | Điền đoạn văn → trả lời câu hỏi bằng giọng nói (~3 câu) → nghe và trắc nghiệm |
 | Tự động | Máy chọn dạng bài theo mức của từng từ | | |
 
+**Tab Luyện tập**: 6 ô Ngữ pháp, Bài tập tự chọn, Bài đọc hôm nay, Luyện nói, Kho từ, Thống kê.
+
 **Ngữ pháp**: mỗi lần 2 cấu trúc × 10 câu. Dễ: chọn từ đúng theo cấu trúc. Trung bình: chọn từ rồi chọn nghĩa câu. Khó: viết lại câu tiếng Anh từ câu tiếng Việt. Đạt từ 80% thì cấu trúc lên độ khó.
 
 **Bài tập tự chọn**: chọn dạng câu hỏi (trắc nghiệm từ vựng, ngữ pháp, bài đọc, hội thoại, bài nghe, bài nói) và số câu (10/20/30).
 
 **Bài đọc hôm nay**: đoạn văn ghép từ các từ cần ôn, chạm câu để xem nghĩa, chạm từ để tra nghĩa, rồi đọc hiểu và chép từ.
 
-**Truyện trinh thám**: đọc → nghe (câu sáng lên khi được đọc) → chép từ → phá án (4 câu hỏi). Tối đa 10 sao mỗi truyện.
+**Truyện trinh thám** (không khóa): đọc → nghe (câu sáng lên khi được đọc) → chép từ → phá án (4 câu hỏi). Tối đa 10 sao mỗi truyện.
 
-**Khác**: kho từ của tôi (tìm kiếm, lọc theo mức), nạp từ bên ngoài (dán danh sách hoặc file .txt/.csv), sao lưu và khôi phục bằng mã, nhắc học mỗi ngày, âm thanh hiệu ứng, rung, tốc độ đọc, thử micro.
+**Khi làm bài**: chạm đáp án rồi bấm "Kiểm tra"; xem đúng/sai xong bấm "Tiếp tục" mới sang câu mới. Ở dạng ghép câu, phần ngữ pháp hiện phía trên câu ở lần đầu, các câu sau được ẩn đi (bấm "Xem lại ngữ pháp" nếu cần).
+
+**Khác**: kho từ của tôi (tìm kiếm, lọc theo mức), nạp từ bên ngoài (dán danh sách hoặc file .txt/.csv), sao lưu và khôi phục bằng mã, nhắc học mỗi ngày, âm thanh hiệu ứng, rung, tốc độ đọc, chọn bộ nhận giọng nói và thử micro (Cài đặt → Giọng nói).
 
 ## 3. Chạy thử trên máy tính
 
@@ -61,11 +67,11 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 |---|---|
 | `www/js/content/a0.js`, `a1.js` | Nội dung từng cấp: từ, câu ví dụ, hội thoại, câu hỏi nói, ngữ pháp |
 | `www/js/content/stories.js` | Truyện trinh thám |
-| `www/js/core.js` | Lưu tiến độ, 5 mức ghi nhớ, mở bài theo ngày, giọng đọc, nhận diện giọng nói, âm thanh, rung |
+| `www/js/core.js` | Lưu tiến độ, 5 mức ghi nhớ, giọng đọc, nhận diện giọng nói (Android + Vosk), âm thanh, rung |
 | `www/js/gen.js` | Tạo bài đọc, đoạn điền từ, đoạn nghe, câu hỏi từ những gì đã học |
 | `www/js/exercises.js` | Vẽ từng dạng bài và hàm tạo bài |
 | `www/js/flows.js` | Các luồng học: bài mới, ôn tập, ngữ pháp, bài tập, bài đọc, truyện |
-| `www/js/screens.js` | Trang chủ, Luyện tập, Truyện, Cài đặt và các ngăn chọn chế độ |
+| `www/js/screens.js` | 5 tab (Trang chủ, Ôn tập, Luyện tập, Truyện, Cài đặt) và các trang phụ |
 | `www/js/ui.js`, `app.js` | Thành phần dùng chung, điều hướng, nút Back |
 | `www/css/app.css` | Giao diện và hiệu ứng chuyển động |
 | `www/fonts/` | Font Nunito (có dấu tiếng Việt, giấy phép OFL) |
@@ -82,8 +88,10 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 
 ## 6. Giọng nói
 
-- Khi đóng gói, quy trình trên GitHub tải mô hình tiếng Anh nhỏ của Vosk (khoảng 40 MB) và đưa vào APK, nên điện thoại không cần mạng.
-- Máy nhận diện chỉ nghe theo bộ từ của khóa học, nên nhận đúng hơn với người mới học.
+- Cài đặt → Giọng nói có 3 lựa chọn: **Tự động** (mặc định), **Android**, **Vosk**, kèm nút thử micro và lỗi gần nhất nếu có.
+- Bộ nhận giọng của Android (qua plugin mã nguồn mở `@capacitor-community/speech-recognition`): nhanh và chính xác. Cần mạng, trừ khi máy đã tải gói tiếng Anh ngoại tuyến (Cài đặt điện thoại → Google → Giọng nói / Nhận dạng giọng nói ngoại tuyến).
+- Vosk: khi đóng gói, quy trình trên GitHub tải mô hình tiếng Anh nhỏ (khoảng 40 MB) và đưa vào APK, nên chạy không cần mạng; lần đầu mở mất 10–30 giây. Máy chỉ nghe theo bộ từ của khóa học nên nhận đúng hơn với người mới học.
+- Chế độ Tự động dùng Android trước, lỗi thì chuyển sang Vosk. Vosk chỉ được mở sẵn khi máy không có bộ nhận của Android, để app không bị nặng.
 - Nếu bản cài không có mô hình hoặc micro bị chặn, phần nói vẫn chạy và cho bạn tự đánh giá "Tôi đọc đúng / Chưa đúng".
 - Đọc to dùng giọng có sẵn của điện thoại. Nên cài gói giọng tiếng Anh (Mỹ) ngoại tuyến trong Cài đặt → Chuyển văn bản thành giọng nói.
 

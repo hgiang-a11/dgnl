@@ -68,7 +68,7 @@
     const fb = el('div', { class: 'fb', role: 'status' });
     const root = el('section', { class: 'ex enter' }, top,
       ctx.retry ? el('div', { class: 'retry-tag' }, '↻ Làm lại câu chưa đúng') : null,
-      el('h1', { class: 'ex-title' }, ex.title), prompt, body, foot, fb);
+      el('h1', { class: 'ex-title' }, ex.title), o.before || null, prompt, body, foot, fb);
     let finished = false;
 
     function feedback(ok, f) {
@@ -81,10 +81,9 @@
           next);
         fb.className = 'fb show ' + (ok ? 'ok' : 'bad');
         root.classList.add('has-fb');
-        let t = null;
-        const go = () => { clearTimeout(t); done(); };
-        next.onclick = go;
-        if (ok && f.auto !== false) t = setTimeout(go, f.wait || 1200);
+        // Không tự chuyển câu: người học bấm "Tiếp tục" khi đã xem xong
+        next.onclick = () => done();
+        setTimeout(() => next.focus({ preventScroll: true }), 50);
       });
     }
     async function finish(ok, words, f) {
@@ -105,11 +104,10 @@
   }
 
   // ---------- Các dạng bài ----------
-  // 1) Chọn đáp án (tự chấm khi bấm)
+  // 1) Chọn đáp án: chạm để chọn (đổi được), bấm "Kiểm tra" để chấm
   function renderChoice(ex, ctx) {
     return new Promise((resolve) => {
-      const sh = shell(ex, ctx, resolve, { prompt: ex.prompt, say: ex.say });
-      sh.foot.hidden = true;
+      const sh = shell(ex, ctx, resolve, { prompt: ex.prompt, say: ex.say, mainLabel: 'Kiểm tra' });
       if (ex.passage) sh.body.append(el('div', { class: 'passage' }, ex.passage.map((l) => el('p', {}, l))));
       if (ex.big) sh.body.append(el('div', { class: 'big-text' }, ex.big));
       if (ex.emoji) sh.body.append(emojiCard(ex.emoji));
@@ -117,22 +115,32 @@
       if (ex.say && ex.autosay !== false) setTimeout(() => { if (sh.root.isConnected) Voice.speak(ex.say); }, 350);
       const long = ex.options.some((o) => o.label.length > 16);
       const grid = el('div', { class: 'opts' + (long ? ' one-col' : '') });
-      let done = false;
-      ex.options.forEach((o, i) => {
+      let picked = null, locked = false;
+      const btns = ex.options.map((o, i) => {
         const b = el('button', { class: 'opt', style: { '--i': i } }, el('span', {}, o.label));
         b.onclick = () => {
-          if (done) return;
-          done = true;
-          const ok = o.id === ex.correctId;
-          b.classList.add(ok ? 'right' : 'wrong');
-          const right = ex.options.find((x) => x.id === ex.correctId);
-          if (!ok) grid.children[ex.options.indexOf(right)].classList.add('right', 'reveal');
-          Array.from(grid.children).forEach((c) => { c.disabled = true; });
-          sh.finish(ok, wordsOf(ex, ok), { detail: ok ? ex.explain || null : 'Đáp án: ' + right.label, say: ex.sayAfter, sub: ok ? null : ex.explain });
+          if (locked) return;
+          picked = o;
+          btns.forEach((x) => x.classList.toggle('picked', x === b));
+          Sfx.play('tap');
+          sh.main.disabled = false;
         };
         grid.append(b);
+        return b;
       });
       sh.body.append(grid);
+      sh.main.onclick = () => {
+        if (!picked || locked) return;
+        locked = true;
+        const ok = picked.id === ex.correctId;
+        const mine = btns[ex.options.indexOf(picked)];
+        mine.classList.remove('picked');
+        mine.classList.add(ok ? 'right' : 'wrong');
+        const right = ex.options.find((x) => x.id === ex.correctId);
+        if (!ok) btns[ex.options.indexOf(right)].classList.add('right', 'reveal');
+        btns.forEach((x) => { x.disabled = true; });
+        sh.finish(ok, wordsOf(ex, ok), { detail: ok ? ex.explain || null : 'Đáp án: ' + right.label, say: ex.sayAfter, sub: ok ? null : ex.explain });
+      };
       mount(sh.root);
     });
   }
@@ -326,8 +334,15 @@
   // 6) Ghép câu bằng các mảnh
   function renderBuild(ex, ctx) {
     return new Promise((resolve) => {
-      const sh = shell(ex, ctx, resolve, { prompt: ex.prompt, say: ex.say, mainLabel: 'Kiểm tra' });
-      if (ex.tip) sh.body.append(el('div', { class: 'tip' }, el('div', { class: 'tip-t' }, '📘 ' + ex.tip.title), el('div', { class: 'tip-b' }, ex.tip.text)));
+      const shared = ctx.shared || { tips: new Set() };
+      const tipBox = ex.tip ? el('div', { class: 'tip' }, el('div', { class: 'tip-t' }, '📘 ' + ex.tip.title), el('div', { class: 'tip-b' }, ex.tip.text)) : null;
+      const firstTip = !!ex.tip && !shared.tips.has(ex.tip.title);
+      const sh = shell(ex, ctx, resolve, { prompt: ex.prompt, say: ex.say, mainLabel: 'Kiểm tra', before: firstTip ? tipBox : null });
+      if (ex.tip && !firstTip) {
+        // Đã xem ngữ pháp ở câu trước: ẩn để câu thoáng hơn, bấm nếu muốn xem lại
+        tipBox.hidden = true;
+        sh.body.append(el('button', { class: 'chip-btn tip-toggle', onclick: () => { tipBox.hidden = !tipBox.hidden; } }, '📘 Xem lại ngữ pháp'), tipBox);
+      }
       if (ex.audio) sh.body.append(audioHero(ex.audio));
       const answer = el('div', { class: 'answer-row' });
       const bank = el('div', { class: 'bank' });
@@ -351,6 +366,7 @@
       sh.main.onclick = () => {
         locked = true;
         const ok = norm(chosen.map((i) => ex.bank[i]).join(' ')) === norm(ex.answer);
+        if (ex.tip) shared.tips.add(ex.tip.title);
         answer.classList.add(ok ? 'right' : 'wrong');
         sh.finish(ok, wordsOf(ex, ok), { detail: ok ? null : 'Đáp án: ' + ex.answer, sub: ex.answerVi || null, say: ex.sayAnswer });
       };
@@ -360,7 +376,15 @@
 
   // Trạng thái bộ nhận giọng nói (dùng chung cho các bài nói)
   function voiceStatusText(s) {
-    return { checking: 'Đang kiểm tra bộ nhận giọng nói…', loading: 'Đang mở bộ nhận giọng nói (lần đầu có thể mất 10–30 giây)…', ready: 'Bấm micro rồi đọc to, rõ ràng', missing: 'Máy chưa có bộ nhận giọng nói. Hãy tự đánh giá bên dưới.', error: 'Không mở được bộ nhận giọng nói. Hãy tự đánh giá bên dưới.' }[s] || 'Bấm micro rồi đọc to, rõ ràng';
+    return { checking: 'Đang chuẩn bị bộ nhận giọng nói…', loading: 'Đang mở bộ nhận giọng nói Vosk (lần đầu có thể mất 10–30 giây)…', ready: 'Bấm micro rồi đọc to, rõ ràng', missing: 'Máy chưa có bộ nhận giọng nói. Hãy tự đánh giá bên dưới.', error: 'Không mở được bộ nhận giọng nói. Hãy tự đánh giá bên dưới.' }[s] || 'Bấm micro rồi đọc to, rõ ràng';
+  }
+  // Diễn giải kết quả nghe cho người học
+  function explainFail(r) {
+    if (r === null) return voiceStatusText(Voice.state === 'unknown' ? 'missing' : Voice.state);
+    if (r.error === 'mic') return 'Ứng dụng chưa được dùng micro. Vào Cài đặt điện thoại → Ứng dụng → Học Tiếng Anh → Quyền → bật Micro.';
+    const m = (r.message || '').toLowerCase();
+    if (/network|server/.test(m)) return 'Bộ nhận giọng nói của Android cần mạng hoặc gói tiếng Anh ngoại tuyến. Hãy bật mạng, hoặc chọn Vosk trong Cài đặt → Giọng nói.';
+    return 'Không nhận được giọng nói (' + (r.message || 'lỗi') + '). Hãy tự đánh giá bên dưới.';
   }
   function micButton(onTap) {
     const ring = el('span', { class: 'mic-ring' });
@@ -369,6 +393,8 @@
     b.level = (v) => b.style.setProperty('--lvl', String(v));
     return b;
   }
+  const bestScore = (expected, alts) => alts.reduce((m, a) => Math.max(m, speechScore(expected, a)), 0);
+  const bestAlt = (expected, alts) => alts.slice().sort((x, y) => speechScore(expected, y) - speechScore(expected, x))[0] || '';
 
   // 7) Nói: đọc từ hoặc câu, máy chấm % đúng
   function renderSpeak(ex, ctx) {
@@ -381,7 +407,7 @@
         ex.vi ? el('div', { class: 'speak-vi' }, ex.vi) : null,
         ex.allowListen ? el('div', { class: 'speak-listen' }, sayBtn(ex.text, 'mini'), el('span', {}, 'Nghe mẫu')) : el('div', { class: 'speak-note' }, 'Tự đọc, không nghe mẫu')));
       const score = el('div', { class: 'score-ring' }, el('b', {}, '–'), el('small', {}, 'điểm'));
-      const status = el('div', { class: 'status' }, voiceStatusText(Voice.state));
+      const status = el('div', { class: 'status' }, 'Bấm micro rồi đọc to, rõ ràng');
       const heard = el('div', { class: 'heard' });
       const self = el('div', { class: 'self', hidden: true },
         el('button', { class: 'opt right-soft', onclick: () => selfCheck(true) }, '👍 Tôi đọc đúng'),
@@ -391,18 +417,17 @@
         if (busy) { Voice.stopListen(); return; }
         busy = true;
         mic.classList.add('rec');
-        status.textContent = 'Đang nghe… bấm lần nữa khi đọc xong';
-        const text = await Voice.listen({ maxMs: ex.sentence ? 9000 : 5000, onLevel: mic.level });
+        status.textContent = 'Đang nghe… đọc xong máy tự dừng (hoặc bấm micro lần nữa)';
+        const r = await Voice.listen({ maxMs: ex.sentence ? 9000 : 5000, onLevel: mic.level });
         busy = false;
         mic.classList.remove('rec');
         mic.level(0);
-        if (text && typeof text === 'object') { status.textContent = 'Chưa có quyền dùng micro. Hãy cho phép micro trong cài đặt điện thoại, hoặc tự đánh giá.'; self.hidden = false; return; }
-        if (text === null) { status.textContent = voiceStatusText(Voice.state); self.hidden = false; return; }
-        const sc = speechScore(ex.text, text);
+        if (!r || r.error) { status.textContent = explainFail(r); self.hidden = false; return; }
+        const sc = bestScore(ex.text, r.alts);
         best = Math.max(best, sc);
         showScore(sc);
-        heard.textContent = text ? 'Máy nghe được: "' + text + '"' : 'Máy chưa nghe rõ, hãy thử lại gần micro hơn';
-        status.textContent = sc >= 70 ? 'Tốt lắm! Bấm Tiếp tục hoặc thử lại để cao điểm hơn' : 'Thử đọc lại chậm và rõ hơn nhé';
+        heard.textContent = r.text ? 'Máy nghe được: "' + bestAlt(ex.text, r.alts) + '"' : 'Máy chưa nghe rõ, hãy nói gần micro hơn';
+        status.textContent = sc >= 70 ? 'Tốt lắm! Bấm Tiếp tục, hoặc thử lại để cao điểm hơn' : 'Thử đọc lại chậm và rõ hơn nhé';
         sh.main.disabled = false;
       });
       function showScore(v) {
@@ -412,9 +437,8 @@
         Sfx.play(v >= 70 ? 'ok' : 'tap');
       }
       function selfCheck(ok) { best = ok ? 100 : 0; self.hidden = true; showScore(best); status.textContent = ok ? 'Bạn tự đánh giá: đọc đúng' : 'Bạn tự đánh giá: chưa đúng'; sh.main.disabled = false; }
-      const onState = (s) => { if (!busy) status.textContent = voiceStatusText(s); if (s === 'missing' || s === 'error') self.hidden = false; };
+      const onState = (st) => { if (!busy && Voice.engineUsed === 'vosk') status.textContent = voiceStatusText(st); };
       Voice.listeners.add(onState);
-      if (Voice.state === 'missing' || Voice.state === 'error') self.hidden = false;
       sh.body.append(el('div', { class: 'mic-zone' }, mic, score), status, heard, self);
       sh.main.onclick = () => {
         Voice.listeners.delete(onState);
@@ -422,7 +446,6 @@
         sh.finish(ok, wordsOf(ex, ok), { title: ok ? 'Phát âm tốt!' : 'Cần luyện thêm', detail: 'Điểm cao nhất: ' + Math.max(0, best) + '%', silent: true });
       };
       if (ex.allowListen && ex.autoplay) setTimeout(() => { if (sh.root.isConnected) Voice.speak(ex.text); }, 450);
-      Voice.model();
       mount(sh.root);
     });
   }
@@ -438,7 +461,7 @@
         el('div', { class: 'q-vi' }, ex.vi),
         el('div', { class: 'q-note' }, 'Trả lời khoảng 3 câu bằng tiếng Anh'),
         el('button', { class: 'chip-btn', onclick: () => { sample.hidden = !sample.hidden; } }, el('span', { class: 'ico', html: ICON.bulb }), 'Xem gợi ý'), sample));
-      const status = el('div', { class: 'status' }, voiceStatusText(Voice.state));
+      const status = el('div', { class: 'status' }, 'Bấm micro rồi trả lời');
       const heard = el('div', { class: 'heard big' });
       const self = el('div', { class: 'self', hidden: true },
         el('button', { class: 'opt right-soft', onclick: () => done(true) }, '👍 Tôi đã trả lời'),
@@ -448,23 +471,22 @@
         if (busy) { Voice.stopListen(); return; }
         busy = true;
         mic.classList.add('rec');
-        status.textContent = 'Đang nghe… bấm lần nữa khi nói xong (tối đa 20 giây)';
-        const text = await Voice.listen({ maxMs: 20000, onLevel: mic.level, free: true });
+        status.textContent = 'Đang nghe… nói xong máy tự dừng (hoặc bấm micro lần nữa)';
+        const r = await Voice.listen({ maxMs: 20000, onLevel: mic.level, free: true });
         busy = false;
         mic.classList.remove('rec'); mic.level(0);
-        if (text === null || (text && typeof text === 'object')) { status.textContent = voiceStatusText(Voice.state === 'ready' ? 'error' : Voice.state); self.hidden = false; return; }
-        const n = tokens(text).length;
+        if (!r || r.error) { status.textContent = explainFail(r); self.hidden = false; return; }
+        const n = tokens(r.text).length;
         ok = n >= 6;
-        heard.textContent = text ? '"' + text + '"' : '';
+        heard.textContent = r.text ? '"' + r.text + '"' : '';
         status.textContent = ok ? 'Tuyệt! Bạn đã nói ' + n + ' từ.' : 'Mới nghe được ' + n + ' từ. Hãy nói dài hơn (khoảng 3 câu).';
         sh.main.disabled = false;
         Sfx.play(ok ? 'ok' : 'tap');
       });
       function done(v) { ok = v; self.hidden = true; sh.main.disabled = false; sh.main.click(); }
       sh.body.append(el('div', { class: 'mic-zone' }, mic), status, heard, self);
-      sh.main.onclick = () => sh.finish(ok, [], { title: ok ? 'Câu trả lời tốt!' : 'Cố gắng nói dài hơn nhé', detail: 'Trả lời mẫu: ' + ex.sample, say: ex.sample, auto: false, silent: true });
+      sh.main.onclick = () => sh.finish(ok, [], { title: ok ? 'Câu trả lời tốt!' : 'Cố gắng nói dài hơn nhé', detail: 'Trả lời mẫu: ' + ex.sample, say: ex.sample, silent: true });
       setTimeout(() => { if (sh.root.isConnected) Voice.speak(ex.question); }, 450);
-      Voice.model();
       mount(sh.root);
     });
   }
@@ -559,5 +581,5 @@
       el('div', { class: 'gram-ex' }, g.examples.map((e) => el('div', { class: 'gram-ex-row' }, sayBtn(e.en, 'mini'), el('div', {}, el('b', {}, e.en), el('small', {}, e.vi)))))) }),
   };
 
-  window.Ex = { render, make, ICON, sayBtn, emojiCard, wave, mount };
+  window.Ex = { render, make, ICON, sayBtn, emojiCard, wave, mount, explainFail, micButton };
 })();

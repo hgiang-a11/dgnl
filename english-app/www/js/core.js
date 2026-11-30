@@ -75,7 +75,7 @@
   }
 
   // ================= Lưu trữ =================
-  const defaults = () => ({ goal: 15, perDay: 1, sfx: true, vibe: true, rate: 0.9, remind: { on: false, h: 19, m: 30 } });
+  const defaults = () => ({ goal: 15, sfx: true, vibe: true, rate: 0.9, speech: 'auto', remind: { on: false, h: 19, m: 30 } });
   const blank = () => ({
     v: 2, words: {}, extra: [], lessonsDone: [], lessonDays: {}, days: {},
     streak: { count: 0, last: '' }, gram: {}, stars: {}, recent: [], lastStory: '', set: defaults(),
@@ -219,14 +219,14 @@
   }
   const dueCount = () => poolIds().filter((id) => S.words[id].due <= Date.now()).length;
 
-  // ================= Bài học theo ngày =================
+  // ================= Bài học: học bài nào cũng được, không khóa =================
   const doneToday = () => Object.values(S.lessonDays).filter((d) => d === dayKey()).length;
   const currentLesson = () => C.lessons.find((l) => !S.lessonsDone.includes(l.id)) || null;
+  // done: đã học · next: bài gợi ý học tiếp · open: chưa học (ẩn từ vựng, vẫn học được)
   function lessonState(les) {
     if (S.lessonsDone.includes(les.id)) return 'done';
     const cur = currentLesson();
-    if (cur && cur.id === les.id) return doneToday() < S.set.perDay ? 'current' : 'tomorrow';
-    return 'locked';
+    return cur && cur.id === les.id ? 'next' : 'open';
   }
   function starsOf(les) {
     if (!S.lessonsDone.includes(les.id)) return 0;
@@ -386,7 +386,7 @@
           try { this._model = await load(blobUrl); } catch (e) { this._model = await load(absUrl('model/model.tar.gz')); }
           this.setState('ready');
           return this._model;
-        } catch (e) { this.setState('error'); return null; }
+        } catch (e) { this.lastError = 'Vosk: ' + e.message; this.setState('error'); return null; }
       })();
       return this._loading;
     },
@@ -398,9 +398,61 @@
       S.extra.forEach((w) => tokens(w.en).forEach((t) => set.add(t)));
       return [...set].filter((t) => /^[a-z']+$/.test(t)).concat(['[unk]']);
     },
-    // Trả về: chuỗi đã nghe, null (chưa có mô hình), hoặc { error }
+    // Bộ nhận giọng nói của Android (plugin mã nguồn mở @capacitor-community/speech-recognition)
+    nativeSR() { const P = window.Capacitor && window.Capacitor.Plugins; return (P && P.SpeechRecognition) || null; },
+    lastError: '',
+    engineUsed: '',
+    nativeFailed: false,
+    async nativeReady() {
+      const SR = this.nativeSR();
+      if (!SR) return false;
+      try { const a = await SR.available(); return !!(a && a.available); } catch (e) { return false; }
+    },
+    async listenNative(SR, o) {
+      let perm = await SR.checkPermissions();
+      if (perm.speechRecognition !== 'granted') perm = await SR.requestPermissions();
+      if (perm.speechRecognition !== 'granted') return { error: 'mic' };
+      let stopped = false;
+      const stop = () => { if (!stopped) { stopped = true; SR.stop().catch(() => {}); } };
+      this._finish = stop;
+      const timer = setTimeout(stop, o.maxMs);
+      try {
+        const r = await SR.start({ language: 'en-US', maxResults: 5, popup: false, partialResults: false });
+        const alts = (r && r.matches) || [];
+        return { text: alts[0] || '', alts, engine: 'android' };
+      } catch (e) {
+        const msg = String((e && e.message) || e || '');
+        // Không nghe thấy gì: không phải lỗi máy
+        if (/no match|no speech|speech timeout|didn't understand/i.test(msg)) return { text: '', alts: [], engine: 'android' };
+        throw new Error(msg || 'Lỗi nhận giọng nói của Android');
+      } finally {
+        clearTimeout(timer);
+        this._finish = null;
+      }
+    },
+    // Trả về: { text, alts, engine } khi nghe xong · null nếu máy không có bộ nhận giọng nói · { error } nếu micro bị chặn
     async listen(opts) {
       const o = Object.assign({ maxMs: 6000, onLevel: null, free: false }, opts);
+      const pref = S.set.speech || 'auto';
+      if (pref !== 'vosk' && !(pref === 'auto' && this.nativeFailed) && (await this.nativeReady())) {
+        try {
+          this.engineUsed = 'android';
+          return await this.listenNative(this.nativeSR(), o);
+        } catch (e) {
+          this.lastError = 'Android: ' + e.message;
+          if (pref === 'android') return { error: 'engine', message: e.message };
+          this.nativeFailed = true; // chế độ Tự động: chuyển sang Vosk
+        }
+      } else if (pref === 'android') {
+        this.lastError = 'Máy không có bộ nhận giọng nói của Android';
+        return { error: 'engine', message: this.lastError };
+      }
+      this.engineUsed = 'vosk';
+      const r = await this.listenVosk(o);
+      return r && typeof r === 'string' ? { text: r, alts: [r], engine: 'vosk' } : r === '' ? { text: '', alts: [], engine: 'vosk' } : r;
+    },
+    // Nhận giọng nói bằng Vosk (chạy hoàn toàn trên máy)
+    async listenVosk(o) {
       const model = await this.model();
       if (!model) return null;
       let stream;
@@ -440,8 +492,7 @@
           try { rec.remove(); } catch (e) { /* bỏ qua */ }
           stream.getTracks().forEach((t) => t.stop());
           ctx.close().catch(() => {});
-          const text = parts.concat(last ? [last] : []).join(' ').replace(/\[unk\]/g, '').replace(/\s+/g, ' ').trim();
-          resolve(text);
+          resolve(parts.concat(last ? [last] : []).join(' ').replace(/\[unk\]/g, '').replace(/\s+/g, ' ').trim());
         };
         rec.on('result', (m) => {
           const t = (m.result && m.result.text) || '';

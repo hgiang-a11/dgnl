@@ -102,5 +102,20 @@
     return node;
   }
 
-  window.UI = { toast, confirm, sheet, openFlow, closeFlow, ring, segmented, countUp };
+  // Trang phụ toàn màn hình có nút quay lại (Thống kê, Kho từ, Ngữ pháp…)
+  const BACK = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function page(title, content, opts) {
+    opts = opts || {};
+    let gone = false;
+    const dispose = () => { if (!gone) { gone = true; unBack(); } };
+    const close = () => { dispose(); closeFlow(); };
+    const node = el('div', { class: 'page' + (opts.fit ? ' fit' : '') },
+      el('header', { class: 'page-head' }, el('button', { class: 'icon-btn', onclick: close, 'aria-label': 'Quay lại' }, el('span', { html: BACK })), el('h1', {}, title), opts.right || el('span')),
+      el('div', { class: 'page-body' + (opts.fit ? ' fit' : '') }, content));
+    const unBack = Native.onBack(close);
+    openFlow(node);
+    return { close, dispose, root: node };
+  }
+
+  window.UI = { toast, confirm, sheet, page, openFlow, closeFlow, ring, segmented, countUp };
 })();
