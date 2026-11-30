@@ -1,0 +1,87 @@
+name: Đóng gói APK Android
+
+# Chạy khi đẩy code lên nhánh làm việc hoặc bấm chạy tay trong tab Actions.
+# Kết quả: file app-debug.apk nằm trong mục "Artifacts" của lần chạy.
+on:
+  push:
+    branches: [ccr-a5c98f89-9tiy99]
+    paths:
+      - 'english-app/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: english-app
+    steps:
+      - name: Lấy mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: english-app/package-lock.json
+
+      - name: Cài Java (bắt buộc để đóng gói Android)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Cài thư viện
+        run: npm ci
+
+      - name: Kiểm tra nội dung khóa học
+        run: npm run check
+
+      - name: Tải mô hình nhận diện giọng nói (không bắt buộc)
+        # Nếu tải lỗi, APK vẫn được tạo. Khi đó phần nói chỉ cho tự kiểm tra.
+        continue-on-error: true
+        run: |
+          curl -fL --retry 3 -o vosk-model.zip https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+          unzip -q vosk-model.zip
+          mv vosk-model-small-en-us-0.15 model
+          tar -czf www/model/model.tar.gz model
+          rm -rf model vosk-model.zip
+          ls -la www/model
+
+      - name: Tạo dự án Android
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Cho phép ứng dụng dùng micro
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('android/app/src/main/AndroidManifest.xml')
+          s = p.read_text(encoding='utf-8')
+          perm = '    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n'
+          if 'android.permission.RECORD_AUDIO' not in s:
+              s = s.replace('<application', perm + '    <application', 1)
+          p.write_text(s, encoding='utf-8')
+          print('Quyền micro đã được thêm')
+          PY
+
+      - name: Đóng gói APK
+        working-directory: english-app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Lưu file APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: hoc-tieng-anh-apk
+          path: english-app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30

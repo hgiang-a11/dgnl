@@ -1,0 +1,8 @@
+{
+  "appId": "com.hoctienganh.hangngay",
+  "appName": "Học Tiếng Anh",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
