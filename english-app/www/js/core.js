@@ -1,29 +1,41 @@
 /*
- * LÕI: tiện ích DOM, lưu tiến độ (trên máy, không cần tài khoản), 5 mức ghi nhớ,
- * đọc thành tiếng (giọng máy) và nhận diện giọng nói (Vosk – mã nguồn mở).
+ * LÕI ỨNG DỤNG
+ * - Tiện ích giao diện (el, $, ...), xử lý chữ (bỏ dấu, so khớp gần đúng)
+ * - Lưu tiến độ trên máy (không cần tài khoản), 5 mức ghi nhớ, mở bài theo ngày
+ * - Đọc thành tiếng (giọng máy) và nhận diện giọng nói (Vosk, mã nguồn mở, chạy không cần mạng)
+ * - Âm thanh hiệu ứng, rung, pháo giấy, nút Back của Android, nhắc học hằng ngày
  */
 (function () {
   'use strict';
   const C = window.COURSE;
   const DAY = 86400000;
   const KEY = 'hoc-tieng-anh-v1';
-  // Số ngày chờ trước khi ôn lại, theo mức MỚI đạt được
-  const GAP = { 2: 0, 3: 1, 4: 3, 5: 14 };
+  // Số ngày chờ trước lần ôn sau, theo mức vừa đạt
+  const GAP = { 1: 0, 2: 0, 3: 1, 4: 3, 5: 14 };
+  const LEVELS = [null,
+    { name: 'Từ mới', short: 'Mới', color: '#8b8ba7' },
+    { name: 'Đã học', short: 'Học', color: '#3d8bff' },
+    { name: 'Đã ôn', short: 'Ôn', color: '#2dd4bf' },
+    { name: 'Đã thuộc', short: 'Thuộc', color: '#ffc940' },
+    { name: 'Thông thạo', short: 'Thạo', color: '#34d17a' }];
 
-  // ---------- Tiện ích ----------
+  // ================= Tiện ích =================
   const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   function el(tag, props, ...kids) {
-    const n = document.createElement(tag);
+    const svg = tag.startsWith('svg:');
+    const n = svg ? document.createElementNS('http://www.w3.org/2000/svg', tag.slice(4)) : document.createElement(tag);
     for (const [k, v] of Object.entries(props || {})) {
       if (v === undefined || v === null || v === false) continue;
-      if (k === 'class') n.className = v;
-      else if (k === 'html') n.innerHTML = v; // chỉ dùng cho biểu tượng SVG cố định
+      if (k === 'class') n.setAttribute('class', v);
+      else if (k === 'html') n.innerHTML = v; // chỉ dùng cho biểu tượng SVG cố định trong mã
       else if (k === 'hidden') n.hidden = !!v;
-      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
-      else if (k === 'style') Object.assign(n.style, v);
+      else if (k === 'style' && typeof v === 'object') Object.entries(v).forEach(([p, val]) => (p.startsWith('--') ? n.style.setProperty(p, val) : (n.style[p] = val)));
+      else if (k.startsWith('on') && typeof v === 'function') n.addEventListener(k.slice(2), v);
+      else if (k === 'value' && !svg) n.value = v;
       else n.setAttribute(k, v === true ? '' : String(v));
     }
-    for (const kid of kids.flat()) {
+    for (const kid of kids.flat(Infinity)) {
       if (kid === null || kid === undefined || kid === false) continue;
       n.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
     }
@@ -31,7 +43,12 @@
   }
   const rnd = (n) => Math.floor(Math.random() * n);
   const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = rnd(i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const pick = (a) => a[rnd(a.length)];
+  const uniqBy = (a, f) => { const m = new Map(); a.forEach((x) => { const k = f(x); if (!m.has(k)) m.set(k, x); }); return [...m.values()]; };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const norm = (s) => (s || '').toLowerCase().replace(/[’`]/g, "'").replace(/[^\p{L}\p{N}' ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+  const fold = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
+  const tokens = (s) => (norm(s).match(/[a-z']+/g) || []).map((t) => t.replace(/^'+|'+$/g, '')).filter(Boolean);
 
   function lev(a, b) {
     if (a === b) return 0;
@@ -40,145 +57,282 @@
     let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
     for (let i = 1; i <= a.length; i++) {
       const cur = [i];
-      for (let j = 1; j <= b.length; j++) {
-        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      }
+      for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
       prev = cur;
     }
     return prev[b.length];
   }
   const wordEq = (x, y) => x === y || lev(x, y) / Math.max(x.length, y.length) <= 0.25;
-  // Điểm phát âm (%): số từ đọc đúng theo thứ tự, so khớp gần đúng
+  // % đọc đúng: số từ khớp theo đúng thứ tự (so gần đúng) / số từ của câu mẫu
   function speechScore(expected, heard) {
-    const a = norm(expected).split(' ').filter(Boolean);
-    const b = norm(heard).split(' ').filter(Boolean);
+    const a = norm(expected).split(' ').filter(Boolean), b = norm(heard).split(' ').filter(Boolean);
     if (!a.length) return 0;
-    const m = a.length, n = b.length;
-    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
-    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+    const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
       dp[i][j] = wordEq(a[i - 1], b[j - 1]) ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
     }
-    return Math.round((100 * dp[m][n]) / m);
+    return Math.round((100 * dp[a.length][b.length]) / a.length);
   }
 
-  // ---------- Lưu trữ ----------
+  // ================= Lưu trữ =================
+  const defaults = () => ({ goal: 15, perDay: 1, sfx: true, vibe: true, rate: 0.9, remind: { on: false, h: 19, m: 30 } });
   const blank = () => ({
-    v: 1, words: {}, extra: [], lessonsDone: [], lessonDay: '', days: {},
-    streak: { count: 0, last: '' }, gram: {}, stars: {}, recent: [], goal: 15, lastStory: '',
+    v: 2, words: {}, extra: [], lessonsDone: [], lessonDays: {}, days: {},
+    streak: { count: 0, last: '' }, gram: {}, stars: {}, recent: [], lastStory: '', set: defaults(),
   });
+  function migrate(s) {
+    const b = blank();
+    const out = Object.assign(b, s);
+    out.set = Object.assign(defaults(), s.set || {});
+    out.set.remind = Object.assign(defaults().remind, (s.set && s.set.remind) || {});
+    if (s.v !== 2) { // từ bản đầu tiên
+      if (s.goal) out.set.goal = s.goal;
+      out.lessonDays = s.lessonDays || {};
+      if (s.lastDoneDay && s.lessonsDone && s.lessonsDone.length) out.lessonDays[s.lessonsDone[s.lessonsDone.length - 1]] = s.lastDoneDay;
+      delete out.goal; delete out.lastDoneDay; delete out.lessonDay;
+      out.v = 2;
+    }
+    return out;
+  }
   function load() {
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) return Object.assign(blank(), JSON.parse(raw));
-    } catch (e) { /* máy không cho lưu: dùng tạm */ }
+    try { const raw = localStorage.getItem(KEY); if (raw) return migrate(JSON.parse(raw)); } catch (e) { /* bỏ qua */ }
     return blank();
   }
   const S = load();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* bỏ qua */ } }
-  function resetAll() { Object.assign(S, blank()); save(); }
+  function resetAll() { Object.keys(S).forEach((k) => delete S[k]); Object.assign(S, blank()); save(); }
+  function exportCode() {
+    const bytes = new TextEncoder().encode(JSON.stringify(S));
+    let bin = '';
+    bytes.forEach((b) => { bin += String.fromCharCode(b); });
+    return 'HTA1:' + btoa(bin);
+  }
+  function importCode(code) {
+    const raw = (code || '').trim().replace(/^HTA1:/, '');
+    const bin = atob(raw);
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    const data = migrate(JSON.parse(new TextDecoder().decode(bytes)));
+    if (!data.words || !data.lessonsDone) throw new Error('Mã không hợp lệ');
+    Object.keys(S).forEach((k) => delete S[k]);
+    Object.assign(S, data);
+    save();
+    syncExtra();
+  }
 
+  // ================= Ngày, chuỗi ngày, thời gian học =================
   const pad = (n) => String(n).padStart(2, '0');
   const dayKey = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  function today() {
-    const k = dayKey();
-    if (!S.days[k]) S.days[k] = { sec: 0, newWords: 0, reviewed: 0, grammar: 0, ok: 0, total: 0, lessons: 0 };
-    return S.days[k];
-  }
+  const emptyDay = () => ({ sec: 0, newWords: 0, reviewed: 0, grammar: 0, ok: 0, total: 0, lessons: 0, active: false });
+  function today() { const k = dayKey(); if (!S.days[k]) S.days[k] = emptyDay(); return S.days[k]; }
+  function dayOf(k) { return S.days[k] || emptyDay(); }
   function addSeconds(s) { today().sec += s; save(); }
   function markActive() {
     const k = dayKey();
-    if (S.streak.last === k) return;
-    const y = dayKey(new Date(Date.now() - DAY));
-    S.streak.count = S.streak.last === y ? S.streak.count + 1 : 1;
-    S.streak.last = k;
+    today().active = true;
+    if (S.streak.last !== k) {
+      const y = dayKey(new Date(Date.now() - DAY));
+      S.streak.count = S.streak.last === y ? S.streak.count + 1 : 1;
+      S.streak.last = k;
+    }
     save();
+  }
+  // Chuỗi đang hiển thị: nếu bỏ lỡ hôm qua thì chuỗi về 0
+  function streakNow() {
+    const y = dayKey(new Date(Date.now() - DAY));
+    return S.streak.last === dayKey() || S.streak.last === y ? S.streak.count : 0;
+  }
+  function week() {
+    const names = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+    const out = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(Date.now() - i * DAY);
+      const k = dayKey(d);
+      out.push({ key: k, label: names[d.getDay()], active: dayOf(k).active, today: i === 0, min: Math.floor(dayOf(k).sec / 60) });
+    }
+    return out;
   }
   function accuracy() {
     if (!S.recent.length) return null;
     return Math.round((100 * S.recent.reduce((a, b) => a + b, 0)) / S.recent.length);
   }
 
-  // ---------- Kho từ ----------
+  // ================= Kho từ =================
   const INDEX = new Map();
   C.lessons.forEach((les) => les.words.forEach((w, i) => {
     const id = `L${les.no}-${i + 1}`;
-    INDEX.set(id, { ...w, id, lessonNo: les.no, lessonId: les.id, lessonTitle: les.title, grammarId: les.grammarId, extra: false });
+    INDEX.set(id, { ...w, id, lessonNo: les.no, lessonId: les.id, phase: les.phase, grammarId: les.grammarId, extra: false });
   }));
-  function syncExtra() {
-    S.extra.forEach((w) => INDEX.set(w.id, { ...w, extra: true }));
-  }
+  function syncExtra() { S.extra.forEach((w) => INDEX.set(w.id, { ...w, extra: true, lessonNo: 0 })); }
   syncExtra();
   const getWord = (id) => INDEX.get(id);
-  const lessonWords = (no) => C.lessons.find((l) => l.no === no).words.map((_, i) => INDEX.get(`L${no}-${i + 1}`));
+  const lessonByNo = (no) => C.lessons.find((l) => l.no === no);
+  const lessonWords = (no) => lessonByNo(no).words.map((_, i) => INDEX.get(`L${no}-${i + 1}`));
   const levelOf = (id) => (S.words[id] && S.words[id].level) || 1;
-  function learnedIds() {
-    return Object.keys(S.words).filter((id) => S.words[id].level >= 2 && INDEX.has(id));
+  const poolIds = () => Object.keys(S.words).filter((id) => INDEX.has(id));
+  const learnedWords = () => poolIds().map((id) => INDEX.get(id));
+  function levelCounts() {
+    const c = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+    poolIds().forEach((id) => { c[levelOf(id)]++; });
+    return c;
   }
-  function learnedWords() { return learnedIds().map((id) => INDEX.get(id)); }
   function introduceLesson(no) {
-    const now = Date.now();
     let n = 0;
-    lessonWords(no).forEach((w) => {
-      if (!S.words[w.id]) { S.words[w.id] = { level: 2, due: now, ok: 0, bad: 0 }; n++; }
-    });
+    lessonWords(no).forEach((w) => { if (!S.words[w.id]) { S.words[w.id] = { level: 2, due: Date.now(), ok: 0, bad: 0 }; n++; } });
     today().newWords += n;
-    S.lessonDay = dayKey();
     save();
   }
-  // Ghi kết quả: mode 'review' thì thay đổi mức, mode 'learn' chỉ đếm
-  function grade(id, ok, mode) {
+  function completeLesson(les) {
+    if (!S.lessonsDone.includes(les.id)) {
+      S.lessonsDone.push(les.id);
+      S.lessonDays[les.id] = dayKey();
+      today().lessons++;
+    }
+    if (!S.gram[les.grammarId]) S.gram[les.grammarId] = { level: 1, ok: 0, total: 0 };
+    markActive();
+  }
+  // Đếm câu trả lời (thống kê và tỷ lệ đúng)
+  function countAnswer(ok) {
     const t = today();
     t.total++;
     if (ok) t.ok++;
     S.recent.push(ok ? 1 : 0);
     if (S.recent.length > 100) S.recent.shift();
-    const st = S.words[id] || (S.words[id] = { level: 2, due: Date.now(), ok: 0, bad: 0 });
-    if (mode === 'review') {
-      t.reviewed++;
-      if (ok) {
-        st.level = Math.min(5, st.level + 1);
-        st.due = Date.now() + GAP[st.level] * DAY;
-        st.ok++;
-      } else {
-        st.bad++;
-        st.due = Date.now(); // sai: giữ nguyên mức, ôn lại sớm
-      }
-    } else {
-      ok ? st.ok++ : st.bad++;
-    }
-    save();
   }
-  // Chọn 20 từ ôn: đến hạn trước, mức thấp trước, còn lại ngẫu nhiên
-  function pickReview(n = 20) {
+  // Áp kết quả ôn tập cho một từ: đúng → lên 1 mức; sai → giữ nguyên mức
+  function applyReview(id, ok) {
+    const st = S.words[id] || (S.words[id] = { level: 1, due: Date.now(), ok: 0, bad: 0 });
+    const before = st.level;
+    if (ok) { st.level = Math.min(5, st.level + 1); st.ok++; st.due = Date.now() + GAP[st.level] * DAY; }
+    else { st.bad++; st.due = Date.now(); }
+    today().reviewed++;
+    return { before, after: st.level };
+  }
+  // Chọn từ để ôn: đến hạn trước, mức thấp trước, cùng mức thì ngẫu nhiên
+  function pickReview(n, filter) {
     const now = Date.now();
-    const ids = learnedIds();
-    const byLevel = (a, b) => S.words[a].level - S.words[b].level;
+    let ids = poolIds();
+    if (filter) ids = ids.filter((id) => filter(INDEX.get(id)));
+    const byLevel = (a, b) => levelOf(a) - levelOf(b);
     const due = shuffle(ids.filter((id) => S.words[id].due <= now)).sort(byLevel);
     const later = shuffle(ids.filter((id) => S.words[id].due > now)).sort(byLevel);
     return due.concat(later).slice(0, n);
   }
+  const dueCount = () => poolIds().filter((id) => S.words[id].due <= Date.now()).length;
 
-  // ---------- Bài học & ngữ pháp ----------
+  // ================= Bài học theo ngày =================
+  const doneToday = () => Object.values(S.lessonDays).filter((d) => d === dayKey()).length;
+  const currentLesson = () => C.lessons.find((l) => !S.lessonsDone.includes(l.id)) || null;
+  function lessonState(les) {
+    if (S.lessonsDone.includes(les.id)) return 'done';
+    const cur = currentLesson();
+    if (cur && cur.id === les.id) return doneToday() < S.set.perDay ? 'current' : 'tomorrow';
+    return 'locked';
+  }
+  function starsOf(les) {
+    if (!S.lessonsDone.includes(les.id)) return 0;
+    const min = Math.min(...lessonWords(les.no).map((w) => levelOf(w.id)));
+    return 1 + (min >= 3 ? 1 : 0) + (min >= 4 ? 1 : 0);
+  }
   const levelNo = () => 1 + Math.floor(S.lessonsDone.length / 3);
-  const nextLesson = () => C.lessons.find((l) => !S.lessonsDone.includes(l.id)) || null;
   const grammarOf = (id) => C.grammar.find((g) => g.id === id);
   const learnedGrammar = () => C.grammar.filter((g) => S.gram[g.id]);
+  const learnedLessons = () => C.lessons.filter((l) => S.lessonsDone.includes(l.id));
 
-  // ---------- Đọc thành tiếng & nhận diện giọng nói ----------
-  const Voice = {
-    state: 'unknown', // unknown | loading | ready | missing | error
-    _model: null,
-    _finish: null,
-    plugin() {
-      const P = window.Capacitor && window.Capacitor.Plugins;
-      return (P && P.TextToSpeech) || null;
+  // ================= Âm thanh hiệu ứng, rung =================
+  const Sfx = {
+    ctx: null,
+    tone(freq, start, dur, type, vol) {
+      const ctx = this.ctx;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, ctx.currentTime + start);
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + start);
+      g.gain.exponentialRampToValueAtTime(vol || 0.18, ctx.currentTime + start + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + start + dur);
+      o.connect(g).connect(ctx.destination);
+      o.start(ctx.currentTime + start);
+      o.stop(ctx.currentTime + start + dur + 0.02);
     },
+    play(name) {
+      if (!S.set.sfx) return;
+      try {
+        if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        const t = (f, s, d, ty, v) => this.tone(f, s, d, ty, v);
+        if (name === 'ok') { t(660, 0, 0.12); t(990, 0.09, 0.22); }
+        else if (name === 'bad') { t(200, 0, 0.18, 'square', 0.08); t(150, 0.12, 0.25, 'square', 0.07); }
+        else if (name === 'tap') t(1200, 0, 0.04, 'triangle', 0.06);
+        else if (name === 'pop') t(520, 0, 0.09, 'sine', 0.12);
+        else if (name === 'done') [523, 659, 784, 1047].forEach((f, i) => t(f, i * 0.09, 0.3));
+        else if (name === 'star') [1319, 1568, 2093].forEach((f, i) => t(f, i * 0.07, 0.25, 'triangle', 0.1));
+        else if (name === 'open') { t(300, 0, 0.2, 'sawtooth', 0.05); [784, 988, 1175, 1568].forEach((f, i) => t(f, 0.25 + i * 0.08, 0.35)); }
+      } catch (e) { /* thiết bị không hỗ trợ âm thanh */ }
+    },
+  };
+  function buzz(kind) {
+    if (!S.set.vibe) return;
+    try {
+      const H = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics;
+      if (H) {
+        if (kind === 'bad') H.notification({ type: 'ERROR' });
+        else if (kind === 'ok') H.impact({ style: 'LIGHT' });
+        else H.impact({ style: 'MEDIUM' });
+        return;
+      }
+      if (navigator.vibrate) navigator.vibrate(kind === 'bad' ? [40, 40, 40] : 18);
+    } catch (e) { /* bỏ qua */ }
+  }
+
+  // ================= Pháo giấy =================
+  const Fx = {
+    confetti(opts) {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const o = Object.assign({ x: window.innerWidth / 2, y: window.innerHeight / 3, count: 70, spread: 1 }, opts);
+      const cv = el('canvas', { class: 'fx-canvas' });
+      const dpr = window.devicePixelRatio || 1;
+      cv.width = window.innerWidth * dpr; cv.height = window.innerHeight * dpr;
+      document.body.append(cv);
+      const ctx = cv.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const colors = ['#ffc940', '#3d8bff', '#34d17a', '#f472b6', '#8b5cf6', '#ff9f43', '#2dd4bf'];
+      const ps = Array.from({ length: o.count }, () => {
+        const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * o.spread;
+        const v = 6 + Math.random() * 7;
+        return { x: o.x, y: o.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 3 + Math.random() * 4, c: pick(colors), rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, life: 0 };
+      });
+      let frame = 0;
+      const step = () => {
+        frame++;
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ps.forEach((p) => {
+          p.vy += 0.28; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life++;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, 1 - p.life / 110);
+          ctx.fillStyle = p.c; ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+          ctx.restore();
+        });
+        if (frame < 115) requestAnimationFrame(step); else cv.remove();
+      };
+      requestAnimationFrame(step);
+    },
+  };
+
+  // ================= Đọc thành tiếng & nhận diện giọng nói =================
+  const absUrl = (p) => new URL(p, window.location.href).href;
+  const Voice = {
+    state: 'unknown', // unknown | checking | loading | ready | missing | error
+    _model: null,
+    _loading: null,
+    _finish: null,
+    listeners: new Set(),
+    setState(s) { this.state = s; this.listeners.forEach((f) => { try { f(s); } catch (e) { /* bỏ qua */ } }); },
+    plugin() { const P = window.Capacitor && window.Capacitor.Plugins; return (P && P.TextToSpeech) || null; },
     speak(text, rate) {
-      rate = rate || 0.9;
+      rate = rate || S.set.rate || 0.9;
       return new Promise((resolve) => {
-        let finished = false;
-        const finish = () => { if (!finished) { finished = true; clearTimeout(guard); resolve(); } };
-        const guard = setTimeout(finish, 5000 + text.length * 150);
+        let done = false;
+        const finish = () => { if (!done) { done = true; clearTimeout(guard); resolve(); } };
+        const guard = setTimeout(finish, 4000 + text.length * 160);
         const p = this.plugin();
         try {
           if (p) { p.speak({ text, lang: 'en-US', rate, pitch: 1.0, volume: 1.0, category: 'ambient' }).then(finish, finish); return; }
@@ -186,35 +340,67 @@
             speechSynthesis.cancel();
             const u = new SpeechSynthesisUtterance(text);
             u.lang = 'en-US'; u.rate = rate;
+            const en = speechSynthesis.getVoices().find((v) => /^en(-|_)US/i.test(v.lang)) || speechSynthesis.getVoices().find((v) => /^en/i.test(v.lang));
+            if (en) u.voice = en;
             u.onend = finish; u.onerror = finish;
             speechSynthesis.speak(u);
             return;
           }
-        } catch (e) { /* bỏ qua lỗi âm thanh */ }
+        } catch (e) { /* bỏ qua */ }
         finish();
       });
     },
     stop() {
       try { const p = this.plugin(); if (p && p.stop) p.stop(); } catch (e) { /* bỏ qua */ }
-      try { speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ }
+      try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ }
     },
-    async model() {
-      if (this._model) return this._model;
-      if (this.state === 'missing' || this.state === 'error') return null;
-      if (!window.Vosk) { this.state = 'missing'; return null; }
-      try {
-        const r = await fetch('model/model.tar.gz', { method: 'HEAD', cache: 'no-store' });
-        if (!r.ok) { this.state = 'missing'; return null; }
-      } catch (e) { this.state = 'missing'; return null; }
-      this.state = 'loading';
-      try {
-        this._model = await window.Vosk.createModel('model/model.tar.gz');
-        this.state = 'ready';
-        return this._model;
-      } catch (e) { this.state = 'error'; return null; }
+    // Mô hình được đóng gói khi build (model/model.json + model/model.tar.gz)
+    model() {
+      if (this._model) return Promise.resolve(this._model);
+      if (this.state === 'missing' || this.state === 'error') return Promise.resolve(null);
+      if (this._loading) return this._loading;
+      this._loading = (async () => {
+        if (!window.Vosk) { this.setState('missing'); return null; }
+        this.setState('checking');
+        try {
+          const r = await fetch('model/model.json', { cache: 'no-store' });
+          if (!r.ok) throw new Error('no model');
+          const info = await r.json();
+          if (!info || !info.ok) throw new Error('no model');
+        } catch (e) { this.setState('missing'); return null; }
+        this.setState('loading');
+        // Tự nghe cả "load" và "error" (hàm createModel của thư viện chỉ chờ "load" nên có thể treo mãi khi lỗi)
+        const load = (url) => new Promise((res, rej) => {
+          const m = new window.Vosk.Model(url);
+          // Chỉ dừng luồng nhận diện khi quá thời gian (lúc lỗi tải, luồng đã tự dừng và gọi terminate sẽ gây lỗi phụ)
+          const fail = (why, kill) => { clearTimeout(t); if (kill) { try { m.terminate(); } catch (e) { /* bỏ qua */ } } rej(new Error(why)); };
+          const t = setTimeout(() => fail('timeout', true), 180000);
+          m.on('load', (msg) => { if (msg.result) { clearTimeout(t); res(m); } else fail('load'); });
+          m.on('error', (msg) => fail((msg && msg.error) || 'error'));
+        });
+        try {
+          // Đọc file mô hình trong app trước, rồi đưa cho luồng nhận diện qua đường dẫn tạm (blob)
+          const resp = await fetch('model/model.tar.gz');
+          if (!resp.ok) throw new Error('fetch');
+          const blobUrl = URL.createObjectURL(await resp.blob());
+          try { this._model = await load(blobUrl); } catch (e) { this._model = await load(absUrl('model/model.tar.gz')); }
+          this.setState('ready');
+          return this._model;
+        } catch (e) { this.setState('error'); return null; }
+      })();
+      return this._loading;
     },
-    // Trả về: chuỗi (đã nghe), null (chưa có mô hình), {error} (không có micro)
-    async listen(maxMs) {
+    // Bộ từ cho máy nhận diện: chỉ các từ có trong khóa học (giúp nhận đúng hơn)
+    vocab() {
+      const set = new Set(C.names);
+      C.lessons.forEach((l) => { l.words.forEach((w) => tokens(w.en + ' ' + w.ex.en).forEach((t) => set.add(t))); (l.extra || []).forEach((t) => set.add(t)); (l.dialog || []).forEach((d) => tokens(d[1]).forEach((t) => set.add(t))); });
+      C.grammar.forEach((g) => g.allow.forEach((t) => set.add(t)));
+      S.extra.forEach((w) => tokens(w.en).forEach((t) => set.add(t)));
+      return [...set].filter((t) => /^[a-z']+$/.test(t)).concat(['[unk]']);
+    },
+    // Trả về: chuỗi đã nghe, null (chưa có mô hình), hoặc { error }
+    async listen(opts) {
+      const o = Object.assign({ maxMs: 6000, onLevel: null, free: false }, opts);
       const model = await this.model();
       if (!model) return null;
       let stream;
@@ -222,42 +408,97 @@
         stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
       } catch (e) { return { error: 'mic' }; }
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const rec = new model.KaldiRecognizer();
+      let rec;
+      try {
+        rec = o.free ? new model.KaldiRecognizer(ctx.sampleRate) : new model.KaldiRecognizer(ctx.sampleRate, JSON.stringify(this.vocab()));
+      } catch (e) {
+        rec = new model.KaldiRecognizer(ctx.sampleRate);
+      }
       const src = ctx.createMediaStreamSource(stream);
       const node = ctx.createScriptProcessor(4096, 1, 1);
+      const an = ctx.createAnalyser();
+      an.fftSize = 512;
+      src.connect(an);
+      const buf = new Uint8Array(an.fftSize);
+      let raf = 0;
+      const meter = () => {
+        an.getByteTimeDomainData(buf);
+        let sum = 0;
+        for (let i = 0; i < buf.length; i++) { const v = (buf[i] - 128) / 128; sum += v * v; }
+        if (o.onLevel) o.onLevel(Math.min(1, Math.sqrt(sum / buf.length) * 4));
+        raf = requestAnimationFrame(meter);
+      };
       return new Promise((resolve) => {
-        let last = '', finished = false, timer = null;
-        const finish = (text) => {
+        let parts = [], last = '', finished = false, timer = null, closing = false;
+        const finish = () => {
           if (finished) return;
           finished = true;
           clearTimeout(timer);
+          cancelAnimationFrame(raf);
           Voice._finish = null;
-          try { node.disconnect(); src.disconnect(); } catch (e) { /* bỏ qua */ }
+          try { node.disconnect(); src.disconnect(); an.disconnect(); } catch (e) { /* bỏ qua */ }
           try { rec.remove(); } catch (e) { /* bỏ qua */ }
           stream.getTracks().forEach((t) => t.stop());
           ctx.close().catch(() => {});
-          resolve(text || '');
+          const text = parts.concat(last ? [last] : []).join(' ').replace(/\[unk\]/g, '').replace(/\s+/g, ' ').trim();
+          resolve(text);
         };
-        rec.on('result', (m) => finish((m.result && m.result.text) || last));
+        rec.on('result', (m) => {
+          const t = (m.result && m.result.text) || '';
+          if (t) parts.push(t);
+          last = '';
+          if (closing) finish();
+        });
         rec.on('partialresult', (m) => { last = (m.result && m.result.partial) || last; });
-        node.onaudioprocess = (e) => { try { rec.acceptWaveform(e.inputBuffer); } catch (err) { /* bỏ qua khung lỗi */ } };
+        node.onaudioprocess = (e) => { try { rec.acceptWaveform(e.inputBuffer); } catch (err) { /* bỏ qua */ } };
         src.connect(node);
         node.connect(ctx.destination);
-        Voice._finish = () => { try { rec.retrieveFinalResult(); } catch (e) { finish(last); } };
-        timer = setTimeout(() => {
-          try { rec.retrieveFinalResult(); } catch (e) { finish(last); }
-          setTimeout(() => finish(last), 700);
-        }, maxMs);
+        meter();
+        const close = () => {
+          if (closing) return;
+          closing = true;
+          try { rec.retrieveFinalResult(); } catch (e) { finish(); }
+          setTimeout(finish, 800);
+        };
+        Voice._finish = close;
+        timer = setTimeout(close, o.maxMs);
       });
     },
-    cancelListen() { if (this._finish) this._finish(); },
+    stopListen() { if (this._finish) this._finish(); },
+  };
+
+  // ================= Tính năng của điện thoại (Capacitor) =================
+  const Native = {
+    get P() { return (window.Capacitor && window.Capacitor.Plugins) || {}; },
+    isNative() { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); },
+    backStack: [],
+    // Đăng ký hành động cho nút Back; trả về hàm hủy
+    onBack(fn) { this.backStack.push(fn); return () => { const i = this.backStack.lastIndexOf(fn); if (i >= 0) this.backStack.splice(i, 1); }; },
+    async remind(on, h, m) {
+      const LN = this.P.LocalNotifications;
+      if (!LN) return 'unsupported';
+      try {
+        await LN.cancel({ notifications: [{ id: 7001 }] });
+        if (!on) return 'off';
+        const perm = await LN.requestPermissions();
+        if (perm.display !== 'granted') return 'denied';
+        await LN.schedule({ notifications: [{
+          id: 7001, title: 'Đến giờ học tiếng Anh rồi! 🔥',
+          body: 'Mở rương từ vựng hôm nay và giữ chuỗi ngày của bạn nhé.',
+          schedule: { on: { hour: h, minute: m }, allowWhileIdle: true },
+        }] });
+        return 'on';
+      } catch (e) { return 'error'; }
+    },
   };
 
   window.Core = {
-    C, DAY, GAP, $, el, rnd, shuffle, norm, speechScore,
-    S, save, resetAll, dayKey, today, addSeconds, markActive, accuracy,
-    INDEX, getWord, syncExtra, lessonWords, levelOf, learnedIds, learnedWords,
-    introduceLesson, grade, pickReview, levelNo, nextLesson, grammarOf, learnedGrammar,
-    Voice,
+    C, DAY, GAP, LEVELS, $, $$, el, rnd, shuffle, pick, uniqBy, sleep, norm, fold, tokens, speechScore,
+    S, save, resetAll, exportCode, importCode,
+    dayKey, today, dayOf, addSeconds, markActive, streakNow, week, accuracy,
+    INDEX, getWord, syncExtra, lessonByNo, lessonWords, levelOf, poolIds, learnedWords, levelCounts,
+    introduceLesson, completeLesson, countAnswer, applyReview, pickReview, dueCount,
+    doneToday, currentLesson, lessonState, starsOf, levelNo, grammarOf, learnedGrammar, learnedLessons,
+    Sfx, buzz, Fx, Voice, Native,
   };
 })();

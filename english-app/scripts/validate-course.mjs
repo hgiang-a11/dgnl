@@ -1,79 +1,108 @@
 // Kiểm tra nội dung khóa học: node scripts/validate-course.mjs
-// Chạy trước mỗi lần build. Lỗi → thoát với mã 1.
+// Quy tắc chính: mọi câu tiếng Anh (câu ví dụ, hội thoại, câu hỏi nói, truyện) chỉ dùng từ đã học
+// tính đến bài đó: từ vựng các bài trước + bài hiện tại, từ ngữ pháp (allow), từ bổ sung (extra), tên riêng.
+// Biến thể -s, -es, -ing, -ed, 's của từ đã học được chấp nhận. Lỗi → thoát với mã 1.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
-const here = dirname(fileURLToPath(import.meta.url));
-const src = readFileSync(join(here, '..', 'www', 'js', 'course.js'), 'utf8');
+const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'www', 'js', 'content');
 const win = {};
-new Function('window', src)(win);
+for (const f of ['a0.js', 'a1.js', 'stories.js', 'course.js']) new Function('window', readFileSync(join(dir, f), 'utf8'))(win);
 const C = win.COURSE;
 
 const errors = [];
-const warn = [];
 const err = (m) => errors.push(m);
+const tokens = (s) => (s.toLowerCase().replace(/[’`]/g, "'").match(/[a-z']+/g) || [])
+  .map((t) => t.replace(/^'+|'+$/g, '')).filter(Boolean);
 
-const tokens = (s) => (s.toLowerCase().match(/[a-z']+/g) || []);
-const NAMES = new Set(['lan']); // tên riêng được phép trong truyện
+function known(t, set) {
+  if (set.has(t)) return true;
+  const c = [];
+  if (t.endsWith("'s")) c.push(t.slice(0, -2));
+  if (t.endsWith('s')) c.push(t.slice(0, -1));
+  if (t.endsWith('es')) c.push(t.slice(0, -2));
+  if (t.endsWith('ies')) c.push(t.slice(0, -3) + 'y');
+  if (t.endsWith('ing')) {
+    const b = t.slice(0, -3);
+    c.push(b, b + 'e');
+    if (b.length > 2 && b.at(-1) === b.at(-2)) c.push(b.slice(0, -1));
+  }
+  if (t.endsWith('ed')) {
+    const b = t.slice(0, -2);
+    c.push(b, t.slice(0, -1));
+    if (b.length > 2 && b.at(-1) === b.at(-2)) c.push(b.slice(0, -1));
+  }
+  return c.some((x) => set.has(x));
+}
+
+function allowedUpTo(n) {
+  const set = new Set(C.names);
+  C.lessons.filter((l) => l.no <= n).forEach((l) => {
+    l.words.forEach((w) => tokens(w.en).forEach((t) => set.add(t)));
+    (l.extra || []).forEach((t) => set.add(t.toLowerCase()));
+  });
+  C.grammar.filter((g) => g.lessonNo <= n).forEach((g) => g.allow.forEach((t) => set.add(t.toLowerCase())));
+  return set;
+}
+function checkScope(text, n, where) {
+  const set = allowedUpTo(n);
+  const bad = [...new Set(tokens(text).filter((t) => !known(t, set)))];
+  if (bad.length) err(`${where}: dùng từ chưa học (tính đến bài ${n}): ${bad.join(', ')} — "${text}"`);
+}
 
 // 1. Bài học
-if (C.lessons.length !== 10) err(`Số bài là ${C.lessons.length}, cần 10 cho cấp A0.`);
-const seenEn = new Map();
-C.lessons.forEach((les) => {
+const seen = new Map();
+C.lessons.forEach((les, i) => {
+  if (les.no !== i + 1) err(`Thứ tự bài không liền mạch tại ${les.id} (số ${les.no}, cần ${i + 1}).`);
   if (les.words.length !== 10) err(`${les.id}: có ${les.words.length} từ, cần đúng 10.`);
-  if (!C.grammar.find((g) => g.id === les.grammarId)) err(`${les.id}: thiếu ngữ pháp ${les.grammarId}.`);
+  if (!C.grammar.find((g) => g.id === les.grammarId && g.lessonNo === les.no)) err(`${les.id}: thiếu hoặc sai ngữ pháp ${les.grammarId}.`);
   les.words.forEach((w) => {
     const key = w.en.toLowerCase();
-    if (seenEn.has(key)) warn(`Từ "${w.en}" lặp ở ${seenEn.get(key)} và ${les.id}.`);
-    seenEn.set(key, les.id);
-    if (!w.emoji) err(`${les.id} "${w.en}": thiếu emoji.`);
-    if (!w.ex) { err(`${les.id} "${w.en}": thiếu câu ví dụ.`); return; }
-    if (w.ex.enChunks.join(' ') !== w.ex.en) err(`${les.id} "${w.en}": enChunks ghép không khớp câu "${w.ex.en}".`);
-    if (w.ex.viChunks.join(' ') !== w.ex.vi) err(`${les.id} "${w.en}": viChunks ghép không khớp câu "${w.ex.vi}".`);
-    if (!tokens(w.ex.en).some((t) => t === tokens(w.en)[0]) && !w.ex.en.toLowerCase().includes(w.en.toLowerCase()))
-      err(`${les.id} "${w.en}": câu ví dụ không chứa từ này ("${w.ex.en}").`);
+    if (seen.has(key)) err(`Từ "${w.en}" bị lặp ở ${seen.get(key)} và ${les.id}.`);
+    seen.set(key, les.id);
+    if (!w.emoji || !w.ipa || !w.vi) err(`${les.id} "${w.en}": thiếu emoji, phiên âm hoặc nghĩa.`);
+    if (w.ex.enChunks.join(' ') !== w.ex.en) err(`${les.id} "${w.en}": enChunks không ghép thành "${w.ex.en}".`);
+    if (w.ex.viChunks.join(' ') !== w.ex.vi) err(`${les.id} "${w.en}": viChunks không ghép thành "${w.ex.vi}".`);
+    const head = new Set([tokens(w.en)[0]]);
+    if (!tokens(w.ex.en).some((t) => known(t, head))) err(`${les.id} "${w.en}": câu ví dụ không chứa từ này.`);
+    checkScope(w.ex.en, les.no, `${les.id} "${w.en}"`);
   });
+  if (!les.dialog || les.dialog.length < 3) err(`${les.id}: cần hội thoại ít nhất 3 câu.`);
+  (les.dialog || []).forEach(([who, en, vi]) => {
+    if (!/^[AB]$/.test(who) || !en || !vi) err(`${les.id}: dòng hội thoại sai định dạng.`);
+    checkScope(en, les.no, `${les.id} hội thoại`);
+  });
+  if (!les.ask || !les.ask.q || !les.ask.sample) err(`${les.id}: thiếu câu hỏi nói (ask).`);
+  else { checkScope(les.ask.q, les.no, `${les.id} câu hỏi nói`); checkScope(les.ask.sample, les.no, `${les.id} câu trả lời mẫu`); }
 });
 
-// 2. Ngữ pháp
+// 2. Ngữ pháp (ví dụ được dùng từ của cả khóa)
+const last = C.lessons.length;
 C.grammar.forEach((g) => {
   if (!g.examples || g.examples.length < 2) err(`${g.id}: cần ít nhất 2 ví dụ.`);
-  const les = C.lessons.find((l) => l.no === g.lessonNo);
-  if (!les || les.grammarId !== g.id) err(`${g.id}: không gắn đúng với bài ${g.lessonNo}.`);
+  g.examples.forEach((e) => checkScope(e.en, last, `${g.id} ví dụ`));
 });
 
-// 3. Truyện: mọi từ tiếng Anh phải nằm trong phạm vi đã học
-const allowedUpTo = (lessonNo) => {
-  const set = new Set([...NAMES]);
-  C.lessons.filter((l) => l.no <= lessonNo).forEach((l) => l.words.forEach((w) => {
-    tokens(w.en).forEach((t) => set.add(t));
-    tokens(w.ex.en).forEach((t) => set.add(t));
-  }));
-  C.grammar.filter((g) => g.lessonNo <= lessonNo).forEach((g) => {
-    g.allow.forEach((t) => set.add(t.toLowerCase()));
-    g.examples.forEach((e) => tokens(e.en).forEach((t) => set.add(t)));
-  });
-  return set;
-};
+// 3. Truyện
 C.stories.forEach((s) => {
-  const ok = allowedUpTo(s.requiresLesson);
-  const bad = new Set();
-  const check = (text, where) => tokens(text).forEach((t) => { if (!ok.has(t)) bad.add(t); });
-  s.lines.forEach((ln) => check(ln.en, `${s.id}`));
+  if (s.requiresLesson > last) err(`${s.id}: cần bài ${s.requiresLesson} nhưng chỉ có ${last} bài.`);
+  s.lines.forEach((ln) => checkScope(ln.en, s.requiresLesson, `${s.id} "${s.title}"`));
+  if (s.questions.length !== 4) err(`${s.id}: cần đúng 4 câu hỏi.`);
   s.questions.forEach((q) => {
     if (q.answer < 0 || q.answer >= q.options.length) err(`${s.id}: đáp án câu hỏi không hợp lệ.`);
-    q.options.forEach((o) => { if (/^[\x00-\x7F]+$/.test(o)) check(o, s.id); });
+    // Đáp án là tiếng Anh khi không có dấu và phần lớn các từ có trong khóa học (tránh nhầm "Anh trai")
+    const all = allowedUpTo(last);
+    const isEnglish = (o) => /^[\x00-\x7F]+$/.test(o) && tokens(o).filter((t) => known(t, all)).length * 2 > tokens(o).length;
+    q.options.forEach((o) => { if (isEnglish(o)) checkScope(o, s.requiresLesson, `${s.id} đáp án`); });
   });
-  if (bad.size) err(`${s.id} "${s.title}" dùng từ ngoài phạm vi bài ${s.requiresLesson}: ${[...bad].join(', ')}`);
-  if (s.lines.length < 6) warn(`${s.id}: truyện có ít câu (${s.lines.length}).`);
 });
 
-warn.forEach((m) => console.log('CẢNH BÁO: ' + m));
 if (errors.length) {
   errors.forEach((m) => console.error('LỖI: ' + m));
   console.error(`\nKhông đạt: ${errors.length} lỗi.`);
   process.exit(1);
 }
-const total = C.lessons.reduce((n, l) => n + l.words.length, 0);
-console.log(`Nội dung hợp lệ: ${C.lessons.length} bài, ${total} từ, ${C.grammar.length} ngữ pháp, ${C.stories.length} truyện.`);
+const words = C.lessons.reduce((n, l) => n + l.words.length, 0);
+const byPhase = C.phases.filter((p) => !p.soon).map((p) => `${p.id}: ${C.lessons.filter((l) => l.phase === p.id).length} bài`).join(', ');
+console.log(`Nội dung hợp lệ: ${C.lessons.length} bài (${byPhase}), ${words} từ, ${C.grammar.length} ngữ pháp, ${C.stories.length} truyện.`);

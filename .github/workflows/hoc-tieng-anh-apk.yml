@@ -22,17 +22,17 @@ jobs:
         working-directory: english-app
     steps:
       - name: Lấy mã nguồn
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Cài Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: english-app/package-lock.json
 
       - name: Cài Java (bắt buộc để đóng gói Android)
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -52,6 +52,7 @@ jobs:
           mv vosk-model-small-en-us-0.15 model
           mkdir -p www/model
           tar -czf www/model/model.tar.gz model
+          echo '{"ok":true,"name":"vosk-model-small-en-us-0.15"}' > www/model/model.json
           rm -rf model vosk-model.zip
           ls -la www/model
 
@@ -60,17 +61,21 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Đặt biểu tượng app và màn hình chào
+        run: cp -r resources/android/res/. android/app/src/main/res/
+
       - name: Cho phép ứng dụng dùng micro
+        # Khung Capacitor xin cùng lúc 2 quyền khi trang web dùng micro, nên phải khai báo cả hai
         run: |
           python3 - <<'PY'
           import pathlib
           p = pathlib.Path('android/app/src/main/AndroidManifest.xml')
           s = p.read_text(encoding='utf-8')
-          perm = '    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n'
-          if 'android.permission.RECORD_AUDIO' not in s:
-              s = s.replace('<application', perm + '    <application', 1)
+          for name in ('RECORD_AUDIO', 'MODIFY_AUDIO_SETTINGS'):
+              if 'android.permission.' + name not in s:
+                  s = s.replace('<application', '    <uses-permission android:name="android.permission.' + name + '" />\n    <application', 1)
           p.write_text(s, encoding='utf-8')
-          print('Quyền micro đã được thêm')
+          print('Đã thêm quyền micro')
           PY
 
       - name: Đóng gói APK

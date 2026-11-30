@@ -3,6 +3,8 @@
   "appName": "Học Tiếng Anh",
   "webDir": "www",
   "android": {
-    "allowMixedContent": false
-  }
+    "allowMixedContent": false,
+    "backgroundColor": "#0a0a14"
+  },
+  "backgroundColor": "#0a0a14"
 }

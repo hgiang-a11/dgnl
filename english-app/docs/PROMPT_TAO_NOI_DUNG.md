@@ -1,57 +1,62 @@
 # Mẫu lệnh để AI viết thêm bài học
 
-Dùng mẫu này để tạo một bài mới (10 từ + 1 điểm ngữ pháp). Sau khi AI trả về, dán vào `www/js/course.js` rồi chạy `npm run check`.
+Dùng mẫu này để AI viết một bài mới (10 từ + 1 điểm ngữ pháp + hội thoại + câu hỏi nói).
+Dán kết quả vào file cấp tương ứng (ví dụ `www/js/content/a2.js`), rồi chạy `npm run check`.
 
 ## Lệnh gửi cho AI
 
 ```
-Bạn là giáo viên tiếng Anh cho người Việt, trình độ [A0 / A1 / A2 / B1 ...].
-Viết BÀI số [N] của cấp [X] với chủ đề: [chủ đề].
+Bạn là giáo viên tiếng Anh cho người Việt, trình độ [A2 / B1 ...].
+Viết BÀI số [N] của cấp [X], chủ đề: [chủ đề]. Điểm ngữ pháp của bài: [tên điểm ngữ pháp].
+
+Danh sách từ ĐÃ HỌC (được phép dùng): [dán danh sách từ của các bài trước, hoặc ghi "xem file a0.js, a1.js"]
 
 Yêu cầu bắt buộc:
-1. Đúng 10 từ tiếng Anh, cùng chủ đề. Không lặp lại từ của các bài trước.
-2. Mỗi từ có: en (tiếng Anh), vi (nghĩa tiếng Việt ngắn), ipa (phiên âm), emoji, và một câu ví dụ.
-3. Câu ví dụ chỉ dùng:
-   - các từ đã học ở các bài trước và ở bài này,
-   - các từ chức năng của điểm ngữ pháp được phép (xem mục "allow" bên dưới).
-   Không dùng từ nào ngoài hai nhóm trên.
-4. Câu ví dụ được chia thành các cụm (enChunks, viChunks) để người học ghép câu.
-   Ghép các cụm bằng dấu cách phải đúng bằng câu gốc (en và vi).
-5. Điểm ngữ pháp của bài: [tên điểm ngữ pháp], có: pattern, explain (giải thích bằng tiếng Việt, dễ hiểu),
-   tip (3 dòng ngắn), examples (ít nhất 2 câu), allow (danh sách từ chức năng được phép dùng).
-6. Truyện (nếu có): chỉ dùng từ đến hết bài [N]. Mỗi câu có en và vi. Có 4 câu trắc nghiệm,
-   đáp án tiếng Việt, answer là chỉ số đúng (bắt đầu từ 0).
+1. Đúng 10 từ mới cùng chủ đề, không trùng các bài trước. Mỗi từ có: tiếng Anh, nghĩa tiếng Việt ngắn,
+   phiên âm IPA, 1 emoji minh họa, 1 câu ví dụ (tiếng Anh + tiếng Việt).
+2. Câu ví dụ, hội thoại, câu hỏi nói, câu trả lời mẫu CHỈ dùng: từ đã học + 10 từ mới + từ chức năng của
+   điểm ngữ pháp (khai báo trong allow) + từ bổ sung (khai báo trong extra, càng ít càng tốt).
+   Được dùng dạng thêm -s, -es, -ing, -ed của từ đã học. Dạng bất quy tắc (went, ate…) phải khai báo trong extra.
+3. Mỗi câu ví dụ chia thành 2–4 cụm (enChunks, viChunks). Ghép các cụm bằng dấu cách phải đúng bằng câu gốc.
+   Câu ví dụ phải chứa chính từ đó.
+4. Hội thoại 4 câu, hai người A và B, có nghĩa tiếng Việt.
+5. Câu hỏi nói (ask): 1 câu hỏi tiếng Anh, nghĩa tiếng Việt, và câu trả lời mẫu khoảng 3 câu.
+6. Ngữ pháp: title, pattern (công thức ngắn), explain (giải thích tiếng Việt dễ hiểu), tip (3 dòng),
+   examples (ít nhất 2 câu), allow (từ chức năng mới được phép dùng từ bài này).
 
-Trả về DUY NHẤT một khối JavaScript theo mẫu dưới đây, không giải thích thêm.
+Trả về DUY NHẤT khối JavaScript theo mẫu bên dưới, không giải thích thêm.
 ```
 
 ## Mẫu đầu ra
 
 ```js
-// Thêm vào mảng lessons trong course.js
-L(11, 'Tên chủ đề', '🎯', 'g11', [
+L(26, 'Tên chủ đề', '🎯', 'g26', [
   W('word', 'nghĩa', '/ipa/', '🎯', 'Câu ví dụ.', 'Câu tiếng Việt.', ['Câu', 'ví dụ.'], ['Câu', 'tiếng Việt.']),
   // ... đủ 10 từ
-]),
+], {
+  extra: [],
+  dialog: [['A', 'Câu một.', 'Nghĩa một.'], ['B', 'Câu hai.', 'Nghĩa hai.'], ['A', '…', '…'], ['B', '…', '…']],
+  ask: { q: 'Câu hỏi?', vi: 'Nghĩa câu hỏi', sample: 'Câu trả lời mẫu một. Câu hai. Câu ba.' },
+});
 
-// Thêm vào mảng grammar trong course.js
-{ id: 'g11', lessonNo: 11, title: 'Tên ngữ pháp', pattern: 'công thức',
+G({ id: 'g26', lessonNo: 26, title: 'Tên ngữ pháp', pattern: 'công thức',
   explain: 'Giải thích ngắn bằng tiếng Việt.',
   tip: 'dòng 1\ndòng 2\ndòng 3',
   examples: [{ en: 'Ví dụ một.', vi: 'Nghĩa một.' }, { en: 'Ví dụ hai.', vi: 'Nghĩa hai.' }],
-  allow: ['từ', 'chức', 'năng'] },
-
-// Thêm vào mảng stories trong course.js (nếu có)
-{ id: 's03', title: 'Tên truyện', icon: '🕵️', level: 'A0', requiresLesson: 11,
-  lines: [{ en: 'Câu một.', vi: 'Nghĩa một.' }, /* ... */],
-  questions: [{ q: 'Câu hỏi?', options: ['A', 'B', 'C', 'D'], answer: 0 }, /* ... 4 câu */] },
+  allow: ['từ', 'chức', 'năng'] });
 ```
 
-## Lưu ý khi kiểm tra
+## Thêm truyện trinh thám (trong `stories.js`)
 
-- Mỗi bài phải có đúng 10 từ. Mỗi từ có đúng một câu ví dụ.
-- Câu ví dụ phải chứa chính từ đó (không cần đúng dạng, ví dụ "sit" và "sits" đều được).
-- `npm run check` sẽ báo nếu:
-  - enChunks hoặc viChunks ghép không khớp câu gốc,
-  - truyện có từ chưa được học,
-  - thiếu ngữ pháp hoặc số từ không đúng.
+```js
+S({ id: 's05', title: 'Tên truyện', icon: '🕵️', level: 'A2', requiresLesson: 30, art: ['#màu1', '#màu2'],
+  lines: [ln('Câu một.', 'Nghĩa một.'), /* 8–12 câu */],
+  questions: [{ q: 'Câu hỏi?', options: ['Đáp án đúng', 'Sai 1', 'Sai 2', 'Sai 3'], answer: 0 }, /* đúng 4 câu */] });
+```
+
+## `npm run check` sẽ báo lỗi khi
+
+- câu nào dùng từ chưa học tính đến bài đó,
+- cụm ghép câu không khớp câu gốc, hoặc câu ví dụ không chứa từ,
+- bài không đủ 10 từ, từ bị lặp giữa các bài, thiếu hội thoại / câu hỏi nói / ngữ pháp,
+- truyện cần bài chưa có, hoặc không đủ 4 câu hỏi.

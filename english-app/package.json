@@ -1,6 +1,6 @@
 {
   "name": "hoc-tieng-anh-hang-ngay",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "description": "Ứng dụng học tiếng Anh mỗi ngày, chạy trên Android, không cần mạng và không cần tài khoản",
   "license": "MIT",
@@ -12,7 +12,10 @@
   "dependencies": {
     "@capacitor-community/text-to-speech": "8.0.2",
     "@capacitor/android": "8.6.3",
-    "@capacitor/core": "8.6.3"
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/haptics": "8.0.2",
+    "@capacitor/local-notifications": "8.3.1"
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.3"
