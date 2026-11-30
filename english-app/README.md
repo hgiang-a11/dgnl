@@ -8,7 +8,7 @@
 ## 1. Cài lên điện thoại
 
 1. Mở link sau ngay trên điện thoại (không cần đăng nhập):
-   https://github.com/hgiang-a11/dgnl/releases/download/apk-moi-nhat/hoc-tieng-anh.apk
+   https://github.com/hgiang-a11/dgnl/releases/download/hoc-tieng-anh-apk/hoc-tieng-anh.apk
 2. Mở file vừa tải và cài. Android sẽ hỏi cho phép "cài từ nguồn không xác định" thì bấm cho phép.
 3. Mỗi lần code mới được đẩy lên, file ở link trên tự được thay bằng bản mới nhất.
 

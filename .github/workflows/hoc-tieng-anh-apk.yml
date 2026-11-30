@@ -1,4 +1,4 @@
-name: Đóng gói APK Android
+name: Đóng gói APK Học Tiếng Anh
 
 # Chạy khi đẩy code lên nhánh làm việc hoặc bấm chạy tay trong tab Actions.
 # Kết quả: file app-debug.apk nằm trong mục "Artifacts" của lần chạy.
@@ -7,7 +7,7 @@ on:
     branches: [ccr-a5c98f89-9tiy99]
     paths:
       - 'english-app/**'
-      - '.github/workflows/build-apk.yml'
+      - '.github/workflows/hoc-tieng-anh-apk.yml'
   workflow_dispatch:
 
 permissions:
@@ -88,19 +88,43 @@ jobs:
           retention-days: 30
 
       # Link tải trực tiếp, không cần đăng nhập:
-      # https://github.com/<chủ repo>/<tên repo>/releases/download/apk-moi-nhat/hoc-tieng-anh.apk
+      # https://github.com/<chủ repo>/<tên repo>/releases/download/hoc-tieng-anh-apk/hoc-tieng-anh.apk
+      # Nhãn hoc-tieng-anh-apk chỉ dành riêng cho app này. Nếu nhãn đã thuộc bản phát hành
+      # khác (tên khác), bước này dừng lại để không ghi đè app khác trong cùng kho mã.
       - name: Đăng APK lên trang Releases (link tải trực tiếp)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk hoc-tieng-anh.apk
-          TAG=apk-moi-nhat
-          NOTES="Bản mới nhất, build từ commit ${GITHUB_SHA::7}. Tải file hoc-tieng-anh.apk, mở trên điện thoại Android để cài."
+          TAG=hoc-tieng-anh-apk
+          TITLE="Học Tiếng Anh - Tải APK (bản mới nhất)"
+          BASE="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
+          {
+            echo "## Tải app Học Tiếng Anh cho Android"
+            echo
+            echo "### [BẤM VÀO ĐÂY ĐỂ TẢI hoc-tieng-anh.apk]($BASE/hoc-tieng-anh.apk)"
+            echo
+            echo "### Cách cài đặt"
+            echo "1. Bấm link ở trên, chờ tải xong file **hoc-tieng-anh.apk**."
+            echo "2. Mở file vừa tải (bấm vào thông báo tải xuống, hoặc mở trong ứng dụng Tệp)."
+            echo "3. Nếu điện thoại hỏi, bật **Cho phép từ nguồn này**, rồi bấm **Cài đặt**."
+            echo "4. Nếu Google Play Protect cảnh báo, chọn **Chi tiết khác** rồi **Vẫn cài đặt**."
+            echo
+            echo "Ứng dụng chạy không cần mạng, không cần tài khoản."
+            echo
+            echo "---"
+            echo "Bản build tự động từ commit ${GITHUB_SHA::7}."
+          } > notes.md
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            CUR=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json name --jq .name)
+            if [ "$CUR" != "$TITLE" ]; then
+              echo "Nhãn $TAG đang thuộc bản phát hành khác ($CUR). Dừng lại để không ghi đè."
+              exit 1
+            fi
             gh release upload "$TAG" hoc-tieng-anh.apk --clobber --repo "$GITHUB_REPOSITORY"
-            gh release edit "$TAG" --notes "$NOTES" --repo "$GITHUB_REPOSITORY"
+            gh release edit "$TAG" --notes-file notes.md --repo "$GITHUB_REPOSITORY"
           else
-            gh release create "$TAG" hoc-tieng-anh.apk --target "$GITHUB_SHA" \
-              --title "Học Tiếng Anh - bản mới nhất" --notes "$NOTES" --repo "$GITHUB_REPOSITORY"
+            gh release create "$TAG" hoc-tieng-anh.apk --target "$GITHUB_SHA" --latest=false \
+              --title "$TITLE" --notes-file notes.md --repo "$GITHUB_REPOSITORY"
           fi
-          echo "Link tải: https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/hoc-tieng-anh.apk"
+          echo "Link tải: $BASE/hoc-tieng-anh.apk"
