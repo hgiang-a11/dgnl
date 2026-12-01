@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'www', 'js', 'content');
 const win = {};
-for (const f of ['a0.js', 'a1.js', 'stories.js', 'course.js']) new Function('window', readFileSync(join(dir, f), 'utf8'))(win);
+for (const f of ['a0.js', 'a1.js', 'readings.js', 'stories.js', 'course.js']) new Function('window', readFileSync(join(dir, f), 'utf8'))(win);
 const C = win.COURSE;
 
 const errors = [];
@@ -73,6 +73,17 @@ C.lessons.forEach((les, i) => {
     if (!/^[AB]$/.test(who) || !en || !vi) err(`${les.id}: dòng hội thoại sai định dạng.`);
     checkScope(en, les.no, `${les.id} hội thoại`);
   });
+  // Bài đọc mạch lạc của bài (phần Luyện tập)
+  const rd = les.reading;
+  if (!rd || !rd.title || !rd.lines || rd.lines.length < 5) err(`${les.id}: cần bài đọc ít nhất 5 câu (readings.js).`);
+  else {
+    rd.lines.forEach((ln) => { if (!ln.en || !ln.vi) err(`${les.id}: câu bài đọc thiếu tiếng Anh hoặc tiếng Việt.`); checkScope(ln.en, les.no, `${les.id} bài đọc`); });
+    if (!rd.questions || rd.questions.length < 3) err(`${les.id}: bài đọc cần ít nhất 3 câu hỏi.`);
+    (rd.questions || []).forEach((q) => {
+      if (!q.q || !q.options || q.options.length !== 4 || q.answer !== 0) err(`${les.id}: câu hỏi bài đọc sai định dạng: ${q.q}`);
+      if (new Set(q.options).size !== q.options.length) err(`${les.id}: câu hỏi bài đọc có đáp án trùng: ${q.q}`);
+    });
+  }
   if (!les.ask || !les.ask.q || !les.ask.sample) err(`${les.id}: thiếu câu hỏi nói (ask).`);
   else { checkScope(les.ask.q, les.no, `${les.id} câu hỏi nói`); checkScope(les.ask.sample, les.no, `${les.id} câu trả lời mẫu`); }
 });
@@ -105,4 +116,4 @@ if (errors.length) {
 }
 const words = C.lessons.reduce((n, l) => n + l.words.length, 0);
 const byPhase = C.phases.filter((p) => !p.soon).map((p) => `${p.id}: ${C.lessons.filter((l) => l.phase === p.id).length} bài`).join(', ');
-console.log(`Nội dung hợp lệ: ${C.lessons.length} bài (${byPhase}), ${words} từ, ${C.grammar.length} ngữ pháp, ${C.stories.length} truyện.`);
+console.log(`Nội dung hợp lệ: ${C.lessons.length} bài (${byPhase}), ${words} từ, ${C.grammar.length} ngữ pháp, ${C.lessons.filter((l) => l.reading).length} bài đọc, ${C.stories.length} truyện.`);

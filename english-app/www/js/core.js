@@ -77,7 +77,7 @@
   // ================= Lưu trữ =================
   const defaults = () => ({ goal: 15, sfx: true, vibe: true, rate: 0.9, speech: 'auto', remind: { on: false, h: 19, m: 30 } });
   const blank = () => ({
-    v: 2, words: {}, extra: [], lessonsDone: [], lessonDays: {}, days: {},
+    v: 2, words: {}, extra: [], lessonsDone: [], lessonDays: {}, days: {}, parts: {},
     streak: { count: 0, last: '' }, gram: {}, stars: {}, recent: [], lastStory: '', set: defaults(),
   });
   function migrate(s) {
@@ -91,6 +91,11 @@
       if (s.lastDoneDay && s.lessonsDone && s.lessonsDone.length) out.lessonDays[s.lessonsDone[s.lessonsDone.length - 1]] = s.lastDoneDay;
       delete out.goal; delete out.lastDoneDay; delete out.lessonDay;
       out.v = 2;
+    }
+    // Mỗi bài có 3 phần (3 sao): Từ vựng · Ngữ pháp · Luyện tập. Bài đã học ở bản cũ: coi như xong 2 phần đầu
+    if (!s.parts) {
+      out.parts = {};
+      (out.lessonsDone || []).forEach((id) => { out.parts[id] = [true, true, false]; });
     }
     return out;
   }
@@ -219,19 +224,51 @@
   }
   const dueCount = () => poolIds().filter((id) => S.words[id].due <= Date.now()).length;
 
-  // ================= Bài học: học bài nào cũng được, không khóa =================
+  // ================= Bài học: 3 phần = 3 sao, học bài nào / phần nào cũng được, không khóa =================
+  const PART_NAMES = ['Từ vựng', 'Ngữ pháp', 'Luyện tập'];
   const doneToday = () => Object.values(S.lessonDays).filter((d) => d === dayKey()).length;
-  const currentLesson = () => C.lessons.find((l) => !S.lessonsDone.includes(l.id)) || null;
-  // done: đã học · next: bài gợi ý học tiếp · open: chưa học (ẩn từ vựng, vẫn học được)
-  function lessonState(les) {
-    if (S.lessonsDone.includes(les.id)) return 'done';
-    const cur = currentLesson();
-    return cur && cur.id === les.id ? 'next' : 'open';
+  const partsOf = (les) => (S.parts[les.id] || [false, false, false]).slice(0, 3);
+  const starsOf = (les) => partsOf(les).filter(Boolean).length;
+  const nextPart = (les) => partsOf(les).indexOf(false);
+  // Đánh dấu xong một phần; phần Từ vựng xong thì từ của bài vào kho ôn tập. Trả về true nếu là lần đầu
+  function completePart(les, k) {
+    const p = partsOf(les);
+    const first = !p[k];
+    p[k] = true;
+    S.parts[les.id] = p;
+    if (k === 0) { introduceLesson(les.no); completeLesson(les); }
+    if (!S.gram[les.grammarId] && k === 1) S.gram[les.grammarId] = { level: 1, ok: 0, total: 0 };
+    markActive();
+    save();
+    return first;
   }
-  function starsOf(les) {
-    if (!S.lessonsDone.includes(les.id)) return 0;
-    const min = Math.min(...lessonWords(les.no).map((w) => levelOf(w.id)));
-    return 1 + (min >= 3 ? 1 : 0) + (min >= 4 ? 1 : 0);
+  const currentLesson = () => C.lessons.find((l) => starsOf(l) < 3) || null;
+  // done: đủ 3 sao · next: bài gợi ý học tiếp · started: đã học một phần · open: chưa học (ẩn từ vựng, vẫn học được)
+  function lessonState(les) {
+    const n = starsOf(les);
+    if (n === 3) return 'done';
+    const cur = currentLesson();
+    if (cur && cur.id === les.id) return 'next';
+    return n ? 'started' : 'open';
+  }
+  // Tiến trình chương (cấp độ) đang học: số sao đã có / tổng số sao của chương
+  function phaseProgress() {
+    const cur = currentLesson() || C.lessons[C.lessons.length - 1];
+    const ls = C.lessons.filter((l) => l.phase === cur.phase);
+    const got = ls.reduce((n, l) => n + starsOf(l), 0);
+    const phase = C.phases.find((p) => p.id === cur.phase);
+    return { phase, got, total: ls.length * 3, pct: got / (ls.length * 3), done: ls.filter((l) => starsOf(l) === 3).length, lessons: ls.length };
+  }
+  // Phút học: hôm nay/hôm qua, tuần này (từ thứ Hai)/tuần trước
+  function studyStats() {
+    const min = (d) => Math.floor(dayOf(dayKey(d)).sec / 60);
+    const now = new Date();
+    const back = (n) => new Date(now.getFullYear(), now.getMonth(), now.getDate() - n);
+    const dow = (now.getDay() + 6) % 7; // thứ Hai = 0
+    let week = 0, last = 0;
+    for (let i = 0; i <= dow; i++) week += min(back(i));
+    for (let i = dow + 1; i <= dow + 7; i++) last += min(back(i));
+    return { today: min(now), yesterday: min(back(1)), week, lastWeek: last };
   }
   const levelNo = () => 1 + Math.floor(S.lessonsDone.length / 3);
   const grammarOf = (id) => C.grammar.find((g) => g.id === id);
@@ -393,7 +430,13 @@
     // Bộ từ cho máy nhận diện: chỉ các từ có trong khóa học (giúp nhận đúng hơn)
     vocab() {
       const set = new Set(C.names);
-      C.lessons.forEach((l) => { l.words.forEach((w) => tokens(w.en + ' ' + w.ex.en).forEach((t) => set.add(t))); (l.extra || []).forEach((t) => set.add(t)); (l.dialog || []).forEach((d) => tokens(d[1]).forEach((t) => set.add(t))); });
+      C.lessons.forEach((l) => {
+        l.words.forEach((w) => tokens(w.en + ' ' + w.ex.en).forEach((t) => set.add(t)));
+        (l.extra || []).forEach((t) => set.add(t));
+        (l.dialog || []).forEach((d) => tokens(d[1]).forEach((t) => set.add(t)));
+        if (l.reading) l.reading.lines.forEach((x) => tokens(x.en).forEach((t) => set.add(t)));
+        if (l.ask) tokens(l.ask.q + ' ' + l.ask.sample).forEach((t) => set.add(t));
+      });
       C.grammar.forEach((g) => g.allow.forEach((t) => set.add(t)));
       S.extra.forEach((w) => tokens(w.en).forEach((t) => set.add(t)));
       return [...set].filter((t) => /^[a-z']+$/.test(t)).concat(['[unk]']);
@@ -550,6 +593,7 @@
     INDEX, getWord, syncExtra, lessonByNo, lessonWords, levelOf, poolIds, learnedWords, levelCounts,
     introduceLesson, completeLesson, countAnswer, applyReview, pickReview, dueCount,
     doneToday, currentLesson, lessonState, starsOf, levelNo, grammarOf, learnedGrammar, learnedLessons,
+    PART_NAMES, partsOf, nextPart, completePart, phaseProgress, studyStats,
     Sfx, buzz, Fx, Voice, Native,
   };
 })();

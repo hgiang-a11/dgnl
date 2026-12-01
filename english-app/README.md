@@ -23,11 +23,15 @@ Mọi bản build ký cùng một khóa (ưu tiên khóa bí mật `HTA_KEYSTORE
 Thanh dưới có 5 tab, mỗi tab vừa đúng một màn hình (không phải cuộn): Trang chủ, Ôn tập, Luyện tập, Truyện, Cài đặt.
 
 **Trang chủ**
-- Băng chuyền bài học: vuốt ngang để xem các bài. Mỗi bài có 3 sao: 1 sao khi học xong, 2 sao khi mọi từ "Đã ôn", 3 sao khi mọi từ "Đã thuộc".
-- Không khóa bài: bài chưa học chỉ giấu từ vựng (hiện dấu ?), bấm "Học bài này" để học ngay bất cứ lúc nào. Bài mới mở bằng "rương từ vựng": 10 từ cùng chủ đề + 1 điểm ngữ pháp.
-- Chuỗi ngày, 7 ngày trong tuần, mục tiêu thời gian học mỗi ngày, tỷ lệ trả lời đúng. Bấm biểu tượng cú để xem thống kê.
+- Băng chuyền bài học: vuốt ngang để xem các bài. Không khóa bài: bài chưa học chỉ giấu từ vựng (dấu ?), học được ngay.
+- Mỗi bài có 3 sao = 3 phần, chạm vào sao để học phần đó, hoặc bấm nút trên thẻ để học phần tiếp theo:
+  1. **Từ vựng**: từ mới (chọn bản dịch, có hình lớn) → xáo từ (xem các cặp rồi bấm "Xáo trộn" để ghép) → nghe → nói.
+  2. **Ngữ pháp**: giới thiệu cấu trúc + 10 câu ghép Việt → Anh và Anh → Việt; chạm vào cụm có gạch chấm để xem nghĩa.
+  3. **Luyện tập**: đọc đoạn văn của bài (liền mạch, có câu hỏi), nghe hội thoại, nghe và ghép câu, đọc to câu, trả lời bằng giọng nói, viết câu.
+- Vòng % góc trái: tiến trình của chương đang học (số sao). Thanh mục tiêu ngày: bấm để xem phút học hôm nay/hôm qua, tuần này/tuần trước và đổi mục tiêu.
+- Chuỗi ngày và 7 ngày trong tuần. Bấm biểu tượng cú để xem thống kê.
 
-**Bài học mới** gồm: thẻ từ (hình, phiên âm, nghe thường và nghe chậm, câu ví dụ), ghép cặp, chọn nghĩa, nghe ghép, nghe chọn, nhập có gợi ý, viết từ, nghe viết, ghép câu, nói theo.
+**Khi làm bài**: chạm đáp án rồi bấm "Kiểm tra", xem xong bấm "Tiếp tục". Bài viết từ: gõ thẳng lên các gạch. Bài nghe có nút "Không nghe được" (đổi sang làm bằng chữ trong 15 phút, bấm "Nghe được rồi" để bật lại). Câu nói bấm "Bỏ qua" được tính là bỏ qua, không tính đúng.
 
 **Tab Ôn tập** (5 mức: Từ mới → Đã học → Đã ôn → Đã thuộc → Thông thạo): chọn chế độ, độ khó, số từ rồi bấm "Bắt đầu ôn".
 - Mỗi lần ôn chọn ngẫu nhiên 10 hoặc 20 từ, luôn ưu tiên từ ở mức thấp nhất.
@@ -48,11 +52,9 @@ Thanh dưới có 5 tab, mỗi tab vừa đúng một màn hình (không phải 
 
 **Bài tập tự chọn**: chọn dạng câu hỏi (trắc nghiệm từ vựng, ngữ pháp, bài đọc, hội thoại, bài nghe, bài nói) và số câu (10/20/30).
 
-**Bài đọc hôm nay**: đoạn văn ghép từ các từ cần ôn, chạm câu để xem nghĩa, chạm từ để tra nghĩa, rồi đọc hiểu và chép từ.
+**Bài đọc hôm nay**: đoạn văn liền mạch (của bài đã học) chứa nhiều từ cần ôn nhất; chạm câu để xem nghĩa, chạm từ để tra nghĩa, rồi đọc hiểu và viết từ.
 
 **Truyện trinh thám** (không khóa): đọc → nghe (câu sáng lên khi được đọc) → chép từ → phá án (4 câu hỏi). Tối đa 10 sao mỗi truyện.
-
-**Khi làm bài**: chạm đáp án rồi bấm "Kiểm tra"; xem đúng/sai xong bấm "Tiếp tục" mới sang câu mới. Ở dạng ghép câu, phần ngữ pháp hiện phía trên câu ở lần đầu, các câu sau được ẩn đi (bấm "Xem lại ngữ pháp" nếu cần).
 
 **Khác**: kho từ của tôi (tìm kiếm, lọc theo mức), nạp từ bên ngoài (dán danh sách hoặc file .txt/.csv), sao lưu và khôi phục bằng mã, nhắc học mỗi ngày, âm thanh hiệu ứng, rung, tốc độ đọc, chọn bộ nhận giọng nói và thử micro (Cài đặt → Giọng nói).
 
@@ -70,6 +72,7 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | Thư mục / file | Việc của nó |
 |---|---|
 | `www/js/content/a0.js`, `a1.js` | Nội dung từng cấp: từ, câu ví dụ, hội thoại, câu hỏi nói, ngữ pháp |
+| `www/js/content/readings.js` | Đoạn văn liền mạch, câu hỏi đọc hiểu và hội thoại của từng bài (tự viết) |
 | `www/js/content/stories.js` | Truyện trinh thám |
 | `www/js/core.js` | Lưu tiến độ, 5 mức ghi nhớ, giọng đọc, nhận diện giọng nói (Android + Vosk), âm thanh, rung |
 | `www/js/gen.js` | Tạo bài đọc, đoạn điền từ, đoạn nghe, câu hỏi từ những gì đã học |

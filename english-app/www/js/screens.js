@@ -7,7 +7,7 @@
   'use strict';
   const { C, S, el, save, fold, LEVELS, INDEX, getWord, lessonWords, levelOf, poolIds, levelCounts, dueCount,
     today, week, streakNow, accuracy, currentLesson, lessonState, starsOf, levelNo, learnedGrammar, grammarOf,
-    syncExtra, resetAll, exportCode, importCode, Sfx, Voice, Native } = window.Core;
+    syncExtra, resetAll, exportCode, importCode, Sfx, Voice, Native, PART_NAMES, partsOf, nextPart, phaseProgress, studyStats } = window.Core;
   const { toast, confirm, sheet, page, ring, segmented, countUp } = window.UI;
   const { ICON } = window.Ex;
   const Flow = window.Flow;
@@ -24,13 +24,14 @@
     const goal = S.set.goal;
     const min = minutesToday();
     const pct = Math.min(1, min / goal);
-    const acc = accuracy();
     const streak = streakNow();
     const wk = week();
+    const pp = phaseProgress();
     const top = el('div', { class: 'top-row' },
-      el('button', { class: 'acc-badge', onclick: () => toast('Tỷ lệ trả lời đúng gần đây: ' + (acc === null ? 'chưa có' : acc + '%'), '🎯') },
-        ring({ size: 56, stroke: 6, pct: acc === null ? 0 : acc / 100, color: '#34d17a', inner: el('b', {}, acc === null ? '–' : acc + '%') })),
-      el('button', { class: 'goal-pill' + (pct >= 1 ? ' done' : ''), onclick: () => toast('Hôm nay đã học ' + min + '/' + goal + ' phút', '⏱️') },
+      // Vòng tròn %: tiến trình chương (cấp độ) đang học, tính theo số sao
+      el('button', { class: 'acc-badge chapter', 'aria-label': 'Tiến trình chương', onclick: pathSheet },
+        ring({ size: 56, stroke: 6, pct: pp.pct, color: pp.phase.color, inner: el('div', { class: 'chap-in' }, el('b', {}, Math.round(pp.pct * 100) + '%'), el('small', {}, pp.phase.id)) })),
+      el('button', { class: 'goal-pill' + (pct >= 1 ? ' done' : ''), onclick: goalPage },
         el('div', { class: 'goal-row' }, el('span', {}, 'Mục tiêu ngày'), el('b', {}, goal + ' phút')),
         el('div', { class: 'goal-bar' }, el('i', { style: { width: Math.round(pct * 100) + '%' } })),
         pct >= 1 ? el('span', { class: 'goal-spark' }, '✨') : null),
@@ -102,18 +103,22 @@
 
   function lessonCard(les, i) {
     const st = lessonState(les);
-    const stars = starsOf(les);
+    const parts = partsOf(les);
+    const nk = nextPart(les);
     const [h1, h2] = HUES[i % HUES.length];
-    // Bài chưa học: ẩn từ vựng (chỉ hiện biểu tượng chủ đề), vẫn học được ngay
-    const art = st === 'done'
+    // Chưa học phần Từ vựng: ẩn từ (dấu ?), vẫn học được ngay. Học xong: hiện hình các từ
+    const art = parts[0]
       ? lessonWords(les.no).slice(0, 6).map((w, k) => el('span', { class: 'float f' + k, style: { '--d': (k * 0.6) + 's' } }, w.emoji))
       : [el('span', { class: 'mystery' }, '?'), el('span', { class: 'mystery m2' }, '?')];
-    const label = { next: 'Bắt đầu', open: 'Học bài này', done: 'Ôn lại' }[st];
+    const label = nk < 0 ? 'Ôn lại' : (nk === 0 && st !== 'next' ? 'Học bài này' : (nk + 1) + ' · ' + PART_NAMES[nk]);
+    // 3 sao = 3 phần: Từ vựng · Ngữ pháp · Luyện tập. Chạm vào sao để học phần đó
+    const stars = el('div', { class: 'pstars' }, [0, 1, 2].map((k) => el('button', { class: 'pstar' + (parts[k] ? ' on' : '') + (k === nk ? ' next' : ''),
+      'aria-label': 'Phần ' + (k + 1) + ': ' + PART_NAMES[k], onclick: (e) => { e.stopPropagation(); Sfx.play('tap'); Flow.lesson(les, k); } }, el('span', { html: STAR }))));
     return el('div', { class: 'lcard ' + st },
       el('div', { class: 'portal', style: { '--h1': h1, '--h2': h2 } },
         el('div', { class: 'portal-art' }, art, el('span', { class: 'portal-icon' }, les.icon)),
         el('div', { class: 'portal-text' }, el('small', {}, 'Bài học ' + les.no + ' · ' + les.phase), el('h3', {}, les.title)),
-        el('div', { class: 'pstars' }, [0, 1, 2].map((k) => el('span', { class: 'pstar' + (k < stars ? ' on' : ''), html: STAR }))),
+        stars,
         el('button', { class: 'portal-btn ' + st, onclick: (e) => { e.stopPropagation(); Sfx.play('tap'); Flow.lesson(les); } }, label),
         st === 'done' ? el('span', { class: 'done-tag' }, '✓') : null));
   }
@@ -122,20 +127,22 @@
     const body = el('div', { class: 'path' });
     C.phases.forEach((p) => {
       const ls = C.lessons.filter((l) => l.phase === p.id);
-      const done = ls.filter((l) => S.lessonsDone.includes(l.id)).length;
+      const done = ls.filter((l) => starsOf(l) === 3).length;
       const block = el('div', { class: 'phase' + (p.soon ? ' soon' : ''), style: { '--c': p.color } },
         el('div', { class: 'phase-head' }, el('span', { class: 'phase-badge' }, p.id), el('div', {}, el('b', {}, p.name), el('small', {}, p.soon ? 'Sắp có' : done + '/' + ls.length + ' bài · ' + p.desc))),
         p.soon ? null : el('div', { class: 'phase-bar' }, el('i', { style: { width: (ls.length ? (100 * done) / ls.length : 0) + '%' } })));
       ls.forEach((l) => {
         const st = lessonState(l);
         block.append(el('button', { class: 'lrow ' + st, onclick: () => { sh.close(); if (carouselState.scrollTo) carouselState.scrollTo(C.lessons.indexOf(l), true); setTimeout(() => Flow.lesson(l), 250); } },
-          el('span', { class: 'lrow-ico' }, st === 'done' ? '✅' : st === 'next' ? '▶️' : '📘'),
+          el('span', { class: 'lrow-ico' }, st === 'done' ? '✅' : st === 'next' ? '▶️' : st === 'started' ? '📗' : '📘'),
           el('div', { class: 'lrow-t' }, el('b', {}, l.no + '. ' + l.title), el('small', {}, grammarOf(l.grammarId).title)),
           el('span', { class: 'lrow-stars' }, '★'.repeat(starsOf(l)) + '☆'.repeat(3 - starsOf(l)))));
       });
       body.append(block);
     });
-    const sh = sheet('Lộ trình học A0 → C2', el('div', {}, el('p', { class: 'muted' }, 'Học bài nào cũng được, bất cứ lúc nào. Sao của bài: 1 sao khi học xong, 2 sao khi mọi từ "Đã ôn", 3 sao khi mọi từ "Đã thuộc".'), body));
+    const pp = phaseProgress();
+    const sh = sheet('Lộ trình học A0 → C2', el('div', {},
+      el('p', { class: 'muted' }, 'Chương đang học: ' + pp.phase.name + ' · ' + pp.got + '/' + pp.total + ' sao (' + Math.round(pp.pct * 100) + '%). Mỗi bài có 3 sao = 3 phần: Từ vựng, Ngữ pháp, Luyện tập. Học bài nào, phần nào cũng được.'), body));
   }
 
   // ================= TAB ÔN TẬP =================
@@ -194,7 +201,7 @@
       el('div', { class: 'ptiles' },
         tile('📘', 'Ngữ pháp', learnedGrammar().length + ' cấu trúc đã học', grammarPage, 'c1'),
         tile('🎯', 'Bài tập tự chọn', 'Trắc nghiệm, đọc, nghe, nói', workoutPage, 'c2'),
-        tile('📖', 'Bài đọc hôm nay', 'Ghép từ các từ cần ôn', () => Flow.reading(), 'c3'),
+        tile('📖', 'Bài đọc hôm nay', 'Đoạn văn có từ cần ôn', () => Flow.reading(), 'c3'),
         tile('🗣️', 'Luyện nói', '10 từ, nghe rồi nói theo', () => Flow.review({ mode: 'speak', level: 'easy', size: 10 }), 'c4'),
         tile('🗂️', 'Kho từ của tôi', total + ' từ · tìm, nghe, nạp thêm', wordBankPage, 'c5'),
         tile('📊', 'Thống kê', minutesToday() + ' phút hôm nay · ' + t.reviewed + ' từ đã ôn', statsPage, 'c6')));
@@ -238,7 +245,7 @@
     const list = el('div', { class: 'wb-list' });
     const input = el('input', { class: 'field', type: 'search', placeholder: 'Tìm từ tiếng Anh hoặc tiếng Việt…' });
     const chips = el('div', { class: 'wb-chips' });
-    const ids = () => poolIds().concat(C.lessons.flatMap((l) => lessonWords(l.no).map((w) => w.id)).filter((id) => !S.words[id]));
+    const ids = () => poolIds(); // chỉ những từ đã mở khóa (đã học hoặc đã nạp)
     const draw = () => {
       chips.replaceChildren(...[0, 1, 2, 3, 4, 5].map((l) => el('button', { class: 'wb-chip' + (filter === l ? ' on' : ''), style: { '--c': l ? LEVELS[l].color : '#fff' }, onclick: () => { filter = l; draw(); } }, l ? LEVELS[l].name : 'Tất cả')));
       const fq = fold(q);
@@ -251,7 +258,7 @@
           el('div', { class: 'wb-t' }, el('b', {}, w.en), el('small', {}, learned ? w.vi + (w.ipa ? '  ·  ' + w.ipa : '') : 'Bài ' + w.lessonNo + ' · chưa học')),
           el('span', { class: 'lvl-chip', style: { '--c': LEVELS[lv].color } }, learned ? LEVELS[lv].name : 'Chưa học'));
       }));
-      if (!rows.length) list.append(el('p', { class: 'muted center' }, 'Không có từ phù hợp'));
+      if (!rows.length) list.append(el('p', { class: 'muted center' }, poolIds().length ? 'Không có từ phù hợp' : 'Chưa có từ nào. Học phần Từ vựng của một bài để mở khóa từ mới.'));
     };
     input.addEventListener('input', () => { q = input.value; draw(); });
     draw();
@@ -280,6 +287,39 @@
       el('div', { class: 'chart' }, wk.map((d, i) => el('div', { class: 'bar-col' + (d.today ? ' today' : '') },
         el('span', { class: 'bar-v' }, d.min ? String(d.min) : ''), el('div', { class: 'bar' }, el('i', { style: { height: Math.round((100 * d.min) / maxMin) + '%', '--i': i } })), el('small', {}, d.label)))),
       el('div', { class: 'sec-head' }, el('h2', {}, 'Mức ghi nhớ')), levelBar(levelCounts())));
+  }
+
+  // Trang mục tiêu ngày: hôm nay so với hôm qua, tuần này so với tuần trước, đổi mục tiêu
+  function goalPage() {
+    const st = studyStats();
+    const goal = S.set.goal;
+    const met = st.today >= goal;
+    const trend = (a, b) => el('span', { class: 'trend ' + (a > b ? 'up' : a < b ? 'down' : 'same') }, a > b ? '↑' : a < b ? '↓' : '=');
+    const goalNum = el('em', {}, String(goal));
+    const card = (cls, badge, ico, label, val, prev, prevLabel) => el('div', { class: 'gcard ' + cls },
+      badge ? el('span', { class: 'gbadge' }, badge) : null,
+      el('div', { class: 'gcard-h' }, el('span', {}, ico), el('small', {}, label)),
+      el('div', { class: 'gcard-v' }, countUp(el('b', {}, '0'), val), el('b', {}, ' phút'), trend(val, prev)),
+      el('small', { class: 'gcard-prev' }, prevLabel + ': ' + prev + ' phút'));
+    const runner = el('div', { class: 'runner' },
+      el('div', { class: 'speed' }, [0, 1, 2, 3, 4].map((i) => el('i', { style: { '--i': i } }))),
+      el('span', { class: 'runner-emoji' }, met ? '🐆' : '🐢'),
+      el('i', { class: 'dust d1' }), el('i', { class: 'dust d2' }));
+    const pg = page('Mục tiêu ngày', el('div', { class: 'goal-page' },
+      runner,
+      el('h2', { class: 'goal-title' }, 'Học ', goalNum, ' phút mỗi ngày để tiến bộ nhanh hơn'),
+      el('p', { class: 'muted center' }, met ? 'Hôm nay bạn đã đạt mục tiêu. Tuyệt vời!' : 'Hôm nay còn ' + Math.max(0, goal - st.today) + ' phút nữa là đạt mục tiêu.'),
+      el('div', { class: 'gcards' },
+        card(met ? 'met' : '', met ? 'TUYỆT VỜI!' : 'CỐ LÊN!', '⏱️', 'Đã học hôm nay', st.today, st.yesterday, 'Hôm qua'),
+        card('', null, '📅', 'Đã học tuần này', st.week, st.lastWeek, 'Tuần trước')),
+      el('button', { class: 'link-btn', onclick: () => {
+        const sh = sheet('Đổi mục tiêu mỗi ngày', el('div', { class: 'setup' },
+          el('p', { class: 'muted' }, 'Chọn số phút muốn học mỗi ngày.'),
+          segmented([5, 10, 15, 20, 30].map((v) => ({ value: v, label: v + ' phút' })), S.set.goal, (v) => {
+            S.set.goal = v; save(); goalNum.textContent = String(v); setTimeout(() => sh.close(), 200); toast('Mục tiêu mới: ' + v + ' phút mỗi ngày', '🎯');
+          })));
+      } }, 'Thay đổi mục tiêu'),
+      el('button', { class: 'btn-main wide', onclick: () => pg.close() }, 'Tiếp tục')), { fit: true });
   }
 
   // ================= TAB TRUYỆN =================
@@ -326,7 +366,7 @@
     return el('section', { class: 'screen fit settings' },
       el('div', { class: 'tab-head' }, el('h1', { class: 'screen-title' }, 'Cài đặt')),
       el('div', { class: 'set-group' },
-        row('Mục tiêu mỗi ngày', segmented([10, 15, 20, 30].map((v) => ({ value: v, label: v + "'" })), set.goal, (v) => { set.goal = v; save(); }), true),
+        row('Mục tiêu mỗi ngày', segmented([5, 10, 15, 20, 30].map((v) => ({ value: v, label: v + "'" })), set.goal, (v) => { set.goal = v; save(); }), true),
         row('Tốc độ đọc', segmented([{ value: 0.7, label: 'Chậm' }, { value: 0.9, label: 'Vừa' }, { value: 1.1, label: 'Nhanh' }], set.rate, (v) => { set.rate = v; save(); Voice.speak('Hello, my friend.'); }), true)),
       el('div', { class: 'set-group' },
         row('Âm thanh hiệu ứng', toggle(set.sfx, (v) => { set.sfx = v; save(); })),
@@ -439,5 +479,5 @@
       } }, 'Khôi phục')));
   }
 
-  window.Screens = { home, review: reviewTab, practice, stories, settings, pathSheet, statsPage, wordBankPage, grammarPage, workoutPage, importSheet, carouselState };
+  window.Screens = { home, review: reviewTab, practice, stories, settings, pathSheet, statsPage, goalPage, wordBankPage, grammarPage, workoutPage, importSheet, carouselState };
 })();

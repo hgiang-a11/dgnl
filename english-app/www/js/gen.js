@@ -6,6 +6,7 @@
 (function () {
   'use strict';
   const { shuffle, pick, uniqBy, getWord, learnedWords, learnedLessons, lessonByNo, pickReview, tokens } = window.Core;
+  // (bài đọc mạch lạc nằm ở les.reading – xem content/readings.js)
 
   // Từ để luyện: đến hạn trước, mức thấp trước
   const lowWords = (n, filter) => pickReview(n, filter).map(getWord);
@@ -19,8 +20,43 @@
     learnedLessons().forEach((l) => {
       l.words.forEach((w) => out.push({ en: w.ex.en, vi: w.ex.vi }));
       (l.dialog || []).forEach((d) => out.push({ en: d[1], vi: d[2] }));
+      if (l.reading) l.reading.lines.forEach((x) => out.push({ en: x.en, vi: x.vi }));
     });
     return uniqBy(out, (x) => x.en);
+  }
+
+  // Chọn bài đọc mạch lạc (của các bài đã học) chứa nhiều từ cần ôn nhất
+  function readingsFor(words, n) {
+    const ls = learnedLessons().filter((l) => l.reading);
+    if (!ls.length) return [];
+    const score = (l) => wordIdsIn(l.reading.lines.map((x) => x.en).join(' '), words).length;
+    return shuffle(ls).sort((a, b) => score(b) - score(a)).slice(0, n || 1);
+  }
+  // Đoạn văn điền từ từ bài đọc mạch lạc: câu có từ cần ôn thành ô trống, các câu khác giữ nguyên
+  function passageCloze(words, maxBoxes) {
+    const out = [];
+    const used = new Set();
+    readingsFor(words, 2).forEach((les) => {
+      const own = learnedWords().filter((w) => w.lessonNo === les.no);
+      const items = [];
+      let boxes = 0;
+      les.reading.lines.forEach((ln) => {
+        let hit = null;
+        if (boxes < (maxBoxes || 6)) {
+          for (const w of words.concat(own)) {
+            if (used.has(w.id)) continue;
+            const p = split(ln.en, w);
+            if (p) { hit = { w, p }; break; }
+          }
+        }
+        if (!hit) { items.push({ plain: ln.en }); return; }
+        used.add(hit.w.id);
+        boxes++;
+        items.push({ wordId: hit.w.id, before: hit.p.before, after: hit.p.after, vi: hit.w.vi, accept: [hit.p.target, hit.w.en], answer: hit.p.target });
+      });
+      if (boxes >= 2) out.push({ title: les.reading.title, items });
+    });
+    return { passages: out, used };
   }
 
   // Các dạng của một từ trong câu: shoe → shoes, dance → dancing, get up → gets up …
@@ -67,7 +103,11 @@
   function listenSegments(words, count) {
     const lessonsNo = [...new Set(words.map((w) => w.lessonNo).filter(Boolean))];
     const segs = [];
-    shuffle(lessonsNo).forEach((no) => (lessonByNo(no).dialog || []).forEach((d) => segs.push({ en: d[1], vi: d[2], who: d[0] })));
+    shuffle(lessonsNo).forEach((no) => {
+      const les = lessonByNo(no);
+      (les.dialog || []).forEach((d) => segs.push({ en: d[1], vi: d[2], who: d[0] }));
+      if (les.reading) les.reading.lines.forEach((x) => segs.push({ en: x.en, vi: x.vi }));
+    });
     linesOf(words).forEach((l) => segs.push(l));
     const out = uniqBy(segs, (s) => s.en).map((s) => Object.assign(s, { wordIds: wordIdsIn(s.en, words) }));
     // Ưu tiên đoạn có chứa từ cần ôn
@@ -105,5 +145,5 @@
     return shuffle(linesOf(words)).slice(0, n || 5);
   }
 
-  window.Gen = { lowWords, linesOf, allLines, split, forms, cloze, wordIdsIn, listenSegments, comprehension, askFor, passage };
+  window.Gen = { lowWords, linesOf, allLines, split, forms, cloze, wordIdsIn, listenSegments, comprehension, askFor, passage, readingsFor, passageCloze };
 })();
