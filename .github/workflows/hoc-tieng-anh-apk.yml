@@ -128,6 +128,7 @@ jobs:
           test -n "$FP"
           export APP_ID="com.hoctienganh.k${FP:0:8}"
           echo "APP_ID=$APP_ID" >> "$GITHUB_ENV"
+          echo "HTA_KEYSTORE=$HTA_KEYSTORE" >> "$GITHUB_ENV"
           echo "Mã định danh app: $APP_ID"
           python3 - <<'PY'
           import os, pathlib, re
@@ -145,10 +146,6 @@ jobs:
                       storePassword 'android'
                       keyAlias 'androiddebugkey'
                       keyPassword 'android'
-                      // Ký cả kiểu cũ (v1) lẫn kiểu mới (v2): trình cài đặt của một số hãng điện thoại
-                      // vẫn đọc chữ ký kiểu cũ khi cài đè bản mới lên app đã có
-                      enableV1Signing true
-                      enableV2Signing true
                   }
               }
           """ % ks, 1)
@@ -179,11 +176,19 @@ jobs:
           done
           test "$ok" = 1
 
-      - name: Kiểm tra chữ ký APK
+      # Gradle chỉ ký kiểu mới (v2) khi app chạy từ Android 7 trở lên, kể cả khi yêu cầu thêm kiểu cũ.
+      # Ký lại bằng apksigner (công cụ ký chính thức của Android) với cả kiểu cũ (v1, JAR) lẫn kiểu mới (v2):
+      # trình cài đặt của một số hãng điện thoại vẫn đọc chữ ký kiểu cũ khi cài đè bản mới lên app đã có.
+      - name: Ký APK (kiểu cũ v1 + kiểu mới v2) và kiểm tra chữ ký
         working-directory: english-app/android
         run: |
           SIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          "$SIGNER" verify -v --print-certs app/build/outputs/apk/debug/app-debug.apk | tee verify.txt
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          "$SIGNER" sign --ks "$HTA_KEYSTORE" --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android \
+            --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled false --v4-signing-enabled false \
+            --out "$RUNNER_TEMP/signed.apk" "$APK"
+          mv "$RUNNER_TEMP/signed.apk" "$APK"
+          "$SIGNER" verify -v --print-certs "$APK" | tee verify.txt
           grep -q "Verified using v1 scheme (JAR signing): true" verify.txt || { echo "LỖI: thiếu chữ ký kiểu cũ (v1)"; exit 1; }
           grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" verify.txt || { echo "LỖI: thiếu chữ ký v2"; exit 1; }
           unzip -l app/build/outputs/apk/debug/app-debug.apk | grep "assets/public/model/" || true
