@@ -145,6 +145,10 @@ jobs:
                       storePassword 'android'
                       keyAlias 'androiddebugkey'
                       keyPassword 'android'
+                      // Ký cả kiểu cũ (v1) lẫn kiểu mới (v2): trình cài đặt của một số hãng điện thoại
+                      // vẫn đọc chữ ký kiểu cũ khi cài đè bản mới lên app đã có
+                      enableV1Signing true
+                      enableV2Signing true
                   }
               }
           """ % ks, 1)
@@ -179,7 +183,9 @@ jobs:
         working-directory: english-app/android
         run: |
           SIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          "$SIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk
+          "$SIGNER" verify -v --print-certs app/build/outputs/apk/debug/app-debug.apk | tee verify.txt
+          grep -q "Verified using v1 scheme (JAR signing): true" verify.txt || { echo "LỖI: thiếu chữ ký kiểu cũ (v1)"; exit 1; }
+          grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" verify.txt || { echo "LỖI: thiếu chữ ký v2"; exit 1; }
           unzip -l app/build/outputs/apk/debug/app-debug.apk | grep "assets/public/model/" || true
 
       # Cài thử APK lên máy Android ảo (Android 14) và mở app, để chắc chắn file cài được trước khi đăng link
@@ -188,6 +194,17 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+
+      # Bản đang có trên link tải (bản trước) — dùng để thử đúng đường cập nhật: cài bản cũ rồi cài đè bản mới
+      - name: Lấy bản đang phát hành để thử cập nhật
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release download hoc-tieng-anh-apk -p hoc-tieng-anh.apk -O "$RUNNER_TEMP/prev.apk" --repo "$GITHUB_REPOSITORY"; then
+            ls -l "$RUNNER_TEMP/prev.apk"
+          else
+            echo "Chưa có bản phát hành trước, bỏ qua bước thử cập nhật."
+          fi
 
       - name: Cài thử và mở app trên máy Android ảo
         uses: reactivecircus/android-emulator-runner@v2
@@ -198,7 +215,7 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           working-directory: english-app
-          script: bash scripts/emulator-smoke.sh android/app/build/outputs/apk/debug/app-debug.apk
+          script: bash scripts/emulator-smoke.sh android/app/build/outputs/apk/debug/app-debug.apk ${{ runner.temp }}/prev.apk
 
       - name: Lưu file APK
         uses: actions/upload-artifact@v4
@@ -233,7 +250,9 @@ jobs:
             echo
             echo "Ứng dụng chạy không cần mạng, không cần tài khoản."
             echo
-            echo "Nếu bản mới hiện thành một app riêng bên cạnh app cũ (do khóa ký đổi): mở app cũ → Cài đặt → Sao lưu và khôi phục → Chép mã, mở app mới → Cài đặt → Dữ liệu → dán mã để khôi phục, rồi gỡ app cũ."
+            echo "Nếu bản mới hiện thành một app riêng bên cạnh app cũ (do khóa ký đổi): mở app cũ → Cài đặt → Dữ liệu → Sao lưu và khôi phục → Chép mã, mở app mới → Cài đặt → Dữ liệu → dán mã để khôi phục, rồi gỡ app cũ."
+            echo
+            echo "Nếu điện thoại báo **gói có vẻ không hợp lệ**: xóa các file hoc-tieng-anh.apk cũ trong mục Tải xuống rồi tải lại. Vẫn lỗi thì: mở app → Cài đặt → Dữ liệu → Sao lưu và khôi phục → Chép mã (dán tạm vào Ghi chú), gỡ app, cài file mới, rồi vào Cài đặt → Dữ liệu → Sao lưu và khôi phục → dán mã → Khôi phục."
             echo
             echo "---"
             echo "Bản build tự động từ commit ${GITHUB_SHA::7}."
@@ -250,4 +269,11 @@ jobs:
             gh release create "$TAG" hoc-tieng-anh.apk --target "$GITHUB_SHA" --latest=false \
               --title "$TITLE" --notes-file notes.md --repo "$GITHUB_REPOSITORY"
           fi
+          # Tải lại đúng file trên link tải và so từng byte với file vừa đóng gói
+          sleep 5
+          gh release download "$TAG" -p hoc-tieng-anh.apk -O check.apk --clobber --repo "$GITHUB_REPOSITORY"
+          A=$(sha256sum hoc-tieng-anh.apk | cut -d' ' -f1); B=$(sha256sum check.apk | cut -d' ' -f1)
+          echo "Mã kiểm tra (SHA-256) file vừa đóng gói: $A"
+          echo "Mã kiểm tra (SHA-256) file trên link tải: $B"
+          test "$A" = "$B" || { echo "LỖI: file trên link tải khác file vừa đóng gói"; exit 1; }
           echo "Link tải: $BASE/hoc-tieng-anh.apk"

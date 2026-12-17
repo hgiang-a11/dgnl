@@ -18,7 +18,12 @@ Các bản build ký cùng một khóa thì bản mới cài đè lên bản cũ
 
 Mã định danh của app gắn với khóa ký (`com.hoctienganh.k` + 8 ký tự đầu dấu vân tay của khóa). Vì vậy khi khóa đổi, bản mới không báo "gói không hợp lệ" mà cài thành một app riêng bên cạnh app cũ. Chuyển tiến độ: mở app cũ → Cài đặt → (Dữ liệu →) Sao lưu và khôi phục → Chép mã; mở app mới → Cài đặt → Dữ liệu → Sao lưu và khôi phục → dán mã → Khôi phục; rồi gỡ app cũ. Muốn khóa không bao giờ đổi thì thêm khóa bí mật nói trên.
 
-Trước khi đăng link, GitHub cài thử APK lên máy Android ảo và mở app để chắc chắn file cài được. Khi kho thư viện Maven Central báo quá tải, bước đóng gói tự thử lại tối đa 3 lần.
+Trước khi đăng link, GitHub cài thử APK lên máy Android ảo theo đúng đường cập nhật (cài bản đang có trên link tải, rồi cài đè bản mới lên), mở app để chắc chắn chạy được, và sau khi đăng thì tải lại file trên link để so từng byte với file vừa đóng gói. APK được ký cả kiểu cũ (v1) lẫn kiểu mới (v2), vì trình cài đặt của một số hãng điện thoại vẫn đọc chữ ký kiểu cũ khi cài đè. Khi kho thư viện Maven Central báo quá tải, bước đóng gói tự thử lại tối đa 3 lần.
+
+Nếu điện thoại báo **"gói có vẻ không hợp lệ"**:
+1. Xóa các file `hoc-tieng-anh.apk` cũ trong mục Tải xuống, tải lại từ link rồi mở file mới.
+2. Vẫn lỗi thì giữ tiến độ rồi cài lại: mở app → Cài đặt → Dữ liệu → Sao lưu và khôi phục → Chép mã (dán tạm vào Ghi chú) → gỡ app → cài file mới → mở app → Cài đặt → Dữ liệu → Sao lưu và khôi phục → dán mã → Khôi phục.
+3. Số phiên bản đang cài hiện ở cuối trang Cài đặt của app (ví dụ "bản 2.3.12").
 
 ## 2. Ứng dụng có gì
 

@@ -3,14 +3,33 @@
 # và xem bộ nhận giọng nói Vosk có mở được không. Chạy trong GitHub Actions (thư mục english-app).
 set -euo pipefail
 APK="$1"
+PREV="${2:-}" # bản đang có trên link tải (bản trước), nếu có: thử đúng đường cập nhật trên điện thoại
 PKG="${APP_ID:-$(node -p "require('./capacitor.config.json').appId")}"
 echo "Gói: $PKG"
+vcode() { adb shell dumpsys package "$PKG" | grep -m1 -o "versionCode=[0-9]*" | cut -d= -f2; }
 
 adb wait-for-device
-adb install -r "$APK"
+if [ -n "$PREV" ] && [ -s "$PREV" ]; then
+  echo "Thử cập nhật: cài bản đang có trên link tải trước"
+  adb install "$PREV"
+  if adb shell pm list packages | grep -q "^package:$PKG$"; then
+    echo "Bản cũ đã cài: versionCode $(vcode)"
+    echo "Cài đè bản mới lên bản cũ (giống bấm Cập nhật trên điện thoại):"
+    adb install -r "$APK"
+  else
+    echo "Bản trên link tải có mã định danh khác (khóa ký đã đổi), bản mới sẽ là app riêng."
+    adb install -r "$APK"
+  fi
+else
+  adb install -r "$APK"
+fi
 adb shell pm list packages | grep -q "^package:$PKG$"
 adb shell dumpsys package "$PKG" | grep -E "versionCode|versionName" | head -2
-echo "Cài lại lần nữa (giống cập nhật bản mới):"
+if [ -n "${GITHUB_RUN_NUMBER:-}" ] && [ "$(vcode)" != "$GITHUB_RUN_NUMBER" ]; then
+  echo "LỖI: sau khi cài, versionCode là $(vcode), không phải bản mới $GITHUB_RUN_NUMBER"
+  exit 1
+fi
+echo "Cài lại lần nữa (cùng bản):"
 adb install -r "$APK"
 
 adb logcat -c
