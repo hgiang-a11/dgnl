@@ -189,8 +189,12 @@ jobs:
             --out "$RUNNER_TEMP/signed.apk" "$APK"
           mv "$RUNNER_TEMP/signed.apk" "$APK"
           "$SIGNER" verify -v --print-certs "$APK" | tee verify.txt
-          grep -q "Verified using v1 scheme (JAR signing): true" verify.txt || { echo "LỖI: thiếu chữ ký kiểu cũ (v1)"; exit 1; }
           grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" verify.txt || { echo "LỖI: thiếu chữ ký v2"; exit 1; }
+          # Với app chạy từ Android 7 trở lên, apksigner chỉ kiểm chữ ký kiểu mới; muốn kiểm chữ ký kiểu cũ (v1)
+          # thì giả định thêm máy Android 6 (API 23), nơi chỉ dùng kiểu cũ
+          "$SIGNER" verify -v --min-sdk-version 23 "$APK" | tee verify-v1.txt
+          grep -q "Verified using v1 scheme (JAR signing): true" verify-v1.txt || { echo "LỖI: thiếu chữ ký kiểu cũ (v1)"; exit 1; }
+          unzip -l "$APK" | grep -E "META-INF/[^/]+\.(SF|RSA)$"
           unzip -l app/build/outputs/apk/debug/app-debug.apk | grep "assets/public/model/" || true
 
       # Cài thử APK lên máy Android ảo (Android 14) và mở app, để chắc chắn file cài được trước khi đăng link
