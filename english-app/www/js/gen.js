@@ -5,7 +5,7 @@
  */
 (function () {
   'use strict';
-  const { shuffle, pick, uniqBy, getWord, learnedWords, learnedLessons, lessonByNo, pickReview, tokens } = window.Core;
+  const { C, shuffle, pick, uniqBy, getWord, learnedWords, learnedLessons, lessonByNo, pickReview, tokens } = window.Core;
   // (bài đọc mạch lạc nằm ở les.reading – xem content/readings.js)
 
   // Từ để luyện: đến hạn trước, mức thấp trước
@@ -145,5 +145,40 @@
     return shuffle(linesOf(words)).slice(0, n || 5);
   }
 
-  window.Gen = { lowWords, linesOf, allLines, split, forms, cloze, wordIdsIn, listenSegments, comprehension, askFor, passage, readingsFor, passageCloze };
+  // ---------- Hỏi – đáp từ các đoạn hội thoại (bài Nghe – khó) ----------
+  const sentencesOf = (t) => (t.match(/[^.!?]+[.!?]+/g) || [t]).map((x) => x.trim().replace(/^"|"$/g, ''));
+  const QWORD = /^(what|where|who|when|why|which|how|is|are|am|was|were|do|does|can)\b/i;
+  // Hội thoại nhập vai đã mở: đủ số bài đã học
+  const openTalks = () => { const n = learnedLessons().length; return (C.talks || []).filter((t) => t.requiresLesson <= n); };
+  function qaPairs(words) {
+    const src = learnedLessons().map((l) => ({ id: 'L' + l.no, lines: l.dialog })).concat(openTalks().map((t) => ({ id: t.id, lines: t.lines })));
+    const out = [];
+    src.forEach((d) => {
+      for (let i = 0; i < d.lines.length - 1; i++) {
+        const [w1, en1] = d.lines[i], [w2, en2, vi2] = d.lines[i + 1];
+        if (w1 === w2) continue;
+        // Câu hỏi: câu cuối có dấu ?, bỏ lời gọi tên phía trước ("Mai, what…" → "What…"); bỏ câu cụt ("And you?")
+        let q = sentencesOf(en1).filter((x) => x.endsWith('?')).pop();
+        if (!q) continue;
+        q = q.replace(/^(?:[A-Z][a-z]+|Sorry),\s+/, '');
+        q = q.charAt(0).toUpperCase() + q.slice(1);
+        if (!QWORD.test(q) || q.split(' ').length < 3) continue;
+        const a = sentencesOf(en2).find((x) => !x.endsWith('?'));
+        if (!a || a.split(' ').length < 2) continue;
+        out.push({ q, a, vi: vi2, src: d.id, key: q.split(' ')[0].toLowerCase(), wordIds: words ? wordIdsIn(q + ' ' + a, words) : [] });
+      }
+    });
+    return uniqBy(out, (x) => x.q);
+  }
+  // Hội thoại để luyện nói theo cấp độ: hội thoại nhập vai dài nhất đã mở, chưa có thì dùng hội thoại của bài đã học
+  function talkFor(words) {
+    const open = openTalks();
+    if (open.length) { const t = pick(open.slice(-2)); return { title: t.title, lines: t.lines }; }
+    const nos = new Set(words.map((w) => w.lessonNo));
+    const ls = learnedLessons();
+    const les = pick(ls.filter((l) => nos.has(l.no)).length ? ls.filter((l) => nos.has(l.no)) : ls);
+    return les ? { title: les.title, lines: les.dialog } : null;
+  }
+
+  window.Gen = { lowWords, linesOf, allLines, split, forms, cloze, wordIdsIn, listenSegments, comprehension, askFor, passage, readingsFor, passageCloze, qaPairs, talkFor };
 })();

@@ -16,6 +16,7 @@
     gem: '<svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z" fill="#5ad1ff"/><path d="M2 9h20L12 21z" fill="#2f9be0"/><path d="M6 3l3 6h6l3-6" fill="#9be8ff"/></svg>',
     skip: '<svg viewBox="0 0 24 24"><path d="M6 6l7 6-7 6zM14 6l7 6-7 6z" fill="currentColor"/></svg>',
     mute: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    translate: '<svg viewBox="0 0 24 24"><path d="M3 5h9M7.5 3v2M5 5c.6 3.2 2.6 5.8 5.5 7.4M10 5c-.9 3.6-3.4 6.5-7 8.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12.5 21l4-10 4 10M14 17.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     bulb: '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   };
   const PRAISE = ['Chính xác!', 'Tuyệt vời!', 'Giỏi lắm!', 'Quá đỉnh!', 'Rất tốt!', 'Xuất sắc!'];
@@ -34,7 +35,7 @@
   // Sóng âm: đứng yên, chỉ chuyển động khi đang phát (lớp "playing" ở ô chứa nó)
   const wave = () => el('span', { class: 'wave', 'aria-hidden': 'true' }, [8, 16, 24, 12, 20, 28, 14, 22, 10, 18, 26, 12].map((h, i) => el('i', { style: { height: h + 'px', '--d': i * 70 + 'ms' } })));
   const emojiCard = (e, small) => el('div', { class: 'emoji-card' + (small ? ' small' : '') }, el('span', { class: 'emoji-main' }, e), el('i', { class: 'spark s1' }), el('i', { class: 'spark s2' }), el('i', { class: 'spark s3' }));
-  // Phát âm có hiệu ứng sóng chỉ trong lúc đang đọc
+  // Phát âm có hiệu ứng (sóng, nút sáng) chỉ trong lúc đang đọc
   let playSeq = 0;
   async function playWith(host, text, rate) {
     const t = ++playSeq;
@@ -55,10 +56,10 @@
     return node;
   };
   const wordsOf = (ex, ok) => (ex.wordIds || (ex.wordId ? [ex.wordId] : [])).map((id) => ({ id, ok }));
+  const posName = (w) => (w && w.pos && C.posNames && C.posNames[w.pos]) || '';
 
   // ---------- Khung chung của mọi bài: cao đúng một màn hình, không trượt ----------
-  // [đầu: thoát · tiến độ · kim cương] [tiêu đề] [vùng giữa: câu hỏi, từ, hình… căn giữa theo chiều dọc]
-  // [phần dưới: đáp án / mảnh ghép / bàn phím] [nút chính]
+  // [thoát · tiến độ · (bài nghe) nút "Không nghe được"] [tiêu đề] [vùng giữa căn dọc] [đáp án / bàn phím] [nút chính]
   let overlay = null;
   function mount(root) {
     if (!overlay) overlay = document.getElementById('overlay');
@@ -67,15 +68,31 @@
     document.body.classList.add('in-flow');
     overlay.scrollTop = 0;
   }
+  // Tắt bài nghe tạm thời (người học bấm "Không nghe được"), giữ trong 15 phút
+  let muteUntil = 0;
+  const muted = () => Date.now() < muteUntil;
 
   function shell(ex, ctx, resolve, o) {
     o = o || {};
+    let finished = false;
     const bar = el('i', { style: { width: Math.round(ctx.progress * 100) + '%' } });
-    const gemNum = el('b', {}, String(ctx.gem || 0));
-    const gem = el('div', { class: 'gem' }, el('span', { class: 'gem-ico', html: ICON.gem }), gemNum);
+    // Góc phải (thay cho kim cương): nút "Không nghe được" ở bài nghe. Bấm là đổi ngay tại chỗ, không chuyển cảnh
+    const toggleMute = (on) => {
+      if (finished) return;
+      muteUntil = on ? Date.now() + 15 * 60 * 1000 : 0;
+      Voice.stop();
+      Sfx.play('tap');
+      finished = true;
+      resolve({ redo: true });
+    };
+    const corner = o.listen
+      ? (muted()
+        ? el('button', { class: 'mute-pill on', onclick: () => toggleMute(false) }, el('span', { class: 'ico', html: ICON.speaker }), 'Nghe được rồi')
+        : el('button', { class: 'mute-pill', onclick: () => toggleMute(true) }, el('span', { class: 'ico', html: ICON.mute }), 'Không nghe được'))
+      : null;
     const top = el('header', { class: 'ex-top' },
       el('button', { class: 'icon-btn', 'aria-label': 'Thoát', onclick: () => ctx.onExit() }, el('span', { html: ICON.close })),
-      el('div', { class: 'progress' }, bar), gem);
+      el('div', { class: 'progress' }, bar), corner);
     const promptText = o.chunks ? chunkText(o.chunks) : el('span', { class: 'prompt-text' }, o.prompt);
     const prompt = o.prompt ? el('div', { class: 'ex-prompt' }, o.say ? sayBtn(o.say, 'mini') : el('span', { class: 'bubble' }), promptText) : null;
     const stage = el('div', { class: 'ex-stage' + (o.stage ? ' ' + o.stage : '') }, o.before || null, prompt);
@@ -83,22 +100,35 @@
     const main = el('button', { class: 'btn-main', disabled: true }, o.mainLabel || 'Kiểm tra');
     const foot = el('footer', { class: 'ex-foot' }, o.left || null, main, o.right || null);
     const fb = el('div', { class: 'fb', role: 'status' });
-    const root = el('section', { class: 'ex enter' + (o.cls ? ' ' + o.cls : '') }, top,
+    const root = el('section', { class: 'ex' + (ctx.instant ? ' instant' : ' enter') + (o.cls ? ' ' + o.cls : '') }, top,
       ctx.retry ? el('div', { class: 'retry-tag' }, '↻ Làm lại câu chưa đúng') : null,
       el('h1', { class: 'ex-title' }, ex.title), body, foot, fb);
-    let finished = false;
 
     function feedback(ok, f) {
       return new Promise((done) => {
         const next = el('button', { class: 'btn-main fb-next' }, 'Tiếp tục');
         const ico = f.skip ? ICON.skip : ok ? ICON.check : ICON.cross;
-        // Chỉ thêm những phần có nội dung (tránh hiện chữ "null")
-        fb.replaceChildren(...[
-          el('div', { class: 'fb-head' }, el('span', { class: 'fb-ico', html: ico }), el('b', {}, f.title || (ok ? pick(PRAISE) : 'Chưa đúng rồi'))),
-          f.detail ? el('div', { class: 'fb-detail' }, f.detail, f.say ? sayBtn(f.say, 'mini') : null) : null,
-          f.sub ? el('div', { class: 'fb-sub' }, f.sub) : null,
-          next].filter(Boolean));
-        fb.className = 'fb show ' + (f.skip ? 'skip' : ok ? 'ok' : 'bad');
+        const head = el('div', { class: 'fb-head' }, el('span', { class: 'fb-ico', html: ico }), el('b', {}, f.title || (ok ? pick(PRAISE) : 'Chưa đúng rồi')));
+        let parts;
+        if (f.card) {
+          // Khung từ: che kín phần đáp án. Từ đúng, loại từ (bên phải), phiên âm, nghĩa, câu ví dụ
+          const w = f.card;
+          parts = [head, el('div', { class: 'wfb' },
+            el('div', { class: 'wfb-top' }, el('div', { class: 'wfb-word' }, el('span', {}, w.en), sayBtn(w.en, 'mini')), posName(w) ? el('span', { class: 'wfb-pos' }, posName(w)) : null),
+            w.ipa ? el('div', { class: 'wfb-ipa' }, w.ipa) : null,
+            el('div', { class: 'wfb-vi' }, w.vi),
+            w.ex ? el('div', { class: 'wfb-ex' }, el('div', { class: 'wfb-ex-en' }, el('span', {}, w.ex.en), sayBtn(w.ex.en, 'mini')), el('div', { class: 'wfb-ex-vi' }, w.ex.vi)) : null),
+          next];
+          root.classList.add('teach-fb');
+        } else {
+          // Chỉ thêm những phần có nội dung (tránh hiện chữ "null")
+          parts = [head,
+            f.detail ? el('div', { class: 'fb-detail' }, f.detail, f.say ? sayBtn(f.say, 'mini') : null) : null,
+            f.sub ? el('div', { class: 'fb-sub' }, f.sub) : null,
+            next];
+        }
+        fb.replaceChildren(...parts.filter(Boolean));
+        fb.className = 'fb show ' + (f.skip ? 'skip' : ok ? 'ok' : 'bad') + (f.card ? ' card' : '');
         root.classList.add('has-fb');
         // Không tự chuyển câu: người học bấm "Tiếp tục" khi đã xem xong
         next.onclick = () => done();
@@ -116,38 +146,14 @@
       }
       if (!f.silent) { Sfx.play(ok ? 'ok' : 'bad'); buzz(ok ? 'ok' : 'bad'); }
       if (ok) {
-        gemNum.textContent = String((ctx.gem || 0) + 1);
-        gem.classList.add('bump');
         const streak = (ctx.combo || 0) + 1;
         if (streak >= 3) root.append(el('div', { class: 'combo' }, '🔥 ' + streak + ' câu đúng liên tiếp'));
       } else root.classList.add('shake-once');
       await feedback(ok, f);
       resolve({ ok, words: words || [], noRetry: !!f.noRetry });
     }
-    // Nút "Không nghe được": đổi bài nghe thành bài đọc chữ (trong 15 phút)
-    function muteButton() {
-      return el('button', { class: 'chip-btn mute-btn', onclick: () => {
-        muteUntil = Date.now() + 15 * 60 * 1000;
-        Voice.stop();
-        Sfx.play('tap');
-        finished = true;
-        resolve({ redo: true });
-      } }, el('span', { class: 'ico', html: ICON.mute }), 'Không nghe được');
-    }
-    // Đang tắt bài nghe: nút bật lại
-    function unmuteButton() {
-      return el('button', { class: 'chip-btn mute-btn', onclick: () => {
-        muteUntil = 0;
-        Sfx.play('tap');
-        finished = true;
-        resolve({ redo: true });
-      } }, el('span', { class: 'ico', html: ICON.speaker }), 'Nghe được rồi');
-    }
-    return { root, body, stage, main, foot, finish, fb, muteButton, unmuteButton };
+    return { root, body, stage, main, foot, finish, fb };
   }
-  // Tắt bài nghe tạm thời (người học bấm "Không nghe được")
-  let muteUntil = 0;
-  const muted = () => Date.now() < muteUntil;
   // Câu có gạch chấm dưới từng cụm: chạm để xem nghĩa cụm đó
   function chunkText(chunks) {
     const wrap = el('span', { class: 'prompt-text chunks' });
@@ -164,24 +170,21 @@
     return wrap;
   }
 
-  // ---------- Bàn phím riêng của app (gõ tiếng Anh) ----------
-  // Luôn nằm gọn dưới màn hình, không che câu hỏi như bàn phím của điện thoại. Gõ bằng bàn phím máy tính cũng được.
+  // ---------- Bàn phím riêng của app ----------
+  // Luôn nằm gọn dưới màn hình, không đẩy giao diện như bàn phím điện thoại. Có phím cách; gõ bằng bàn phím máy tính cũng được.
   const KB_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
-  function keyboard(h, sentence) {
+  function keyboard(h) {
     const key = (label, cls, fn, aria) => {
       const b = el('button', { class: 'kb-key' + (cls ? ' ' + cls : ''), type: 'button', tabindex: '-1', 'aria-label': aria || label }, label);
       b.addEventListener('pointerdown', (e) => e.preventDefault()); // không lấy tiêu điểm (không hiện viền sau khi bấm)
       b.addEventListener('click', (e) => { e.preventDefault(); fn(); });
       return b;
     };
-    const back = key('⌫', 'wide back', () => h.back(), 'Xóa');
-    const rows = [
+    return el('div', { class: 'kb' },
       el('div', { class: 'kb-row' }, [...KB_ROWS[0]].map((c) => key(c, '', () => h.type(c)))),
       el('div', { class: 'kb-row mid' }, [...KB_ROWS[1]].map((c) => key(c, '', () => h.type(c)))),
-      el('div', { class: 'kb-row' }, sentence ? key("'", 'wide', () => h.type("'"), 'Dấu nháy') : null, [...KB_ROWS[2]].map((c) => key(c, '', () => h.type(c))), back),
-      sentence ? el('div', { class: 'kb-row' }, key('dấu cách', 'space', () => h.type(' '), 'Dấu cách')) : null,
-    ];
-    return el('div', { class: 'kb' + (sentence ? ' sentence' : '') }, rows);
+      el('div', { class: 'kb-row' }, [...KB_ROWS[2]].map((c) => key(c, '', () => h.type(c))), key('⌫', 'wide back', () => h.back(), 'Xóa')),
+      el('div', { class: 'kb-row' }, h.apos ? key("'", 'wide', () => h.type("'"), 'Dấu nháy') : null, key('dấu cách', 'space', () => h.type(' '), 'Dấu cách')));
   }
   // Bàn phím máy tính (khi chạy trên máy tính / khi kiểm thử)
   function bindKeys(root, h) {
@@ -192,7 +195,7 @@
       if (/^[a-zA-Z]$/.test(k)) h.type(k.toLowerCase());
       else if (k === 'Backspace') h.back();
       else if (k === 'Enter') h.enter();
-      else if ((k === ' ' || k === "'") && h.sentence) h.type(k);
+      else if (k === ' ' || k === "'") h.type(k);
       else return;
       e.preventDefault();
     };
@@ -232,12 +235,13 @@
       lock(ok) { locked = true; draw(); wrap.classList.add(ok ? 'right' : 'wrong'); },
     };
   }
-  // Ô viết câu (gõ bằng bàn phím của app)
-  function textBox(onChange) {
+  // Ô gõ chữ tự do (câu, hoặc một dòng có gợi ý), gõ bằng bàn phím của app
+  function textBox(onChange, o) {
+    o = o || {};
     let text = '', locked = false;
-    const view = el('div', { class: 'type-box' });
+    const view = el('div', { class: 'type-box' + (o.line ? ' line' : '') });
     function draw() {
-      view.replaceChildren(text ? el('span', {}, text) : el('span', { class: 'ph' }, 'Viết câu tiếng Anh…'), locked ? null : el('i', { class: 'caret' }));
+      view.replaceChildren(text ? el('span', {}, text) : el('span', { class: 'ph' }, o.placeholder || 'Viết câu tiếng Anh…'), locked ? null : el('i', { class: 'caret' }));
     }
     const changed = () => { draw(); if (onChange) onChange(text); };
     draw();
@@ -256,18 +260,19 @@
   }
 
   // ---------- Các dạng bài ----------
-  // 1) Chọn đáp án: chạm để chọn (đổi được), bấm "Kiểm tra" để chấm
+  // 1) Chọn đáp án: chạm để chọn (đổi được), bấm "Kiểm tra" để chấm.
+  //    ex.card: sau khi kiểm tra hiện khung từ (từ, loại từ, phiên âm, nghĩa, câu ví dụ) che kín phần đáp án.
   function renderChoice(ex, ctx) {
     return new Promise((resolve) => {
       const off = ex.audio && muted();
-      const sh = shell(ex, ctx, resolve, { prompt: off && ex.mute ? ex.mute.prompt || ex.prompt : ex.prompt, say: ex.say, mainLabel: 'Kiểm tra' });
+      const sh = shell(ex, ctx, resolve, { prompt: off && ex.mute ? ex.mute.prompt || ex.prompt : ex.prompt, say: ex.say, mainLabel: 'Kiểm tra', listen: !!ex.audio });
       if (off && ex.mute && ex.mute.title) sh.root.querySelector('.ex-title').textContent = ex.mute.title;
       if (ex.passage) sh.stage.append(el('div', { class: 'passage' }, ex.passage.map((l) => el('p', {}, l))));
       if (ex.big) sh.stage.append(el('div', { class: 'big-text' }, ex.big));
       if (ex.art) sh.stage.append(el('div', { class: 'art-card' }, el('span', { class: 'art-emoji' }, ex.art), el('i', { class: 'art-glow' })));
       else if (ex.emoji) sh.stage.append(emojiCard(ex.emoji));
-      if (ex.audio && off) sh.stage.append(el('div', { class: 'big-text muted-text' + ((ex.mute ? ex.mute.text : ex.audio).length > 60 ? ' long' : '') }, ex.mute ? ex.mute.text : ex.audio), sh.unmuteButton());
-      else if (ex.audio) sh.stage.append(audioHero(ex.audio, ex.autoplay), sh.muteButton());
+      if (ex.audio && off) sh.stage.append(el('div', { class: 'big-text muted-text' + ((ex.mute ? ex.mute.text : ex.audio).length > 60 ? ' long' : '') }, ex.mute ? ex.mute.text : ex.audio));
+      else if (ex.audio) sh.stage.append(audioHero(ex.audio, ex.autoplay));
       if (ex.say && ex.autosay !== false) setTimeout(() => { if (sh.root.isConnected) Voice.speak(ex.say); }, 350);
       const long = ex.oneCol || ex.options.some((o) => o.label.length > 16);
       const grid = el('div', { class: 'opts' + (long ? ' one-col' : '') });
@@ -295,7 +300,7 @@
         const right = ex.options.find((x) => x.id === ex.correctId);
         if (!ok) btns[ex.options.indexOf(right)].classList.add('right', 'reveal');
         btns.forEach((x) => { x.disabled = true; });
-        if (ex.teach) sh.finish(ok, wordsOf(ex, ok), { title: ok ? null : 'Chưa đúng rồi', detail: ex.teach.detail, say: ex.teach.say, sub: ex.teach.sub });
+        if (ex.card) sh.finish(ok, wordsOf(ex, ok), { card: ex.card, title: ok ? null : 'Chưa đúng rồi' });
         else sh.finish(ok, wordsOf(ex, ok), { detail: ok ? ex.explain || null : 'Đáp án: ' + right.label, say: ex.sayAfter, sub: ok ? null : ex.explain });
       };
       mount(sh.root);
@@ -304,22 +309,21 @@
 
   // 2) Ghép cặp 5 trái – 5 phải (chữ hoặc âm thanh ↔ nghĩa), luôn nằm giữa màn hình.
   //    ex.study: hiện sẵn từng cặp đúng để học ("Từ vựng mới"), bấm "Xáo trộn" rồi mới ghép.
-  //    Ghép xong không hiện đúng/sai mà hiện nút "Tiếp tục".
+  //    Nút "Tiếp tục" luôn ở dưới: xám khi chưa ghép xong, có màu khi đã ghép đúng hết.
   function renderMatch(ex, ctx) {
     return new Promise((resolve) => {
       const audio = ex.left === 'audio' && !muted();
-      const sh = shell(ex, ctx, resolve, { prompt: ex.study ? null : ex.prompt, mainLabel: 'Xáo trộn', cls: 'match-ex' });
+      const sh = shell(ex, ctx, resolve, { prompt: ex.study ? null : ex.prompt, mainLabel: ex.study ? 'Xáo trộn' : 'Tiếp tục', cls: 'match-ex', listen: ex.left === 'audio' });
       if (ex.left === 'audio' && !audio) sh.root.querySelector('.ex-title').textContent = 'Ghép từ tương ứng';
       const colL = el('div', { class: 'col' }), colR = el('div', { class: 'col' });
       const grid = el('div', { class: 'match' + (ex.study ? ' study' : '') }, colL, colR);
       sh.stage.append(grid);
-      if (ex.left === 'audio') sh.stage.append(el('div', { class: 'center-row' }, audio ? sh.muteButton() : sh.unmuteButton()));
       const matched = new Set(), wrong = new Set();
       let sel = null, playing = !ex.study;
       // Khi không nghe được: ô âm thanh hiện chữ (nghĩa ở cột còn lại) để vẫn giải được
       const leftLabel = (p) => (ex.left === 'audio' ? (audio ? [el('span', { class: 'mt-ico', html: ICON.speaker }), wave()] : (ex.right === 'en' ? p.vi : p.en)) : p.en);
-      const L = ex.pairs.map((p, i) => {
-        const b = el('button', { class: 'mt' + (audio ? ' audio' : ''), style: { '--i': i } }, leftLabel(p));
+      const L = ex.pairs.map((p) => {
+        const b = el('button', { class: 'mt' + (audio ? ' audio' : '') }, leftLabel(p));
         b.onclick = () => {
           if (!playing) { Voice.speak(p.en); return; }
           if (matched.has(p.id)) return;
@@ -335,15 +339,11 @@
       function done() {
         const result = { ok: wrong.size === 0, words: ex.pairs.map((q) => ({ id: q.id, ok: !wrong.has(q.id) })), noRetry: true };
         Sfx.play('ok');
-        sh.foot.hidden = false;
-        sh.main.classList.remove('shuffle-btn');
-        sh.main.textContent = 'Tiếp tục';
         sh.main.disabled = false;
         sh.main.onclick = () => resolve(result);
-        setTimeout(() => sh.main.focus({ preventScroll: true }), 50);
       }
-      const R = ex.pairs.map((p, i) => {
-        const b = el('button', { class: 'mt', style: { '--i': i + 0.5 } }, ex.right === 'en' ? p.en : p.vi);
+      const R = ex.pairs.map((p) => {
+        const b = el('button', { class: 'mt' }, ex.right === 'en' ? p.en : p.vi);
         b.onclick = () => {
           if (!playing || !sel || matched.has(p.id)) return;
           const s = sel;
@@ -354,10 +354,11 @@
             Sfx.play('pop');
             if (matched.size === ex.pairs.length) done();
           } else {
+            // Sai: hai ô hiện đỏ, rung nhẹ rồi tự bỏ chọn (không có hiệu ứng nhảy lên)
             wrong.add(s.p.id);
-            [s.b, b].forEach((x) => x.classList.add('wrong'));
+            [s.b, b].forEach((x) => { x.classList.remove('sel', 'playing'); x.classList.add('wrong'); });
             Sfx.play('bad'); buzz('bad');
-            setTimeout(() => [s.b, b].forEach((x) => x.classList.remove('wrong', 'sel')), 520);
+            setTimeout(() => [s.b, b].forEach((x) => x.classList.remove('wrong')), 520);
           }
         };
         return b;
@@ -373,12 +374,14 @@
           shuffleInto(colL, L);
           shuffleInto(colR, R);
           grid.classList.remove('study');
-          sh.foot.hidden = true;
           playing = true;
           sh.root.querySelector('.ex-title').textContent = 'Ghép từ với nghĩa';
+          sh.main.classList.remove('shuffle-btn');
+          sh.main.textContent = 'Tiếp tục';
+          sh.main.disabled = true;
+          sh.main.onclick = null;
         };
       } else {
-        sh.foot.hidden = true;
         shuffle(L).forEach((b) => colL.append(b));
         shuffle(R).forEach((b) => colR.append(b));
       }
@@ -395,7 +398,6 @@
     if (reduce) return;
     order.forEach((n) => {
       const dy = first.get(n) - n.getBoundingClientRect().top;
-      n.style.animation = 'none';
       n.style.transition = 'none';
       n.style.transform = 'translateY(' + dy + 'px)';
     });
@@ -405,55 +407,55 @@
     })));
   }
 
-  // 3) Nhập có gợi ý (Từ & nghĩa – dễ). Dùng bàn phím điện thoại (gõ được tiếng Việt có dấu).
-  //    Hình nhỏ nằm cạnh từ; ngay dưới ô nhập luôn chừa sẵn khung gợi ý, nên bàn phím bật lên không che gợi ý.
+  // 3) Gõ có gợi ý (Từ & nghĩa – dễ): từ to đậm ở giữa, gõ bằng bàn phím của app (không dấu cũng được),
+  //    ngay dưới ô gõ luôn chừa sẵn khung gợi ý.
   function renderSuggest(ex, ctx) {
     return new Promise((resolve) => {
       const sh = shell(ex, ctx, resolve, { mainLabel: 'Kiểm tra', cls: 'suggest-ex' });
       const isEn = ex.dir === 'en2vi';
-      sh.stage.append(el('div', { class: 'word-hero compact' }, ex.emoji ? el('span', { class: 'word-emoji' }, ex.emoji) : null,
-        el('div', { class: 'word-big' }, ex.show), isEn ? sayBtn(ex.show, 'mini') : null));
-      const input = el('input', { class: 'field', type: 'text', placeholder: isEn ? 'Gõ nghĩa tiếng Việt…' : 'Gõ từ tiếng Anh…', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
+      sh.stage.append(el('div', { class: 'word-hero' }, el('div', { class: 'word-big' }, ex.show), isEn ? sayBtn(ex.show, 'mini') : null));
       const list = el('div', { class: 'suggest' });
-      const hint = el('div', { class: 'suggest-hint' }, 'Gõ vài chữ cái để hiện gợi ý từ các từ đã học');
-      sh.stage.append(el('div', { class: 'field-wrap' }, input), el('div', { class: 'suggest-area' }, hint, list));
-      const draw = () => {
-        const q = fold(input.value);
+      const hint = el('div', { class: 'suggest-hint' }, isEn ? 'Gõ vài chữ cái (không dấu cũng được) để hiện gợi ý' : 'Gõ vài chữ cái để hiện gợi ý');
+      const box = textBox(() => draw(), { line: true, placeholder: isEn ? 'Gõ nghĩa tiếng Việt…' : 'Gõ từ tiếng Anh…' });
+      sh.stage.append(box.node, el('div', { class: 'suggest-area' }, hint, list));
+      function draw() {
+        const v = box.value();
+        const q = fold(v).trim();
         list.replaceChildren();
         hint.hidden = !!q;
-        sh.main.disabled = !input.value.trim();
+        sh.main.disabled = !v.trim();
         if (!q) return;
         const m = ex.suggestions.filter((s) => fold(s).includes(q))
           .sort((a, b) => (fold(a).startsWith(q) ? 0 : 1) - (fold(b).startsWith(q) ? 0 : 1) || a.length - b.length).slice(0, 4);
-        m.forEach((s, i) => list.append(el('button', { class: 'sug' + (fold(s) === fold(input.value) ? ' on' : ''), style: { '--i': i },
-          onclick: () => { input.value = s; Sfx.play('tap'); draw(); } }, s)));
+        m.forEach((s) => list.append(el('button', { class: 'sug' + (fold(s) === fold(v) ? ' on' : ''), onclick: () => { box.fill(s); Sfx.play('tap'); } }, s)));
         if (!m.length) list.append(el('div', { class: 'suggest-none' }, 'Không có gợi ý phù hợp'));
-      };
-      input.addEventListener('input', draw);
-      input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !sh.main.disabled) sh.main.click(); });
+      }
+      draw();
+      const h = { type: (c) => box.type(c), back: () => box.back(), enter: () => { if (!sh.main.disabled) sh.main.click(); }, apos: !isEn };
+      sh.body.append(keyboard(h));
+      bindKeys(sh.root, h);
       sh.main.onclick = () => {
-        const v = input.value;
-        const answers = isEn ? [ex.answer, ...ex.answer.split(',')].map((a) => fold(a)) : [norm(ex.answer)];
-        const ok = isEn ? answers.includes(fold(v)) : answers.includes(norm(v));
-        input.disabled = true;
-        input.classList.add(ok ? 'right' : 'wrong');
+        const v = box.value();
+        const answers = isEn ? [ex.answer, ...ex.answer.split(',')].map((a) => fold(a).trim()) : [norm(ex.answer)];
+        const ok = isEn ? answers.includes(fold(v).trim()) : answers.includes(norm(v));
+        box.lock(ok);
         sh.finish(ok, wordsOf(ex, ok), { detail: ok ? null : 'Đáp án: ' + ex.answer, say: isEn ? ex.show : ex.answer });
       };
       mount(sh.root);
-      setTimeout(() => input.focus(), 300);
     });
   }
 
-  // 4) Gõ chữ bằng bàn phím của app: từ ngắn gõ thẳng lên các gạch; câu dài gõ vào ô câu
+  // 4) Gõ chữ bằng bàn phím của app: từ ngắn gõ thẳng lên các gạch; câu dài gõ vào ô câu.
+  //    ex.bigWord: nghĩa tiếng Việt to đậm ở giữa (giống mức dễ), bên dưới là các gạch để gõ.
   function renderType(ex, ctx) {
     return new Promise((resolve) => {
       const off = ex.audio && muted();
       const long = ex.answer.includes(' ') && ex.answer.length > 14;
-      const sh = shell(ex, ctx, resolve, { prompt: off ? ex.answerVi || ex.prompt : ex.prompt, say: ex.say, mainLabel: 'Kiểm tra', cls: 'type-ex' });
+      const sh = shell(ex, ctx, resolve, { prompt: ex.bigWord ? null : (off ? ex.answerVi || ex.prompt : ex.prompt), say: ex.say, mainLabel: 'Kiểm tra', cls: 'type-ex', listen: !!ex.audio });
       if (off) sh.root.querySelector('.ex-title').textContent = 'Viết từ tiếng Anh';
-      if (ex.emoji) sh.stage.append(emojiCard(ex.emoji, true));
-      if (ex.audio && !off) sh.stage.append(audioHero(ex.audio), sh.muteButton());
-      if (ex.audio && off) sh.stage.append(sh.unmuteButton());
+      if (ex.bigWord) sh.stage.append(el('div', { class: 'word-hero' }, el('div', { class: 'word-big' }, ex.bigWord)));
+      else if (ex.emoji) sh.stage.append(emojiCard(ex.emoji, true));
+      if (ex.audio && !off) sh.stage.append(audioHero(ex.audio));
       const accept = (ex.accept || [ex.answer]).map(norm);
       const box = long ? textBox((v) => { sh.main.disabled = !v.trim(); }) : slotBox(ex.answer, (v) => { sh.main.disabled = !v.length; });
       let hints = 0;
@@ -464,8 +466,8 @@
         Sfx.play('tap');
       } }, el('span', { class: 'ico', html: ICON.bulb }), 'Trợ giúp');
       sh.stage.append(box.node, el('div', { class: 'hint-row' }, hintBtn));
-      const h = { type: (c) => box.type(c), back: () => box.back(), enter: () => { if (!sh.main.disabled) sh.main.click(); }, sentence: long };
-      sh.body.append(keyboard(h, long));
+      const h = { type: (c) => box.type(c), back: () => box.back(), enter: () => { if (!sh.main.disabled) sh.main.click(); }, apos: long };
+      sh.body.append(keyboard(h));
       bindKeys(sh.root, h);
       sh.main.onclick = () => {
         const v = norm(box.value());
@@ -477,11 +479,11 @@
     });
   }
 
-  // 5) Đoạn văn điền ô trống (Từ & nghĩa – khó). Đoạn văn nằm trong một khung riêng (dài thì cuộn trong khung),
-  //    ô gõ và bàn phím của app luôn cố định bên dưới. Chạm ô màu để chọn ô cần điền.
+  // 5) Đoạn văn điền ô trống (Từ & nghĩa – khó). Đoạn văn nằm trong khung riêng (dài thì cuộn trong khung),
+  //    ô gõ và bàn phím của app cố định bên dưới. Chạm ô màu để chọn ô cần điền.
   function renderCloze(ex, ctx) {
     return new Promise((resolve) => {
-      const sh = shell(ex, ctx, resolve, { prompt: 'Chạm vào ô màu, gõ từ tiếng Anh có nghĩa đó', mainLabel: 'Xác nhận', stage: 'fill', cls: 'cloze-ex' });
+      const sh = shell(ex, ctx, resolve, { mainLabel: 'Xác nhận', stage: 'fill', cls: 'cloze-ex' });
       const results = new Map();
       const items = ex.items.filter((it) => !it.plain);
       let active = 0, slot = null;
@@ -494,25 +496,20 @@
         boxes.push(box);
         para.append(el('span', { class: 'csent' }, it.before, box, it.after, ' '));
       });
-      const frame = el('div', { class: 'cloze-frame' }, para);
-      const label = el('div', { class: 'cloze-label' });
-      const count = el('span', { class: 'cloze-count' });
       const slotWrap = el('div', { class: 'cloze-slot' });
-      sh.stage.append(frame);
+      sh.stage.append(el('div', { class: 'cloze-frame' }, para));
       const h = { type: (c) => slot && slot.type(c), back: () => slot && slot.back(), enter: () => { if (!sh.main.disabled) sh.main.click(); } };
-      sh.body.append(el('div', { class: 'cloze-editor' }, el('div', { class: 'cloze-head' }, label, count), slotWrap), keyboard(h, false));
+      sh.body.append(el('div', { class: 'cloze-editor' }, slotWrap), keyboard(h));
       bindKeys(sh.root, h);
       function setActive(i) {
         if (results.has(i)) return;
         active = i;
         boxes.forEach((b, j) => b.classList.toggle('active', j === i));
         boxes[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        label.textContent = 'Ô ' + (i + 1) + ': "' + items[i].vi + '"';
         slot = slotBox(items[i].answer, (v) => { sh.main.disabled = !v.length; });
         slotWrap.replaceChildren(slot.node);
         sh.main.disabled = true;
       }
-      const drawCount = () => { count.textContent = results.size + '/' + items.length; };
       sh.main.onclick = () => {
         const it = items[active];
         const v = norm(slot.value());
@@ -525,7 +522,6 @@
         b.disabled = true;
         Sfx.play(ok ? 'pop' : 'bad');
         if (!ok) buzz('bad');
-        drawCount();
         const next = items.findIndex((_, j) => !results.has(j));
         if (next >= 0) { setActive(next); return; }
         slot.lock(true);
@@ -534,7 +530,6 @@
         sh.finish(allOk, items.map((x, j) => ({ id: x.wordId, ok: results.get(j) })),
           { title: allOk ? 'Hoàn hảo!' : 'Đúng ' + right + '/' + items.length + ' ô', detail: allOk ? null : 'Ô sai đã hiện đáp án đúng', noRetry: true });
       };
-      drawCount();
       mount(sh.root);
       setActive(0);
     });
@@ -554,10 +549,9 @@
         before = el('div', { class: 'tip-wrap' }, el('button', { class: 'chip-btn tip-toggle', onclick: () => { tipBox.hidden = !tipBox.hidden; } }, '📘 Xem lại ngữ pháp'), tipBox);
       }
       const off = ex.audio && muted();
-      const sh = shell(ex, ctx, resolve, { prompt: off ? ex.answerVi : ex.prompt, chunks: off ? null : ex.chunks, say: ex.say, mainLabel: 'Kiểm tra', before });
+      const sh = shell(ex, ctx, resolve, { prompt: off ? ex.answerVi : ex.prompt, chunks: off ? null : ex.chunks, say: ex.say, mainLabel: 'Kiểm tra', before, listen: !!ex.audio });
       if (off) sh.root.querySelector('.ex-title').textContent = 'Dịch sang tiếng Anh';
-      if (ex.audio && !off) sh.stage.append(audioHero(ex.audio), sh.muteButton());
-      if (ex.audio && off) sh.stage.append(sh.unmuteButton());
+      if (ex.audio && !off) sh.stage.append(audioHero(ex.audio));
       const answer = el('div', { class: 'answer-row' });
       const bank = el('div', { class: 'bank' });
       sh.stage.append(answer);
@@ -591,7 +585,7 @@
 
   // Trạng thái bộ nhận giọng nói (dùng chung cho các bài nói)
   function voiceStatusText(s) {
-    return { checking: 'Đang chuẩn bị bộ nhận giọng nói…', loading: 'Đang mở bộ nhận giọng nói Vosk (lần đầu có thể mất 10–30 giây)…', ready: 'Bấm micro rồi đọc to, rõ ràng', missing: 'Máy chưa có bộ nhận giọng nói. Hãy tự đánh giá bên dưới.', error: 'Không mở được bộ nhận giọng nói. Hãy tự đánh giá bên dưới.' }[s] || 'Bấm micro rồi đọc to, rõ ràng';
+    return { checking: 'Đang chuẩn bị bộ nhận giọng nói…', loading: 'Đang mở bộ nhận giọng nói Vosk (lần đầu có thể mất 10–30 giây)…', ready: 'Chạm để Nói', missing: 'Máy chưa có bộ nhận giọng nói. Hãy tự đánh giá bên dưới.', error: 'Không mở được bộ nhận giọng nói. Hãy tự đánh giá bên dưới.' }[s] || 'Chạm để Nói';
   }
   // Diễn giải kết quả nghe cho người học
   function explainFail(r) {
@@ -608,60 +602,233 @@
     b.level = (v) => b.style.setProperty('--lvl', String(v));
     return b;
   }
-  const bestScore = (expected, alts) => alts.reduce((m, a) => Math.max(m, speechScore(expected, a)), 0);
-  const bestAlt = (expected, alts) => alts.slice().sort((x, y) => speechScore(expected, y) - speechScore(expected, x))[0] || '';
+  // Nút micro vuông lớn "Chạm để Nói"
+  function micSquare(onTap) {
+    const b = el('button', { class: 'mic-sq', 'aria-label': 'Chạm để nói' }, el('span', { class: 'mic-sq-ring' }), el('span', { class: 'ico', html: ICON.mic }));
+    b.onclick = onTap;
+    b.level = (v) => b.style.setProperty('--lvl', String(v));
+    return b;
+  }
 
-  // 7) Nói: đọc từ hoặc câu, máy chấm % đúng
+  // ---------- Chấm phát âm: tô xanh chữ / từ đọc đúng, đỏ chữ / từ đọc sai, kèm % đúng ----------
+  // Từ lẻ: so từng chữ cái của từ với những gì máy nghe được. Câu: so từng từ.
+  const lettersOf = (s) => [...String(s).toLowerCase()].filter((c) => /[a-z0-9]/.test(c));
+  function lev(a, b) {
+    const m = a.length, n = b.length;
+    if (!m || !n) return Math.max(m, n);
+    let prev = Array.from({ length: n + 1 }, (_, j) => j);
+    for (let i = 1; i <= m; i++) {
+      const cur = [i];
+      for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[n];
+  }
+  const near = (x, y) => x === y || lev(x, y) / Math.max(x.length, y.length) <= 0.25;
+  // Chỉ số các phần tử của a khớp (theo đúng thứ tự) với b
+  function lcsHits(a, b, eq) {
+    const n = a.length, m = b.length;
+    const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = eq(a[i], b[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    const hit = new Set();
+    let i = 0, j = 0;
+    while (i < n && j < m) {
+      if (eq(a[i], b[j])) { hit.add(i); i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
+    }
+    return hit;
+  }
+  function speechMarks(target, alts, letterMode) {
+    const T = letterMode ? lettersOf(target) : norm(target).split(' ').filter(Boolean);
+    let best = new Set();
+    alts.filter(Boolean).forEach((h) => {
+      const H = letterMode ? lettersOf(h) : norm(h).split(' ').filter(Boolean);
+      const s = lcsHits(T, H, letterMode ? (x, y) => x === y : near);
+      if (s.size > best.size) best = s;
+    });
+    return { hit: best, total: T.length, pct: T.length ? Math.round((100 * best.size) / T.length) : 0 };
+  }
+  // Chữ hiển thị có thể tô màu theo kết quả chấm
+  function speakText(text, letterMode) {
+    const node = el('div', { class: 'sp-text' + (letterMode ? ' word' : ' sentence') });
+    const units = [];
+    if (letterMode) {
+      let k = 0;
+      [...text].forEach((ch) => {
+        if (/[A-Za-z0-9]/.test(ch)) { const sp = el('span', {}, ch); units.push({ el: sp, idx: [k++] }); node.append(sp); } else node.append(ch);
+      });
+    } else {
+      let k = 0;
+      text.split(/(\s+)/).forEach((tok) => {
+        if (!tok || /^\s+$/.test(tok)) { node.append(tok); return; }
+        const subs = norm(tok).split(' ').filter(Boolean);
+        const sp = el('span', {}, tok);
+        units.push({ el: sp, idx: subs.map(() => k++) });
+        node.append(sp);
+      });
+    }
+    return {
+      node,
+      paint(hit) { units.forEach((u) => { if (u.idx.length) u.el.className = u.idx.every((i) => hit.has(i)) ? 'ok' : 'bad'; }); },
+      all(ok) { units.forEach((u) => { if (u.idx.length) u.el.className = ok ? 'ok' : 'bad'; }); },
+    };
+  }
+  const showPct = (node, p) => { node.hidden = false; node.textContent = p + '%'; node.className = 'sp-pct ' + (p >= 70 ? 'good' : 'low'); };
+  const iconBtn = (icon, label, fn) => { const b = el('button', { class: 'sp-ico', 'aria-label': label }, el('span', { class: 'ico', html: icon })); b.onclick = (e) => { e.stopPropagation(); fn(b); }; return b; };
+
+  // 7) Nói: đọc từ hoặc câu. Chữ (từ lẻ) hoặc từ (câu) đọc đúng chuyển xanh, sai chuyển đỏ, bên cạnh là % đúng
   function renderSpeak(ex, ctx) {
     return new Promise((resolve) => {
+      const letterMode = !ex.sentence;
       const skip = el('button', { class: 'btn-ghost', onclick: () => { Voice.listeners.delete(onState); sh.finish(false, [], { skip: true, title: 'Đã bỏ qua', detail: 'Câu này được tính là bỏ qua, không tính đúng' }); } }, 'Bỏ qua');
-      const sh = shell(ex, ctx, resolve, { mainLabel: 'Tiếp tục', left: skip });
-      sh.stage.append(el('div', { class: 'speak-card' },
-        el('div', { class: ex.sentence ? 'speak-sentence' : 'word-big' }, ex.text),
-        ex.ipa ? el('div', { class: 'ipa' }, ex.ipa) : null,
-        ex.vi ? el('div', { class: 'speak-vi' }, ex.vi) : null,
-        ex.allowListen ? el('div', { class: 'speak-listen' }, sayBtn(ex.text, 'mini'), el('span', {}, 'Nghe mẫu')) : el('div', { class: 'speak-note' }, 'Tự đọc, không nghe mẫu')));
-      const score = el('div', { class: 'score-ring' }, el('b', {}, '–'), el('small', {}, 'điểm'));
-      const status = el('div', { class: 'status' }, 'Bấm micro rồi đọc to, rõ ràng');
+      const sh = shell(ex, ctx, resolve, { mainLabel: 'Tiếp tục', left: skip, cls: 'speak-ex' });
+      const txt = speakText(ex.text, letterMode);
+      const pct = el('span', { class: 'sp-pct', hidden: true });
+      const tools = ex.allowListen
+        ? el('div', { class: 'sp-tools' }, iconBtn(ICON.speaker, 'Nghe', (b) => playWith(b, ex.text)), iconBtn(ICON.slow, 'Nghe chậm', (b) => playWith(b, ex.text, 0.6)))
+        : el('div', { class: 'sp-note' }, 'Tự đọc, không nghe mẫu');
+      const card = el('div', { class: 'sp-card' },
+        el('div', { class: 'sp-row' }, txt.node, pct),
+        ex.ipa ? el('div', { class: 'sp-ipa' }, ex.ipa) : null,
+        ex.vi ? el('div', { class: 'sp-vi' }, ex.vi) : null,
+        tools);
+      const status = el('div', { class: 'sp-status' }, 'Chạm để Nói');
       const heard = el('div', { class: 'heard' });
       const self = el('div', { class: 'self', hidden: true },
         el('button', { class: 'opt right-soft', onclick: () => selfCheck(true) }, '👍 Tôi đọc đúng'),
         el('button', { class: 'opt wrong-soft', onclick: () => selfCheck(false) }, '👎 Chưa đúng'));
       let best = -1, busy = false;
-      const mic = micButton(async () => {
+      const mic = micSquare(async () => {
         if (busy) { Voice.stopListen(); return; }
         busy = true;
         mic.classList.add('rec');
-        status.textContent = 'Đang nghe… đọc xong máy tự dừng (hoặc bấm micro lần nữa)';
+        status.textContent = 'Đang nghe… nói xong máy tự dừng';
         const r = await Voice.listen({ maxMs: ex.sentence ? 9000 : 5000, onLevel: mic.level });
         busy = false;
         mic.classList.remove('rec');
         mic.level(0);
         if (!r || r.error) { status.textContent = explainFail(r); self.hidden = false; return; }
-        const sc = bestScore(ex.text, r.alts);
-        best = Math.max(best, sc);
-        showScore(sc);
-        heard.textContent = r.text ? 'Máy nghe được: "' + bestAlt(ex.text, r.alts) + '"' : 'Máy chưa nghe rõ, hãy nói gần micro hơn';
-        status.textContent = sc >= 70 ? 'Tốt lắm! Bấm Tiếp tục, hoặc thử lại để cao điểm hơn' : 'Thử đọc lại chậm và rõ hơn nhé';
+        if (!r.text) { status.textContent = 'Chạm để Nói'; heard.textContent = 'Máy chưa nghe rõ, hãy nói gần micro hơn'; return; }
+        const m = speechMarks(ex.text, r.alts && r.alts.length ? r.alts : [r.text], letterMode);
+        txt.paint(m.hit);
+        showPct(pct, m.pct);
+        best = Math.max(best, m.pct);
+        Sfx.play(m.pct >= 70 ? 'ok' : 'tap');
+        heard.textContent = 'Máy nghe được: "' + r.text + '"';
+        status.textContent = 'Chạm để Nói lại, hoặc bấm Tiếp tục';
         sh.main.disabled = false;
       });
-      function showScore(v) {
-        score.querySelector('b').textContent = v + '%';
-        score.style.setProperty('--p', String(v));
-        score.className = 'score-ring show ' + (v >= 70 ? 'good' : 'low');
-        Sfx.play(v >= 70 ? 'ok' : 'tap');
-      }
-      function selfCheck(ok) { best = ok ? 100 : 0; self.hidden = true; showScore(best); status.textContent = ok ? 'Bạn tự đánh giá: đọc đúng' : 'Bạn tự đánh giá: chưa đúng'; sh.main.disabled = false; }
+      function selfCheck(ok) { best = ok ? 100 : 0; self.hidden = true; txt.all(ok); showPct(pct, best); status.textContent = ok ? 'Bạn tự đánh giá: đọc đúng' : 'Bạn tự đánh giá: chưa đúng'; sh.main.disabled = false; }
       const onState = (st) => { if (!busy && Voice.engineUsed === 'vosk') status.textContent = voiceStatusText(st); };
       Voice.listeners.add(onState);
-      sh.stage.append(el('div', { class: 'mic-zone' }, mic, score), status, heard, self);
+      sh.stage.append(card, el('div', { class: 'sp-mic' }, status, mic), heard, self);
       sh.main.onclick = () => {
         Voice.listeners.delete(onState);
         const ok = best >= 70;
-        sh.finish(ok, wordsOf(ex, ok), { title: ok ? 'Phát âm tốt!' : 'Cần luyện thêm', detail: 'Điểm cao nhất: ' + Math.max(0, best) + '%', silent: true });
+        sh.finish(ok, wordsOf(ex, ok), { title: ok ? 'Phát âm tốt!' : 'Cần luyện thêm', detail: 'Đúng ' + Math.max(0, best) + '%', silent: true });
       };
       if (ex.allowListen && ex.autoplay) setTimeout(() => { if (sh.root.isConnected) Voice.speak(ex.text); }, 450);
       mount(sh.root);
+    });
+  }
+
+  // 7b) Hội thoại nhập vai (Nói – khó): bên trái máy hỏi (máy tự đọc), bên phải là câu của bạn.
+  //     Nói xong, từ đọc đúng chuyển xanh, sai chuyển đỏ; bấm Tiếp tục để máy nói câu tiếp theo.
+  function renderTalk(ex, ctx) {
+    return new Promise((resolve) => {
+      const lines = ex.lines;
+      let i = 0, cur = null, busy = false, over = false;
+      const results = [];
+      const skip = el('button', { class: 'btn-ghost', onclick: () => {
+        if (!cur || busy || over) return;
+        cur.node.classList.add('skipped');
+        results.push({ pct: null, ids: cur.line.wordIds });
+        cur = null;
+        next();
+      } }, 'Bỏ qua');
+      const sh = shell(ex, ctx, resolve, { mainLabel: 'Tiếp tục', left: skip, stage: 'fill', cls: 'talk-ex' });
+      const chat = el('div', { class: 'chat' });
+      sh.stage.append(chat);
+      const status = el('div', { class: 'sp-status' }, 'Chạm để Nói');
+      const self = el('div', { class: 'self', hidden: true },
+        el('button', { class: 'opt right-soft', onclick: () => selfCheck(true) }, '👍 Tôi đọc đúng'),
+        el('button', { class: 'opt wrong-soft', onclick: () => selfCheck(false) }, '👎 Chưa đúng'));
+      const mic = micSquare(onMic);
+      mic.disabled = true; // chỉ bật khi tới lượt bạn nói
+      sh.body.append(el('div', { class: 'talk-mic' }, status, self, mic));
+      function bubble(line, side) {
+        const vi = el('div', { class: 'bb-vi', hidden: true }, line.vi);
+        const txt = side === 'right' ? speakText(line.en, false) : null;
+        const pct = el('span', { class: 'sp-pct', hidden: true });
+        const say = iconBtn(ICON.speaker, 'Nghe', (b) => playWith(b, line.en));
+        const tr = iconBtn(ICON.translate, 'Dịch', () => { vi.hidden = !vi.hidden; });
+        const node = el('div', { class: 'bb ' + side }, el('div', { class: 'bb-text' }, txt ? txt.node : line.en), vi, el('div', { class: 'bb-tools' }, say, pct, tr));
+        chat.append(node);
+        node.scrollIntoView({ block: 'end', behavior: 'smooth' });
+        return { node, txt, pct, say };
+      }
+      async function next() {
+        sh.main.disabled = true;
+        mic.disabled = true;
+        self.hidden = true;
+        while (i < lines.length && lines[i].who === 'A') {
+          const line = lines[i++];
+          const b = bubble(line, 'left');
+          await playWith(b.say, line.en);
+          if (!sh.root.isConnected) return;
+        }
+        if (i >= lines.length) { done(); return; }
+        const line = lines[i++];
+        const b = bubble(line, 'right');
+        cur = { line, node: b.node, txt: b.txt, pct: b.pct, best: -1 };
+        mic.disabled = false;
+        status.textContent = 'Chạm để Nói';
+      }
+      async function onMic() {
+        if (!cur || over) return;
+        if (busy) { Voice.stopListen(); return; }
+        busy = true;
+        mic.classList.add('rec');
+        status.textContent = 'Đang nghe… nói xong máy tự dừng';
+        const r = await Voice.listen({ maxMs: 9000, onLevel: mic.level });
+        busy = false;
+        mic.classList.remove('rec');
+        mic.level(0);
+        if (!r || r.error) { status.textContent = explainFail(r); self.hidden = false; return; }
+        if (!r.text) { status.textContent = 'Máy chưa nghe rõ, hãy nói gần micro hơn'; return; }
+        const m = speechMarks(cur.line.en, r.alts && r.alts.length ? r.alts : [r.text], false);
+        cur.txt.paint(m.hit);
+        showPct(cur.pct, m.pct);
+        cur.best = Math.max(cur.best, m.pct);
+        Sfx.play(m.pct >= 70 ? 'ok' : 'tap');
+        status.textContent = 'Chạm để Nói lại, hoặc bấm Tiếp tục';
+        sh.main.disabled = false;
+      }
+      function selfCheck(ok) {
+        if (!cur) return;
+        cur.best = ok ? 100 : 0;
+        cur.txt.all(ok);
+        showPct(cur.pct, cur.best);
+        self.hidden = true;
+        sh.main.disabled = false;
+      }
+      sh.main.onclick = () => {
+        if (over || !cur) return;
+        results.push({ pct: cur.best, ids: cur.line.wordIds });
+        cur = null;
+        next();
+      };
+      function done() {
+        over = true;
+        mic.disabled = true;
+        const scored = results.filter((x) => x.pct !== null && x.pct >= 0);
+        if (!scored.length) { sh.finish(false, [], { skip: true, title: 'Đã bỏ qua hội thoại', detail: 'Hội thoại này được tính là bỏ qua' }); return; }
+        const avg = Math.round(scored.reduce((s, x) => s + x.pct, 0) / scored.length);
+        const words = [];
+        scored.forEach((x) => (x.ids || []).forEach((id) => words.push({ id, ok: x.pct >= 70 })));
+        sh.finish(avg >= 70, words, { title: avg >= 70 ? 'Hội thoại tốt lắm!' : 'Cần luyện thêm', detail: 'Trung bình đúng ' + avg + '%', silent: true, noRetry: true });
+      }
+      mount(sh.root);
+      setTimeout(next, 300);
     });
   }
 
@@ -719,7 +886,7 @@
 
   function render(ex, ctx) {
     const fn = { choice: renderChoice, match: renderMatch, suggest: renderSuggest, type: renderType, cloze: renderCloze,
-      build: renderBuild, speak: renderSpeak, openSpeak: renderOpenSpeak, info: renderInfo }[ex.kind];
+      build: renderBuild, speak: renderSpeak, talk: renderTalk, openSpeak: renderOpenSpeak, info: renderInfo }[ex.kind];
     return Promise.race([fn(ex, ctx), ctx.exit]);
   }
 
@@ -742,22 +909,33 @@
   const make = {
     choiceEnVi: (w, pool) => ({ kind: 'choice', title: 'Chọn nghĩa đúng', prompt: w.en, say: w.en, emoji: w.emoji, options: opts(w, distract(w, 3, pool, 'vi'), 'vi'), correctId: w.id, wordId: w.id }),
     choiceViEn: (w, pool) => ({ kind: 'choice', title: 'Chọn từ tiếng Anh', prompt: w.vi, emoji: w.emoji, options: opts(w, distract(w, 3, pool, 'en'), 'en'), correctId: w.id, wordId: w.id, sayAfter: w.en }),
+    // Kiểm tra xong hiện khung từ (từ, loại từ, phiên âm, nghĩa, câu ví dụ) che kín phần đáp án
     listenPick: (w, pool) => ({ kind: 'choice', title: 'Nghe và chọn từ', audio: w.en, options: opts(w, distract(w, 3, pool, 'en'), 'en'), correctId: w.id, wordId: w.id,
-      mute: { title: 'Chọn từ tiếng Anh', text: w.vi } }),
-    listenMeaning: (w, pool) => ({ kind: 'choice', title: 'Nghe và chọn nghĩa', audio: w.en, options: opts(w, distract(w, 3, pool, 'vi'), 'vi'), correctId: w.id, wordId: w.id, sayAfter: w.en,
-      mute: { title: 'Chọn nghĩa đúng', text: w.en } }),
-    // Từ mới: từ + hình lớn + 2 lựa chọn nghĩa; xem xong có phiên âm và câu ví dụ
+      mute: { title: 'Chọn từ tiếng Anh', text: w.vi }, card: w }),
+    listenMeaning: (w, pool) => ({ kind: 'choice', title: 'Nghe và chọn nghĩa', audio: w.en, options: opts(w, distract(w, 3, pool, 'vi'), 'vi'), correctId: w.id, wordId: w.id,
+      mute: { title: 'Chọn nghĩa đúng', text: w.en }, card: w }),
+    // Từ mới: từ + hình lớn + 2 lựa chọn nghĩa
     newWord: (w, pool) => ({ kind: 'choice', title: 'Chọn bản dịch', prompt: w.en, say: w.en, art: w.emoji, oneCol: true,
-      options: opts(w, distract(w, 1, pool, 'vi'), 'vi'), correctId: w.id, wordId: w.id,
-      teach: { detail: w.en + (w.ipa ? '  ' + w.ipa : '') + '  =  ' + w.vi, say: w.en, sub: w.ex ? w.ex.en + ' — ' + w.ex.vi : null } }),
+      options: opts(w, distract(w, 1, pool, 'vi'), 'vi'), correctId: w.id, wordId: w.id, card: w }),
+    // Nghe câu hỏi tiếng Anh, chọn câu trả lời tiếng Anh phù hợp
+    listenQA: (pair, others) => {
+      const wrong = shuffle(others.filter((o) => norm(o.a) !== norm(pair.a))).slice(0, 3).map((o) => o.a);
+      const all = shuffle([pair.a, ...wrong]);
+      return { kind: 'choice', title: 'Nghe câu hỏi, chọn câu trả lời', audio: pair.q, options: all.map((v, i) => ({ id: 'o' + i, label: v })),
+        correctId: 'o' + all.indexOf(pair.a), wordIds: pair.wordIds || [], explain: 'Câu hỏi: ' + pair.q, oneCol: true,
+        mute: { title: 'Đọc câu hỏi, chọn câu trả lời', text: pair.q } };
+    },
+    // Hội thoại nhập vai: A máy nói, B người học đọc
+    talk: (title, lines, pool) => ({ kind: 'talk', title: 'Hội thoại · ' + title,
+      lines: lines.map(([who, en, vi]) => ({ who, en, vi, wordIds: who === 'B' && pool ? window.Gen.wordIdsIn(en, pool) : [] })) }),
     // Từ vựng mới: hiện sẵn các cặp để học, bấm "Xáo trộn" rồi ghép
     study: (words) => ({ kind: 'match', title: 'Từ vựng mới', study: true, left: 'text', right: 'vi', pairs: words.map((w) => ({ id: w.id, en: w.en, vi: w.vi })) }),
     match: (words, left, right) => ({ kind: 'match', title: left === 'audio' ? 'Nghe và ghép từ' : 'Ghép từ tương ứng', left: left || 'text', right: right || 'vi',
       pairs: words.map((w) => ({ id: w.id, en: w.en, vi: w.vi })) }),
     suggest: (w, dir, pool) => ({ kind: 'suggest', title: dir === 'en2vi' ? 'Nghĩa tiếng Việt là gì?' : 'Từ tiếng Anh là gì?', dir,
-      show: dir === 'en2vi' ? w.en : w.vi, answer: dir === 'en2vi' ? w.vi : w.en, emoji: w.emoji, wordId: w.id,
+      show: dir === 'en2vi' ? w.en : w.vi, answer: dir === 'en2vi' ? w.vi : w.en, wordId: w.id,
       suggestions: uniqBy(pool.concat([w]), (x) => (dir === 'en2vi' ? x.vi : x.en)).map((x) => (dir === 'en2vi' ? x.vi : x.en)) }),
-    typeWord: (w) => ({ kind: 'type', title: 'Viết từ tiếng Anh', prompt: w.vi, emoji: w.emoji, answer: w.en, wordId: w.id }),
+    typeWord: (w) => ({ kind: 'type', title: 'Viết từ tiếng Anh', bigWord: w.vi, answer: w.en, answerVi: null, wordId: w.id }),
     dictation: (w) => ({ kind: 'type', title: 'Nghe và viết lại', audio: w.en, answer: w.en, answerVi: w.vi, wordId: w.id }),
     build: (w, dir, pool) => {
       const toEn = dir === 'vi2en';

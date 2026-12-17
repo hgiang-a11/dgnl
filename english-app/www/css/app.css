@@ -844,3 +844,102 @@ body.in-flow .toast { bottom: calc(100px + var(--sab)); }
 .review .btn-main { margin-top: 0; }
 .opt-row .seg { flex-wrap: nowrap; }
 .opt-row .seg-btn { min-width: 0; padding-left: 4px; padding-right: 4px; }
+
+/* ===== Bản 2.2: chỉnh theo góp ý ===== */
+/* Góc phải đầu màn (thay kim cương): nút "Không nghe được" ở bài nghe */
+.mute-pill { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 8px 11px; border-radius: 14px; background: #1d1d30; color: #c3c8e8; font-weight: 800; font-size: 12.5px; white-space: nowrap; border: 1px solid rgba(255, 255, 255, .08); }
+.mute-pill .ico { width: 16px; height: 16px; }
+.mute-pill.on { background: #17233b; color: #8cc0ff; }
+/* Đổi bài nghe ↔ chữ: hiện ngay tại chỗ, không có hiệu ứng chuyển cảnh */
+.ex.instant .opt, .ex.instant .mt, .ex.instant .chip, .ex.instant .word-big, .ex.instant .art-emoji, .ex.instant .emoji-main,
+.ex.instant .big-text, .ex.instant .sug, .ex.instant .answer-row { animation: none !important; }
+
+/* Khung từ sau khi kiểm tra (từ mới, nghe – trung bình): che kín phần đáp án */
+.ex.teach-fb .opts { visibility: hidden; }
+.fb.card { min-height: 52%; padding-top: 20px; gap: 12px; }
+.wfb { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 20px; background: rgba(0, 0, 0, .22); }
+.wfb-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.wfb-word { display: flex; align-items: center; gap: 10px; font-size: 32px; font-weight: 900; color: #fff; line-height: 1.15; }
+.wfb-pos { flex: none; margin-top: 6px; padding: 4px 10px; border-radius: 10px; font-size: 13px; font-weight: 900; background: rgba(255, 255, 255, .14); color: #fff; }
+.wfb-ipa { font-size: 17px; color: rgba(255, 255, 255, .78); }
+.wfb-vi { font-size: 21px; font-weight: 800; color: #fff; }
+.wfb-ex { margin-top: 4px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .14); display: flex; flex-direction: column; gap: 4px; }
+.wfb-ex-en { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; color: #fff; }
+.wfb-ex-vi { font-size: 15px; color: rgba(255, 255, 255, .75); }
+.fb.card.ok { background: linear-gradient(160deg, #1b5a37, #12391f); }
+.fb.card.bad { background: linear-gradient(160deg, #6a2030, #3a1820); }
+
+/* Bàn phím: phím cao hơn, luôn có phím cách */
+.kb { gap: 7px; }
+.kb-key { height: clamp(44px, 7vh, 56px); font-size: 21px; }
+.kb-key.space { height: clamp(40px, 6vh, 50px); }
+@media (max-height: 600px) { .kb-key { height: 40px; } .kb-key.space { height: 36px; } }
+
+/* Gạch gõ chữ sát nhau hơn cho dễ nhìn */
+.slots.typing .slot-row { gap: 3px; }
+.slots.typing .slot-row i { width: clamp(15px, calc((min(100vw, 520px) - 70px) / var(--n, 8) - 3px), 26px); }
+.slots.typing .slot-row i.gap { width: 12px; }
+
+/* Cột nối: không còn hiệu ứng nhảy lên; chọn sai chỉ hiện đỏ, rung rồi bỏ chọn */
+.mt { animation: none; }
+.mt.sel { transform: none; }
+.mt.wrong { border-color: #ff5a6a; background: #3d1720; color: #ffc2c9; animation: shake .45s; }
+
+/* Từ & nghĩa – Dễ / Trung bình: từ to đậm ở giữa; ô gõ một dòng của bàn phím app */
+.type-box.line { min-height: 0; padding: 13px 16px; font-size: 21px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.suggest-area { height: 104px; }
+.suggest-ex .word-big, .type-ex .word-big { font-size: 38px; }
+
+/* Từ & nghĩa – Khó: bỏ dòng hướng dẫn, ô gõ nhích lên một chút */
+.cloze-editor { margin: 2px 0 8px; }
+
+/* Bài nói: thẻ từ / câu, chữ đọc đúng xanh – sai đỏ, bên cạnh là % đúng; nút micro vuông "Chạm để Nói" */
+.sp-card { background: linear-gradient(160deg, #24243a, #1a1a2b); border: 1px solid rgba(255, 255, 255, .08); border-radius: 24px; padding: 18px 18px 14px; display: flex; flex-direction: column; gap: 6px; }
+.sp-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sp-text { color: #fff; font-weight: 900; line-height: 1.25; word-break: break-word; }
+.sp-text.word { font-size: 40px; letter-spacing: .5px; }
+.sp-text.sentence { font-size: 22px; font-weight: 800; line-height: 1.45; }
+.sp-text span.ok { color: #34d17a; } .sp-text span.bad { color: #ff5a6a; }
+.sp-pct { flex: none; font-weight: 900; font-size: 18px; padding: 5px 10px; border-radius: 12px; }
+.sp-pct.good { color: #34d17a; background: rgba(52, 209, 122, .14); } .sp-pct.low { color: #ff6b7a; background: rgba(255, 90, 106, .14); }
+.sp-ipa { color: #a9acc8; font-size: 17px; }
+.sp-vi { color: #e4e4f2; font-size: 17px; }
+.sp-tools { display: flex; gap: 10px; margin-top: 6px; }
+.sp-ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #6fb0ff; background: #17233b; }
+.sp-ico .ico { width: 26px; height: 26px; } .sp-ico.playing { color: #fff; background: #2a4d8a; }
+.sp-note { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.sp-mic { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.sp-status { text-align: center; color: #d7d9ee; font-weight: 800; font-size: 17px; min-height: 22px; }
+.mic-sq { --lvl: 0; position: relative; width: 92px; height: 92px; border-radius: 22px; display: grid; place-items: center; color: #fff; background: #3d8bff; box-shadow: 0 0 0 5px #1d2440, 0 0 0 7px rgba(61, 139, 255, .35); }
+.mic-sq .ico { width: 40px; height: 40px; position: relative; }
+.mic-sq-ring { position: absolute; inset: -12px; border-radius: 28px; border: 3px solid rgba(61, 139, 255, .5); opacity: calc(.15 + var(--lvl)); transform: scale(calc(1 + var(--lvl) * .2)); }
+.mic-sq.rec { background: #ff5a6a; box-shadow: 0 0 0 5px #3a1a26, 0 0 0 7px rgba(255, 90, 106, .4); }
+.mic-sq:disabled { background: #2a2a40; color: #6d6d8a; box-shadow: none; }
+.speak-ex .heard { min-height: 18px; }
+
+/* Hội thoại nhập vai: trái là máy, phải là câu của bạn */
+.talk-ex .ex-stage.fill { overflow: hidden; }
+.chat { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 12px; padding: 4px 2px 8px; scrollbar-width: none; }
+.chat::-webkit-scrollbar { display: none; }
+.bb { max-width: 86%; padding: 12px 14px 8px; border-radius: 18px; display: flex; flex-direction: column; gap: 6px; }
+.bb.left { align-self: flex-start; background: #f3f4fb; color: #1b1b2a; border-bottom-left-radius: 6px; }
+.bb.right { align-self: flex-end; background: linear-gradient(135deg, #dcecff, #bcdcff); color: #10233f; border-bottom-right-radius: 6px; }
+.bb-text { font-size: 19px; font-weight: 700; line-height: 1.4; }
+.bb .sp-text.sentence { color: #10233f; font-size: 19px; font-weight: 700; }
+.bb .sp-text span.ok { color: #0f9a4f; } .bb .sp-text span.bad { color: #e0283c; }
+.bb-vi { font-size: 14.5px; color: #55607a; }
+.bb-tools { display: flex; align-items: center; gap: 8px; }
+.bb-tools .sp-ico { width: 34px; height: 34px; border-radius: 10px; background: transparent; color: #2f7fe6; }
+.bb-tools .sp-ico .ico { width: 22px; height: 22px; }
+.bb-tools .sp-ico:last-child { margin-left: auto; }
+.bb-tools .sp-pct { font-size: 14px; padding: 3px 8px; }
+.bb.skipped { opacity: .5; }
+.talk-mic { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 4px; }
+.talk-mic .self { width: 100%; }
+.talk-mic .mic-sq { width: 76px; height: 76px; }
+@media (max-height: 700px) {
+  .suggest-area { height: 84px; }
+  .opts .opt { min-height: 54px; padding-top: 10px; padding-bottom: 10px; }
+  .audio-hero { padding: 4px 0; }
+  .say.big { width: 80px; height: 80px; }
+}

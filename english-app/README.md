@@ -33,7 +33,13 @@ Thanh dưới có 5 tab, mỗi tab vừa đúng một màn hình (không phải 
 - Vòng % góc trái: tiến trình của chương đang học (số sao). Thanh mục tiêu ngày: bấm để xem phút học hôm nay/hôm qua, tuần này/tuần trước và đổi mục tiêu.
 - Chuỗi ngày và 7 ngày trong tuần. Bấm biểu tượng cú để xem thống kê.
 
-**Khi làm bài**: màn làm bài luôn vừa một màn hình (không trượt), từ/hình/câu hỏi nằm giữa theo chiều dọc. Chạm đáp án rồi bấm "Kiểm tra", xem xong bấm "Tiếp tục". Bài viết từ và viết câu dùng bàn phím riêng của app (gõ thẳng lên các gạch); bài gõ nghĩa tiếng Việt dùng bàn phím điện thoại, luôn chừa sẵn khung gợi ý dưới ô nhập. Bài nối cột ghép xong chỉ hiện nút "Tiếp tục"; ô âm thanh chỉ có sóng chuyển động khi đang phát. Bài nghe có nút "Không nghe được" (đổi sang làm bằng chữ trong 15 phút, bấm "Nghe được rồi" để bật lại). Câu nói bấm "Bỏ qua" được tính là bỏ qua, không tính đúng.
+**Khi làm bài**: màn làm bài luôn vừa một màn hình (không trượt), từ/hình/câu hỏi nằm giữa theo chiều dọc. Chạm đáp án rồi bấm "Kiểm tra", xem xong bấm "Tiếp tục".
+- Mọi chỗ gõ chữ dùng bàn phím riêng của app (có phím cách); gõ nghĩa tiếng Việt không dấu cũng được và chọn từ khung gợi ý. Từ tiếng Anh gõ thẳng lên các gạch.
+- Từ mới và bài nghe chọn từ: kiểm tra xong hiện khung từ che kín đáp án (xanh nếu đúng, đỏ nếu sai) gồm từ, loại từ, phiên âm, nghĩa, câu ví dụ.
+- Bài nghe có nút "Không nghe được" ở góc phải trên cùng: bấm là đổi ngay sang làm bằng chữ.
+- Bài nối cột: nút "Tiếp tục" xám cho tới khi ghép đúng hết; chọn sai chỉ hiện đỏ rồi tự bỏ chọn.
+- Bài nói: chữ (từ lẻ) hoặc từ (câu) đọc đúng chuyển xanh, sai chuyển đỏ, bên cạnh là % đúng. Mức Khó là hội thoại nhập vai: máy hỏi bên trái, bạn đọc câu bên phải, dài ngắn theo cấp độ.
+- Nghe – Khó: máy đọc một câu hỏi tiếng Anh, chọn câu trả lời tiếng Anh phù hợp. Bài nghe có nút "Không nghe được" (đổi sang làm bằng chữ trong 15 phút, bấm "Nghe được rồi" để bật lại). Câu nói bấm "Bỏ qua" được tính là bỏ qua, không tính đúng.
 
 **Tab Ôn tập** (5 mức: Từ mới → Đã học → Đã ôn → Đã thuộc → Thông thạo): chọn chế độ, độ khó, số từ rồi bấm "Bắt đầu ôn". Chế độ Tự động không cần chọn gì thêm, luôn ôn 20 từ. Mức Khó của "Từ và nghĩa" chỉ gồm các đoạn văn (đoạn văn nằm trong khung riêng, dài thì cuộn trong khung); mức Khó của "Nghe" chỉ gồm các câu trong hội thoại/đoạn văn.
 - Mỗi lần ôn chọn ngẫu nhiên 10 hoặc 20 từ, luôn ưu tiên từ ở mức thấp nhất.
@@ -75,6 +81,8 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 |---|---|
 | `www/js/content/a0.js`, `a1.js` | Nội dung từng cấp: từ, câu ví dụ, hội thoại, câu hỏi nói, ngữ pháp |
 | `www/js/content/readings.js` | Đoạn văn liền mạch, câu hỏi đọc hiểu và hội thoại của từng bài (tự viết) |
+| `www/js/content/talks.js` | Hội thoại nhập vai cho phần Nói – Khó (tự viết, dài dần theo cấp độ) |
+| `www/js/content/pos.js` | Loại từ của từng từ (danh từ, động từ, tính từ…) |
 | `www/js/content/stories.js` | Truyện trinh thám |
 | `www/js/core.js` | Lưu tiến độ, 5 mức ghi nhớ, giọng đọc, nhận diện giọng nói (Android + Vosk), âm thanh, rung |
 | `www/js/gen.js` | Tạo bài đọc, đoạn điền từ, đoạn nghe, câu hỏi từ những gì đã học |

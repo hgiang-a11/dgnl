@@ -15,6 +15,9 @@
     lessons: D.lessons,
     grammar: D.grammar,
     stories: D.stories,
+    talks: D.talks || [],
+    pos: D.pos || {},
+    posNames: D.posNames || {},
     names: ['lan', 'nam', 'mai', 'minh', 'tom', 'lucky', 'mimi'],
     // Nghĩa của từ nối, từ ngữ pháp, từ bổ sung (chạm vào từ trong bài đọc để xem)
     gloss: {

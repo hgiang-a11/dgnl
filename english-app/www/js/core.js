@@ -165,7 +165,7 @@
   const INDEX = new Map();
   C.lessons.forEach((les) => les.words.forEach((w, i) => {
     const id = `L${les.no}-${i + 1}`;
-    INDEX.set(id, { ...w, id, lessonNo: les.no, lessonId: les.id, phase: les.phase, grammarId: les.grammarId, extra: false });
+    INDEX.set(id, { ...w, id, lessonNo: les.no, lessonId: les.id, phase: les.phase, grammarId: les.grammarId, extra: false, pos: (C.pos || {})[w.en.toLowerCase()] || '' });
   }));
   function syncExtra() { S.extra.forEach((w) => INDEX.set(w.id, { ...w, extra: true, lessonNo: 0 })); }
   syncExtra();
@@ -438,6 +438,7 @@
         if (l.ask) tokens(l.ask.q + ' ' + l.ask.sample).forEach((t) => set.add(t));
       });
       C.grammar.forEach((g) => g.allow.forEach((t) => set.add(t)));
+      (C.talks || []).forEach((t) => t.lines.forEach((x) => tokens(x[1]).forEach((w) => set.add(w))));
       S.extra.forEach((w) => tokens(w.en).forEach((t) => set.add(t)));
       return [...set].filter((t) => /^[a-z']+$/.test(t)).concat(['[unk]']);
     },

@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'www', 'js', 'content');
 const win = {};
-for (const f of ['a0.js', 'a1.js', 'readings.js', 'stories.js', 'course.js']) new Function('window', readFileSync(join(dir, f), 'utf8'))(win);
+for (const f of ['a0.js', 'a1.js', 'readings.js', 'talks.js', 'pos.js', 'stories.js', 'course.js']) new Function('window', readFileSync(join(dir, f), 'utf8'))(win);
 const C = win.COURSE;
 
 const errors = [];
@@ -109,6 +109,22 @@ C.stories.forEach((s) => {
   });
 });
 
+// 4. Hội thoại nhập vai (phần Nói – Khó)
+C.talks.forEach((t) => {
+  if (t.requiresLesson > last) err(`${t.id}: cần bài ${t.requiresLesson} nhưng chỉ có ${last} bài.`);
+  if (!t.lines || t.lines.length < 6) err(`${t.id}: hội thoại cần ít nhất 6 câu.`);
+  (t.lines || []).forEach(([who, en, vi]) => {
+    if (!/^[AB]$/.test(who) || !en || !vi) err(`${t.id}: dòng hội thoại sai định dạng.`);
+    checkScope(en, t.requiresLesson, `${t.id} "${t.title}"`);
+  });
+});
+
+// 5. Loại từ: từ nào cũng phải có
+C.lessons.forEach((les) => les.words.forEach((w) => {
+  const code = C.pos[w.en.toLowerCase()];
+  if (!code || !C.posNames[code]) err(`${les.id} "${w.en}": thiếu loại từ (pos.js).`);
+}));
+
 if (errors.length) {
   errors.forEach((m) => console.error('LỖI: ' + m));
   console.error(`\nKhông đạt: ${errors.length} lỗi.`);
@@ -116,4 +132,4 @@ if (errors.length) {
 }
 const words = C.lessons.reduce((n, l) => n + l.words.length, 0);
 const byPhase = C.phases.filter((p) => !p.soon).map((p) => `${p.id}: ${C.lessons.filter((l) => l.phase === p.id).length} bài`).join(', ');
-console.log(`Nội dung hợp lệ: ${C.lessons.length} bài (${byPhase}), ${words} từ, ${C.grammar.length} ngữ pháp, ${C.lessons.filter((l) => l.reading).length} bài đọc, ${C.stories.length} truyện.`);
+console.log(`Nội dung hợp lệ: ${C.lessons.length} bài (${byPhase}), ${words} từ, ${C.grammar.length} ngữ pháp, ${C.lessons.filter((l) => l.reading).length} bài đọc, ${C.stories.length} truyện, ${C.talks.length} hội thoại nhập vai.`);

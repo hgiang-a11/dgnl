@@ -30,14 +30,17 @@
     let done = 0, gem = 0, correct = 0, answers = 0, combo = 0, bestCombo = 0, skipped = 0;
     const shared = { tips: new Set() }; // nhớ trong phiên: hộp ngữ pháp đã xem
     session.active = true;
+    let instant = false;
     try {
       while (queue.length) {
         const it = queue.shift();
         it.attempt++;
         const total = done + queue.length + 1;
-        const res = await window.Ex.render(it.ex, { progress: done / total, gem, combo, onExit, exit: exitP, retry: it.attempt > 1, shared });
+        const res = await window.Ex.render(it.ex, { progress: done / total, gem, combo, onExit, exit: exitP, retry: it.attempt > 1, shared, instant });
+        instant = false;
         if (res.exit) return { exited: true, answers, correct, results, bestCombo, skipped };
-        if (res.redo) { it.attempt--; queue.unshift(it); continue; } // vừa bấm "Không nghe được": làm lại câu này bằng chữ
+        // Vừa bấm "Không nghe được" / "Nghe được rồi": vẽ lại câu này ngay tại chỗ, không có hiệu ứng chuyển cảnh
+        if (res.redo) { it.attempt--; queue.unshift(it); instant = true; continue; }
         if (res.info) { done++; continue; }
         if (res.skip) { skipped++; done++; continue; } // câu nói bỏ qua: không tính đúng, không tính sai
         answers++;
@@ -103,10 +106,6 @@
   }
   const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6-5-4.6 6.6-.7z" fill="currentColor"/></svg>';
 
-  // Thẻ chia phần trong một phiên (không tính điểm)
-  const section = (icon, title, text, extra) => ({ kind: 'info', title, button: 'Tiếp tục', node: () => el('div', { class: 'section-card' },
-    el('div', { class: 'section-ico' }, icon), el('p', {}, text), extra ? extra() : null) });
-
   // ================= Bài học: 3 phần = 3 sao (Từ vựng · Ngữ pháp · Luyện tập) =================
   // Phần 1 – Từ vựng: từ mới (chọn bản dịch) → xáo từ (ghép cặp) → nghe → nói
   function vocabItems(les) {
@@ -114,15 +113,11 @@
     const pool = uniqBy(W.concat(learnedWords()), (w) => w.id);
     const mix = shuffle(W);
     return [
-      section('🆕', 'Từ mới', 'Bài ' + les.no + ' · ' + les.title + ': 10 từ mới. Nghe, nhìn hình rồi chọn nghĩa đúng.'),
       ...W.map((w) => make.newWord(w, pool)),
-      section('🔀', 'Xáo từ', 'Xem lại từng cặp từ và nghĩa, rồi bấm "Xáo trộn" để ghép lại.'),
       make.study(W.slice(0, 5)), make.study(W.slice(5, 10)),
-      section('🎧', 'Nghe', 'Nghe rồi chọn từ đúng. Nếu đang ở chỗ không nghe được, bấm "Không nghe được" để làm bằng chữ.'),
       make.match(mix.slice(0, 5), 'audio', 'en'),
       make.listenPick(mix[5], pool), make.listenMeaning(mix[6], pool), make.listenPick(mix[7], pool),
       make.dictation(mix[8]), make.dictation(mix[9]),
-      section('🗣️', 'Nói', 'Nghe mẫu rồi đọc to từng từ. Máy chấm % đúng.'),
       ...shuffle(W).slice(0, 5).map((w) => make.speakWord(w, 'easy')),
     ];
   }
@@ -138,18 +133,13 @@
     const dlg = les.dialog.map((d) => ({ en: d[1], vi: d[2], who: d[0], wordIds: Gen.wordIdsIn(d[1], W) }));
     const own = rd.lines.map((l) => ({ en: l.en, vi: l.vi })).concat(dlg);
     const others = uniqBy(Gen.allLines().concat(own), (x) => x.en);
-    const lines = rd.lines.filter((l) => l.en.split(' ').length >= 4);
     return [
       ...rd.questions.map((q) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer], wordIds: [] }, { title: 'Đọc hiểu · ' + rd.title })),
-      section('💬', 'Hội thoại', 'Nghe từng câu trong đoạn hội thoại rồi chọn nghĩa đúng.'),
       ...shuffle(dlg).slice(0, 3).map((x) => make.listenLine(x, others)),
-      section('👂', 'Nghe câu', 'Nghe câu rồi ghép các mảnh lại cho đúng.'),
       ...shuffle(W).slice(0, 2).map((w) => make.listenBuild(w, W)),
-      section('🗣️', 'Nói câu', 'Đọc to các câu trong bài đọc, rồi trả lời một câu hỏi bằng giọng nói.'),
-      ...shuffle(lines.length >= 2 ? lines : rd.lines).slice(0, 2).map((l) => make.speakLine(l, W)),
+      make.talk(les.title, les.dialog, W),
       make.speakSentence(pick(W)),
       make.openSpeak(les.ask),
-      section('✍️', 'Viết', 'Viết lại câu bằng tiếng Anh.'),
       Object.assign(make.gTranslate(grammarOf(les.grammarId), pick(W)), { title: 'Dịch sang tiếng Anh' }),
     ];
   }
@@ -223,20 +213,25 @@
       case 'listen': {
         if (L === 'easy') return groups(W, 5).map((g) => (g.length >= 3 ? make.match(g, 'audio', 'en') : g.map((w) => make.listenPick(w, pool)))).flat();
         if (L === 'mid') return W.map((w) => make.listenPick(w, pool));
-        const segs = Gen.listenSegments(W, Math.max(6, Math.ceil(W.length / 2)));
-        const others = Gen.allLines();
-        // Khó: chỉ gồm các câu trong hội thoại / đoạn văn (nghe xong là kết thúc, không có từ lẻ)
-        return [section('🎧', 'Nghe đoạn hội thoại', 'Mỗi lần bạn nghe một câu trong đoạn hội thoại hoặc đoạn văn, rồi chọn nghĩa tiếng Việt đúng. Bấm loa để nghe lại, bấm rùa để nghe chậm.')]
-          .concat(segs.map((s) => make.listenLine(s, others)));
+        // Khó: máy đọc một câu hỏi tiếng Anh, chọn câu trả lời tiếng Anh phù hợp (không có từ lẻ)
+        const all = Gen.qaPairs(W);
+        const n = Math.max(6, Math.ceil(W.length / 2));
+        const chosen = shuffle(all).sort((a, b) => b.wordIds.length - a.wordIds.length).slice(0, n);
+        const items = chosen.map((p) => make.listenQA(p, all.filter((o) => o.key !== p.key && o.src !== p.src)));
+        if (items.length >= 3) return shuffle(items);
+        // Mới học ít bài, chưa đủ câu hỏi: nghe câu và chọn nghĩa
+        return Gen.listenSegments(W, n).map((x) => make.listenLine(x, Gen.allLines()));
       }
       case 'speak':
         if (L === 'easy') return W.map((w) => make.speakWord(w, 'easy'));
         if (L === 'mid') return W.map((w) => make.speakWord(w, 'mid'));
-        return withEx.slice(0, 10).map(make.speakSentence).concat(W.filter((w) => !w.ex).map((w) => make.speakWord(w, 'mid')));
+        { // Khó: hội thoại nhập vai, máy hỏi – bạn đáp; dài ngắn theo cấp độ
+          const t = Gen.talkFor(W);
+          return t ? [make.talk(t.title, t.lines, learnedWords())] : withEx.slice(0, 10).map(make.speakSentence);
+        }
       case 'mix': {
-        const listenPart = section('🎧', 'Phần nghe', 'Bây giờ nghe từng từ và chọn nghĩa đúng.');
-        if (L === 'easy') return W.flatMap((w) => [make.choiceEnVi(w, pool), make.speakWord(w, 'easy')]).concat([listenPart], W.map((w) => make.listenMeaning(w, pool)));
-        if (L === 'mid') return W.flatMap((w) => [make.typeWord(w), make.speakWord(w, 'mid')]).concat([listenPart], W.map((w) => make.listenMeaning(w, pool)));
+        if (L === 'easy') return W.flatMap((w) => [make.choiceEnVi(w, pool), make.speakWord(w, 'easy')]).concat(W.map((w) => make.listenMeaning(w, pool)));
+        if (L === 'mid') return W.flatMap((w) => [make.typeWord(w), make.speakWord(w, 'mid')]).concat(W.map((w) => make.listenMeaning(w, pool)));
         const pc = Gen.passageCloze(W, 5);
         const cloze = pc.passages.slice(0, 1).map((p) => Object.assign(make.cloze(p.items), { title: 'Điền từ · ' + p.title }));
         const ask = Gen.askFor(W);
@@ -244,11 +239,10 @@
         const les = Gen.readingsFor(W, 2).slice(-1)[0];
         const listen = les ? (() => {
           const text = les.reading.lines.map((l) => l.en).join(' ');
-          return [section('🎧', 'Phần nghe', 'Nghe đoạn văn "' + les.reading.title + '" rồi trả lời câu hỏi. Có thể nghe lại ở mỗi câu hỏi.', () => el('div', { class: 'center-row' }, sayBtn(text, 'big')))]
-            .concat(les.reading.questions.map((q) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer] }, { title: 'Nghe và trả lời', audio: text, autoplay: false })));
+          return les.reading.questions.map((q) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer] }, { title: 'Nghe đoạn văn rồi trả lời', audio: text, autoplay: false }));
         })() : [];
         return cloze
-          .concat(ask ? [section('🗣️', 'Phần nói', 'Nghe câu hỏi và trả lời khoảng 3 câu bằng tiếng Anh.'), make.openSpeak(ask)] : [])
+          .concat(ask ? [make.openSpeak(ask)] : [])
           .concat(listen);
       }
       default: { // Tự động: chọn dạng bài theo mức của từng từ
@@ -487,7 +481,7 @@
     const inText = Gen.wordIdsIn(text, learnedWords()).map(getWord);
     const copy = shuffle(inText).sort((a, b) => levelOf(a.id) - levelOf(b.id)).slice(0, 3);
     const items = rd.questions.map((q) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer] }, { title: 'Đọc hiểu', passage: rd.lines.map((l) => l.en) }))
-      .concat(copy.length ? [section('✍️', 'Chép từ', 'Viết lại các từ tiếng Anh xuất hiện trong bài đọc.')] : [], copy.map((w) => Object.assign(make.typeWord(w), { title: 'Viết từ trong bài đọc' })));
+      .concat(copy.map((w) => Object.assign(make.typeWord(w), { title: 'Viết từ trong bài đọc' })));
     const r = await runSession(items);
     const changes = applyResults(r.results);
     if (r.exited) { closeFlow(); return; }
@@ -511,11 +505,9 @@
     const text = s.lines.map((l) => l.en).join(' ');
     const ids = shuffle([...new Set(Gen.wordIdsIn(text, learnedWords()))]).slice(0, 4);
     let got = 0;
-    const copy = ids.length ? [section('✍️', 'Bước 3/4 · Chép từ', 'Viết lại các từ tiếng Anh có trong truyện.')]
-      .concat(ids.map((id) => Object.assign(make.typeWord(getWord(id)), { title: 'Chép từ trong truyện', tag: 'copy' }))) : [];
+    const copy = ids.map((id) => Object.assign(make.typeWord(getWord(id)), { title: 'Bước 3/4 · Viết từ trong truyện', tag: 'copy' }));
     const items = copy
-      .concat([section('🕵️', 'Bước 4/4 · Phá án', 'Trả lời 4 câu hỏi để giải vụ án!')])
-      .concat(s.questions.map((q, i) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer] }, { title: 'Câu hỏi ' + (i + 1) })));
+      .concat(s.questions.map((q, i) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer] }, { title: 'Bước 4/4 · Phá án · Câu ' + (i + 1) })));
     const r = await runSession(items, { retry: false, onAnswer: (ex, res, first) => { if (first && res.ok) got++; } });
     const changes = applyResults(r.results);
     if (r.exited) { closeFlow(); return; }
