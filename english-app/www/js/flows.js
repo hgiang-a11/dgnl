@@ -133,9 +133,14 @@
     const dlg = les.dialog.map((d) => ({ en: d[1], vi: d[2], who: d[0], wordIds: Gen.wordIdsIn(d[1], W) }));
     const own = rd.lines.map((l) => ({ en: l.en, vi: l.vi })).concat(dlg);
     const others = uniqBy(Gen.allLines().concat(own), (x) => x.en);
+    // Nghe hội thoại: câu hỏi → chọn câu trả lời tiếng Anh; câu kể → chọn nghĩa
+    const qas = shuffle(Gen.qaPairsOf(les.dialog, 'L' + les.no, W)).slice(0, 2);
+    const pool = Gen.qaPairs(learnedWords());
+    const statements = dlg.filter((x) => !/\?\s*$/.test(x.en));
     return [
       ...rd.questions.map((q) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer], wordIds: [] }, { title: 'Đọc hiểu · ' + rd.title })),
-      ...shuffle(dlg).slice(0, 3).map((x) => make.listenLine(x, others)),
+      ...qas.map((p) => make.listenQA(p, Gen.qaDistractors(p, pool))),
+      ...shuffle(statements).slice(0, Math.max(1, 3 - qas.length)).map((x) => make.listenLine(x, others)),
       ...shuffle(W).slice(0, 2).map((w) => make.listenBuild(w, W)),
       make.talk(les.title, les.dialog, W),
       make.speakSentence(pick(W)),
@@ -217,7 +222,7 @@
         const all = Gen.qaPairs(W);
         const n = Math.max(6, Math.ceil(W.length / 2));
         const chosen = shuffle(all).sort((a, b) => b.wordIds.length - a.wordIds.length).slice(0, n);
-        const items = chosen.map((p) => make.listenQA(p, all.filter((o) => o.key !== p.key && o.src !== p.src)));
+        const items = chosen.map((p) => make.listenQA(p, Gen.qaDistractors(p, all)));
         if (items.length >= 3) return shuffle(items);
         // Mới học ít bài, chưa đủ câu hỏi: nghe câu và chọn nghĩa
         return Gen.listenSegments(W, n).map((x) => make.listenLine(x, Gen.allLines()));

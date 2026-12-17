@@ -62,16 +62,101 @@
     }
     return prev[b.length];
   }
-  const wordEq = (x, y) => x === y || lev(x, y) / Math.max(x.length, y.length) <= 0.25;
-  // % đọc đúng: số từ khớp theo đúng thứ tự (so gần đúng) / số từ của câu mẫu
+
+  // ================= Chấm đọc từ và câu =================
+  // MỌI QUY ĐỊNH CHẤM NẰM Ở ĐÂY: số kết quả của bộ nhận giọng được xét và ngưỡng đạt.
+  // Ngưỡng đạt (speechPass) được dùng chung cho màu điểm, âm thanh, câu thông báo và kết quả của bài nói.
+  const SPEECH = {
+    ALTS: 1, // chỉ chấm kết quả đầu tiên của bộ nhận giọng (tăng lên nếu muốn xét thêm các kết quả dự phòng)
+    SHORT: 5, // câu dưới 5 từ: phải đúng hết
+    PASS_PCT: 80, // câu từ 5 từ trở lên: đúng ít nhất 80% số từ
+    NAME_SLACK: 0.25, // riêng tên riêng (C.names): cho lệch tối đa 1/4 số chữ cái
+  };
+  // Từ đồng âm: mỗi nhóm được coi là một từ khi chấm. Thêm nhóm mới vào danh sách này.
+  const HOMOPHONES = [
+    ['two', 'too', 'to'], ['no', 'know'], ['see', 'sea'], ['four', 'for'], ['one', 'won'], ['eight', 'ate'],
+    ['right', 'write'], ['hear', 'here'], ['there', 'their'], ['buy', 'by', 'bye'], ['son', 'sun'], ['wear', 'where'],
+    ['hour', 'our'], ['meet', 'meat'], ['week', 'weak'], ['new', 'knew'], ['eye', 'i'], ['nose', 'knows'],
+    ['which', 'witch'], ['wait', 'weight'], ['sell', 'cell'], ['be', 'bee'], ['blue', 'blew'], ['hi', 'high'],
+  ];
+  // Viết tắt → viết đầy đủ (I'm = I am). Sở hữu cách như "Lan's" không bị đổi.
+  const CONTRACTIONS = {
+    "i'm": 'i am', "you're": 'you are', "we're": 'we are', "they're": 'they are',
+    "he's": 'he is', "she's": 'she is', "it's": 'it is', "that's": 'that is', "what's": 'what is', "where's": 'where is',
+    "who's": 'who is', "there's": 'there is', "here's": 'here is', "how's": 'how is', "when's": 'when is', "why's": 'why is',
+    "isn't": 'is not', "aren't": 'are not', "wasn't": 'was not', "weren't": 'were not', "don't": 'do not', "doesn't": 'does not',
+    "didn't": 'did not', "can't": 'can not', cannot: 'can not', "couldn't": 'could not', "won't": 'will not', "wouldn't": 'would not',
+    "shouldn't": 'should not', "haven't": 'have not', "hasn't": 'has not', "hadn't": 'had not',
+    "i'll": 'i will', "you'll": 'you will', "he'll": 'he will', "she'll": 'she will', "we'll": 'we will', "they'll": 'they will', "it'll": 'it will',
+    "i've": 'i have', "you've": 'you have', "we've": 'we have', "they've": 'they have',
+    "i'd": 'i would', "you'd": 'you would', "he'd": 'he would', "she'd": 'she would', "we'd": 'we would', "they'd": 'they would',
+    "let's": 'let us',
+  };
+  const HOMO = new Map();
+  HOMOPHONES.forEach((g) => g.forEach((w) => HOMO.set(w, g[0])));
+  const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+    'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  // Chữ số → chữ viết số (5 → five, 25 → twenty five), dùng cho số đến 9999
+  function numberWords(n) {
+    if (n < 20) return ONES[n];
+    if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? ' ' + ONES[n % 10] : '');
+    if (n < 1000) return ONES[Math.floor(n / 100)] + ' hundred' + (n % 100 ? ' ' + numberWords(n % 100) : '');
+    if (n < 10000) return numberWords(Math.floor(n / 1000)) + ' thousand' + (n % 1000 ? ' ' + numberWords(n % 1000) : '');
+    return String(n);
+  }
+  // Chuẩn hóa một từ (đã viết thường) thành các từ để so: bỏ dấu câu, tách viết tắt, đổi số, gom từ đồng âm
+  function canonWord(raw) {
+    let w = String(raw).toLowerCase().replace(/[’‘`´]/g, "'").replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, '').replace(/^'+|'+$/g, '');
+    if (!w) return [];
+    let m = w.match(/^(\d{1,2}):(\d{2})$/); // giờ: 7:00 → seven o'clock
+    if (m) return canonWord(m[1]).concat(m[2] === '00' ? ['oclock'] : canonWord(String(Number(m[2]))));
+    if (w === "o'clock" || w === 'oclock') return ['oclock'];
+    if (CONTRACTIONS[w]) return CONTRACTIONS[w].split(' ').map((x) => HOMO.get(x) || x);
+    if (/[^\p{L}\p{N}']/u.test(w)) return w.split(/[^\p{L}\p{N}']+/u).flatMap(canonWord); // twenty-five, T-shirt…
+    if (/^\d+$/.test(w)) return numberWords(Number(w)).split(' ');
+    return [HOMO.get(w) || w];
+  }
+  // Các từ hiển thị của câu cần đọc, mỗi từ kèm vị trí của nó trong danh sách từ đã chuẩn hóa (để tô màu)
+  function speechUnits(text) {
+    const units = [];
+    let k = 0;
+    String(text || '').split(/(\s+)/).forEach((tok) => {
+      if (!tok) return;
+      if (/^\s+$/.test(tok)) { units.push({ raw: tok, idx: [] }); return; }
+      const words = canonWord(tok);
+      units.push({ raw: tok, words, idx: words.map(() => k++) });
+    });
+    return units;
+  }
+  // Toàn bộ câu máy nghe được → danh sách từ đã chuẩn hóa ("o clock" ghép lại thành một từ)
+  const speechWords = (text) => String(text || '').toLowerCase().replace(/\bo\s+clock\b/g, "o'clock").split(/\s+/).flatMap(canonWord);
+  const isName = (w) => (C.names || []).includes(w);
+  // Từ phải khớp đúng (sau khi chuẩn hóa). Chỉ tên riêng mới được lệch tối đa 1/4 số chữ cái.
+  const wordEq = (target, heard) => target === heard || (isName(target) && lev(target, heard) / Math.max(target.length, heard.length) <= SPEECH.NAME_SLACK);
+  // Ngưỡng đạt (dùng chung mọi nơi): dưới 5 từ phải đúng hết, từ 5 từ trở lên đúng ít nhất 80%
+  const speechPass = (correct, total) => total > 0 && (total < SPEECH.SHORT ? correct === total : (100 * correct) / total >= SPEECH.PASS_PCT);
+  // Chấm một câu: so từng từ theo đúng thứ tự (dãy con chung dài nhất).
+  // Trả về: hit = vị trí các từ đọc đúng (để tô xanh), correct/total, pct (% từ đúng), pass (đạt hay không)
   function speechScore(expected, heard) {
-    const a = norm(expected).split(' ').filter(Boolean), b = norm(heard).split(' ').filter(Boolean);
-    if (!a.length) return 0;
-    const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
-    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
-      dp[i][j] = wordEq(a[i - 1], b[j - 1]) ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+    const a = speechUnits(expected).flatMap((u) => u.words || []);
+    const b = speechWords(heard);
+    const n = a.length, m = b.length;
+    const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = wordEq(a[i], b[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    const hit = new Set();
+    for (let i = 0, j = 0; i < n && j < m;) {
+      if (wordEq(a[i], b[j])) { hit.add(i); i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++;
     }
-    return Math.round((100 * dp[a.length][b.length]) / a.length);
+    const correct = hit.size;
+    return { hit, correct, total: n, pct: n ? Math.round((100 * correct) / n) : 0, pass: speechPass(correct, n), heard: String(heard || '') };
+  }
+  // Chấm kết quả của bộ nhận giọng: chỉ xét SPEECH.ALTS kết quả đầu tiên, lấy kết quả tốt nhất trong số đó.
+  // "heard" là đúng câu đã được chấm (để hiện "Máy nghe được").
+  function scoreHeard(expected, alts) {
+    const list = (alts || []).filter((x) => x && String(x).trim()).slice(0, SPEECH.ALTS);
+    if (!list.length) return null;
+    return list.map((h) => speechScore(expected, h)).reduce((x, y) => (y.correct > x.correct ? y : x));
   }
 
   // ================= Lưu trữ =================
@@ -457,35 +542,57 @@
       if (perm.speechRecognition !== 'granted') perm = await SR.requestPermissions();
       if (perm.speechRecognition !== 'granted') return { error: 'mic' };
       let stopped = false;
-      const stop = () => { if (!stopped) { stopped = true; SR.stop().catch(() => {}); } };
+      const stop = () => { if (!stopped) { stopped = true; try { SR.stop().catch(() => {}); } catch (e) { /* bỏ qua */ } } };
       this._finish = stop;
       const timer = setTimeout(stop, o.maxMs);
+      // Phòng khi bộ nhận giọng không trả lời gì: tự kết thúc sau maxMs + 5 giây (nút micro không bị kẹt)
+      let guard;
+      const hang = new Promise((res) => { guard = setTimeout(() => { stop(); res({ text: '', alts: [], engine: 'android', timeout: true }); }, o.maxMs + 5000); });
+      const t0 = Date.now();
       try {
-        const r = await SR.start({ language: 'en-US', maxResults: 5, popup: false, partialResults: false });
-        const alts = (r && r.matches) || [];
+        const r = await Promise.race([SR.start({ language: 'en-US', maxResults: 5, popup: false, partialResults: false }), hang]);
+        if (r && r.timeout) return r;
+        const alts = ((r && r.matches) || []).filter(Boolean);
         return { text: alts[0] || '', alts, engine: 'android' };
       } catch (e) {
         const msg = String((e && e.message) || e || '');
-        // Không nghe thấy gì: không phải lỗi máy
-        if (/no match|no speech|speech timeout|didn't understand/i.test(msg)) return { text: '', alts: [], engine: 'android' };
+        // Không nghe thấy gì / không nhận ra: không phải lỗi máy, cho nói lại.
+        // Nếu vừa bật (dưới 1,5 giây) đã báo vậy mà người học chưa bấm dừng thì thường là bộ nhận giọng trục trặc
+        // (micro "vừa bật đã tắt") → đánh dấu quick để listen() tự bật lại một lần
+        if (/no match|no speech|speech timeout|didn't understand/i.test(msg)) return { text: '', alts: [], engine: 'android', quick: !stopped && Date.now() - t0 < 1500 };
         throw new Error(msg || 'Lỗi nhận giọng nói của Android');
       } finally {
         clearTimeout(timer);
+        clearTimeout(guard);
         this._finish = null;
       }
     },
-    // Trả về: { text, alts, engine } khi nghe xong · null nếu máy không có bộ nhận giọng nói · { error } nếu micro bị chặn
+    // Lỗi thoáng qua của bộ nhận giọng Android (đang bận, lỗi phía máy, lỗi thu âm): thử lại được, không đổi bộ nhận giọng
+    transientError: (msg) => /busy|client side|audio recording|recognitionservice/i.test(msg || ''),
+    // Trả về: { text, alts, engine } khi nghe xong · null nếu máy không có bộ nhận giọng nói · { error } nếu micro bị chặn / lỗi
     async listen(opts) {
-      const o = Object.assign({ maxMs: 6000, onLevel: null, free: false }, opts);
+      const o = Object.assign({ maxMs: 8000, onLevel: null, free: false }, opts);
+      // Dừng giọng đọc mẫu trước khi bật micro (tránh máy tự nghe chính giọng đọc hoặc báo bận)
+      this.stop();
+      await sleep(250);
       const pref = S.set.speech || 'auto';
       if (pref !== 'vosk' && !(pref === 'auto' && this.nativeFailed) && (await this.nativeReady())) {
-        try {
-          this.engineUsed = 'android';
-          return await this.listenNative(this.nativeSR(), o);
-        } catch (e) {
-          this.lastError = 'Android: ' + e.message;
-          if (pref === 'android') return { error: 'engine', message: e.message };
-          this.nativeFailed = true; // chế độ Tự động: chuyển sang Vosk
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            this.engineUsed = 'android';
+            const r = await this.listenNative(this.nativeSR(), o);
+            if (r && r.quick && attempt === 0) { await sleep(400); continue; } // vừa bật đã tắt: tự bật lại một lần
+            return r;
+          } catch (e) {
+            this.lastError = 'Android: ' + e.message;
+            if (this.transientError(e.message)) {
+              if (attempt === 0) { await sleep(600); continue; } // thử lại một lần
+              return { error: 'busy', message: e.message }; // vẫn lỗi: báo bấm lại, KHÔNG chuyển hẳn sang Vosk
+            }
+            if (pref === 'android') return { error: 'engine', message: e.message };
+            this.nativeFailed = true; // mạng / ngôn ngữ không hỗ trợ: chế độ Tự động chuyển sang Vosk
+            break;
+          }
         }
       } else if (pref === 'android') {
         this.lastError = 'Máy không có bộ nhận giọng nói của Android';
@@ -588,7 +695,8 @@
   };
 
   window.Core = {
-    C, DAY, GAP, LEVELS, $, $$, el, rnd, shuffle, pick, uniqBy, sleep, norm, fold, tokens, speechScore,
+    C, DAY, GAP, LEVELS, $, $$, el, rnd, shuffle, pick, uniqBy, sleep, norm, fold, tokens,
+    SPEECH, HOMOPHONES, speechScore, scoreHeard, speechPass, speechUnits, speechWords, wordEq,
     S, save, resetAll, exportCode, importCode,
     dayKey, today, dayOf, addSeconds, markActive, streakNow, week, accuracy,
     INDEX, getWord, syncExtra, lessonByNo, lessonWords, levelOf, poolIds, learnedWords, levelCounts,

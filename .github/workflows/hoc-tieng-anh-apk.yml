@@ -43,6 +43,9 @@ jobs:
       - name: Kiểm tra nội dung khóa học
         run: npm run check
 
+      - name: Kiểm thử bộ chấm đọc từ và câu
+        run: npm test
+
       - name: Tải mô hình nhận diện giọng nói (không bắt buộc)
         # Nếu tải lỗi, APK vẫn được tạo. Khi đó phần nói chỉ cho tự kiểm tra.
         continue-on-error: true
@@ -132,7 +135,7 @@ jobs:
           p = pathlib.Path('android/app/build.gradle')
           s = p.read_text(encoding='utf-8')
           s = re.sub(r'versionCode \d+', 'versionCode ' + n, s, count=1)
-          s = re.sub(r'versionName "[^"]*"', 'versionName "2.2.' + n + '"', s, count=1)
+          s = re.sub(r'versionName "[^"]*"', 'versionName "2.3.' + n + '"', s, count=1)
           s = re.sub(r'applicationId "[^"]*"', 'applicationId "' + os.environ['APP_ID'] + '"', s, count=1)
           ks = os.environ['HTA_KEYSTORE']
           s = s.replace('android {', """android {

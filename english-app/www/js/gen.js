@@ -109,7 +109,8 @@
       if (les.reading) les.reading.lines.forEach((x) => segs.push({ en: x.en, vi: x.vi }));
     });
     linesOf(words).forEach((l) => segs.push(l));
-    const out = uniqBy(segs, (s) => s.en).map((s) => Object.assign(s, { wordIds: wordIdsIn(s.en, words) }));
+    // Câu hỏi không dùng cho bài "chọn nghĩa của câu" (câu hỏi thì luyện bằng bài hỏi – đáp)
+    const out = uniqBy(segs, (s) => s.en).filter((s) => !/\?\s*$/.test(s.en)).map((s) => Object.assign(s, { wordIds: wordIdsIn(s.en, words) }));
     // Ưu tiên đoạn có chứa từ cần ôn
     out.sort((a, b) => b.wordIds.length - a.wordIds.length);
     return out.slice(0, count);
@@ -150,25 +151,40 @@
   const QWORD = /^(what|where|who|when|why|which|how|is|are|am|was|were|do|does|can)\b/i;
   // Hội thoại nhập vai đã mở: đủ số bài đã học
   const openTalks = () => { const n = learnedLessons().length; return (C.talks || []).filter((t) => t.requiresLesson <= n); };
+  // Cặp hỏi – đáp trong một đoạn hội thoại: câu hỏi (câu cuối có dấu ?) → câu trả lời ngay sau đó của người kia
+  function qaPairsOf(lines, src, words) {
+    const out = [];
+    for (let i = 0; i < lines.length - 1; i++) {
+      const [w1, en1] = lines[i], [w2, en2, vi2] = lines[i + 1];
+      if (w1 === w2) continue;
+      // Bỏ lời gọi tên phía trước ("Mai, what…" → "What…"); bỏ câu hỏi cụt không có ngữ cảnh ("And you?")
+      let q = sentencesOf(en1).filter((x) => x.endsWith('?')).pop();
+      if (!q) continue;
+      q = q.replace(/^(?:[A-Z][a-z]+|Sorry),\s+/, '');
+      q = q.charAt(0).toUpperCase() + q.slice(1);
+      if (!QWORD.test(q) || q.split(' ').length < 3) continue;
+      const a = sentencesOf(en2).find((x) => !x.endsWith('?'));
+      if (!a || a.split(' ').length < 2) continue;
+      out.push({ q, a, vi: vi2, src, no: Number(String(src).replace(/\D/g, '')) || 0, key: q.split(' ')[0].toLowerCase(), wordIds: words ? wordIdsIn(q + ' ' + a, words) : [] });
+    }
+    return out;
+  }
+  // Mọi cặp hỏi – đáp của các bài đã học và hội thoại nhập vai đã mở
   function qaPairs(words) {
     const src = learnedLessons().map((l) => ({ id: 'L' + l.no, lines: l.dialog })).concat(openTalks().map((t) => ({ id: t.id, lines: t.lines })));
-    const out = [];
-    src.forEach((d) => {
-      for (let i = 0; i < d.lines.length - 1; i++) {
-        const [w1, en1] = d.lines[i], [w2, en2, vi2] = d.lines[i + 1];
-        if (w1 === w2) continue;
-        // Câu hỏi: câu cuối có dấu ?, bỏ lời gọi tên phía trước ("Mai, what…" → "What…"); bỏ câu cụt ("And you?")
-        let q = sentencesOf(en1).filter((x) => x.endsWith('?')).pop();
-        if (!q) continue;
-        q = q.replace(/^(?:[A-Z][a-z]+|Sorry),\s+/, '');
-        q = q.charAt(0).toUpperCase() + q.slice(1);
-        if (!QWORD.test(q) || q.split(' ').length < 3) continue;
-        const a = sentencesOf(en2).find((x) => !x.endsWith('?'));
-        if (!a || a.split(' ').length < 2) continue;
-        out.push({ q, a, vi: vi2, src: d.id, key: q.split(' ')[0].toLowerCase(), wordIds: words ? wordIdsIn(q + ' ' + a, words) : [] });
-      }
-    });
-    return uniqBy(out, (x) => x.q);
+    return uniqBy(src.flatMap((d) => qaPairsOf(d.lines, d.id, words)), (x) => x.q);
+  }
+  let allPairsCache = null;
+  const allPairs = () => allPairsCache || (allPairsCache = uniqBy(C.lessons.flatMap((l) => qaPairsOf(l.dialog, 'L' + l.no))
+    .concat((C.talks || []).flatMap((t) => qaPairsOf(t.lines, t.id))), (x) => x.q));
+  // Câu trả lời sai cho một câu hỏi: lấy từ câu hỏi kiểu khác (what/where/is/can…) ở đoạn hội thoại khác,
+  // ưu tiên các bài đã học (xáo ngẫu nhiên); thiếu thì lấy thêm từ các bài đầu khóa học
+  function qaDistractors(pair, pool) {
+    const fits = (o) => o.key !== pair.key && o.src !== pair.src && o.a !== pair.a;
+    const first = shuffle((pool || []).filter(fits));
+    const seen = new Set(first.map((o) => o.a));
+    const more = allPairs().filter((o) => fits(o) && !seen.has(o.a)).sort((x, y) => x.no - y.no);
+    return first.concat(more);
   }
   // Hội thoại để luyện nói theo cấp độ: hội thoại nhập vai dài nhất đã mở, chưa có thì dùng hội thoại của bài đã học
   function talkFor(words) {
@@ -180,5 +196,5 @@
     return les ? { title: les.title, lines: les.dialog } : null;
   }
 
-  window.Gen = { lowWords, linesOf, allLines, split, forms, cloze, wordIdsIn, listenSegments, comprehension, askFor, passage, readingsFor, passageCloze, qaPairs, talkFor };
+  window.Gen = { lowWords, linesOf, allLines, split, forms, cloze, wordIdsIn, listenSegments, comprehension, askFor, passage, readingsFor, passageCloze, qaPairs, qaPairsOf, qaDistractors, talkFor };
 })();

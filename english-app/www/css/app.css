@@ -943,3 +943,38 @@ body.in-flow .toast { bottom: calc(100px + var(--sab)); }
   .audio-hero { padding: 4px 0; }
   .say.big { width: 80px; height: 80px; }
 }
+
+/* ===== Bản 2.3 ===== */
+/* Góc phải: một nút vuông như nút X — hình loa (đang nghe được) / loa bị chặn (đang tắt nghe) */
+.ex-top .mute-btn { color: #8cc0ff; }
+.ex-top .mute-btn.on { color: #ff9aa6; background: rgba(255, 90, 106, .14); }
+/* Khung từ sau khi kiểm tra: vừa đủ nội dung, nút Tiếp tục nhỏ lại */
+.fb.card { min-height: 0; padding-top: 16px; gap: 10px; }
+.fb.card .wfb { flex: none; padding: 12px 14px; gap: 6px; }
+.fb.card .wfb-word { font-size: 28px; }
+.fb.card .wfb-vi { font-size: 19px; }
+.fb.card .fb-next { min-height: 46px; font-size: 17px; margin-top: 2px; }
+.fb.card .fb-head { font-size: 20px; }
+/* Con trỏ gõ: đứng đầu ô khi chưa gõ, nhấp nháy nhẹ */
+.type-box .caret { animation: caretBlink 1s steps(1) infinite; }
+.type-box .caret + .ph { margin-left: 2px; }
+@keyframes caretBlink { 50% { opacity: 0; } }
+/* Hội thoại: nút micro nhích lên một chút; dòng "Máy nghe được" trong bong bóng */
+.talk-mic { padding-bottom: 16px; }
+.bb-heard { font-size: 13.5px; font-style: italic; color: #4d5b78; }
+/* Màn nói trên máy màn hình thấp: thu gọn để câu, micro và hai nút tự đánh giá cùng vừa một màn, không phải cuộn */
+.speak-ex .heard:empty { display: none; }
+@media (max-height: 700px) {
+  .sp-card { padding: 14px 14px 10px; gap: 4px; }
+  .sp-text.word { font-size: 34px; }
+  .sp-text.sentence { font-size: 19px; line-height: 1.35; }
+  .sp-ipa, .sp-vi { font-size: 15px; }
+  .sp-tools { margin-top: 4px; }
+  .sp-ico { width: 40px; height: 40px; }
+  .sp-status { font-size: 15px; }
+  .sp-mic { gap: 8px; }
+  .mic-sq { width: 76px; height: 76px; }
+  .mic-sq .ico { width: 34px; height: 34px; }
+  .speak-ex .ex-stage > * + * { margin-top: 10px; }
+  .speak-ex .self .opt { min-height: 46px; padding-top: 8px; padding-bottom: 8px; font-size: 15px; }
+}

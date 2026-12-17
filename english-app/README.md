@@ -38,8 +38,8 @@ Thanh dưới có 5 tab, mỗi tab vừa đúng một màn hình (không phải 
 - Từ mới và bài nghe chọn từ: kiểm tra xong hiện khung từ che kín đáp án (xanh nếu đúng, đỏ nếu sai) gồm từ, loại từ, phiên âm, nghĩa, câu ví dụ.
 - Bài nghe có nút "Không nghe được" ở góc phải trên cùng: bấm là đổi ngay sang làm bằng chữ.
 - Bài nối cột: nút "Tiếp tục" xám cho tới khi ghép đúng hết; chọn sai chỉ hiện đỏ rồi tự bỏ chọn.
-- Bài nói: chữ (từ lẻ) hoặc từ (câu) đọc đúng chuyển xanh, sai chuyển đỏ, bên cạnh là % đúng. Mức Khó là hội thoại nhập vai: máy hỏi bên trái, bạn đọc câu bên phải, dài ngắn theo cấp độ.
-- Nghe – Khó: máy đọc một câu hỏi tiếng Anh, chọn câu trả lời tiếng Anh phù hợp. Bài nghe có nút "Không nghe được" (đổi sang làm bằng chữ trong 15 phút, bấm "Nghe được rồi" để bật lại). Câu nói bấm "Bỏ qua" được tính là bỏ qua, không tính đúng.
+- Bài nói: chấm theo từng từ, từ đọc đúng chuyển xanh, sai chuyển đỏ ngay trên câu cần đọc, bên cạnh là % từ đúng; dòng "Máy nghe được" là đúng câu máy đã chấm. Cách chấm xem mục 6. Mức Khó là hội thoại nhập vai: máy hỏi bên trái, bạn đọc câu bên phải, dài ngắn theo cấp độ.
+- Nghe – Khó và phần Luyện tập của bài học: khi câu nghe là câu hỏi (ví dụ "What's your name?"), bạn chọn câu trả lời tiếng Anh phù hợp ("My name is Lan.") chứ không chọn nghĩa. Bài nghe có nút vuông hình loa ở góc phải (đối diện nút X): bấm để đổi sang làm bằng chữ trong 15 phút, nút chuyển thành loa bị chặn; bấm lần nữa để nghe lại. Câu nói bấm "Bỏ qua" được tính là bỏ qua, không tính đúng.
 
 **Tab Ôn tập** (5 mức: Từ mới → Đã học → Đã ôn → Đã thuộc → Thông thạo): chọn chế độ, độ khó, số từ rồi bấm "Bắt đầu ôn". Chế độ Tự động không cần chọn gì thêm, luôn ôn 20 từ. Mức Khó của "Từ và nghĩa" chỉ gồm các đoạn văn (đoạn văn nằm trong khung riêng, dài thì cuộn trong khung); mức Khó của "Nghe" chỉ gồm các câu trong hội thoại/đoạn văn.
 - Mỗi lần ôn chọn ngẫu nhiên 10 hoặc 20 từ, luôn ưu tiên từ ở mức thấp nhất.
@@ -93,6 +93,7 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `www/css/app.css` | Giao diện và hiệu ứng chuyển động |
 | `www/fonts/` | Font Nunito (có dấu tiếng Việt, giấy phép OFL) |
 | `scripts/validate-course.mjs` | Kiểm tra nội dung (chạy `npm run check`) |
+| `scripts/test-speech.mjs` | Kiểm thử tự động bộ chấm đọc từ và câu và phần bật micro (chạy `npm test`) |
 | `scripts/make-icons.py` | Vẽ biểu tượng app và màn hình chào |
 | `docs/PROMPT_TAO_NOI_DUNG.md` | Mẫu lệnh để AI viết thêm bài |
 
@@ -100,7 +101,7 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 
 1. Tạo file `www/js/content/a2.js` theo mẫu `a1.js` (dùng lệnh trong `docs/PROMPT_TAO_NOI_DUNG.md` để AI viết).
 2. Thêm dòng `<script src="js/content/a2.js"></script>` vào `www/index.html` trước `stories.js`, và thêm `'a2.js'` vào danh sách file trong `scripts/validate-course.mjs`.
-3. Chạy `npm run check`. Bộ kiểm tra báo lỗi nếu câu nào dùng từ chưa học, cụm ghép câu không khớp, bài không đủ 10 từ, từ bị lặp…
+3. Chạy `npm run check` và `npm test`. Bộ kiểm tra báo lỗi nếu câu nào dùng từ chưa học, cụm ghép câu không khớp, bài không đủ 10 từ, từ bị lặp…; `npm test` kiểm tra bộ chấm đọc.
 4. Đẩy mã lên nhánh làm việc. GitHub tự đóng gói APK mới.
 
 ## 6. Giọng nói
@@ -109,7 +110,14 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 - Bộ nhận giọng của Android (qua plugin mã nguồn mở `@capacitor-community/speech-recognition`): nhanh và chính xác. Cần mạng, trừ khi máy đã tải gói tiếng Anh ngoại tuyến (Cài đặt điện thoại → Google → Giọng nói / Nhận dạng giọng nói ngoại tuyến).
 - Vosk: khi đóng gói, quy trình trên GitHub tải mô hình tiếng Anh nhỏ (khoảng 40 MB, file `model/model.tgz`; không dùng đuôi `.tar.gz` vì công cụ đóng gói Android tự giải nén và đổi tên file `.gz`) và đưa vào APK, nên chạy không cần mạng; lần đầu mở mất 10–30 giây. Máy chỉ nghe theo bộ từ của khóa học nên nhận đúng hơn với người mới học.
 - Chế độ Tự động dùng Android trước, lỗi thì chuyển sang Vosk. Vosk chỉ được mở sẵn khi máy không có bộ nhận của Android, để app không bị nặng.
+- Chống lỗi micro "vừa bật đã tắt": trước khi nghe, app tắt giọng đọc và chờ một chút để micro rảnh; nếu bộ nhận của Android báo đang bận, hoặc vừa bật (dưới 1,5 giây) đã báo không nghe thấy, thì app tự bật lại một lần; vẫn bận thì nhắc bạn chạm lại (không chuyển hẳn sang Vosk). Mới bật micro dưới 0,8 giây thì chạm thêm không làm tắt micro (tránh chạm đúp). Nếu bộ nhận treo, app tự dừng sau thời gian nghe tối đa.
 - Nếu bản cài không có mô hình hoặc micro bị chặn, phần nói vẫn chạy và cho bạn tự đánh giá "Tôi đọc đúng / Chưa đúng".
+
+**Cách chấm đọc từ và câu** (trong `www/js/core.js`, các hàm `speechScore`, `wordEq`, `speechPass`; phần trả lời câu hỏi bằng giọng nói không dùng cách chấm này):
+- Từ phải khớp đúng: "five" mà máy nghe "fine", "books" mà máy nghe "book", "think" mà máy nghe "thin" đều là sai. Chỉ tên riêng trong danh sách `names` của khóa học (Lan, Nam, Lucky…) được lệch tối đa 1/4 số chữ cái.
+- Trước khi so, cả câu mẫu và câu máy nghe được đều được đưa về cùng một dạng để không bắt lỗi oan: chữ số và chữ viết số là một (5 = five, 7:00 = seven o'clock); viết tắt và viết đầy đủ là một (I'm = I am, don't = do not); các từ đồng âm là một (two = too = to, no = know, see = sea…). Danh sách từ đồng âm là `HOMOPHONES`, danh sách viết tắt là `CONTRACTIONS`, đều ở đầu phần chấm trong `core.js`; muốn bổ sung chỉ cần thêm một dòng.
+- Chỉ chấm kết quả đầu tiên của bộ nhận giọng. Số kết quả được xét là hằng số `SPEECH.ALTS` (mặc định 1).
+- Đạt khi: câu dưới 5 từ phải đúng hết; câu từ 5 từ trở lên đúng ít nhất 80%. Hai con số này là `SPEECH.SHORT` và `SPEECH.PASS_PCT`, dùng chung cho màu điểm, âm thanh, câu thông báo, kết quả cuối và cả hội thoại nhập vai (hội thoại đạt khi số câu đạt cũng theo đúng quy tắc này).
 - Đọc to dùng giọng có sẵn của điện thoại. Nên cài gói giọng tiếng Anh (Mỹ) ngoại tuyến trong Cài đặt → Chuyển văn bản thành giọng nói.
 
 ## 7. Giới hạn hiện tại
