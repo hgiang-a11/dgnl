@@ -3,7 +3,7 @@
 # và xem bộ nhận giọng nói Vosk có mở được không. Chạy trong GitHub Actions (thư mục english-app).
 set -euo pipefail
 APK="$1"
-PKG=$(node -p "require('./capacitor.config.json').appId")
+PKG="${APP_ID:-$(node -p "require('./capacitor.config.json').appId")}"
 echo "Gói: $PKG"
 
 adb wait-for-device

@@ -14,9 +14,11 @@ https://github.com/hgiang-a11/dgnl/releases/download/hoc-tieng-anh-apk/hoc-tieng
 Nếu điện thoại hỏi, bật "Cho phép từ nguồn này". Nếu Google Play Protect cảnh báo, chọn "Chi tiết khác" → "Vẫn cài đặt".
 Mỗi lần mã nguồn được cập nhật, file ở link trên tự được thay bằng bản mới nhất.
 
-Từ bản 2.1, app có mã định danh mới (`com.hoctienganh.app`) nên cài được cạnh bản cũ mà không cần gỡ. Chuyển tiến độ: mở app cũ → Cài đặt → Sao lưu và khôi phục → Chép mã; mở app mới → Cài đặt → Dữ liệu → Sao lưu và khôi phục → dán mã → Khôi phục; rồi gỡ app cũ.
+Các bản build ký cùng một khóa thì bản mới cài đè lên bản cũ và giữ nguyên tiến độ. Khóa được lấy từ khóa bí mật `HTA_KEYSTORE_B64` (Settings → Secrets and variables → Actions) nếu có; nếu không, khóa được tạo một lần và giữ trong bộ nhớ đệm riêng của GitHub Actions, nhưng bộ nhớ đệm này bị xóa nếu hơn 7 ngày không có lần build nào và khi đó khóa mới được tạo.
 
-Mọi bản build ký cùng một khóa (ưu tiên khóa bí mật `HTA_KEYSTORE_B64` trong Settings → Secrets and variables → Actions nếu có; không thì dùng khóa được tạo một lần và giữ trong bộ nhớ đệm riêng của GitHub Actions), nên bản mới cài đè lên bản cũ và giữ nguyên tiến độ. Bộ nhớ đệm bị xóa nếu hơn 7 ngày không có lần build nào; muốn giữ khóa vĩnh viễn thì thêm khóa bí mật nói trên. Trước khi đăng link, GitHub cài thử APK lên máy Android ảo và mở app để chắc chắn file cài được.
+Mã định danh của app gắn với khóa ký (`com.hoctienganh.k` + 8 ký tự đầu dấu vân tay của khóa). Vì vậy khi khóa đổi, bản mới không báo "gói không hợp lệ" mà cài thành một app riêng bên cạnh app cũ. Chuyển tiến độ: mở app cũ → Cài đặt → (Dữ liệu →) Sao lưu và khôi phục → Chép mã; mở app mới → Cài đặt → Dữ liệu → Sao lưu và khôi phục → dán mã → Khôi phục; rồi gỡ app cũ. Muốn khóa không bao giờ đổi thì thêm khóa bí mật nói trên.
+
+Trước khi đăng link, GitHub cài thử APK lên máy Android ảo và mở app để chắc chắn file cài được. Khi kho thư viện Maven Central báo quá tải, bước đóng gói tự thử lại tối đa 3 lần.
 
 ## 2. Ứng dụng có gì
 

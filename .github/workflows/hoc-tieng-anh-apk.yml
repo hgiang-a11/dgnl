@@ -119,6 +119,13 @@ jobs:
             echo "Ký bằng khóa trong bộ nhớ đệm của kho mã"
           fi
           test -s "$HTA_KEYSTORE"
+          # Mã định danh app gắn với khóa ký: nếu khóa đổi (vd. bộ nhớ đệm bị xóa sau 7 ngày không build),
+          # app mới có mã khác nên vẫn cài được bên cạnh app cũ, không báo "gói không hợp lệ".
+          FP=$(keytool -list -v -keystore "$HTA_KEYSTORE" -storepass android -alias androiddebugkey | grep -m1 'SHA256:' | sed 's/.*SHA256: *//; s/://g' | tr 'A-F' 'a-f')
+          test -n "$FP"
+          export APP_ID="com.hoctienganh.k${FP:0:8}"
+          echo "APP_ID=$APP_ID" >> "$GITHUB_ENV"
+          echo "Mã định danh app: $APP_ID"
           python3 - <<'PY'
           import os, pathlib, re
           n = os.environ['GITHUB_RUN_NUMBER']
@@ -126,6 +133,7 @@ jobs:
           s = p.read_text(encoding='utf-8')
           s = re.sub(r'versionCode \d+', 'versionCode ' + n, s, count=1)
           s = re.sub(r'versionName "[^"]*"', 'versionName "2.1.' + n + '"', s, count=1)
+          s = re.sub(r'applicationId "[^"]*"', 'applicationId "' + os.environ['APP_ID'] + '"', s, count=1)
           ks = os.environ['HTA_KEYSTORE']
           s = s.replace('android {', """android {
               signingConfigs {
@@ -141,11 +149,28 @@ jobs:
           print(re.findall(r'(?:applicationId|version(?:Code|Name)) .*', s))
           PY
 
+      - name: Lấy thư viện Android đã lưu (đỡ phải tải lại)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('english-app/package-lock.json') }}-v1
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
       - name: Đóng gói APK
         working-directory: english-app/android
+        # Kho thư viện Maven Central đôi khi báo quá tải (lỗi 429): tự thử lại tối đa 3 lần, mỗi lần chờ lâu hơn
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ok=0
+          for i in 1 2 3; do
+            if ./gradlew assembleDebug --no-daemon --stacktrace; then ok=1; break; fi
+            echo "Lần $i chưa được, thử lại sau $((i * 90)) giây..."
+            sleep $((i * 90))
+          done
+          test "$ok" = 1
 
       - name: Kiểm tra chữ ký APK
         working-directory: english-app/android
@@ -205,7 +230,7 @@ jobs:
             echo
             echo "Ứng dụng chạy không cần mạng, không cần tài khoản."
             echo
-            echo "Nếu máy đang có bản cũ và báo *gói có vẻ không hợp lệ*: mở app cũ → Cài đặt → sao lưu tiến độ (chép mã), gỡ app cũ, cài bản mới rồi dán mã để khôi phục."
+            echo "Nếu bản mới hiện thành một app riêng bên cạnh app cũ (do khóa ký đổi): mở app cũ → Cài đặt → Sao lưu và khôi phục → Chép mã, mở app mới → Cài đặt → Dữ liệu → dán mã để khôi phục, rồi gỡ app cũ."
             echo
             echo "---"
             echo "Bản build tự động từ commit ${GITHUB_SHA::7}."
