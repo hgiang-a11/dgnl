@@ -146,13 +146,6 @@
   }
 
   // ================= TAB ÔN TẬP =================
-  const REVIEW_DESC = {
-    auto: 'Máy tự chọn dạng bài theo mức ghi nhớ của từng từ: từ mới làm bài dễ, từ đã thuộc làm bài khó. Trả lời đúng: từ lên 1 mức, sai: giữ nguyên.',
-    meaning: { easy: 'Hiện từ (kèm hình). Gõ nghĩa rồi chọn đúng gợi ý lấy từ kho từ đã học, sau đó bấm Kiểm tra.', mid: 'Hiện nghĩa tiếng Việt, bạn gõ từ tiếng Anh rồi kiểm tra.', hard: 'Một đoạn văn có các ô tiếng Việt. Chạm từng ô, gõ từ tiếng Anh đến khi điền hết.' },
-    listen: { easy: 'Nhiều loa phát âm và các từ tiếng Anh. Bấm loa để nghe rồi ghép đúng từ.', mid: 'Một loa phát âm, chọn đúng từ tiếng Anh vừa nghe.', hard: 'Nghe từng câu trong đoạn hội thoại hoặc đoạn văn ngắn, chọn nghĩa tiếng Việt A, B, C, D.' },
-    speak: { easy: 'Nghe mẫu rồi đọc theo. Micro ghi âm và chấm % đúng.', mid: 'Chỉ có từ và phiên âm, tự đọc mà không nghe mẫu.', hard: 'Đọc to một câu dài dùng các từ đã học.' },
-    mix: { easy: 'Chọn nghĩa rồi phát âm từng từ. Hết lượt từ là phần nghe chọn nghĩa.', mid: 'Viết từ tiếng Anh rồi nói (không nghe mẫu). Hết lượt từ là phần nghe.', hard: 'Điền từ vào đoạn văn → trả lời câu hỏi bằng giọng nói (khoảng 3 câu) → nghe đoạn văn và làm trắc nghiệm.' },
-  };
   function reviewTab() {
     const total = poolIds().length;
     const due = dueCount();
@@ -172,18 +165,25 @@
       segmented([{ value: 'en2vi', label: 'A → V' }, { value: 'vi2en', label: 'V → A' }, { value: 'mix', label: 'Trộn' }], o.dir, (v) => { o.dir = v; }));
     const sizeWrap = el('div', { class: 'opt-block' }, el('div', { class: 'field-label' }, 'Số từ mỗi lần'),
       segmented([{ value: 10, label: '10' }, { value: 20, label: '20' }], o.size, (v) => { o.size = v; draw(); }));
-    const desc = el('div', { class: 'mode-desc' });
-    const start = el('button', { class: 'btn-main wide', onclick: () => { remember('review', o); Flow.review(o); } });
+    const optRow = el('div', { class: 'opt-row' }, sizeWrap, dirWrap);
+    // Hình minh họa của chế độ đang chọn, lấp khoảng trống giữa các lựa chọn và nút bắt đầu
+    const art = el('div', { class: 'review-art', 'aria-hidden': 'true' });
+    // Tự động: máy tự chọn dạng bài và độ khó theo mức của từng từ, luôn 20 từ
+    const sizeOf = () => (o.mode === 'auto' ? 20 : o.size);
+    const start = el('button', { class: 'btn-main wide', onclick: () => { remember('review', o); Flow.review(Object.assign({}, o, { size: sizeOf() })); } });
     function draw() {
+      const auto = o.mode === 'auto';
       modeRow.replaceChildren(...modes.map(([v, ic, label]) => el('button', { class: 'mode-card' + (o.mode === v ? ' on' : ''), onclick: () => { o.mode = v; Sfx.play('tap'); draw(); } }, el('span', {}, ic), el('b', {}, label))));
-      lvlWrap.classList.toggle('off', o.mode === 'auto');
+      lvlWrap.hidden = auto;
+      optRow.hidden = auto;
+      const m = modes.find(([v]) => v === o.mode);
+      art.replaceChildren(el('span', { class: 'ra-glow' }), el('span', { class: 'ra-ico' }, m[1]));
       dirWrap.hidden = !(o.mode === 'meaning' && o.level === 'easy');
-      desc.textContent = o.mode === 'auto' ? REVIEW_DESC.auto : REVIEW_DESC[o.mode][o.level];
-      start.textContent = 'Bắt đầu ôn ' + Math.min(o.size, total) + ' từ';
+      start.textContent = 'Bắt đầu ôn ' + Math.min(sizeOf(), total) + ' từ';
     }
     draw();
     return el('section', { class: 'screen fit review' }, head, levelBar(levelCounts()),
-      el('div', { class: 'opt-block' }, el('div', { class: 'field-label' }, 'Chế độ'), modeRow), lvlWrap, el('div', { class: 'opt-row' }, sizeWrap, dirWrap), desc, start);
+      el('div', { class: 'opt-block' }, el('div', { class: 'field-label' }, 'Chế độ'), modeRow), lvlWrap, optRow, art, start);
   }
   function levelBar(counts) {
     return el('div', { class: 'lvl-dist' },

@@ -31,28 +31,41 @@
     };
     return b;
   }
-  function slowBtn(text) {
-    const b = el('button', { class: 'say slow', 'aria-label': 'Nghe chậm' }, el('span', { class: 'ico', html: ICON.slow }));
-    b.onclick = async (e) => { e.stopPropagation(); b.classList.add('playing'); await Voice.speak(text, 0.6); b.classList.remove('playing'); };
-    return b;
-  }
+  // Sóng âm: đứng yên, chỉ chuyển động khi đang phát (lớp "playing" ở ô chứa nó)
   const wave = () => el('span', { class: 'wave', 'aria-hidden': 'true' }, [8, 16, 24, 12, 20, 28, 14, 22, 10, 18, 26, 12].map((h, i) => el('i', { style: { height: h + 'px', '--d': i * 70 + 'ms' } })));
   const emojiCard = (e, small) => el('div', { class: 'emoji-card' + (small ? ' small' : '') }, el('span', { class: 'emoji-main' }, e), el('i', { class: 'spark s1' }), el('i', { class: 'spark s2' }), el('i', { class: 'spark s3' }));
+  // Phát âm có hiệu ứng sóng chỉ trong lúc đang đọc
+  let playSeq = 0;
+  async function playWith(host, text, rate) {
+    const t = ++playSeq;
+    document.querySelectorAll('.playing').forEach((x) => x.classList.remove('playing'));
+    Voice.stop();
+    host.classList.add('playing');
+    await Voice.speak(text, rate);
+    if (t === playSeq) host.classList.remove('playing');
+  }
   const audioHero = (text, autoplay) => {
-    const node = el('div', { class: 'audio-hero' }, sayBtn(text, 'big'), wave(), slowBtn(text));
-    if (autoplay !== false) setTimeout(() => { if (node.isConnected) Voice.speak(text); }, 450);
+    const node = el('div', { class: 'audio-hero' });
+    const big = el('button', { class: 'say big', 'aria-label': 'Nghe' }, el('span', { class: 'ico', html: ICON.speaker }));
+    const slow = el('button', { class: 'say slow', 'aria-label': 'Nghe chậm' }, el('span', { class: 'ico', html: ICON.slow }));
+    big.onclick = (e) => { e.stopPropagation(); playWith(node, text); };
+    slow.onclick = (e) => { e.stopPropagation(); playWith(node, text, 0.6); };
+    node.append(big, wave(), slow);
+    if (autoplay !== false) setTimeout(() => { if (node.isConnected) playWith(node, text); }, 450);
     return node;
   };
   const wordsOf = (ex, ok) => (ex.wordIds || (ex.wordId ? [ex.wordId] : [])).map((id) => ({ id, ok }));
 
-  // ---------- Khung chung của mọi bài ----------
-  let stage = null;
+  // ---------- Khung chung của mọi bài: cao đúng một màn hình, không trượt ----------
+  // [đầu: thoát · tiến độ · kim cương] [tiêu đề] [vùng giữa: câu hỏi, từ, hình… căn giữa theo chiều dọc]
+  // [phần dưới: đáp án / mảnh ghép / bàn phím] [nút chính]
+  let overlay = null;
   function mount(root) {
-    if (!stage) stage = document.getElementById('overlay');
-    stage.replaceChildren(root);
-    stage.hidden = false;
+    if (!overlay) overlay = document.getElementById('overlay');
+    overlay.replaceChildren(root);
+    overlay.hidden = false;
     document.body.classList.add('in-flow');
-    stage.scrollTop = 0;
+    overlay.scrollTop = 0;
   }
 
   function shell(ex, ctx, resolve, o) {
@@ -65,13 +78,14 @@
       el('div', { class: 'progress' }, bar), gem);
     const promptText = o.chunks ? chunkText(o.chunks) : el('span', { class: 'prompt-text' }, o.prompt);
     const prompt = o.prompt ? el('div', { class: 'ex-prompt' }, o.say ? sayBtn(o.say, 'mini') : el('span', { class: 'bubble' }), promptText) : null;
-    const body = el('div', { class: 'ex-body' });
+    const stage = el('div', { class: 'ex-stage' + (o.stage ? ' ' + o.stage : '') }, o.before || null, prompt);
+    const body = el('div', { class: 'ex-body' }, stage);
     const main = el('button', { class: 'btn-main', disabled: true }, o.mainLabel || 'Kiểm tra');
     const foot = el('footer', { class: 'ex-foot' }, o.left || null, main, o.right || null);
     const fb = el('div', { class: 'fb', role: 'status' });
-    const root = el('section', { class: 'ex enter' }, top,
+    const root = el('section', { class: 'ex enter' + (o.cls ? ' ' + o.cls : '') }, top,
       ctx.retry ? el('div', { class: 'retry-tag' }, '↻ Làm lại câu chưa đúng') : null,
-      el('h1', { class: 'ex-title' }, ex.title), o.before || null, prompt, body, foot, fb);
+      el('h1', { class: 'ex-title' }, ex.title), body, foot, fb);
     let finished = false;
 
     function feedback(ok, f) {
@@ -108,7 +122,7 @@
         if (streak >= 3) root.append(el('div', { class: 'combo' }, '🔥 ' + streak + ' câu đúng liên tiếp'));
       } else root.classList.add('shake-once');
       await feedback(ok, f);
-      resolve({ ok, words: words || [] });
+      resolve({ ok, words: words || [], noRetry: !!f.noRetry });
     }
     // Nút "Không nghe được": đổi bài nghe thành bài đọc chữ (trong 15 phút)
     function muteButton() {
@@ -129,7 +143,7 @@
         resolve({ redo: true });
       } }, el('span', { class: 'ico', html: ICON.speaker }), 'Nghe được rồi');
     }
-    return { root, body, main, foot, finish, fb, muteButton, unmuteButton };
+    return { root, body, stage, main, foot, finish, fb, muteButton, unmuteButton };
   }
   // Tắt bài nghe tạm thời (người học bấm "Không nghe được")
   let muteUntil = 0;
@@ -150,6 +164,97 @@
     return wrap;
   }
 
+  // ---------- Bàn phím riêng của app (gõ tiếng Anh) ----------
+  // Luôn nằm gọn dưới màn hình, không che câu hỏi như bàn phím của điện thoại. Gõ bằng bàn phím máy tính cũng được.
+  const KB_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+  function keyboard(h, sentence) {
+    const key = (label, cls, fn, aria) => {
+      const b = el('button', { class: 'kb-key' + (cls ? ' ' + cls : ''), type: 'button', tabindex: '-1', 'aria-label': aria || label }, label);
+      b.addEventListener('pointerdown', (e) => e.preventDefault()); // không lấy tiêu điểm (không hiện viền sau khi bấm)
+      b.addEventListener('click', (e) => { e.preventDefault(); fn(); });
+      return b;
+    };
+    const back = key('⌫', 'wide back', () => h.back(), 'Xóa');
+    const rows = [
+      el('div', { class: 'kb-row' }, [...KB_ROWS[0]].map((c) => key(c, '', () => h.type(c)))),
+      el('div', { class: 'kb-row mid' }, [...KB_ROWS[1]].map((c) => key(c, '', () => h.type(c)))),
+      el('div', { class: 'kb-row' }, sentence ? key("'", 'wide', () => h.type("'"), 'Dấu nháy') : null, [...KB_ROWS[2]].map((c) => key(c, '', () => h.type(c))), back),
+      sentence ? el('div', { class: 'kb-row' }, key('dấu cách', 'space', () => h.type(' '), 'Dấu cách')) : null,
+    ];
+    return el('div', { class: 'kb' + (sentence ? ' sentence' : '') }, rows);
+  }
+  // Bàn phím máy tính (khi chạy trên máy tính / khi kiểm thử)
+  function bindKeys(root, h) {
+    const onKey = (e) => {
+      if (!root.isConnected) { document.removeEventListener('keydown', onKey); return; }
+      if (root.classList.contains('has-fb') || e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key;
+      if (/^[a-zA-Z]$/.test(k)) h.type(k.toLowerCase());
+      else if (k === 'Backspace') h.back();
+      else if (k === 'Enter') h.enter();
+      else if ((k === ' ' || k === "'") && h.sentence) h.type(k);
+      else return;
+      e.preventDefault();
+    };
+    document.addEventListener('keydown', onKey);
+  }
+
+  // Ô gõ chữ dạng gạch: mỗi gạch một chữ cái; khoảng trắng và dấu nháy hiện sẵn; chữ hiện thẳng, không hiệu ứng
+  const isLetter = (ch) => /[A-Za-z0-9\u00C0-\u1EF9]/.test(ch);
+  function slotBox(answer, onChange) {
+    const chars = [...answer];
+    const n = chars.filter(isLetter).length;
+    const row = el('div', { class: 'slot-row' });
+    row.style.setProperty('--n', String(chars.length));
+    const wrap = el('div', { class: 'slots typing' + (n > 9 ? ' small' : '') }, row);
+    let letters = '', locked = false;
+    function draw() {
+      let k = 0;
+      row.replaceChildren(...chars.map((ch) => {
+        if (ch === ' ') return el('i', { class: 'gap' });
+        if (!isLetter(ch)) return el('i', { class: 'fixed' }, ch);
+        const c = letters[k];
+        const cls = (c ? 'f' : '') + (!locked && k === letters.length ? ' cur' : '');
+        k++;
+        return el('i', { class: cls.trim() }, c || '');
+      }));
+    }
+    const changed = () => { draw(); if (onChange) onChange(letters); };
+    draw();
+    return {
+      node: wrap,
+      type(ch) { if (locked || !isLetter(ch) || letters.length >= n) return; letters += ch; changed(); },
+      back() { if (locked || !letters.length) return; letters = letters.slice(0, -1); changed(); },
+      filled: () => letters.length,
+      // Ghép lại thành từ theo đúng vị trí khoảng trắng / dấu của đáp án
+      value() { let k = 0; return chars.map((ch) => (isLetter(ch) ? letters[k++] || '' : ch)).join(''); },
+      fill(text) { letters = [...text].filter(isLetter).join('').slice(0, n); changed(); },
+      lock(ok) { locked = true; draw(); wrap.classList.add(ok ? 'right' : 'wrong'); },
+    };
+  }
+  // Ô viết câu (gõ bằng bàn phím của app)
+  function textBox(onChange) {
+    let text = '', locked = false;
+    const view = el('div', { class: 'type-box' });
+    function draw() {
+      view.replaceChildren(text ? el('span', {}, text) : el('span', { class: 'ph' }, 'Viết câu tiếng Anh…'), locked ? null : el('i', { class: 'caret' }));
+    }
+    const changed = () => { draw(); if (onChange) onChange(text); };
+    draw();
+    return {
+      node: view,
+      type(ch) {
+        if (locked) return;
+        if (ch === ' ' && (!text || text.endsWith(' '))) return;
+        text += ch; changed();
+      },
+      back() { if (locked || !text) return; text = text.slice(0, -1); changed(); },
+      value: () => text,
+      fill(t) { text = t; changed(); },
+      lock(ok) { locked = true; draw(); view.classList.add(ok ? 'right' : 'wrong'); },
+    };
+  }
+
   // ---------- Các dạng bài ----------
   // 1) Chọn đáp án: chạm để chọn (đổi được), bấm "Kiểm tra" để chấm
   function renderChoice(ex, ctx) {
@@ -157,12 +262,12 @@
       const off = ex.audio && muted();
       const sh = shell(ex, ctx, resolve, { prompt: off && ex.mute ? ex.mute.prompt || ex.prompt : ex.prompt, say: ex.say, mainLabel: 'Kiểm tra' });
       if (off && ex.mute && ex.mute.title) sh.root.querySelector('.ex-title').textContent = ex.mute.title;
-      if (ex.passage) sh.body.append(el('div', { class: 'passage' }, ex.passage.map((l) => el('p', {}, l))));
-      if (ex.big) sh.body.append(el('div', { class: 'big-text' }, ex.big));
-      if (ex.art) sh.body.append(el('div', { class: 'art-card' }, el('span', { class: 'art-emoji' }, ex.art), el('i', { class: 'art-glow' })));
-      else if (ex.emoji) sh.body.append(emojiCard(ex.emoji));
-      if (ex.audio && off) sh.body.append(el('div', { class: 'big-text muted-text' + ((ex.mute ? ex.mute.text : ex.audio).length > 60 ? ' long' : '') }, ex.mute ? ex.mute.text : ex.audio), sh.unmuteButton());
-      else if (ex.audio) sh.body.append(audioHero(ex.audio, ex.autoplay), sh.muteButton());
+      if (ex.passage) sh.stage.append(el('div', { class: 'passage' }, ex.passage.map((l) => el('p', {}, l))));
+      if (ex.big) sh.stage.append(el('div', { class: 'big-text' }, ex.big));
+      if (ex.art) sh.stage.append(el('div', { class: 'art-card' }, el('span', { class: 'art-emoji' }, ex.art), el('i', { class: 'art-glow' })));
+      else if (ex.emoji) sh.stage.append(emojiCard(ex.emoji));
+      if (ex.audio && off) sh.stage.append(el('div', { class: 'big-text muted-text' + ((ex.mute ? ex.mute.text : ex.audio).length > 60 ? ' long' : '') }, ex.mute ? ex.mute.text : ex.audio), sh.unmuteButton());
+      else if (ex.audio) sh.stage.append(audioHero(ex.audio, ex.autoplay), sh.muteButton());
       if (ex.say && ex.autosay !== false) setTimeout(() => { if (sh.root.isConnected) Voice.speak(ex.say); }, 350);
       const long = ex.oneCol || ex.options.some((o) => o.label.length > 16);
       const grid = el('div', { class: 'opts' + (long ? ' one-col' : '') });
@@ -197,17 +302,18 @@
     });
   }
 
-  // 2) Ghép cặp (chữ hoặc âm thanh ↔ nghĩa).
+  // 2) Ghép cặp 5 trái – 5 phải (chữ hoặc âm thanh ↔ nghĩa), luôn nằm giữa màn hình.
   //    ex.study: hiện sẵn từng cặp đúng để học ("Từ vựng mới"), bấm "Xáo trộn" rồi mới ghép.
+  //    Ghép xong không hiện đúng/sai mà hiện nút "Tiếp tục".
   function renderMatch(ex, ctx) {
     return new Promise((resolve) => {
       const audio = ex.left === 'audio' && !muted();
-      const sh = shell(ex, ctx, resolve, { prompt: ex.study ? null : ex.prompt, mainLabel: 'Xáo trộn' });
+      const sh = shell(ex, ctx, resolve, { prompt: ex.study ? null : ex.prompt, mainLabel: 'Xáo trộn', cls: 'match-ex' });
       if (ex.left === 'audio' && !audio) sh.root.querySelector('.ex-title').textContent = 'Ghép từ tương ứng';
       const colL = el('div', { class: 'col' }), colR = el('div', { class: 'col' });
       const grid = el('div', { class: 'match' + (ex.study ? ' study' : '') }, colL, colR);
-      sh.body.append(grid);
-      if (ex.left === 'audio') sh.body.append(el('div', { class: 'center-row' }, audio ? sh.muteButton() : sh.unmuteButton()));
+      sh.stage.append(grid);
+      if (ex.left === 'audio') sh.stage.append(el('div', { class: 'center-row' }, audio ? sh.muteButton() : sh.unmuteButton()));
       const matched = new Set(), wrong = new Set();
       let sel = null, playing = !ex.study;
       // Khi không nghe được: ô âm thanh hiện chữ (nghĩa ở cột còn lại) để vẫn giải được
@@ -221,10 +327,21 @@
           sel = { p, b };
           b.classList.add('sel');
           Sfx.play('tap');
-          if (audio || ex.study) Voice.speak(p.en);
+          if (audio) playWith(b, p.en); // sóng chỉ chuyển động ở ô vừa bấm, trong lúc đang đọc
+          else if (ex.study) Voice.speak(p.en);
         };
         return b;
       });
+      function done() {
+        const result = { ok: wrong.size === 0, words: ex.pairs.map((q) => ({ id: q.id, ok: !wrong.has(q.id) })), noRetry: true };
+        Sfx.play('ok');
+        sh.foot.hidden = false;
+        sh.main.classList.remove('shuffle-btn');
+        sh.main.textContent = 'Tiếp tục';
+        sh.main.disabled = false;
+        sh.main.onclick = () => resolve(result);
+        setTimeout(() => sh.main.focus({ preventScroll: true }), 50);
+      }
       const R = ex.pairs.map((p, i) => {
         const b = el('button', { class: 'mt', style: { '--i': i + 0.5 } }, ex.right === 'en' ? p.en : p.vi);
         b.onclick = () => {
@@ -233,12 +350,9 @@
           sel = null;
           if (s.p.id === p.id) {
             matched.add(p.id);
-            [s.b, b].forEach((x) => { x.classList.remove('sel'); x.classList.add('done'); x.disabled = true; });
+            [s.b, b].forEach((x) => { x.classList.remove('sel', 'playing'); x.classList.add('done'); x.disabled = true; });
             Sfx.play('pop');
-            if (matched.size === ex.pairs.length) {
-              setTimeout(() => sh.finish(wrong.size === 0, ex.pairs.map((q) => ({ id: q.id, ok: !wrong.has(q.id) })),
-                { title: wrong.size ? 'Đã ghép xong' : 'Ghép đúng hết!', detail: wrong.size ? 'Có ' + wrong.size + ' cặp ghép sai ở lần đầu' : null }), 350);
-            }
+            if (matched.size === ex.pairs.length) done();
           } else {
             wrong.add(s.p.id);
             [s.b, b].forEach((x) => x.classList.add('wrong'));
@@ -261,8 +375,7 @@
           grid.classList.remove('study');
           sh.foot.hidden = true;
           playing = true;
-          const t = sh.root.querySelector('.ex-title');
-          t.textContent = 'Ghép từ với nghĩa';
+          sh.root.querySelector('.ex-title').textContent = 'Ghép từ với nghĩa';
         };
       } else {
         sh.foot.hidden = true;
@@ -292,17 +405,18 @@
     })));
   }
 
-  // 3) Nhập có gợi ý (Từ & nghĩa – dễ)
+  // 3) Nhập có gợi ý (Từ & nghĩa – dễ). Dùng bàn phím điện thoại (gõ được tiếng Việt có dấu).
+  //    Hình nhỏ nằm cạnh từ; ngay dưới ô nhập luôn chừa sẵn khung gợi ý, nên bàn phím bật lên không che gợi ý.
   function renderSuggest(ex, ctx) {
     return new Promise((resolve) => {
-      const sh = shell(ex, ctx, resolve, { mainLabel: 'Kiểm tra' });
+      const sh = shell(ex, ctx, resolve, { mainLabel: 'Kiểm tra', cls: 'suggest-ex' });
       const isEn = ex.dir === 'en2vi';
-      sh.body.append(el('div', { class: 'word-hero' }, el('div', { class: 'word-big' }, ex.show), isEn ? sayBtn(ex.show, 'mini') : null));
-      if (ex.emoji) sh.body.append(emojiCard(ex.emoji, true));
+      sh.stage.append(el('div', { class: 'word-hero compact' }, ex.emoji ? el('span', { class: 'word-emoji' }, ex.emoji) : null,
+        el('div', { class: 'word-big' }, ex.show), isEn ? sayBtn(ex.show, 'mini') : null));
       const input = el('input', { class: 'field', type: 'text', placeholder: isEn ? 'Gõ nghĩa tiếng Việt…' : 'Gõ từ tiếng Anh…', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' });
       const list = el('div', { class: 'suggest' });
       const hint = el('div', { class: 'suggest-hint' }, 'Gõ vài chữ cái để hiện gợi ý từ các từ đã học');
-      sh.body.append(el('div', { class: 'field-wrap' }, input), hint, list);
+      sh.stage.append(el('div', { class: 'field-wrap' }, input), el('div', { class: 'suggest-area' }, hint, list));
       const draw = () => {
         const q = fold(input.value);
         list.replaceChildren();
@@ -310,7 +424,7 @@
         sh.main.disabled = !input.value.trim();
         if (!q) return;
         const m = ex.suggestions.filter((s) => fold(s).includes(q))
-          .sort((a, b) => (fold(a).startsWith(q) ? 0 : 1) - (fold(b).startsWith(q) ? 0 : 1) || a.length - b.length).slice(0, 6);
+          .sort((a, b) => (fold(a).startsWith(q) ? 0 : 1) - (fold(b).startsWith(q) ? 0 : 1) || a.length - b.length).slice(0, 4);
         m.forEach((s, i) => list.append(el('button', { class: 'sug' + (fold(s) === fold(input.value) ? ' on' : ''), style: { '--i': i },
           onclick: () => { input.value = s; Sfx.play('tap'); draw(); } }, s)));
         if (!m.length) list.append(el('div', { class: 'suggest-none' }, 'Không có gợi ý phù hợp'));
@@ -330,101 +444,44 @@
     });
   }
 
-  // Ô gõ chữ dạng gạch: gõ thẳng lên các gạch, mỗi gạch một chữ cái (khoảng trắng, dấu nháy hiện sẵn)
-  const isLetter = (ch) => /[A-Za-z0-9À-ỹ]/.test(ch);
-  function slotInput(answer, onChange) {
-    const chars = [...answer];
-    const n = chars.filter(isLetter).length;
-    const row = el('div', { class: 'slot-row' });
-    const input = el('input', { class: 'slot-input', type: 'text', 'aria-label': 'Gõ từ tiếng Anh' });
-    ['autocomplete', 'autocapitalize', 'autocorrect'].forEach((a) => input.setAttribute(a, 'off'));
-    input.setAttribute('spellcheck', 'false');
-    row.style.setProperty('--n', String(chars.length));
-    const wrap = el('div', { class: 'slots typing' + (n > 9 ? ' small' : '') }, row, input);
-    let letters = '', focused = false;
-    const read = () => [...input.value].filter(isLetter).join('').slice(0, n);
-    function draw() {
-      let k = 0;
-      row.replaceChildren(...chars.map((ch) => {
-        if (ch === ' ') return el('i', { class: 'gap' });
-        if (!isLetter(ch)) return el('i', { class: 'fixed' }, ch);
-        const c = letters[k];
-        const cls = (c ? 'f' : '') + (focused && k === Math.min(letters.length, n - 1) ? ' cur' : '');
-        k++;
-        return el('i', { class: cls.trim() }, c || '');
-      }));
-    }
-    input.addEventListener('input', () => { letters = read(); draw(); if (onChange) onChange(letters); });
-    input.addEventListener('focus', () => { focused = true; wrap.classList.add('focus'); draw(); });
-    input.addEventListener('blur', () => { focused = false; wrap.classList.remove('focus'); draw(); });
-    wrap.addEventListener('click', () => input.focus());
-    draw();
-    return {
-      node: wrap, input,
-      focus: () => input.focus(),
-      filled: () => letters.length,
-      // Ghép lại thành từ theo đúng vị trí khoảng trắng / dấu của đáp án
-      value() { let k = 0; return chars.map((ch) => (isLetter(ch) ? letters[k++] || '' : ch)).join(''); },
-      fill(text) { letters = [...text].filter(isLetter).join('').slice(0, n); input.value = letters; draw(); if (onChange) onChange(letters); },
-      lock(ok) { input.disabled = true; wrap.classList.add(ok ? 'right' : 'wrong'); },
-    };
-  }
-
-  // 4) Gõ chữ: từ ngắn gõ thẳng vào các gạch; câu dài gõ vào ô văn bản
+  // 4) Gõ chữ bằng bàn phím của app: từ ngắn gõ thẳng lên các gạch; câu dài gõ vào ô câu
   function renderType(ex, ctx) {
     return new Promise((resolve) => {
       const off = ex.audio && muted();
-      const sh = shell(ex, ctx, resolve, { prompt: off ? ex.answerVi || ex.prompt : ex.prompt, say: ex.say, mainLabel: 'Kiểm tra' });
-      if (off) sh.root.querySelector('.ex-title').textContent = 'Viết từ tiếng Anh';
       const long = ex.answer.includes(' ') && ex.answer.length > 14;
-      if (ex.emoji) sh.body.append(emojiCard(ex.emoji, true));
-      if (ex.audio && !off) sh.body.append(audioHero(ex.audio), sh.muteButton());
-      if (ex.audio && off) sh.body.append(sh.unmuteButton());
+      const sh = shell(ex, ctx, resolve, { prompt: off ? ex.answerVi || ex.prompt : ex.prompt, say: ex.say, mainLabel: 'Kiểm tra', cls: 'type-ex' });
+      if (off) sh.root.querySelector('.ex-title').textContent = 'Viết từ tiếng Anh';
+      if (ex.emoji) sh.stage.append(emojiCard(ex.emoji, true));
+      if (ex.audio && !off) sh.stage.append(audioHero(ex.audio), sh.muteButton());
+      if (ex.audio && off) sh.stage.append(sh.unmuteButton());
       const accept = (ex.accept || [ex.answer]).map(norm);
-      let get, lock, focus, fillHint;
-      if (long) {
-        const input = el('textarea', { class: 'field long', rows: 3, placeholder: 'Viết câu tiếng Anh…' });
-        ['autocomplete', 'autocapitalize', 'autocorrect'].forEach((a) => input.setAttribute(a, 'off'));
-        input.setAttribute('spellcheck', 'false');
-        input.addEventListener('input', () => { sh.main.disabled = !input.value.trim(); });
-        sh.body.append(el('div', { class: 'field-wrap' }, input));
-        get = () => input.value;
-        lock = (ok) => { input.disabled = true; input.classList.add(ok ? 'right' : 'wrong'); };
-        focus = () => input.focus();
-        fillHint = (h) => { const w = ex.answer.split(' '); hintBox.textContent = 'Gợi ý: ' + w.slice(0, Math.min(w.length, h)).join(' ') + ' …'; };
-      } else {
-        const slot = slotInput(ex.answer, (v) => { sh.main.disabled = !v.length; });
-        slot.input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !sh.main.disabled) sh.main.click(); });
-        sh.body.append(slot.node);
-        get = () => slot.value();
-        lock = (ok) => slot.lock(ok);
-        focus = () => slot.focus();
-        fillHint = (h) => slot.fill([...ex.answer].filter(isLetter).slice(0, h).join(''));
-      }
+      const box = long ? textBox((v) => { sh.main.disabled = !v.trim(); }) : slotBox(ex.answer, (v) => { sh.main.disabled = !v.length; });
       let hints = 0;
-      const hintBox = el('div', { class: 'hint-box' });
       const hintBtn = el('button', { class: 'chip-btn', onclick: () => {
-        hints = Math.min(hints + 1, Math.max(1, [...ex.answer].filter(isLetter).length - 1));
-        fillHint(hints);
+        hints++;
+        if (long) { const w = ex.answer.split(' '); box.fill(w.slice(0, Math.min(w.length - 1, hints)).join(' ') + ' '); }
+        else box.fill([...ex.answer].filter(isLetter).slice(0, Math.min(hints, [...ex.answer].filter(isLetter).length - 1)).join(''));
         Sfx.play('tap');
-        if (!long) focus();
       } }, el('span', { class: 'ico', html: ICON.bulb }), 'Trợ giúp');
-      sh.body.append(el('div', { class: 'hint-row' }, hintBtn), hintBox);
+      sh.stage.append(box.node, el('div', { class: 'hint-row' }, hintBtn));
+      const h = { type: (c) => box.type(c), back: () => box.back(), enter: () => { if (!sh.main.disabled) sh.main.click(); }, sentence: long };
+      sh.body.append(keyboard(h, long));
+      bindKeys(sh.root, h);
       sh.main.onclick = () => {
-        const v = norm(get());
+        const v = norm(box.value());
         const ok = accept.includes(v) || accept.some((a) => a.replace(/ /g, '') === v.replace(/ /g, ''));
-        lock(ok);
+        box.lock(ok);
         sh.finish(ok, wordsOf(ex, ok), { detail: ok ? null : 'Đáp án: ' + ex.answer, sub: ex.answerVi || null, say: ex.answer });
       };
       mount(sh.root);
-      setTimeout(focus, 300);
     });
   }
 
-  // 5) Đoạn văn điền ô trống (Từ & nghĩa – khó): chạm ô màu, gõ từ tiếng Anh thẳng vào các gạch
+  // 5) Đoạn văn điền ô trống (Từ & nghĩa – khó). Đoạn văn nằm trong một khung riêng (dài thì cuộn trong khung),
+  //    ô gõ và bàn phím của app luôn cố định bên dưới. Chạm ô màu để chọn ô cần điền.
   function renderCloze(ex, ctx) {
     return new Promise((resolve) => {
-      const sh = shell(ex, ctx, resolve, { prompt: 'Chạm vào ô màu, gõ từ tiếng Anh có nghĩa đó', mainLabel: 'Xác nhận' });
+      const sh = shell(ex, ctx, resolve, { prompt: 'Chạm vào ô màu, gõ từ tiếng Anh có nghĩa đó', mainLabel: 'Xác nhận', stage: 'fill', cls: 'cloze-ex' });
       const results = new Map();
       const items = ex.items.filter((it) => !it.plain);
       let active = 0, slot = null;
@@ -437,22 +494,25 @@
         boxes.push(box);
         para.append(el('span', { class: 'csent' }, it.before, box, it.after, ' '));
       });
+      const frame = el('div', { class: 'cloze-frame' }, para);
       const label = el('div', { class: 'cloze-label' });
+      const count = el('span', { class: 'cloze-count' });
       const slotWrap = el('div', { class: 'cloze-slot' });
-      const count = el('div', { class: 'cloze-count' });
-      sh.body.append(para, el('div', { class: 'cloze-editor' }, label, slotWrap, count));
+      sh.stage.append(frame);
+      const h = { type: (c) => slot && slot.type(c), back: () => slot && slot.back(), enter: () => { if (!sh.main.disabled) sh.main.click(); } };
+      sh.body.append(el('div', { class: 'cloze-editor' }, el('div', { class: 'cloze-head' }, label, count), slotWrap), keyboard(h, false));
+      bindKeys(sh.root, h);
       function setActive(i) {
         if (results.has(i)) return;
         active = i;
         boxes.forEach((b, j) => b.classList.toggle('active', j === i));
-        label.textContent = 'Ô ' + (i + 1) + ': "' + items[i].vi + '" trong tiếng Anh là gì?';
-        slot = slotInput(items[i].answer, (v) => { sh.main.disabled = !v.length; });
-        slot.input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !sh.main.disabled) sh.main.click(); });
+        boxes[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        label.textContent = 'Ô ' + (i + 1) + ': "' + items[i].vi + '"';
+        slot = slotBox(items[i].answer, (v) => { sh.main.disabled = !v.length; });
         slotWrap.replaceChildren(slot.node);
         sh.main.disabled = true;
-        slot.focus();
       }
-      const drawCount = () => { count.textContent = 'Đã điền ' + results.size + '/' + items.length; };
+      const drawCount = () => { count.textContent = results.size + '/' + items.length; };
       sh.main.onclick = () => {
         const it = items[active];
         const v = norm(slot.value());
@@ -472,11 +532,11 @@
         const right = [...results.values()].filter(Boolean).length;
         const allOk = right === items.length;
         sh.finish(allOk, items.map((x, j) => ({ id: x.wordId, ok: results.get(j) })),
-          { title: allOk ? 'Hoàn hảo!' : 'Đúng ' + right + '/' + items.length + ' ô', detail: allOk ? null : 'Ô sai đã hiện đáp án đúng' });
+          { title: allOk ? 'Hoàn hảo!' : 'Đúng ' + right + '/' + items.length + ' ô', detail: allOk ? null : 'Ô sai đã hiện đáp án đúng', noRetry: true });
       };
       drawCount();
       mount(sh.root);
-      setTimeout(() => setActive(0), 300);
+      setActive(0);
     });
   }
 
@@ -496,11 +556,12 @@
       const off = ex.audio && muted();
       const sh = shell(ex, ctx, resolve, { prompt: off ? ex.answerVi : ex.prompt, chunks: off ? null : ex.chunks, say: ex.say, mainLabel: 'Kiểm tra', before });
       if (off) sh.root.querySelector('.ex-title').textContent = 'Dịch sang tiếng Anh';
-      if (ex.audio && !off) sh.body.append(audioHero(ex.audio), sh.muteButton());
-      if (ex.audio && off) sh.body.append(sh.unmuteButton());
+      if (ex.audio && !off) sh.stage.append(audioHero(ex.audio), sh.muteButton());
+      if (ex.audio && off) sh.stage.append(sh.unmuteButton());
       const answer = el('div', { class: 'answer-row' });
       const bank = el('div', { class: 'bank' });
-      sh.body.append(answer, bank);
+      sh.stage.append(answer);
+      sh.body.append(bank);
       const chosen = [];
       let locked = false;
       const chips = ex.bank.map((t, i) => el('button', { class: 'chip', style: { '--i': i }, onclick: () => {
@@ -555,7 +616,7 @@
     return new Promise((resolve) => {
       const skip = el('button', { class: 'btn-ghost', onclick: () => { Voice.listeners.delete(onState); sh.finish(false, [], { skip: true, title: 'Đã bỏ qua', detail: 'Câu này được tính là bỏ qua, không tính đúng' }); } }, 'Bỏ qua');
       const sh = shell(ex, ctx, resolve, { mainLabel: 'Tiếp tục', left: skip });
-      sh.body.append(el('div', { class: 'speak-card' },
+      sh.stage.append(el('div', { class: 'speak-card' },
         el('div', { class: ex.sentence ? 'speak-sentence' : 'word-big' }, ex.text),
         ex.ipa ? el('div', { class: 'ipa' }, ex.ipa) : null,
         ex.vi ? el('div', { class: 'speak-vi' }, ex.vi) : null,
@@ -593,7 +654,7 @@
       function selfCheck(ok) { best = ok ? 100 : 0; self.hidden = true; showScore(best); status.textContent = ok ? 'Bạn tự đánh giá: đọc đúng' : 'Bạn tự đánh giá: chưa đúng'; sh.main.disabled = false; }
       const onState = (st) => { if (!busy && Voice.engineUsed === 'vosk') status.textContent = voiceStatusText(st); };
       Voice.listeners.add(onState);
-      sh.body.append(el('div', { class: 'mic-zone' }, mic, score), status, heard, self);
+      sh.stage.append(el('div', { class: 'mic-zone' }, mic, score), status, heard, self);
       sh.main.onclick = () => {
         Voice.listeners.delete(onState);
         const ok = best >= 70;
@@ -610,7 +671,7 @@
       const skip = el('button', { class: 'btn-ghost', onclick: () => sh.finish(false, [], { skip: true, title: 'Đã bỏ qua', detail: 'Câu này được tính là bỏ qua, không tính đúng' }) }, 'Bỏ qua');
       const sh = shell(ex, ctx, resolve, { mainLabel: 'Tiếp tục', left: skip });
       const sample = el('div', { class: 'sample', hidden: true }, el('b', {}, 'Trả lời mẫu: '), ex.sample, sayBtn(ex.sample, 'mini'));
-      sh.body.append(el('div', { class: 'question-card' },
+      sh.stage.append(el('div', { class: 'question-card' },
         el('div', { class: 'q-en' }, ex.question, sayBtn(ex.question, 'mini')),
         el('div', { class: 'q-vi' }, ex.vi),
         el('div', { class: 'q-note' }, 'Trả lời khoảng 3 câu bằng tiếng Anh'),
@@ -638,7 +699,7 @@
         Sfx.play(ok ? 'ok' : 'tap');
       });
       function done(v) { ok = v; self.hidden = true; sh.main.disabled = false; sh.main.click(); }
-      sh.body.append(el('div', { class: 'mic-zone' }, mic), status, heard, self);
+      sh.stage.append(el('div', { class: 'mic-zone' }, mic), status, heard, self);
       sh.main.onclick = () => sh.finish(ok, [], { title: ok ? 'Câu trả lời tốt!' : 'Cố gắng nói dài hơn nhé', detail: 'Trả lời mẫu: ' + ex.sample, say: ex.sample, silent: true });
       setTimeout(() => { if (sh.root.isConnected) Voice.speak(ex.question); }, 450);
       mount(sh.root);
@@ -650,7 +711,7 @@
     return new Promise((resolve) => {
       const sh = shell(ex, ctx, resolve, { mainLabel: ex.button || 'Bắt đầu' });
       sh.main.disabled = false;
-      sh.body.append(ex.node());
+      sh.stage.append(ex.node());
       sh.main.onclick = () => resolve({ ok: true, words: [], info: true });
       mount(sh.root);
     });

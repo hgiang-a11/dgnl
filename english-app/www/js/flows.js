@@ -45,7 +45,7 @@
         if (res.ok) { correct++; gem++; combo++; bestCombo = Math.max(bestCombo, combo); } else combo = 0;
         if (it.attempt === 1) (res.words || []).forEach((w) => results.set(w.id, (results.has(w.id) ? results.get(w.id) : true) && w.ok));
         if (opts.onAnswer) opts.onAnswer(it.ex, res, it.attempt === 1);
-        if (!res.ok && it.attempt === 1 && opts.retry !== false) queue.push(it);
+        if (!res.ok && it.attempt === 1 && opts.retry !== false && !res.noRetry) queue.push(it);
         else done++;
       }
     } finally {
@@ -215,19 +215,19 @@
       case 'meaning':
         if (L === 'easy') return W.map((w, i) => make.suggest(w, dirAt(i), pool));
         if (L === 'mid') return W.map((w) => make.typeWord(w));
-        { // Đoạn văn mạch lạc có ô tiếng Việt; từ không nằm trong đoạn nào thì làm bài viết từ
+        { // Khó: chỉ gồm các đoạn văn mạch lạc có ô tiếng Việt (làm xong đoạn văn là kết thúc, không có từ lẻ)
           const pc = Gen.passageCloze(W, 6);
           const list = pc.passages.map((p) => Object.assign(make.cloze(p.items), { title: 'Điền từ · ' + p.title }));
-          return list.concat(W.filter((w) => !pc.used.has(w.id)).map(make.typeWord));
+          return list.length ? list : Gen.cloze(withEx, 6).slice(0, 2).map((items) => Object.assign(make.cloze(items), { title: 'Điền từ vào đoạn văn' }));
         }
       case 'listen': {
         if (L === 'easy') return groups(W, 5).map((g) => (g.length >= 3 ? make.match(g, 'audio', 'en') : g.map((w) => make.listenPick(w, pool)))).flat();
         if (L === 'mid') return W.map((w) => make.listenPick(w, pool));
         const segs = Gen.listenSegments(W, Math.max(6, Math.ceil(W.length / 2)));
-        const covered = new Set(segs.flatMap((s) => s.wordIds));
         const others = Gen.allLines();
+        // Khó: chỉ gồm các câu trong hội thoại / đoạn văn (nghe xong là kết thúc, không có từ lẻ)
         return [section('🎧', 'Nghe đoạn hội thoại', 'Mỗi lần bạn nghe một câu trong đoạn hội thoại hoặc đoạn văn, rồi chọn nghĩa tiếng Việt đúng. Bấm loa để nghe lại, bấm rùa để nghe chậm.')]
-          .concat(segs.map((s) => make.listenLine(s, others)), W.filter((w) => !covered.has(w.id)).map((w) => make.listenMeaning(w, pool)));
+          .concat(segs.map((s) => make.listenLine(s, others)));
       }
       case 'speak':
         if (L === 'easy') return W.map((w) => make.speakWord(w, 'easy'));
@@ -247,7 +247,7 @@
           return [section('🎧', 'Phần nghe', 'Nghe đoạn văn "' + les.reading.title + '" rồi trả lời câu hỏi. Có thể nghe lại ở mỗi câu hỏi.', () => el('div', { class: 'center-row' }, sayBtn(text, 'big')))]
             .concat(les.reading.questions.map((q) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer] }, { title: 'Nghe và trả lời', audio: text, autoplay: false })));
         })() : [];
-        return cloze.concat(W.filter((w) => !pc.used.has(w.id)).slice(0, 4).map(make.typeWord))
+        return cloze
           .concat(ask ? [section('🗣️', 'Phần nói', 'Nghe câu hỏi và trả lời khoảng 3 câu bằng tiếng Anh.'), make.openSpeak(ask)] : [])
           .concat(listen);
       }
