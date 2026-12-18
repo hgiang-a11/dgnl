@@ -1,5 +1,5 @@
 /*
- * MÀN HÌNH CHÍNH (4 tab, mỗi tab vừa một màn hình, không cuộn):
+ * MÀN HÌNH CHÍNH (4 tab):
  * Trang chủ · Ôn tập · Truyện · Cài đặt
  * và các trang phụ: Thống kê, Ôn từ vựng, Ngữ pháp, Từ điển, Bài tập tự chọn, Bài tập kiểm tra, Giọng nói, Dữ liệu.
  */
@@ -155,7 +155,7 @@
     const card = (cls, icon, num, title, sub, onClick) => el('button', { class: 'rv-card ' + cls, onclick: () => { Sfx.play('tap'); onClick(); } },
       el('span', { class: 'rv-top' }, el('span', { class: 'rv-ico' }, pic(icon)), el('span', { class: 'rv-chev', html: CHEV })),
       el('b', { class: 'rv-n' }, String(num)), el('span', { class: 'rv-t' }, title), el('small', {}, sub));
-    return el('section', { class: 'screen fit review' },
+    return el('section', { class: 'screen review stats-page' },
       el('div', { class: 'tab-head' }, el('h1', { class: 'screen-title' }, 'Ôn tập'),
         el('p', { class: 'muted' }, total ? (due ? due + ' từ đến hạn ôn · ' : '') + total + ' từ đã học' : 'Học bài đầu tiên ở Trang chủ để mở phần ôn tập')),
       el('div', { class: 'rv-grid' },
@@ -166,7 +166,8 @@
         el('button', { class: 'rv-card rv-test', onclick: () => { Sfx.play('tap'); testPage(); } },
           el('span', { class: 'rv-top' }, el('span', { class: 'rv-ico' }, pic('📋')), el('span', { class: 'rv-soon' }, el('i', { html: LOCK }), 'Sắp ra mắt')),
           el('span', { class: 'rv-t' }, 'Bài tập kiểm tra'),
-          el('div', { class: 'rv-skills' }, [['🎧', 'Nghe'], ['🎤', 'Nói'], ['📖', 'Đọc'], ['📝', 'Viết']].map(([ic, t]) => el('span', {}, pic(ic), t))))));
+          el('div', { class: 'rv-skills' }, [['🎧', 'Nghe'], ['🎤', 'Nói'], ['📖', 'Đọc'], ['📝', 'Viết']].map(([ic, t]) => el('span', {}, pic(ic), t))))),
+      ...todayWeek());
   }
   function levelBar(counts) {
     return el('div', { class: 'lvl-dist' },
@@ -243,10 +244,6 @@
       el('p', { class: 'muted' }, 'Câu hỏi tạo từ ngữ pháp và từ bạn đã học, lấy từ ở mức thấp nhất trước. Chọn các dạng câu hỏi:'),
       grid,
       el('div', { class: 'field-label' }, 'Số câu'), segmented([{ value: 10, label: '10' }, { value: 20, label: '20' }, { value: 30, label: '30' }], count, (v) => { count = v; }),
-      el('div', { class: 'field-label' }, 'Hoặc làm nhanh'),
-      el('div', { class: 'quick-row' },
-        el('button', { class: 'btn-soft', onclick: () => { pg.dispose(); Flow.reading(); } }, pic('📖'), ' Bài đọc hôm nay'),
-        el('button', { class: 'btn-soft', onclick: () => { pg.dispose(); Flow.review({ mode: 'speak', level: 'easy', size: 10 }); } }, pic('🎤'), ' Luyện nói 10 từ')),
       el('button', { class: 'btn-main wide', onclick: () => {
         if (!sel.size) { toast('Hãy chọn ít nhất một dạng câu hỏi', '☝️'); return; }
         remember('workout', { types: [...sel], count }); pg.dispose(); Flow.workout({ types: [...sel], count });
@@ -279,11 +276,11 @@
       el('button', { class: 'btn-soft wide', onclick: importSheet }, '＋ Nạp thêm từ từ bên ngoài')), { fit: true });
   }
 
-  function statsPage() {
+  // Phần "Hôm nay" và "7 ngày qua" (dùng ở tab Ôn tập và trang Thống kê)
+  function todayWeek() {
     const t = today();
     const wk = week();
     const maxMin = Math.max(S.set.goal, ...wk.map((d) => d.min), 1);
-    const acc = accuracy();
     const stat = (label, val, target) => {
       const ok = val >= target;
       return el('div', { class: 'stat' },
@@ -291,14 +288,20 @@
         countUp(el('div', { class: 'stat-n' }, '0'), val), el('div', { class: 'stat-l' }, label),
         el('div', { class: 'stat-dots' }, Array.from({ length: 10 }, (_, k) => el('i', { class: k < Math.round(Math.min(1, val / target) * 10) ? 'on' : '' }))));
     };
-    const big = (icon, val, label) => el('div', { class: 'big-stat' }, el('span', {}, icon), el('b', {}, String(val)), el('small', {}, label));
-    page('Thống kê', el('div', { class: 'stats-page' },
-      el('div', { class: 'big-stats' }, big('🔥', streakNow(), 'chuỗi ngày'), big('📚', S.lessonsDone.length, 'bài đã học'), big('🔤', poolIds().length, 'từ trong kho'), big('🎯', acc === null ? '–' : acc + '%', 'tỷ lệ đúng')),
+    return [
       el('div', { class: 'sec-head' }, el('h2', {}, 'Hôm nay'), el('span', { class: 'time-pill' }, '⏱ ' + (minutesToday() < 1 ? 'dưới 1 phút' : minutesToday() + ' phút'))),
       el('div', { class: 'stats' }, stat('Từ mới', t.newWords, 10), stat('Từ đã ôn tập', t.reviewed, 20), stat('Câu ngữ pháp', t.grammar, 10)),
       el('div', { class: 'sec-head' }, el('h2', {}, '7 ngày qua'), el('small', { class: 'muted' }, 'phút học mỗi ngày')),
       el('div', { class: 'chart' }, wk.map((d, i) => el('div', { class: 'bar-col' + (d.today ? ' today' : '') },
-        el('span', { class: 'bar-v' }, d.min ? String(d.min) : ''), el('div', { class: 'bar' }, el('i', { style: { height: Math.round((100 * d.min) / maxMin) + '%', '--i': i } })), el('small', {}, d.label))))));
+        el('span', { class: 'bar-v' }, d.min ? String(d.min) : ''), el('div', { class: 'bar' }, el('i', { style: { height: Math.round((100 * d.min) / maxMin) + '%', '--i': i } })), el('small', {}, d.label))))];
+  }
+
+  function statsPage() {
+    const acc = accuracy();
+    const big = (icon, val, label) => el('div', { class: 'big-stat' }, el('span', {}, icon), el('b', {}, String(val)), el('small', {}, label));
+    page('Thống kê', el('div', { class: 'stats-page' },
+      el('div', { class: 'big-stats' }, big('🔥', streakNow(), 'chuỗi ngày'), big('📚', S.lessonsDone.length, 'bài đã học'), big('🔤', poolIds().length, 'từ trong kho'), big('🎯', acc === null ? '–' : acc + '%', 'tỷ lệ đúng')),
+      ...todayWeek()));
   }
 
   // Trang mục tiêu ngày: hôm nay so với hôm qua, tuần này so với tuần trước, đổi mục tiêu

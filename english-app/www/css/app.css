@@ -1063,23 +1063,22 @@ img.pic { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0
 .kar.run .kw:not(.on) { opacity: .36; }
 
 /* ===== Tab Ôn tập (gộp Ôn tập và Luyện tập): 4 ô + ô Bài tập kiểm tra ===== */
-.rv-grid { flex: 1 1 0; min-height: 380px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 12px; }
-.rv-card { --t1: #2a2350; position: relative; overflow: hidden; text-align: left; color: inherit; background: linear-gradient(150deg, var(--t1), #1c1c2b 72%); border: 1px solid rgba(255, 255, 255, .06); border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 0; transition: transform .15s; }
+.rv-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 10px; }
+.rv-card { position: relative; text-align: left; color: inherit; background: var(--card); border: 1px solid rgba(255, 255, 255, .05); border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-height: 0; transition: transform .15s; }
 .rv-card:active { transform: scale(.97); }
-.rv-card.c1 { --t1: #23306a; } .rv-card.c2 { --t1: #4a2152; } .rv-card.c3 { --t1: #14454a; } .rv-card.c4 { --t1: #4d2a18; }
-.rv-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: auto; }
-.rv-ico { width: clamp(38px, 6.5vh, 52px); height: clamp(38px, 6.5vh, 52px); display: block; }
+.rv-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 4px; }
+.rv-ico { width: 30px; height: 30px; display: block; }
 .rv-ico img.pic { width: 100%; height: 100%; display: block; }
-.rv-chev { width: 20px; height: 20px; color: rgba(255, 255, 255, .35); }
-.rv-n { font-size: clamp(26px, 4.6vh, 34px); font-weight: 900; line-height: 1.05; }
-.rv-t { font-size: 16px; font-weight: 900; line-height: 1.2; }
-.rv-card small { font-size: 12.5px; color: #c4c4da; line-height: 1.3; }
-.rv-test { grid-column: 1 / -1; --t1: #3a2a66; }
-.rv-test .rv-t { font-size: 18px; }
-.rv-soon { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #ffd54a; font-size: 12px; font-weight: 900; }
+.rv-chev { width: 18px; height: 18px; color: rgba(255, 255, 255, .3); }
+.rv-n { font-size: 26px; font-weight: 900; line-height: 1.1; }
+.rv-t { font-size: 15px; font-weight: 900; line-height: 1.2; }
+.rv-card small { font-size: 12.5px; color: var(--muted); font-weight: 700; line-height: 1.3; }
+.rv-test { grid-column: 1 / -1; }
+.rv-test .rv-t { font-size: 17px; margin-top: auto; }
+.rv-soon { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .08); color: #ffd54a; font-size: 12px; font-weight: 900; }
 .rv-soon i { width: 13px; height: 13px; display: block; }
 .rv-skills { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
-.rv-skills span { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 5px; border-radius: 999px; background: rgba(0, 0, 0, .22); font-size: 13px; font-weight: 800; }
+.rv-skills span { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 4px 5px; border-radius: 999px; background: rgba(255, 255, 255, .06); font-size: 13px; font-weight: 800; }
 .rv-skills img.pic { width: 22px; height: 22px; }
 
 /* Trang Ôn từ vựng: 4 loại ôn */
@@ -1106,9 +1105,4 @@ img.pic { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0
 .tp .btn-main { margin-top: auto; }
 .tp .btn-main:disabled { opacity: .45; filter: grayscale(.4); }
 
-/* Bài tập tự chọn: nút làm nhanh */
-.quick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.quick-row .btn-soft { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13.5px; padding: 12px 8px; }
-.quick-row img.pic { width: 22px; height: 22px; }
 .type-card span img.pic { width: 30px; height: 30px; }
-@media (max-height: 700px) { .rv-grid { min-height: 330px; gap: 10px; } .rv-card { padding: 10px 12px; } .rv-card small { display: none; } }

@@ -27,7 +27,7 @@ Nếu điện thoại báo **"gói có vẻ không hợp lệ"**:
 
 ## 2. Ứng dụng có gì
 
-Thanh dưới có 4 tab, mỗi tab vừa đúng một màn hình (không phải cuộn): Trang chủ, Ôn tập, Truyện, Cài đặt.
+Thanh dưới có 4 tab: Trang chủ, Ôn tập, Truyện, Cài đặt.
 
 **Trang chủ**
 - Băng chuyền bài học: vuốt ngang để xem các bài. Không khóa bài: bài chưa học chỉ giấu từ vựng (dấu ?), học được ngay.
@@ -46,11 +46,11 @@ Thanh dưới có 4 tab, mỗi tab vừa đúng một màn hình (không phải 
 - Bài nói: chấm theo từng từ, từ đọc đúng chuyển xanh, sai chuyển đỏ ngay trên câu cần đọc, bên cạnh là % từ đúng; dòng "Máy nghe được" là đúng câu máy đã chấm. Cách chấm xem mục 6. Mức Khó là hội thoại nhập vai: máy hỏi bên trái, bạn đọc câu bên phải, dài ngắn theo cấp độ.
 - Nghe – Khó và phần Luyện tập của bài học: khi câu nghe là câu hỏi (ví dụ "What's your name?"), bạn chọn câu trả lời tiếng Anh phù hợp ("My name is Lan.") chứ không chọn nghĩa. Bài nghe có nút vuông hình loa ở góc phải (đối diện nút X): bấm để đổi sang làm bằng chữ trong 15 phút, nút chuyển thành loa bị chặn; bấm lần nữa để nghe lại. Câu nói bấm "Bỏ qua" được tính là bỏ qua, không tính đúng.
 
-**Tab Ôn tập** (gộp Ôn tập và Luyện tập cũ) có 4 ô và 1 ô rộng bên dưới:
+**Tab Ôn tập** (gộp Ôn tập và Luyện tập cũ) trình bày giống trang Thống kê: 4 ô và 1 ô rộng ở trên, bên dưới là phần Hôm nay (số phút, từ mới, từ đã ôn, câu ngữ pháp) và biểu đồ 7 ngày qua:
 - **Từ vựng**: chọn 1 trong 4 loại (Từ và nghĩa, Nghe, Nói, Tổng hợp), rồi chọn độ khó và số câu (10, 20, 30).
 - **Ngữ pháp**: ôn các cấu trúc đã học.
 - **Từ điển**: các từ đã học, có ô tìm từ và lọc theo mức.
-- **Bài tập tự chọn**: chọn dạng câu hỏi và số câu, kèm 2 nút làm nhanh (Bài đọc hôm nay, Luyện nói 10 từ).
+- **Bài tập tự chọn**: chọn dạng câu hỏi và số câu.
 - **Bài tập kiểm tra**: 4 phần Nghe, Nói, Đọc, Viết. Hiện mới có giao diện, đang khóa (Sắp ra mắt).
 
 Từ có 5 mức: Từ mới → Đã học → Đã ôn → Đã thuộc → Thông thạo. Mức Khó của "Từ và nghĩa" chỉ gồm các đoạn văn (đoạn văn nằm trong khung riêng, dài thì cuộn trong khung); mức Khó của "Nghe" chỉ gồm các câu trong hội thoại/đoạn văn.
