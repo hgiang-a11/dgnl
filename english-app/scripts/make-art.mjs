@@ -1,43 +1,35 @@
-// Vẽ ảnh minh họa cho từng từ (cảnh trong scripts/art-scenes.mjs) ra www/img/art/<từ>.webp
+// Vẽ ảnh minh họa phẳng 2D (tự vẽ bằng SVG, cảnh trong scripts/flat/) cho từng từ ra www/img/art/<từ>.webp
 // và tạo www/js/content/art.js (danh sách từ đã có ảnh).
 // Cách dùng (chỉ cần chạy khi sửa cảnh, kết quả đã được lưu sẵn trong mã nguồn):
-//   npm pack @lobehub/fluent-emoji-3d@1.1.0 && tar xzf lobehub-fluent-emoji-3d-1.1.0.tgz
-//   node scripts/make-art.mjs <thư mục package/assets> [--sheet bang-xem-truoc.png]
+//   node scripts/make-art.mjs [--sheet bang-xem-truoc.png]
 // Cần Playwright (trình duyệt Chromium) trên máy.
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { makeScenes, artSlug } from './art-scenes.mjs';
+import { makeScenes, artSlug } from './flat/index.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const assets = process.argv[2];
 const sheetAt = process.argv.indexOf('--sheet');
 const sheet = sheetAt > 0 ? process.argv[sheetAt + 1] : '';
-if (!assets || !fs.existsSync(assets)) { console.error('Cần đường dẫn tới thư mục assets của @lobehub/fluent-emoji-3d'); process.exit(1); }
+const scenes = makeScenes();
 
-const files = new Map(fs.readdirSync(assets).filter((f) => f.endsWith('.webp')).map((f) => [f.replace('.webp', '').split('-').filter((h) => h !== 'fe0f').join('-'), f]));
-const asset = (emo) => {
-  const k = [...emo].map((c) => c.codePointAt(0).toString(16)).filter((h) => h !== 'fe0f').join('-');
-  if (!files.has(k)) throw new Error('Không có ảnh cho ' + emo + ' (' + k + ')');
-  return pathToFileURL(path.join(assets, files.get(k))).href;
-};
-const scenes = makeScenes(asset);
-
-// Chỉ vẽ cảnh cho các từ có trong khóa học
+// Mỗi từ trong khóa học phải có đúng một cảnh
 const words = new Set();
-for (const f of ['a0.js', 'a1.js']) for (const m of fs.readFileSync(path.join(ROOT, 'www/js/content', f), 'utf8').matchAll(/W\('([^']+)'/g)) words.add(artSlug(m[1]));
+for (const f of ['a0.js', 'a1.js']) for (const m of fs.readFileSync(path.join(ROOT, 'www/js/content', f), 'utf8').matchAll(/W\((['"])(.+?)\1/g)) words.add(artSlug(m[2]));
 const unknown = Object.keys(scenes).filter((k) => !words.has(k));
 if (unknown.length) { console.error('Cảnh không khớp từ nào: ' + unknown.join(', ')); process.exit(1); }
+const missing = [...words].filter((k) => !scenes[k]);
+if (missing.length) { console.error('Từ chưa có cảnh: ' + missing.join(', ')); process.exit(1); }
 
 const fontCss = fs.readFileSync(path.join(ROOT, 'www/css/app.css'), 'utf8').split('\n').filter((l) => l.startsWith('@font-face'))
   .map((l) => l.replace(/url\(\.\.\/fonts\//g, 'url(' + pathToFileURL(path.join(ROOT, 'www/fonts')).href + '/')).join('\n');
 const SIZE = 384;
 const html = `<!doctype html><meta charset="utf-8"><style>${fontCss}
   body{margin:0;background:transparent} #st{position:relative;width:${SIZE}px;height:${SIZE}px;overflow:hidden}
-  #st>img.e{position:absolute;object-fit:contain} #st>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}</style><div id="st"></div>`;
+  #st>svg{position:absolute;left:0;top:0;width:100%;height:100%}</style><div id="st"></div>`;
 const tmp = path.join(fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'art-')), 'stage.html');
 fs.writeFileSync(tmp, html);
 
@@ -52,7 +44,7 @@ const done = [];
 for (const [slug, body] of Object.entries(scenes)) {
   await page.evaluate(async (b) => {
     const st = document.getElementById('st'); st.innerHTML = b;
-    await Promise.all([...st.querySelectorAll('img')].map((i) => i.decode()));
+    await document.fonts.load('900 20px Nunito', 'ABCĐẬTHỨ0123456789');
     await document.fonts.ready;
   }, body);
   const png = await page.locator('#st').screenshot({ omitBackground: true });

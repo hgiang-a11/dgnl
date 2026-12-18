@@ -78,16 +78,27 @@
       const resolve = (v) => { unBack(); done(v); };
       const stars = o.stars !== undefined ? el('div', { class: 'sum-stars' }, [0, 1, 2].map((i) =>
         el('span', { class: 'sum-star' + (i < o.stars ? ' on' : ''), style: { '--i': i }, html: STAR }))) : null;
+      // Thẻ số liệu: nhãn màu ở đầu thẻ, từng thẻ bật ra lần lượt, số đếm tăng dần rồi lấp lánh
+      const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const tiles = el('div', { class: 'sum-grid' }, (o.stats || []).map(([label, value, suffix], i) => {
         const b = el('b', {}, '0');
-        const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const at = 650 + i * 420;
+        const card = el('div', { class: 'sum-stat c' + (i % 3), style: { '--d': at + 'ms' } },
+          el('div', { class: 'sum-lab' }, label),
+          el('div', { class: 'sum-val' }, b, suffix ? el('small', {}, suffix) : null));
         if (typeof value !== 'number' || still) b.textContent = String(value);
-        else setTimeout(() => countUp(b, value, 800), 300 + i * 120);
-        return el('div', { class: 'sum-stat', style: { '--i': i } }, el('div', { class: 'sum-val' }, b, suffix ? el('small', {}, suffix) : null), el('span', {}, label));
+        else setTimeout(() => {
+          if (!card.isConnected) return;
+          Sfx.play('pop');
+          countUp(b, value, 650);
+          setTimeout(() => card.append(el('i', { class: 'sum-spark', 'aria-hidden': 'true' }, [0, 1, 2, 3].map((k) => el('i', { style: { '--k': k } })))), 520);
+        }, at + 120);
+        return card;
       }));
       const changes = (o.changes || []).filter((c) => c.after > c.before).slice(0, 12);
       const node = el('div', { class: 'summary' },
         el('div', { class: 'sum-glow' }),
+        still ? null : el('div', { class: 'sum-sweep', 'aria-hidden': 'true' }, el('i')),
         el('div', { class: 'sum-icon' }, pic(o.icon || '🎉')),
         el('h1', {}, o.title),
         o.sub ? el('p', { class: 'sum-sub' }, o.sub) : null,
@@ -526,5 +537,5 @@
     closeFlow();
   }
 
-  window.Flow = { runSession, applyResults, lesson, review, grammar, workout, reading, story, storyStars, MODE_NAMES, LEVEL_NAMES, session };
+  window.Flow = { runSession, applyResults, summary, lesson, review, grammar, workout, reading, story, storyStars, MODE_NAMES, LEVEL_NAMES, session };
 })();

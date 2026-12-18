@@ -1,0 +1,101 @@
+// Cảnh bài 6–10: đồ trong nhà, hành động, con vật, thời tiết, cơ thể
+import { P, C, E, R, Pth, L, Ln, T, at, g, svg, ground, person, head, baby, star, heart, spark, CAST } from './kit.mjs';
+import * as O from './objs.mjs';
+
+const WOOD = '#c98a4f', WOOD2 = '#a76a35';
+export const chair = (x, y, s = 1, c = WOOD, c2 = WOOD2) => at(x, y, s, R(-24, -86, 48, 12, 6, c) + R(-22, -86, 8, 50, 3, c2) + R(14, -86, 8, 50, 3, c2) + R(-26, -40, 52, 10, 4, c) + R(-26, -32, 52, 5, 2, c2) + R(-24, -30, 7, 30, 3, c2) + R(17, -30, 7, 30, 3, c2));
+export const table = (x, y, s = 1, top = WOOD, leg = WOOD2) => at(x, y, s, R(-56, -62, 112, 12, 6, top) + R(-56, -52, 112, 6, 2, leg) + R(-48, -50, 9, 50, 4, leg) + R(39, -50, 9, 50, 4, leg));
+export const bed = (x, y, s = 1, blanket = P.blue) => at(x, y, s, R(-74, -66, 14, 66, 6, WOOD) + R(58, -44, 12, 44, 6, WOOD) + R(-64, -34, 128, 22, 8, P.white) + R(-60, -14, 124, 8, 3, WOOD2) + E(-44, -40, 16, 9, P.white) + E(-44, -38, 16, 9, '#e6ebf3', ' opacity=".6"') + R(-26, -46, 90, 32, 10, blanket) + R(-26, -46, 90, 8, 6, 'rgba(255,255,255,.3)'));
+export const couch = (x, y, s = 1, c = P.teal, c2 = P.teal2) => at(x, y, s, R(-66, -76, 132, 46, 16, c2) + R(-56, -48, 52, 22, 8, c) + R(4, -48, 52, 22, 8, c) + R(-76, -58, 22, 48, 10, c) + R(54, -58, 22, 48, 10, c) + R(-62, -30, 124, 22, 6, c2) + R(-66, -10, 8, 10, 2, WOOD2) + R(58, -10, 8, 10, 2, WOOD2) + R(-50, -70, 40, 18, 8, P.yellow, ' transform="rotate(-8 -30 -61)"'));
+export const thermo = (x, y, s = 1, level = .5, col = P.red) => at(x, y, s, R(-8, -46, 16, 64, 8, P.white) + C(0, 22, 12, P.white) + R(-3.5, -40 + 56 * (1 - level), 7, 56 * level + 2, 3.5, col) + C(0, 22, 8, col) + Ln('M8 -36h5M8 -24h5M8 -12h5M8 0h5', P.grey2, 2));
+const ring = (x, y, r) => C(x, y, r, 'none', ` stroke="${P.orange}" stroke-width="5"`) + C(x, y, r + 6, 'none', ` stroke="${P.yellow}" stroke-width="2.5" stroke-dasharray="4 6" opacity=".9"`);
+const arrowTo = (x1, y1, x2, y2) => {
+  const a = Math.atan2(y2 - y1, x2 - x1), h = 11;
+  return Ln(`M${x1} ${y1}L${x2 - Math.cos(a) * 6} ${y2 - Math.sin(a) * 6}`, P.orange, 6) + Pth(`M${x2} ${y2}L${x2 - h * Math.cos(a - .5)} ${y2 - h * Math.sin(a - .5)}L${x2 - h * Math.cos(a + .5)} ${y2 - h * Math.sin(a + .5)}Z`, P.orange, ` stroke="${P.orange}" stroke-width="3" stroke-linejoin="round"`);
+};
+
+// ----- con vật (tự vẽ, kiểu tròn trịa) -----
+const dog = (x, y, s = 1) => at(x, y, s, Ln('M40 -44q16 -14 12 -28', '#c98a4f', 8) + R(-34, -30, 14, 34, 7, '#b87a42') + R(22, -30, 14, 34, 7, '#b87a42') + E(4, -42, 44, 26, '#d99a5c') + R(-28, -30, 14, 34, 7, '#d99a5c') + R(28, -30, 14, 34, 7, '#d99a5c') + E(-6, -34, 18, 12, '#f3d1a6') +
+  at(-42, -74, 1, C(0, 0, 26, '#d99a5c') + Pth('M-16 -18C-34 -16 -36 10 -26 18C-18 14 -14 -4 -6 -14Z', '#8a5530') + Pth('M16 -18C30 -20 36 4 30 14C22 12 18 -4 8 -14Z', '#8a5530') + E(-2, 12, 14, 10, '#f3d1a6') + E(-2, 5, 6, 4.4, P.ink) + E(-11, -6, 3, 3.8, P.ink) + E(9, -6, 3, 3.8, P.ink) + C(-10, -7.4, 1, P.white) + C(10, -7.4, 1, P.white) + Pth('M-8 14q6 6 12 0q-2 8 -6 10q-4 -2 -6 -10z', P.tongue)));
+const cat = (x, y, s = 1) => at(x, y, s, Ln('M30 -8q30 0 26 -34q-2 -10 8 -12', '#f39a3b', 9) + Pth('M-30 0C-34 -40 -18 -64 0 -64C18 -64 34 -40 30 0Z', '#f5a64a') + Ln('M-22 -36q6 2 10 0M-26 -22q8 2 12 0M22 -36q-6 2 -10 0M26 -22q-8 2 -12 0', '#e0812a', 3.5) + E(0, -24, 12, 18, '#ffe2bd') + E(-14, -2, 10, 6, '#f5a64a') + E(14, -2, 10, 6, '#f5a64a') +
+  at(0, -84, 1, Pth('M-24 -8L-22 -34L-6 -20ZM24 -8L22 -34L6 -20Z', '#f5a64a') + Pth('M-20 -12L-20 -28L-10 -18ZM20 -12L20 -28L10 -18Z', P.pink) + E(0, 0, 27, 23, '#f5a64a') + Ln('M-4 -22l4 6l4 -6', '#e0812a', 3) + E(-10, -2, 3.4, 4.6, P.ink) + E(10, -2, 3.4, 4.6, P.ink) + C(-9, -3.6, 1.2, P.white) + C(11, -3.6, 1.2, P.white) + Pth('M-3 5h6l-3 3z', P.pink2) + Ln('M-3 9q3 3 6 0M-14 6l-14 -2M-14 10l-14 3M14 6l14 -2M14 10l14 3', P.ink2, 1.6)));
+const bird = (x, y, s = 1) => at(x, y, s, Pth('M-26 12l-14 6l14 -16z', '#2f8fe0') + E(0, 0, 30, 26, P.blue) + E(4, 10, 18, 14, '#bfe4ff') + Pth('M-18 -2Q-2 -10 6 6Q-8 14 -18 -2Z', '#2f8fe0') + Pth('M26 -6l14 4l-14 6z', P.orange) + E(14, -8, 3.4, 4.4, P.ink) + C(15, -9.4, 1.2, P.white) + Pth('M2 -24q6 -12 12 -4q-8 -2 -12 4z', '#2f8fe0') + Ln('M-6 24v10M8 24v10', P.orange, 3));
+const fish = (x, y, s = 1) => at(x, y, s, Pth('M-36 0L-58 -22L-54 0L-58 22Z', P.orange2) + Pth('M-40 0C-26 -34 24 -36 40 0C24 36 -26 34 -40 0Z', P.orange) + Pth('M-6 -26q12 -18 26 -6z', P.orange2) + Pth('M-4 24q10 14 20 4z', P.orange2) + Ln('M-14 -20q8 20 0 40', '#ffd08a', 5) + Ln('M4 -24q8 24 0 48', '#ffd08a', 5) + E(22, -4, 5, 6, P.white) + C(23, -3, 3, P.ink) + Ln('M32 8q4 2 6 0', P.mouth, 2));
+const horse = (x, y, s = 1) => at(x, y, s, Pth('M-46 -54q-22 6 -16 40q4 -16 14 -26z', '#5b3520') + R(-40, -38, 11, 40, 5, '#8a5530') + R(26, -38, 11, 40, 5, '#8a5530') + E(0, -52, 48, 24, '#b5763e') + R(-30, -38, 11, 40, 5, '#b5763e') + R(34, -38, 11, 40, 5, '#b5763e') + R(-40, -2, 11, 6, 2, P.ink2) + R(-30, -2, 11, 6, 2, P.ink2) + R(26, -2, 11, 6, 2, P.ink2) + R(34, -2, 11, 6, 2, P.ink2) +
+  Pth('M24 -66L40 -110L62 -100L50 -58Z', '#b5763e') + at(56, -104, 1, Pth('M-12 -10C-2 -22 30 -14 34 4C36 14 26 18 16 14L-10 10Z', '#b5763e') + E(26, 6, 10, 9, '#d9a26b') + C(30, 4, 2, P.ink) + E(6, -4, 3, 3.8, P.ink) + Pth('M-6 -12l2 -12l8 10z', '#8a5530')) + Pth('M36 -110q-12 10 -10 26q-10 10 -6 26l8 -4q0 -18 12 -44z', '#5b3520'));
+const cow = (x, y, s = 1) => at(x, y, s, Ln('M-48 -52q-12 10 -8 30', '#e9e9ef', 4) + R(-40, -36, 11, 36, 5, '#dcdde6') + R(26, -36, 11, 36, 5, '#dcdde6') + E(0, -52, 50, 28, P.white) + Pth('M-30 -72q14 -8 22 6q-6 16 -24 10q-6 -10 2 -16zM16 -48q16 -6 20 10q-12 10 -22 0z', P.ink) + R(-30, -36, 11, 36, 5, P.white) + R(34, -36, 11, 36, 5, P.white) + E(-6, -26, 10, 6, '#ffb3c6') +
+  R(-40, -2, 11, 6, 2, P.ink2) + R(-30, -2, 11, 6, 2, P.ink2) + R(26, -2, 11, 6, 2, P.ink2) + R(34, -2, 11, 6, 2, P.ink2) +
+  at(50, -78, 1, Pth('M-12 -20q-8 -10 -2 -16M12 -20q8 -10 2 -16', 'none', ` stroke="#f1e2c0" stroke-width="5" stroke-linecap="round"`) + E(-22, -8, 10, 5, P.white, ' transform="rotate(-20 -22 -8)"') + E(22, -8, 10, 5, P.white, ' transform="rotate(20 22 -8)"') + E(0, -4, 20, 22, P.white) + Pth('M-14 -18q8 -6 14 4q-8 6 -14 -4z', P.ink) + E(0, 12, 17, 11, '#ffb3c6') + E(-6, 12, 2.4, 3.4, '#d1708c') + E(6, 12, 2.4, 3.4, '#d1708c') + E(-8, -6, 2.8, 3.6, P.ink) + E(8, -6, 2.8, 3.6, P.ink)));
+const pig = (x, y, s = 1) => at(x, y, s, Ln('M-46 -40q-12 -4 -8 -12q6 -4 4 6', '#f58aa6', 4) + R(-34, -26, 12, 28, 6, '#f58aa6') + R(20, -26, 12, 28, 6, '#f58aa6') + E(0, -42, 46, 32, '#ffa4bd') + R(-24, -26, 12, 28, 6, '#ffa4bd') + R(30, -26, 12, 28, 6, '#ffa4bd') +
+  at(40, -52, 1, Pth('M-18 -20l-6 -16l16 8zM16 -22l8 -14l-2 18z', '#f58aa6') + C(0, 0, 26, '#ffa4bd') + E(4, 8, 13, 10, '#ff8aa8') + E(0, 8, 2.6, 4, '#c4506f') + E(8, 8, 2.6, 4, '#c4506f') + E(-8, -8, 3, 3.8, P.ink) + E(12, -8, 3, 3.8, P.ink) + E(-16, 4, 4, 2.6, '#ff7799', ' opacity=".7"')) + E(-8, -60, 12, 6, 'rgba(255,255,255,.35)'));
+const duck = (x, y, s = 1) => at(x, y, s, Pth('M-40 -20C-44 -40 -20 -48 0 -40C14 -36 30 -34 34 -18C36 0 14 8 -10 6C-30 4 -40 -4 -40 -20Z', P.white) + Pth('M-40 -26l-12 -8l8 14z', P.white) + Pth('M-24 -24C-10 -34 10 -28 12 -14C0 -10 -16 -12 -24 -24Z', '#e3e8f0') + Pth('M8 -40C6 -62 14 -74 28 -74C42 -74 46 -60 40 -50C36 -42 26 -40 26 -32L12 -32Z', P.white) + Pth('M40 -62l18 4l-16 8z', P.orange) + E(32, -62, 3, 3.8, P.ink) + Pth('M-4 6l-6 8h12zM10 6l-6 8h12z', P.orange));
+const rabbit = (x, y, s = 1) => at(x, y, s, C(-30, -14, 9, P.white) + E(0, -26, 30, 28, '#eef1f6') + E(-14, -2, 12, 7, P.white) + E(16, -2, 12, 7, P.white) + E(0, -20, 14, 16, P.white) +
+  at(0, -66, 1, E(-11, -36, 8, 26, '#eef1f6', ' transform="rotate(-10 -11 -36)"') + E(-11, -34, 4, 18, P.pink, ' transform="rotate(-10 -11 -34)"') + E(11, -36, 8, 26, '#eef1f6', ' transform="rotate(10 11 -36)"') + E(11, -34, 4, 18, P.pink, ' transform="rotate(10 11 -34)"') + E(0, 0, 25, 22, '#eef1f6') + E(-9, -3, 3, 4, P.ink) + E(9, -3, 3, 4, P.ink) + Pth('M-3 5h6l-3 3z', P.pink2) + Ln('M0 8v3M-4 13q4 2 8 0', P.ink2, 1.6) + R(-3, 11, 6, 5, 1, P.white) + E(-15, 6, 4, 2.6, P.blush, ' opacity=".7"') + E(15, 6, 4, 2.6, P.blush, ' opacity=".7"')) +
+  at(32, -16, 1, Pth('M-4 -8L4 -8L0 22Z', P.orange) + Pth('M0 -8q-8 -10 -4 -16M0 -8q2 -12 8 -14', 'none', ` stroke="${P.green}" stroke-width="3.5" stroke-linecap="round"`), -30));
+const snake = (x, y, s = 1) => at(x, y, s, Ln('M-56 -6C-56 -30 -10 -30 -10 -6S40 18 40 -10S6 -40 6 -60', P.green, 20) + Ln('M-56 -6C-56 -30 -10 -30 -10 -6S40 18 40 -10S6 -40 6 -60', '#7fdc8f', 6, ' stroke-dasharray="3 12"') + at(6, -70, 1, E(0, 0, 18, 14, P.green) + E(-6, -4, 3, 3.8, P.ink) + E(8, -4, 3, 3.8, P.ink) + C(-5, -5.4, 1, P.white) + C(9, -5.4, 1, P.white) + Pth('M0 12v10l-4 5M0 22l4 5', 'none', ` stroke="${P.red}" stroke-width="2.4" stroke-linecap="round"`)));
+
+export default function () {
+  const s = {};
+  // ===== Bài 6: đồ vật trong nhà =====
+  s.table = svg(ground(100, 182, 78) + table(100, 180, 1.25) + at(70, 98, 1, R(-10, -24, 20, 26, 8, P.blue) + R(-6, -20, 4, 18, 2, 'rgba(255,255,255,.4)')) + O.flower(70, 76, .7, P.red) + O.flower(78, 78, .6, P.yellow, P.orange) + at(128, 100, 1, E(0, 0, 18, 5, '#e6ebf3') + O.apple(-4, -10, .4) + O.apple(8, -10, .4, P.green, P.green2)));
+  s.chair = svg(ground(100, 182, 46) + chair(100, 180, 1.6));
+  s.bed = svg(ground(100, 182, 84) + bed(100, 176, 1.15, P.blue));
+  s.couch = svg(ground(100, 182, 84) + couch(100, 172, 1.12));
+  s.door = svg(ground(100, 186, 64) + R(52, 20, 96, 166, 10, '#8a5530') + R(60, 28, 80, 158, 6, '#c98a4f') + R(70, 40, 60, 54, 5, '#b87a42') + R(70, 104, 60, 70, 5, '#b87a42') + C(128, 108, 6, P.yellow) + C(126, 106, 2, 'rgba(255,255,255,.6)') + R(56, 180, 88, 8, 3, P.red2));
+  s.window = svg(R(36, 28, 128, 128, 10, P.white) + R(44, 36, 112, 112, 6, '#bfe6ff') + O.sun(128, 66, .55) + O.cloud(78, 74, .55) + Pth('M44 120Q100 100 156 124V148H44Z', '#9fdc7a') + R(98, 36, 4, 112, 2, P.white) + R(44, 90, 112, 4, 2, P.white) + Pth('M28 20H78Q70 80 46 150H28Z', P.red) + Pth('M172 20H122Q130 80 154 150H172Z', P.red) + R(22, 14, 156, 10, 5, '#8a5530') + R(30, 156, 140, 12, 4, P.white) + R(30, 164, 140, 5, 2, '#dfe5ee'));
+  s.fridge = svg(ground(100, 186, 64) + R(52, 16, 96, 168, 14, '#e4eaf3') + R(58, 22, 84, 156, 8, '#fdfefe') + Ln('M58 76h84M58 126h84', '#d9e0ea', 4) + E(80, 64, 13, 9, P.red) + R(70, 56, 20, 5, 2, P.green) + O.egg(110, 70, .5) + O.egg(122, 70, .5) + R(70, 92, 14, 30, 4, P.white) + R(70, 102, 14, 12, 0, P.blue) + O.apple(104, 112, .5) + O.apple(124, 114, .45, P.green, P.green2) + R(70, 136, 60, 36, 6, '#c7f0d6') + E(86, 152, 10, 8, P.orange) + Pth('M148 22L182 34V170L148 178Z', '#f1f4f9') + R(166, 70, 6, 40, 3, P.grey2) + R(150, 40, 30, 6, 3, '#dfe5ee'));
+  s.lamp = svg(C(100, 76, 64, '#fff2b0', ' opacity=".6"') + ground(100, 184, 40) + R(96, 76, 8, 96, 4, P.ink2) + R(70, 170, 60, 12, 6, P.ink2) + Pth('M66 82L82 34H118L134 82Z', P.yellow) + Pth('M100 34H118L134 82H112Z', P.yellow2, ' opacity=".55"') + E(100, 86, 14, 6, '#fff7cf'));
+  s.phone = svg(ground(100, 184, 40) + at(100, 104, 2.3, O.phone(0, 0, 1) + R(-9, -18, 8, 8, 2, P.red) + R(1, -18, 8, 8, 2, P.green) + R(-9, -8, 8, 8, 2, P.yellow) + R(1, -8, 8, 8, 2, P.purple) + R(-9, 2, 8, 8, 2, P.blue) + R(1, 2, 8, 8, 2, P.orange)) + Ln('M150 52q12 10 0 22M160 44q20 18 0 38M50 52q-12 10 0 22M40 44q-20 18 0 38', P.blue, 4));
+  s.book = svg(ground(100, 184, 62) + at(100, 168, 1, R(-50, -14, 100, 16, 4, P.green) + R(-46, -12, 6, 12, 2, P.green2) + R(-44, -30, 92, 16, 4, P.purple) + R(-48, -46, 96, 16, 4, P.orange)) + at(104, 84, 1.3, O.book(0, 0, 1, P.red, P.red2), 8));
+
+  // ===== Bài 7: hành động =====
+  s.sit = svg(ground(100, 184, 60) + chair(100, 184, 1.25) + person('lan', 100, 168, 1.15, { pose: 'sit', mouth: 'smile' }) + arrowTo(162, 60, 162, 110));
+  s.stand = svg(ground(100, 184, 70) + chair(148, 184, 1) + person('nam', 82, 184, 1.32, { pose: 'cheer', mouth: 'big' }) + arrowTo(30, 140, 30, 60));
+  s.run = svg(ground(100, 184, 60) + person('nam', 106, 184, 1.3, { pose: 'run', mouth: 'open', rot: 8 }) + O.motion(46, 90, -1) + O.motion(40, 130, -1) + O.sweat(140, 56, 1));
+  s.jump = svg(ground(100, 186, 34, 5) + person('lan', 100, 146, 1.2, { pose: 'jump', eyes: 'happy', mouth: 'big' }) + Ln('M66 178q-6 -10 0 -20M134 178q6 -10 0 -20', 'rgba(120,90,60,.4)', 3) + spark(46, 50, .9) + spark(156, 40, .7));
+  s.walk = svg(ground(100, 184, 70) + person('nam', 110, 184, 1.3, { pose: 'walk', mouth: 'smile', look: 3 }) + at(40, 176, 1, E(0, 0, 6, 3.6, 'rgba(120,90,60,.3)') + E(18, -4, 6, 3.6, 'rgba(120,90,60,.3)')));
+  s.eat = svg(ground(100, 184, 64) + person('nam', 92, 184, 1.32, { pose: 'phone', mouth: 'open', item: at(0, 0, 1, L([[0, 4], [4, 22]], P.grey2, 4) + E(-1, -2, 6, 4, P.grey)) }) + O.bowl(152, 154, .8, P.red, Pth('M-28 -4C-28 -22 28 -22 28 -4Z', P.white)) + O.steam(152, 132, .6, 'rgba(160,170,190,.55)'));
+  s.drink = svg(ground(100, 184, 50) + person('lan', 100, 184, 1.32, { pose: 'phone', eyes: 'closed', mouth: 'o', item: O.glass(4, 0, .55, '#6cc8ff', .6) }) + O.drop(152, 70, 1));
+  s.sleep = svg(ground(100, 184, 86) + bed(100, 178, 1.2, P.purple) + at(54, 118, 1.15, head(CAST.nam, { eyes: 'closed', mouth: 'o' }), -70) + R(70, 102, 104, 36, 12, P.purple) + R(70, 102, 104, 10, 8, 'rgba(255,255,255,.3)') + O.zz(70, 62, 1.6) + O.moon(160, 46, .7));
+  s.read = svg(ground(100, 184, 60) + person('lan', 100, 184, 1.32, { pose: 'hold', look: 0, mouth: 'smile', eyes: 'open' }) + O.openBook(100, 112, .95, P.red));
+  s.write = svg(ground(100, 184, 84) + person('nam', 82, 176, 1.25, { pose: 'sit', mouth: 'smile', limbs: { ar: [40, -20] } }) + table(100, 184, 1.15) + at(118, 106, 1, R(-22, -8, 44, 12, 2, P.white, ' transform="skewX(-20)"') + Ln('M-16 -2h22M-14 2h16', P.grey2, 1.6)) + O.pencil(132, 90, .7, 35));
+
+  // ===== Bài 8: động vật =====
+  s.dog = svg(ground(100, 184, 66) + dog(112, 180, 1.1));
+  s.cat = svg(ground(100, 184, 50) + cat(96, 180, 1.2));
+  s.bird = svg(Ln('M20 150Q100 140 180 158', '#8a5530', 8) + leaf(160, 152, .8, 120) + leaf(40, 150, .7, -110) + bird(100, 108, 1.5));
+  s.fish = svg(Pth('M20 160Q60 150 100 160T180 160V184H20Z', '#bfe6ff') + fish(110, 100, 1.25) + C(46, 76, 6, 'none', ` stroke="${P.sky}" stroke-width="3"`) + C(36, 54, 4, 'none', ` stroke="${P.sky}" stroke-width="3"`) + C(52, 40, 3, 'none', ` stroke="${P.sky}" stroke-width="3"`));
+  s.horse = svg(ground(96, 184, 72) + horse(86, 180, 1.12));
+  s.cow = svg(ground(96, 184, 72) + cow(86, 180, 1.12));
+  s.pig = svg(ground(100, 184, 66) + pig(90, 176, 1.3));
+  s.duck = svg(E(100, 164, 82, 18, '#bfe6ff') + Ln('M30 160q10 -4 20 0M140 166q10 -4 20 0', P.white, 3) + duck(96, 160, 1.4));
+  s.rabbit = svg(ground(100, 184, 54) + rabbit(92, 180, 1.4));
+  s.snake = svg(ground(100, 184, 70) + snake(104, 168, 1.3));
+
+  // ===== Bài 9: thời tiết =====
+  s.sun = svg(O.sun(100, 100, 2.1, true));
+  s.rain = svg(O.cloud(100, 64, 1.9, '#9aa9c4') + [[60, 110], [92, 128], [124, 112], [150, 134], [76, 150], [112, 160], [140, 170]].map(([x, y]) => O.drop(x, y, 1, P.blue)).join('') + E(100, 186, 60, 6, '#bfe6ff'));
+  s.cloud = svg(O.cloud(84, 104, 2.2) + O.cloud(150, 58, 1, '#e8eef8'));
+  s.wind = svg(Ln('M24 70H120Q146 70 146 50T120 34', '#9fd4f5', 9) + Ln('M14 104H150Q178 104 178 128T150 150', '#7fc4ee', 9) + Ln('M40 136H96', '#bfe6ff', 9) + leaf(160, 70, 1, 60, P.green) + leaf(54, 160, .9, 110, P.yellow) + leaf(110, 40, .8, 20, P.orange));
+  s.snow = svg(Pth('M14 186Q40 150 80 160Q120 140 186 168V190H14Z', P.white) + Pth('M14 186Q60 170 100 178Q150 168 186 180V190H14Z', '#dfe8f5') + [[50, 50, 1.3], [100, 34, 1], [150, 56, 1.5], [70, 100, 1], [130, 110, 1.2], [36, 130, .8], [170, 120, .9], [100, 76, .8]].map(([x, y, k]) => O.flake(x, y, k, '#8fc8f2')).join(''));
+  s.hot = svg(O.sun(150, 46, .9) + ground(90, 184, 56) + person('nam', 88, 184, 1.25, { pose: 'stand', eyes: 'tired', mouth: 'tongue', limbs: { ar: [40, 150] } }) + O.sweat(64, 76, 1.2) + O.sweat(116, 70, 1) + thermo(166, 140, .9, .92));
+  s.cold = svg(ground(96, 184, 56) + person({ ...CAST.lan, top: P.sky, top2: '#58b5ee' }, 90, 184, 1.25, { pose: 'hold', eyes: 'closed', mouth: 'wavy', brows: 'sad' }) + R(68, 84, 44, 12, 6, P.red) + R(96, 88, 10, 26, 4, P.red2) + Ln('M56 90l-6 4l6 4M124 90l6 4l-6 4', P.sky, 2.6) + O.flake(40, 50, 1.1, P.sky) + O.flake(150, 40, .9, P.sky) + thermo(166, 140, .9, .15, P.blue));
+  s.warm = svg(C(150, 56, 44, '#ffe9a8', ' opacity=".6"') + O.sun(150, 56, .55) + ground(90, 184, 56) + person('lan', 88, 184, 1.25, { pose: 'hold', eyes: 'happy', mouth: 'smile', item: '' }) + O.mug(88, 120, .55, P.orange, '#7a4a2a', P.orange2) + O.steam(88, 100, .5, 'rgba(255,255,255,.9)') + thermo(166, 140, .9, .55, P.orange));
+  s.summer = svg(R(14, 120, 172, 40, 0, '#7fd0ff') + Pth('M14 120Q100 110 186 120V128H14Z', '#bfe6ff') + R(14, 150, 172, 40, 0, '#ffe2a0') + Pth('M14 150Q100 140 186 152V160H14Z', '#ffe9b8') + O.sun(54, 52, .8) + L([[122, 64], [138, 176]], P.ink2, 4) + Pth('M84 72Q118 30 164 58Z', P.red) + Pth('M100 62Q118 30 130 56Z', P.white) + at(156, 172, 1, R(-14, -8, 28, 14, 7, P.blue) + R(-14, -8, 9, 14, 4, P.yellow)) + O.ball(62, 166, .5));
+  s.winter = svg(Pth('M14 186Q60 160 100 168Q150 156 186 172V190H14Z', P.white) + C(100, 146, 32, P.white) + C(100, 146, 32, 'none', ' stroke="#dfe8f5" stroke-width="3"') + C(100, 92, 24, P.white) + C(100, 92, 24, 'none', ' stroke="#dfe8f5" stroke-width="3"') + R(76, 106, 48, 10, 5, P.red) + R(104, 110, 10, 24, 4, P.red2) + R(80, 62, 40, 8, 3, P.ink) + R(86, 38, 28, 26, 4, P.ink) + E(92, 88, 2.6, 3.2, P.ink) + E(108, 88, 2.6, 3.2, P.ink) + Pth('M100 94l18 5l-18 3z', P.orange) + C(100, 136, 3, P.ink) + C(100, 152, 3, P.ink) + Ln('M72 140l-24 -18M128 140l24 -18', '#8a5530', 4) + [[36, 40], [160, 50], [150, 110], [40, 110]].map(([x, y]) => O.flake(x, y, .9, '#8fc8f2')).join(''));
+
+  // ===== Bài 10: cơ thể =====
+  const bigHead = (o = {}) => at(100, 116, 2.6, head(CAST.nam, { mouth: 'smile', ...o }));
+  s.head = svg(ground(100, 186, 50) + person('nam', 100, 186, 1.32, { pose: 'stand', mouth: 'smile' }) + ring(100, 66, 44));
+  s.hand = svg(at(100, 108, 2.4, Pth('M-22 30V-4Q-22 -10 -16 -10Q-10 -10 -10 -4V-26Q-10 -32 -4 -32Q2 -32 2 -26V-30Q2 -36 8 -36Q14 -36 14 -30V-24Q14 -30 20 -30Q26 -30 26 -24V12Q26 34 4 36Q-22 36 -22 30Z', P.skin) + Pth('M26 -24V12Q26 34 4 36Q20 26 20 6V-28Q26 -30 26 -24Z', P.skin2, ' opacity=".6"') + Pth('M-22 30Q-30 10 -38 4Q-42 -4 -34 -6Q-26 -6 -20 8Z', P.skin) + R(-22, 30, 46, 12, 4, P.blue)) + Ln('M40 60q-10 10 0 20M30 54q-16 16 0 32M160 60q10 10 0 20M170 54q16 16 0 32', P.orange, 3));
+  s.eye = svg(at(100, 100, 1, E(0, 0, 70, 44, P.white) + C(0, 0, 32, '#6b4a2b') + C(0, 0, 32, 'none', ' stroke="#4a3018" stroke-width="4"') + C(0, 0, 16, P.ink) + C(-10, -10, 7, P.white) + C(8, 10, 3, P.white) + Ln('M-74 0Q0 -82 74 0', P.ink, 6) + Ln('M-50 -34l-8 -12M-26 -46l-4 -14M0 -50v-14M26 -46l4 -14M50 -34l8 -12', P.ink, 5) + Ln('M-74 0Q0 60 74 0', P.skin2, 4)));
+  s.ear = svg(bigHead({ look: -3 }) + ring(160, 121, 20));
+  s.nose = svg(bigHead({ nose: true }) + ring(100, 124, 17));
+  s.mouth = svg(bigHead({ mouth: 'big' }) + ring(100, 146, 24));
+  s.leg = svg(ground(100, 186, 50) + person('nam', 100, 186, 1.32, { pose: 'stand', mouth: 'smile' }) + R(72, 118, 56, 64, 14, 'none', ` stroke="${P.orange}" stroke-width="5"`) + arrowTo(160, 120, 132, 146));
+  s.foot = svg(at(100, 108, 1.15, Pth('M-6 -36C14 -38 26 -20 24 4C22 30 26 52 6 60C-14 66 -26 52 -24 30C-22 10 -30 -10 -24 -24C-20 -32 -14 -36 -6 -36Z', P.skin) + Pth('M24 4C22 30 26 52 6 60C14 46 12 30 14 8C16 -10 14 -24 8 -32C20 -26 25 -12 24 4Z', P.skin2, ' opacity=".55"') + E(-22, -50, 9, 11, P.skin) + E(-4, -58, 7, 9, P.skin) + E(10, -56, 6, 8, P.skin) + E(21, -50, 5, 7, P.skin) + E(29, -41, 4.5, 6, P.skin) + E(-24, -52, 3.6, 4.4, 'rgba(255,255,255,.45)')) + at(40, 160, .5, E(0, 0, 10, 16, 'rgba(120,90,60,.25)')) + at(64, 176, .5, E(0, 0, 10, 16, 'rgba(120,90,60,.25)')));
+  s.arm = svg(ground(100, 186, 50) + person('nam', 100, 186, 1.32, { pose: 'hips', mouth: 'big', limbs: { ar: [100, 160] } }) + ring(140, 88, 28) + spark(168, 52, .7));
+  s.hair = svg(at(100, 118, 2.6, head(CAST.lan, { mouth: 'smile', eyes: 'happy' })) + ring(100, 46, 30) + spark(156, 40, .9, P.pink) + spark(44, 50, .7, P.pink));
+  return s;
+}
+const leaf = O.leaf;

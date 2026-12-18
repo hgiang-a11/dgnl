@@ -22,12 +22,46 @@
   const PRAISE = ['Chính xác!', 'Tuyệt vời!', 'Giỏi lắm!', 'Quá đỉnh!', 'Rất tốt!', 'Xuất sắc!'];
 
   // ---------- Thành phần dùng chung ----------
+  // ---------- Chữ sáng dần theo lời đọc ----------
+  // Máy đọc không báo đang đọc tới từ nào, nên ước lượng theo số âm tiết của từng từ và tốc độ đọc.
+  // Lúc chưa đọc chữ vẫn sáng bình thường; khi bắt đầu đọc thì mờ đi rồi sáng dần từng từ; đọc xong sáng hết.
+  const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const syl = (w) => { const x = w.toLowerCase().replace(/[^a-z]/g, ''); return Math.max(1, (x.match(/[aeiouy]+/g) || []).length - (/[^aeiouy]e$/.test(x) && x.length > 3 ? 1 : 0)); };
+  function karWords(node, text) {
+    text.split(/(\s+)/).forEach((p) => { if (p) node.append(/^\s+$/.test(p) ? p : el('span', { class: 'kw' }, p)); });
+    return node;
+  }
+  const karText = (text) => karWords(el('span', { class: 'kar', 'data-kar': norm(text) }), text);
+  let karSeq = 0;
+  function karaoke(text, rate) {
+    const seq = ++karSeq, key = norm(text);
+    const all = [...document.querySelectorAll('.kar')];
+    const nodes = all.filter((n) => n.dataset.kar === key);
+    const lightAll = (n) => { n.classList.remove('run'); n.querySelectorAll('.kw').forEach((w) => w.classList.add('on')); };
+    all.filter((n) => !nodes.includes(n)).forEach(lightAll);
+    if (!nodes.length || reduceMotion()) return () => {};
+    const per = 250 / (rate || window.Core.S.set.rate || 0.9);
+    const words = [...nodes[0].querySelectorAll('.kw')].map((w) => w.textContent);
+    let t = 220;
+    const times = words.map((w) => { const at = t; t += syl(w) * per + (/[.!?]$/.test(w) ? 320 : /[,;:]$/.test(w) ? 200 : 40); return at; });
+    nodes.forEach((n) => { n.classList.add('run'); n.querySelectorAll('.kw').forEach((w) => w.classList.remove('on')); });
+    const timers = times.map((at, i) => setTimeout(() => {
+      if (seq !== karSeq) return;
+      nodes.forEach((n) => { const w = n.querySelectorAll('.kw')[i]; if (w) w.classList.add('on'); });
+    }, at));
+    return () => { timers.forEach(clearTimeout); if (seq === karSeq) nodes.forEach(lightAll); };
+  }
+  async function speak(text, rate) {
+    const end = karaoke(text, rate);
+    try { await Voice.speak(text, rate); } finally { end(); }
+  }
+
   function sayBtn(text, cls) {
     const b = el('button', { class: 'say ' + (cls || ''), 'aria-label': 'Nghe' }, el('span', { class: 'ico', html: ICON.speaker }));
     b.onclick = async (e) => {
       e.stopPropagation();
       b.classList.add('playing');
-      await Voice.speak(text);
+      await speak(text);
       b.classList.remove('playing');
     };
     return b;
@@ -42,7 +76,7 @@
     document.querySelectorAll('.playing').forEach((x) => x.classList.remove('playing'));
     Voice.stop();
     host.classList.add('playing');
-    await Voice.speak(text, rate);
+    await speak(text, rate);
     if (t === playSeq) host.classList.remove('playing');
   }
   const audioHero = (text, autoplay) => {
@@ -94,7 +128,8 @@
     const top = el('header', { class: 'ex-top' },
       el('button', { class: 'icon-btn', 'aria-label': 'Thoát', onclick: () => ctx.onExit() }, el('span', { html: ICON.close })),
       el('div', { class: 'progress' }, bar), corner);
-    const promptText = o.chunks ? chunkText(o.chunks) : el('span', { class: 'prompt-text' }, o.prompt);
+    const sameSay = (t) => o.say && norm(o.say) === norm(t);
+    const promptText = o.chunks ? chunkText(o.chunks, o.say) : el('span', { class: 'prompt-text' }, sameSay(o.prompt) ? karText(o.prompt) : o.prompt);
     const prompt = o.prompt ? el('div', { class: 'ex-prompt' }, o.say ? sayBtn(o.say, 'mini') : el('span', { class: 'bubble' }), promptText) : null;
     const stage = el('div', { class: 'ex-stage' + (o.stage ? ' ' + o.stage : '') }, o.before || null, prompt);
     const body = el('div', { class: 'ex-body' }, stage);
@@ -128,11 +163,24 @@
             f.sub ? el('div', { class: 'fb-sub' }, f.sub) : null,
             next];
         }
-        fb.replaceChildren(...parts.filter(Boolean));
+        fb.replaceChildren(el('i', { class: 'fb-wave', html: WAVE }), ...parts.filter(Boolean));
         fb.className = 'fb show ' + (f.skip ? 'skip' : ok ? 'ok' : 'bad') + (f.card ? ' card' : '');
         root.classList.add('has-fb');
-        // Không tự chuyển câu: người học bấm "Tiếp tục" khi đã xem xong
-        next.onclick = () => done();
+        if (ok && !f.skip && !reduceMotion()) {
+          fb.append(el('div', { class: 'fb-bits', 'aria-hidden': 'true' }, Array.from({ length: 16 }, () => el('i', { style: {
+            '--x': (4 + Math.random() * 92).toFixed(1) + '%', '--h': (50 + Math.random() * 90).toFixed(0) + 'px', '--dx': ((Math.random() - 0.5) * 70).toFixed(0) + 'px',
+            '--r': (Math.random() * 360).toFixed(0) + 'deg', '--d': (Math.random() * 140).toFixed(0) + 'ms', '--s': (5 + Math.random() * 5).toFixed(1) + 'px', '--c': pick(BIT_COLORS) } }))));
+          root.querySelectorAll('.opt.right, .opt.picked').forEach((n) => n.classList.add('shine'));
+        }
+        // Không tự chuyển câu: người học bấm "Tiếp tục" khi đã xem xong. Bấm xong cả màn trượt sang trái rồi câu mới trượt vào
+        let leaving = false;
+        next.onclick = () => {
+          if (leaving) return;
+          leaving = true;
+          if (reduceMotion()) { done(); return; }
+          root.classList.add('leave');
+          setTimeout(done, 230);
+        };
         setTimeout(() => next.focus({ preventScroll: true }), 50);
       });
     }
@@ -148,18 +196,33 @@
       if (!f.silent) { Sfx.play(ok ? 'ok' : 'bad'); buzz(ok ? 'ok' : 'bad'); }
       if (ok) {
         const streak = (ctx.combo || 0) + 1;
-        if (streak >= 3) root.append(el('div', { class: 'combo' }, '🔥 ' + streak + ' câu đúng liên tiếp'));
+        if (streak >= 3) { root.append(comboFx(streak)); setTimeout(() => Sfx.play('star'), 120); }
       } else root.classList.add('shake-once');
       await feedback(ok, f);
       resolve({ ok, words: words || [], noRetry: !!f.noRetry });
     }
     return { root, body, stage, main, foot, finish, fb };
   }
+  // Mép trên gợn sóng của băng kết quả và màu các mảnh giấy bay lên
+  const WAVE = '<svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 20 V12 C40 2 80 2 120 10 S200 18 240 9 S330 1 400 11 V20 Z" fill="currentColor"/></svg>';
+  const BIT_COLORS = ['#7cf3b0', '#34d17a', '#ffd54a', '#2dd4bf', '#a3e635'];
+  // Hiệu ứng khi đúng liên tiếp từ 3 câu: tia chớp vàng vẽ từ trên xuống, nhãn ×N bật ra rồi mờ dần
+  function comboFx(n) {
+    const bolt = '<svg viewBox="0 0 100 400" preserveAspectRatio="none"><path class="cb-glow" pathLength="1" d="M78 -10 L22 132 L66 142 L16 268 L62 278 L30 410"/><path class="cb-bolt" pathLength="1" d="M78 -10 L22 132 L66 142 L16 268 L62 278 L30 410"/></svg>';
+    const node = el('div', { class: 'combo-fx', 'aria-hidden': 'true' },
+      el('div', { class: 'cb-wrap', html: bolt }),
+      el('div', { class: 'combo-tag' }, el('b', {}, '×' + n), el('span', {}, 'đúng liên tiếp')));
+    setTimeout(() => node.remove(), 1700);
+    return node;
+  }
   // Câu có gạch chấm dưới từng cụm: chạm để xem nghĩa cụm đó
-  function chunkText(chunks) {
-    const wrap = el('span', { class: 'prompt-text chunks' });
+  function chunkText(chunks, say) {
+    const full = chunks.map((c) => c[0]).join(' ');
+    const kar = say && norm(say) === norm(full);
+    const wrap = el('span', { class: 'prompt-text chunks' + (kar ? ' kar' : '') });
+    if (kar) wrap.dataset.kar = norm(full);
     chunks.forEach(([text, hint], i) => {
-      const c = el('span', { class: 'chunk' + (hint ? ' has-hint' : '') }, text);
+      const c = kar ? karWords(el('span', { class: 'chunk' + (hint ? ' has-hint' : '') }), text) : el('span', { class: 'chunk' + (hint ? ' has-hint' : '') }, text);
       if (hint) c.onclick = (e) => {
         e.stopPropagation();
         const open = c.querySelector('.chunk-tip');
@@ -277,7 +340,7 @@
       else if (ex.emoji) sh.stage.append(emojiCard(ex.emoji));
       if (ex.audio && off) sh.stage.append(el('div', { class: 'big-text muted-text' + ((ex.mute ? ex.mute.text : ex.audio).length > 60 ? ' long' : '') }, ex.mute ? ex.mute.text : ex.audio));
       else if (ex.audio) sh.stage.append(audioHero(ex.audio, ex.autoplay));
-      if (ex.say && ex.autosay !== false) setTimeout(() => { if (sh.root.isConnected) Voice.speak(ex.say); }, 350);
+      if (ex.say && ex.autosay !== false) setTimeout(() => { if (sh.root.isConnected) speak(ex.say); }, 350);
       const long = ex.oneCol || ex.options.some((o) => o.label.length > 16);
       const grid = el('div', { class: 'opts' + (long ? ' one-col' : '') });
       let picked = null, locked = false;
@@ -329,14 +392,14 @@
       const L = ex.pairs.map((p) => {
         const b = el('button', { class: 'mt' + (audio ? ' audio' : '') }, leftLabel(p));
         b.onclick = () => {
-          if (!playing) { Voice.speak(p.en); return; }
+          if (!playing) { speak(p.en); return; }
           if (matched.has(p.id)) return;
           if (sel) sel.b.classList.remove('sel');
           sel = { p, b };
           b.classList.add('sel');
           Sfx.play('tap');
           if (audio) playWith(b, p.en); // sóng chỉ chuyển động ở ô vừa bấm, trong lúc đang đọc
-          else if (ex.study) Voice.speak(p.en);
+          else if (ex.study) speak(p.en);
         };
         return b;
       });
@@ -713,7 +776,7 @@
         const ok = !!(best && best.pass);
         sh.finish(ok, wordsOf(ex, ok), { title: ok ? 'Phát âm tốt!' : 'Cần luyện thêm', detail: best ? 'Đúng ' + best.correct + '/' + best.total + ' từ (' + best.pct + '%)' : null, silent: true });
       };
-      if (ex.allowListen && ex.autoplay) setTimeout(() => { if (sh.root.isConnected && !g.busy) Voice.speak(ex.text); }, 450);
+      if (ex.allowListen && ex.autoplay) setTimeout(() => { if (sh.root.isConnected && !g.busy) speak(ex.text); }, 450);
       mount(sh.root);
     });
   }
@@ -751,7 +814,7 @@
         const heard = el('div', { class: 'bb-heard', hidden: true });
         const say = iconBtn(ICON.speaker, 'Nghe', (b) => playWith(b, line.en));
         const tr = iconBtn(ICON.translate, 'Dịch', () => { vi.hidden = !vi.hidden; });
-        const node = el('div', { class: 'bb ' + side }, el('div', { class: 'bb-text' }, txt ? txt.node : line.en), vi, heard, el('div', { class: 'bb-tools' }, say, pct, tr));
+        const node = el('div', { class: 'bb ' + side }, el('div', { class: 'bb-text' }, txt ? txt.node : karText(line.en)), vi, heard, el('div', { class: 'bb-tools' }, say, pct, tr));
         chat.append(node);
         node.scrollIntoView({ block: 'end', behavior: 'smooth' });
         return { node, txt, pct, say, heard };
@@ -862,7 +925,7 @@
       function done(v) { ok = v; self.hidden = true; sh.main.disabled = false; sh.main.click(); }
       sh.stage.append(el('div', { class: 'mic-zone' }, mic), status, heard, self);
       sh.main.onclick = () => sh.finish(ok, [], { title: ok ? 'Câu trả lời tốt!' : 'Cố gắng nói dài hơn nhé', detail: 'Trả lời mẫu: ' + ex.sample, say: ex.sample, silent: true });
-      setTimeout(() => { if (sh.root.isConnected) Voice.speak(ex.question); }, 450);
+      setTimeout(() => { if (sh.root.isConnected) speak(ex.question); }, 450);
       mount(sh.root);
     });
   }
