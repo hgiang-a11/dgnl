@@ -236,7 +236,7 @@
     ask: { q: 'What are you doing now?', vi: 'Bây giờ bạn đang làm gì?', sample: 'I am speaking English. I am learning English. I am sitting on a chair.' },
   });
 
-  L(25, 'Thời gian và quá khứ', '🎂', 'g25', [
+  L(25, 'Thời gian và quá khứ', '⏳', 'g25', [
     W('hour', 'giờ, tiếng', '/ˈaʊər/', '⏱️', 'I sleep eight hours at night.', 'Tôi ngủ tám tiếng vào ban đêm.', ['I sleep', 'eight hours', 'at night.'], ['Tôi ngủ', 'tám tiếng', 'vào ban đêm.']),
     W('minute', 'phút', '/ˈmɪnɪt/', '⌛', 'Wait a minute, please.', 'Làm ơn chờ một phút.', ['Wait', 'a minute,', 'please.'], ['Làm ơn', 'chờ', 'một phút.']),
     W('month', 'tháng', '/mʌnθ/', '📆', 'There are four weeks in a month.', 'Một tháng có bốn tuần.', ['There are', 'four weeks', 'in a month.'], ['Một tháng', 'có', 'bốn tuần.']),

@@ -979,7 +979,12 @@ body.in-flow .toast { bottom: calc(100px + var(--sab)); }
   .speak-ex .self .opt { min-height: 46px; padding-top: 8px; padding-bottom: 8px; font-size: 15px; }
 }
 
-/* ===== Ảnh 3D thay cho emoji (Fluent Emoji) ===== */
+/* ===== Ảnh 3D thay cho emoji (Fluent Emoji) và ảnh minh họa riêng của từ ===== */
 /* Ảnh rộng đúng 1 cỡ chữ của khung chứa, nên mọi chỗ trước đây chỉnh cỡ emoji bằng font-size vẫn giữ nguyên kích thước */
 img.pic { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0.18em; object-fit: contain; user-select: none; -webkit-user-drag: none; pointer-events: none; }
 .emoji-main img.pic, .art-emoji img.pic, .sum-icon img.pic, .runner-emoji img.pic, .st-emoji img.pic, .portal-icon img.pic { display: block; }
+.art-emoji img.pic.art { width: 1.42em; height: 1.42em; }
+.emoji-main img.pic.art { width: 1.48em; height: 1.48em; }
+.art-emoji { z-index: 1; } /* hình nằm trên quầng sáng, không bị mờ */
+.wb-emoji { width: 36px; }
+.wb-emoji img.pic.art { width: 1.45em; height: 1.45em; }

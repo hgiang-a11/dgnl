@@ -46,6 +46,8 @@
   const picKey = (e) => [...String(e)].map((c) => c.codePointAt(0).toString(16)).filter((h) => h !== 'fe0f').join('-');
   function pic(e) {
     if (!e) return '';
+    // Ảnh minh họa riêng cho từ (vẽ sẵn trong www/img/art, xem scripts/make-art.mjs)
+    if (String(e).startsWith('art:')) return el('img', { class: 'pic art', src: 'img/art/' + String(e).slice(4) + '.webp', alt: '', draggable: 'false', decoding: 'async' });
     const k = picKey(e);
     if (!(window.PICS && window.PICS.has(k))) return e;
     return el('img', { class: 'pic', src: 'img/pic/' + k + '.webp', alt: e, draggable: 'false', decoding: 'async' });
@@ -257,9 +259,11 @@
 
   // ================= Kho từ =================
   const INDEX = new Map();
+  const artSlug = (en) => en.toLowerCase().replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
   C.lessons.forEach((les) => les.words.forEach((w, i) => {
     const id = `L${les.no}-${i + 1}`;
-    INDEX.set(id, { ...w, id, lessonNo: les.no, lessonId: les.id, phase: les.phase, grammarId: les.grammarId, extra: false, pos: (C.pos || {})[w.en.toLowerCase()] || '' });
+    const art = artSlug(w.en);
+    INDEX.set(id, { ...w, emoji: window.ART && window.ART.has(art) ? 'art:' + art : w.emoji, id, lessonNo: les.no, lessonId: les.id, phase: les.phase, grammarId: les.grammarId, extra: false, pos: (C.pos || {})[w.en.toLowerCase()] || '' });
   }));
   function syncExtra() { S.extra.forEach((w) => INDEX.set(w.id, { ...w, extra: true, lessonNo: 0 })); }
   syncExtra();

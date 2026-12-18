@@ -98,9 +98,12 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `www/css/app.css` | Giao diện và hiệu ứng chuyển động |
 | `www/fonts/` | Font Nunito (có dấu tiếng Việt, giấy phép OFL) |
 | `www/img/pic/` | Ảnh minh họa 3D (bộ Fluent Emoji của Microsoft, giấy phép MIT, lấy qua gói npm `@lobehub/fluent-emoji-3d`), mỗi ảnh ~5 KB, chạy không cần mạng |
+| `www/img/art/` | 152 ảnh minh họa vẽ riêng cho từ khó diễn tả bằng biểu tượng (thứ trong tuần là tờ lịch, số đếm kèm đồ vật, màu là vệt sơn, giờ giấc có đồng hồ, cao/thấp có so sánh…) |
+| `www/js/content/art.js` | Danh sách từ đã có ảnh minh họa riêng (tạo tự động) |
 | `www/js/content/pics.js` | Danh sách emoji đã có ảnh 3D (emoji không có ảnh thì app hiện emoji chữ như cũ) |
 | `scripts/validate-course.mjs` | Kiểm tra nội dung (chạy `npm run check`) |
 | `scripts/test-speech.mjs` | Kiểm thử tự động bộ chấm đọc từ và câu và phần bật micro (chạy `npm test`) |
+| `scripts/art-scenes.mjs`, `scripts/make-art.mjs` | Bản vẽ từng cảnh minh họa và chương trình vẽ ra ảnh (chạy: `node scripts/make-art.mjs <thư mục package/assets> --sheet xem-truoc.png`) |
 | `scripts/make-pics.mjs` | Chép ảnh 3D cho mọi emoji app đang dùng và tạo `pics.js` |
 | `scripts/make-icons.py` | Vẽ biểu tượng app và màn hình chào |
 | `docs/PROMPT_TAO_NOI_DUNG.md` | Mẫu lệnh để AI viết thêm bài |
