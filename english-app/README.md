@@ -27,7 +27,7 @@ Nếu điện thoại báo **"gói có vẻ không hợp lệ"**:
 
 ## 2. Ứng dụng có gì
 
-Thanh dưới có 5 tab, mỗi tab vừa đúng một màn hình (không phải cuộn): Trang chủ, Ôn tập, Luyện tập, Truyện, Cài đặt.
+Thanh dưới có 4 tab, mỗi tab vừa đúng một màn hình (không phải cuộn): Trang chủ, Ôn tập, Truyện, Cài đặt.
 
 **Trang chủ**
 - Băng chuyền bài học: vuốt ngang để xem các bài. Không khóa bài: bài chưa học chỉ giấu từ vựng (dấu ?), học được ngay.
@@ -46,7 +46,14 @@ Thanh dưới có 5 tab, mỗi tab vừa đúng một màn hình (không phải 
 - Bài nói: chấm theo từng từ, từ đọc đúng chuyển xanh, sai chuyển đỏ ngay trên câu cần đọc, bên cạnh là % từ đúng; dòng "Máy nghe được" là đúng câu máy đã chấm. Cách chấm xem mục 6. Mức Khó là hội thoại nhập vai: máy hỏi bên trái, bạn đọc câu bên phải, dài ngắn theo cấp độ.
 - Nghe – Khó và phần Luyện tập của bài học: khi câu nghe là câu hỏi (ví dụ "What's your name?"), bạn chọn câu trả lời tiếng Anh phù hợp ("My name is Lan.") chứ không chọn nghĩa. Bài nghe có nút vuông hình loa ở góc phải (đối diện nút X): bấm để đổi sang làm bằng chữ trong 15 phút, nút chuyển thành loa bị chặn; bấm lần nữa để nghe lại. Câu nói bấm "Bỏ qua" được tính là bỏ qua, không tính đúng.
 
-**Tab Ôn tập** (5 mức: Từ mới → Đã học → Đã ôn → Đã thuộc → Thông thạo): chọn chế độ, độ khó, số từ rồi bấm "Bắt đầu ôn". Chế độ Tự động không cần chọn gì thêm, luôn ôn 20 từ. Mức Khó của "Từ và nghĩa" chỉ gồm các đoạn văn (đoạn văn nằm trong khung riêng, dài thì cuộn trong khung); mức Khó của "Nghe" chỉ gồm các câu trong hội thoại/đoạn văn.
+**Tab Ôn tập** (gộp Ôn tập và Luyện tập cũ) có 4 ô và 1 ô rộng bên dưới:
+- **Từ vựng**: chọn 1 trong 4 loại (Từ và nghĩa, Nghe, Nói, Tổng hợp), rồi chọn độ khó và số câu (10, 20, 30).
+- **Ngữ pháp**: ôn các cấu trúc đã học.
+- **Từ điển**: các từ đã học, có ô tìm từ và lọc theo mức.
+- **Bài tập tự chọn**: chọn dạng câu hỏi và số câu, kèm 2 nút làm nhanh (Bài đọc hôm nay, Luyện nói 10 từ).
+- **Bài tập kiểm tra**: 4 phần Nghe, Nói, Đọc, Viết. Hiện mới có giao diện, đang khóa (Sắp ra mắt).
+
+Từ có 5 mức: Từ mới → Đã học → Đã ôn → Đã thuộc → Thông thạo. Mức Khó của "Từ và nghĩa" chỉ gồm các đoạn văn (đoạn văn nằm trong khung riêng, dài thì cuộn trong khung); mức Khó của "Nghe" chỉ gồm các câu trong hội thoại/đoạn văn.
 - Mỗi lần ôn chọn ngẫu nhiên 10 hoặc 20 từ, luôn ưu tiên từ ở mức thấp nhất.
 - Đúng thì lên 1 mức, sai thì giữ nguyên mức. Từ càng thuộc càng được hẹn ôn lâu hơn (1, 3, 14 ngày).
 - Chế độ và độ khó:
@@ -57,9 +64,8 @@ Thanh dưới có 5 tab, mỗi tab vừa đúng một màn hình (không phải 
 | Nghe | Nhiều loa và các từ, nghe rồi ghép | Một loa, chọn từ vừa nghe | Nghe từng câu trong hội thoại/đoạn văn, chọn nghĩa A–D |
 | Nói | Nghe mẫu rồi đọc theo, chấm % | Chỉ có từ và phiên âm, tự đọc | Đọc to một câu dài |
 | Tổng hợp | Chọn nghĩa rồi nói, sau đó phần nghe | Viết từ rồi nói (không nghe mẫu), sau đó phần nghe | Điền đoạn văn → trả lời câu hỏi bằng giọng nói (~3 câu) → nghe và trắc nghiệm |
-| Tự động | Máy chọn dạng bài theo mức của từng từ | | |
 
-**Tab Luyện tập**: 6 ô Ngữ pháp, Bài tập tự chọn, Bài đọc hôm nay, Luyện nói, Kho từ, Thống kê.
+Trang Thống kê mở từ nút biểu đồ ở Trang chủ.
 
 **Ngữ pháp**: mỗi lần 2 cấu trúc × 10 câu. Dễ: chọn từ đúng theo cấu trúc. Trung bình: chọn từ rồi chọn nghĩa câu. Khó: viết lại câu tiếng Anh từ câu tiếng Việt. Đạt từ 80% thì cấu trúc lên độ khó.
 
@@ -93,7 +99,7 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `www/js/gen.js` | Tạo bài đọc, đoạn điền từ, đoạn nghe, câu hỏi từ những gì đã học |
 | `www/js/exercises.js` | Vẽ từng dạng bài và hàm tạo bài |
 | `www/js/flows.js` | Các luồng học: bài mới, ôn tập, ngữ pháp, bài tập, bài đọc, truyện |
-| `www/js/screens.js` | 5 tab (Trang chủ, Ôn tập, Luyện tập, Truyện, Cài đặt) và các trang phụ |
+| `www/js/screens.js` | 4 tab (Trang chủ, Ôn tập, Truyện, Cài đặt) và các trang phụ |
 | `www/js/ui.js`, `app.js` | Thành phần dùng chung, điều hướng, nút Back |
 | `www/css/app.css` | Giao diện và hiệu ứng chuyển động (băng kết quả trồi lên có mép gợn sóng và giấy màu, vệt sáng trên đáp án đúng, chuyển câu trượt ngang, tia chớp khi đúng liên tiếp 5, 10, 15… câu, thẻ số liệu bật lần lượt ở màn kết quả, chữ sáng dần theo lời đọc) |
 | `www/fonts/` | Font Nunito (có dấu tiếng Việt, giấy phép OFL) |
