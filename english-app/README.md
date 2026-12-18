@@ -95,9 +95,9 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `www/js/flows.js` | Các luồng học: bài mới, ôn tập, ngữ pháp, bài tập, bài đọc, truyện |
 | `www/js/screens.js` | 5 tab (Trang chủ, Ôn tập, Luyện tập, Truyện, Cài đặt) và các trang phụ |
 | `www/js/ui.js`, `app.js` | Thành phần dùng chung, điều hướng, nút Back |
-| `www/css/app.css` | Giao diện và hiệu ứng chuyển động (băng kết quả trồi lên có mép gợn sóng và giấy màu, vệt sáng trên đáp án đúng, chuyển câu trượt ngang, tia chớp khi đúng liên tiếp, thẻ số liệu bật lần lượt ở màn kết quả, chữ sáng dần theo lời đọc) |
+| `www/css/app.css` | Giao diện và hiệu ứng chuyển động (băng kết quả trồi lên có mép gợn sóng và giấy màu, vệt sáng trên đáp án đúng, chuyển câu trượt ngang, tia chớp khi đúng liên tiếp 5, 10, 15… câu, thẻ số liệu bật lần lượt ở màn kết quả, chữ sáng dần theo lời đọc) |
 | `www/fonts/` | Font Nunito (có dấu tiếng Việt, giấy phép OFL) |
-| `www/img/pic/` | Biểu tượng 3D cho giao diện (biểu tượng bài học, màn kết quả…; bộ Fluent Emoji của Microsoft, giấy phép MIT, lấy qua gói npm `@lobehub/fluent-emoji-3d`), mỗi ảnh ~5 KB, chạy không cần mạng |
+| `www/img/pic/` | 74 biểu tượng giao diện vẽ phẳng 2D cùng phong cách với ảnh từ vựng (chế độ ôn, độ khó, biểu tượng bài học, cúp, ngọn lửa, cài đặt, thông báo…). Chữ có emoji trong app tự được thay bằng hình này |
 | `www/img/art/` | 250 ảnh minh họa phẳng 2D tự vẽ cho cả 250 từ (màu tươi, khối tròn, không viền; dàn nhân vật riêng của app: Lan, Nam, bố, mẹ, ông, bà, em bé). Thứ trong tuần là tờ lịch đúng ngày, số đếm kèm đồ vật, màu là vệt sơn, bộ phận cơ thể có vòng khoanh… |
 | `www/js/content/art.js` | Danh sách từ đã có ảnh minh họa riêng (tạo tự động) |
 | `www/js/content/pics.js` | Danh sách emoji đã có ảnh 3D (emoji không có ảnh thì app hiện emoji chữ như cũ) |
@@ -112,7 +112,7 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 
 1. Tạo file `www/js/content/a2.js` theo mẫu `a1.js` (dùng lệnh trong `docs/PROMPT_TAO_NOI_DUNG.md` để AI viết).
 2. Thêm dòng `<script src="js/content/a2.js"></script>` vào `www/index.html` trước `stories.js`, và thêm `'a2.js'` vào danh sách file trong `scripts/validate-course.mjs`.
-3. Vẽ cảnh cho từ mới trong `scripts/flat/` rồi chạy `node scripts/make-art.mjs` (chương trình báo lỗi nếu còn từ chưa có cảnh). Nếu bài mới dùng biểu tượng giao diện mới, chạy `npm pack @lobehub/fluent-emoji-3d@1.1.0`, giải nén rồi chạy `node scripts/make-pics.mjs <thư mục package/assets>`.
+3. Vẽ cảnh cho từ mới trong `scripts/flat/` rồi chạy `node scripts/make-art.mjs` (chương trình báo lỗi nếu còn từ chưa có cảnh). Nếu mã nguồn dùng emoji giao diện mới, vẽ thêm hình trong `scripts/flat/icons.mjs` rồi chạy `node scripts/make-pics.mjs` (cũng báo lỗi nếu thiếu hình).
 4. Chạy `npm run check` và `npm test`. Bộ kiểm tra báo lỗi nếu câu nào dùng từ chưa học, cụm ghép câu không khớp, bài không đủ 10 từ, từ bị lặp…; `npm test` kiểm tra bộ chấm đọc.
 5. Đẩy mã lên nhánh làm việc. GitHub tự đóng gói APK mới.
 

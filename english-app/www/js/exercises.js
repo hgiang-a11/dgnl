@@ -196,7 +196,7 @@
       if (!f.silent) { Sfx.play(ok ? 'ok' : 'bad'); buzz(ok ? 'ok' : 'bad'); }
       if (ok) {
         const streak = (ctx.combo || 0) + 1;
-        if (streak >= 3) { root.append(comboFx(streak)); setTimeout(() => Sfx.play('star'), 120); }
+        if (streak >= 5 && streak % 5 === 0) { root.append(comboFx(streak)); setTimeout(() => Sfx.play('star'), 120); }
       } else root.classList.add('shake-once');
       await feedback(ok, f);
       resolve({ ok, words: words || [], noRetry: !!f.noRetry });
@@ -206,7 +206,7 @@
   // Mép trên gợn sóng của băng kết quả và màu các mảnh giấy bay lên
   const WAVE = '<svg viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M0 20 V12 C40 2 80 2 120 10 S200 18 240 9 S330 1 400 11 V20 Z" fill="currentColor"/></svg>';
   const BIT_COLORS = ['#7cf3b0', '#34d17a', '#ffd54a', '#2dd4bf', '#a3e635'];
-  // Hiệu ứng khi đúng liên tiếp từ 3 câu: tia chớp vàng vẽ từ trên xuống, nhãn ×N bật ra rồi mờ dần
+  // Hiệu ứng khi đúng liên tiếp 5, 10, 15… câu: tia chớp vàng vẽ từ trên xuống, nhãn ×N bật ra rồi mờ dần
   function comboFx(n) {
     const bolt = '<svg viewBox="0 0 100 400" preserveAspectRatio="none"><path class="cb-glow" pathLength="1" d="M78 -10 L22 132 L66 142 L16 268 L62 278 L30 410"/><path class="cb-bolt" pathLength="1" d="M78 -10 L22 132 L66 142 L16 268 L62 278 L30 410"/></svg>';
     const node = el('div', { class: 'combo-fx', 'aria-hidden': 'true' },

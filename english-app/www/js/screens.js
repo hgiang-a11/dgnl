@@ -35,7 +35,7 @@
         el('div', { class: 'goal-row' }, el('span', {}, 'Mục tiêu ngày'), el('b', {}, goal + ' phút')),
         el('div', { class: 'goal-bar' }, el('i', { style: { width: Math.round(pct * 100) + '%' } })),
         pct >= 1 ? el('span', { class: 'goal-spark' }, '✨') : null),
-      el('button', { class: 'orb', 'aria-label': 'Thống kê', onclick: statsPage }, el('span', {}, '🦉')));
+      el('button', { class: 'orb', 'aria-label': 'Thống kê', onclick: statsPage }, el('span', {}, pic('📊'))));
     const streakBlock = el('div', { class: 'streak' },
       ring({ size: 180, stroke: 13, pct: wk.filter((d) => d.active).length / 7, cls: 'streak-ring', inner: el('div', { class: 'streak-in' },
         el('div', { class: 'flame' + (streak ? ' lit' : '') }, '🔥'), el('div', { class: 'streak-n' }, String(streak)), el('div', { class: 'streak-l' }, 'CHUỖI NGÀY')) }),

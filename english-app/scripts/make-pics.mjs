@@ -1,69 +1,59 @@
-// Tạo bộ ảnh 3D cho app từ Fluent Emoji (Microsoft, giấy phép MIT), bản WebP của gói npm @lobehub/fluent-emoji-3d.
-// Chỉ lấy đúng những hình app đang dùng (quét các tệp trong www/js), chép vào www/img/pic/<mã>.webp
-// và ghi danh sách vào www/js/content/pics.js. Emoji không có ảnh thì app vẫn hiện emoji chữ như cũ.
-// Cách chạy (chỉ cần chạy lại khi thêm từ có emoji mới):
-//   npm pack @lobehub/fluent-emoji-3d@1.1.0 && tar -xzf lobehub-fluent-emoji-3d-1.1.0.tgz -C /tmp/f3d
-//   node scripts/make-pics.mjs /tmp/f3d/package/assets
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, copyFileSync, rmSync, statSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+// Vẽ biểu tượng giao diện phẳng 2D (scripts/flat/icons.mjs) ra www/img/pic/<mã>.webp và ghi danh sách vào www/js/content/pics.js.
+// Quét các tệp www/js để lấy mọi emoji app đang dùng (trừ emoji của từ vựng — từ đã có ảnh riêng trong www/img/art).
+// Emoji nào chưa có hình vẽ thì báo lỗi để vẽ thêm.
+// Cách chạy (cần Playwright):  node scripts/make-pics.mjs
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { ICONS } from './flat/icons.mjs';
 
-const src = process.argv[2];
-if (!src) { console.error('Cần đường dẫn tới thư mục assets của @lobehub/fluent-emoji-3d'); process.exit(1); }
-const www = join(dirname(fileURLToPath(import.meta.url)), '..', 'www');
-const out = join(www, 'img', 'pic');
-// Mã của một emoji: các mã Unicode dạng hex nối bằng "-", bỏ ký tự biến thể FE0F
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const www = path.join(ROOT, 'www');
+const out = path.join(www, 'img', 'pic');
 const picKey = (e) => [...e].map((c) => c.codePointAt(0).toString(16)).filter((h) => h !== 'fe0f').join('-');
 
 const used = new Set();
-const scan = (dir) => readdirSync(dir).forEach((f) => {
-  const p = join(dir, f);
-  if (statSync(p).isDirectory()) return scan(p);
-  if (f.endsWith('.js') && f !== 'pics.js') for (const m of readFileSync(p, 'utf8').matchAll(/\p{RGI_Emoji}/gv)) used.add(m[0]);
+const scan = (dir) => fs.readdirSync(dir).forEach((f) => {
+  const p = path.join(dir, f);
+  if (fs.statSync(p).isDirectory()) return scan(p);
+  if (!f.endsWith('.js') || f === 'pics.js' || f === 'art.js') return;
+  // bỏ emoji ở trường thứ 4 của từ vựng W('en', 'vi', 'ipa', 'emoji', …)
+  const src = fs.readFileSync(p, 'utf8').replace(/W\((['"]).+?\1,\s*'[^']*',\s*'[^']*',\s*'[^']+'/g, '');
+  for (const m of src.matchAll(/\p{RGI_Emoji}|↔/gv)) used.add(m[0]);
 });
-scan(join(www, 'js'));
+scan(path.join(www, 'js'));
+const byKey = new Map(Object.entries(ICONS).map(([e, s]) => [picKey(e), s]));
+const missing = [...used].filter((e) => !byKey.has(picKey(e)));
+if (missing.length) { console.error('Chưa có hình vẽ cho: ' + missing.join(' ')); process.exit(1); }
 
-const assets = new Map(readdirSync(src).filter((f) => f.endsWith('.webp')).map((f) => [f.replace('.webp', '').split('-').filter((h) => h !== 'fe0f').join('-'), f]));
-rmSync(out, { recursive: true, force: true });
-mkdirSync(out, { recursive: true });
-const have = [], missing = [];
+const keys = [...new Set([...used].map(picKey))];
+const fontCss = fs.readFileSync(path.join(www, 'css/app.css'), 'utf8').split('\n').filter((l) => l.startsWith('@font-face'))
+  .map((l) => l.replace(/url\(\.\.\/fonts\//g, 'url(' + pathToFileURL(path.join(www, 'fonts')).href + '/')).join('\n');
+const SIZE = 160;
+const tmp = path.join(fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'pic-')), 'stage.html');
+fs.writeFileSync(tmp, `<!doctype html><meta charset="utf-8"><style>${fontCss} body{margin:0;background:transparent} #st{width:${SIZE}px;height:${SIZE}px} #st>svg{width:100%;height:100%;display:block}</style><div id="st"></div>`);
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: SIZE, height: SIZE } });
+await page.goto(pathToFileURL(tmp).href);
 let bytes = 0;
-for (const e of used) {
-  const k = picKey(e);
-  const f = assets.get(k);
-  if (!f) { missing.push(e); continue; }
-  copyFileSync(join(src, f), join(out, k + '.webp'));
-  bytes += statSync(join(out, k + '.webp')).size;
-  have.push(k);
+for (const k of keys) {
+  await page.evaluate(async (b) => { document.getElementById('st').innerHTML = b; await document.fonts.load('900 20px Nunito', 'abc0123456789?'); await document.fonts.ready; }, byKey.get(k));
+  const png = await page.locator('#st').screenshot({ omitBackground: true });
+  const webp = await page.evaluate(async (b64) => {
+    const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode();
+    const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0);
+    return c.toDataURL('image/webp', 0.88).split(',')[1];
+  }, png.toString('base64'));
+  const buf = Buffer.from(webp, 'base64');
+  fs.writeFileSync(path.join(out, k + '.webp'), buf);
+  bytes += buf.length;
 }
-have.sort();
-writeFileSync(join(www, 'js', 'content', 'pics.js'),
-  '// Tạo tự động bởi scripts/make-pics.mjs — các emoji đã có ảnh 3D trong www/img/pic (Fluent Emoji, Microsoft, MIT)\n' +
-  'window.PICS = new Set(' + JSON.stringify(have) + ');\n');
-writeFileSync(join(out, 'LICENSE.txt'), `Ảnh trong thư mục này là Fluent Emoji 3D của Microsoft (https://github.com/microsoft/fluentui-emoji),
-bản WebP từ gói @lobehub/fluent-emoji-3d. Giấy phép MIT:
-
-MIT License
-
-Copyright (c) Microsoft Corporation.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-`);
-console.log(`Đã có ảnh: ${have.length}/${used.size} emoji, tổng ${(bytes / 1024).toFixed(0)} KB`);
-if (missing.length) console.log('Chưa có ảnh (dùng emoji chữ): ' + missing.join(' '));
+await browser.close();
+fs.writeFileSync(path.join(www, 'js/content/pics.js'),
+  '// Tạo tự động bởi scripts/make-pics.mjs — biểu tượng giao diện vẽ phẳng 2D trong www/img/pic (scripts/flat/icons.mjs)\nwindow.PICS = new Set(' + JSON.stringify(keys.sort()) + ');\n');
+console.log(`Đã vẽ ${keys.length} biểu tượng, tổng ${Math.round(bytes / 1024)} KB`);

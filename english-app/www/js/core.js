@@ -37,12 +37,29 @@
     }
     for (const kid of kids.flat(Infinity)) {
       if (kid === null || kid === undefined || kid === false) continue;
-      n.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+      if (kid instanceof Node) n.append(kid);
+      else if (typeof kid === 'string' && !svg && EMO.test(kid)) n.append(...withPics(kid));
+      else n.append(document.createTextNode(String(kid)));
     }
     return n;
   }
   // Ảnh 3D thay cho emoji (Fluent Emoji, đóng gói trong www/img/pic, xem scripts/make-pics.mjs).
   // Ảnh rộng 1em nên to đúng bằng cỡ chữ của khung chứa; emoji chưa có ảnh thì giữ nguyên chữ.
+  // Chữ có emoji (vd. '📋 Chép mã', '🔥'): thay từng emoji bằng hình vẽ phẳng của app nếu có
+  const EMO_G = /\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*|[\u{1F1E6}-\u{1F1FF}]{2}|↔/gu;
+  const EMO = { test: (t) => { EMO_G.lastIndex = 0; return EMO_G.test(t); } };
+  function withPics(text) {
+    const outp = [];
+    let last = 0;
+    EMO_G.lastIndex = 0;
+    for (const m of text.matchAll(EMO_G)) {
+      if (m.index > last) outp.push(text.slice(last, m.index));
+      outp.push(pic(m[0]));
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) outp.push(text.slice(last));
+    return outp.map((x) => (typeof x === 'string' ? document.createTextNode(x) : x));
+  }
   const picKey = (e) => [...String(e)].map((c) => c.codePointAt(0).toString(16)).filter((h) => h !== 'fe0f').join('-');
   function pic(e) {
     if (!e) return '';
