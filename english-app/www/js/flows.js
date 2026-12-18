@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  const { C, S, el, shuffle, pick, uniqBy, save, fold, getWord, INDEX, lessonWords, levelOf, LEVELS, introduceLesson, completeLesson,
+  const { C, S, el, pic, shuffle, pick, uniqBy, save, fold, getWord, INDEX, lessonWords, levelOf, LEVELS, introduceLesson, completeLesson,
     countAnswer, applyReview, pickReview, learnedWords, learnedGrammar, learnedLessons, grammarOf, lessonState, starsOf,
     PART_NAMES, partsOf, nextPart, completePart, Sfx, buzz, Fx, Voice, Native, markActive } = window.Core;
   const { make, sayBtn, emojiCard, ICON } = window.Ex;
@@ -88,7 +88,7 @@
       const changes = (o.changes || []).filter((c) => c.after > c.before).slice(0, 12);
       const node = el('div', { class: 'summary' },
         el('div', { class: 'sum-glow' }),
-        el('div', { class: 'sum-icon' }, o.icon || '🎉'),
+        el('div', { class: 'sum-icon' }, pic(o.icon || '🎉')),
         el('h1', {}, o.title),
         o.sub ? el('p', { class: 'sum-sub' }, o.sub) : null,
         stars, tiles,

@@ -97,8 +97,11 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `www/js/ui.js`, `app.js` | Thành phần dùng chung, điều hướng, nút Back |
 | `www/css/app.css` | Giao diện và hiệu ứng chuyển động |
 | `www/fonts/` | Font Nunito (có dấu tiếng Việt, giấy phép OFL) |
+| `www/img/pic/` | Ảnh minh họa 3D (bộ Fluent Emoji của Microsoft, giấy phép MIT, lấy qua gói npm `@lobehub/fluent-emoji-3d`), mỗi ảnh ~5 KB, chạy không cần mạng |
+| `www/js/content/pics.js` | Danh sách emoji đã có ảnh 3D (emoji không có ảnh thì app hiện emoji chữ như cũ) |
 | `scripts/validate-course.mjs` | Kiểm tra nội dung (chạy `npm run check`) |
 | `scripts/test-speech.mjs` | Kiểm thử tự động bộ chấm đọc từ và câu và phần bật micro (chạy `npm test`) |
+| `scripts/make-pics.mjs` | Chép ảnh 3D cho mọi emoji app đang dùng và tạo `pics.js` |
 | `scripts/make-icons.py` | Vẽ biểu tượng app và màn hình chào |
 | `docs/PROMPT_TAO_NOI_DUNG.md` | Mẫu lệnh để AI viết thêm bài |
 
@@ -106,8 +109,9 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 
 1. Tạo file `www/js/content/a2.js` theo mẫu `a1.js` (dùng lệnh trong `docs/PROMPT_TAO_NOI_DUNG.md` để AI viết).
 2. Thêm dòng `<script src="js/content/a2.js"></script>` vào `www/index.html` trước `stories.js`, và thêm `'a2.js'` vào danh sách file trong `scripts/validate-course.mjs`.
-3. Chạy `npm run check` và `npm test`. Bộ kiểm tra báo lỗi nếu câu nào dùng từ chưa học, cụm ghép câu không khớp, bài không đủ 10 từ, từ bị lặp…; `npm test` kiểm tra bộ chấm đọc.
-4. Đẩy mã lên nhánh làm việc. GitHub tự đóng gói APK mới.
+3. Nếu bài mới dùng emoji mới, chạy `npm pack @lobehub/fluent-emoji-3d@1.1.0`, giải nén rồi chạy `node scripts/make-pics.mjs <thư mục package/assets>` để thêm ảnh 3D.
+4. Chạy `npm run check` và `npm test`. Bộ kiểm tra báo lỗi nếu câu nào dùng từ chưa học, cụm ghép câu không khớp, bài không đủ 10 từ, từ bị lặp…; `npm test` kiểm tra bộ chấm đọc.
+5. Đẩy mã lên nhánh làm việc. GitHub tự đóng gói APK mới.
 
 ## 6. Giọng nói
 

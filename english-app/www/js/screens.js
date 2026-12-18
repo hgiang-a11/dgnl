@@ -5,7 +5,7 @@
  */
 (function () {
   'use strict';
-  const { C, S, el, save, fold, LEVELS, INDEX, getWord, lessonWords, levelOf, poolIds, levelCounts, dueCount,
+  const { C, S, el, pic, save, fold, LEVELS, INDEX, getWord, lessonWords, levelOf, poolIds, levelCounts, dueCount,
     today, week, streakNow, accuracy, currentLesson, lessonState, starsOf, levelNo, learnedGrammar, grammarOf,
     syncExtra, resetAll, exportCode, importCode, Sfx, Voice, Native, PART_NAMES, partsOf, nextPart, phaseProgress, studyStats } = window.Core;
   const { toast, confirm, sheet, page, ring, segmented, countUp } = window.UI;
@@ -108,7 +108,7 @@
     const [h1, h2] = HUES[i % HUES.length];
     // Chưa học phần Từ vựng: ẩn từ (dấu ?), vẫn học được ngay. Học xong: hiện hình các từ
     const art = parts[0]
-      ? lessonWords(les.no).slice(0, 6).map((w, k) => el('span', { class: 'float f' + k, style: { '--d': (k * 0.6) + 's' } }, w.emoji))
+      ? lessonWords(les.no).slice(0, 6).map((w, k) => el('span', { class: 'float f' + k, style: { '--d': (k * 0.6) + 's' } }, pic(w.emoji)))
       : [el('span', { class: 'mystery' }, '?'), el('span', { class: 'mystery m2' }, '?')];
     const label = nk < 0 ? 'Ôn lại' : (nk === 0 && st !== 'next' ? 'Học bài này' : (nk + 1) + ' · ' + PART_NAMES[nk]);
     // 3 sao = 3 phần: Từ vựng · Ngữ pháp · Luyện tập. Chạm vào sao để học phần đó
@@ -116,7 +116,7 @@
       'aria-label': 'Phần ' + (k + 1) + ': ' + PART_NAMES[k], onclick: (e) => { e.stopPropagation(); Sfx.play('tap'); Flow.lesson(les, k); } }, el('span', { html: STAR }))));
     return el('div', { class: 'lcard ' + st },
       el('div', { class: 'portal', style: { '--h1': h1, '--h2': h2 } },
-        el('div', { class: 'portal-art' }, art, el('span', { class: 'portal-icon' }, les.icon)),
+        el('div', { class: 'portal-art' }, art, el('span', { class: 'portal-icon' }, pic(les.icon))),
         el('div', { class: 'portal-text' }, el('small', {}, 'Bài học ' + les.no + ' · ' + les.phase), el('h3', {}, les.title)),
         stars,
         el('button', { class: 'portal-btn ' + st, onclick: (e) => { e.stopPropagation(); Sfx.play('tap'); Flow.lesson(les); } }, label),
@@ -157,7 +157,7 @@
           el('button', { class: 'btn-main', onclick: () => window.App.go('home') }, 'Đến Trang chủ')));
     }
     const o = Object.assign({ mode: 'auto', level: 'easy', dir: 'en2vi', size: 20 }, remember('review') || {});
-    const modes = [['auto', '🪄', 'Tự động'], ['meaning', '🔤', 'Từ & nghĩa'], ['listen', '🎧', 'Nghe'], ['speak', '🗣️', 'Nói'], ['mix', '🧩', 'Tổng hợp']];
+    const modes = [['auto', '🪄', 'Tự động'], ['meaning', '🔤', 'Từ & nghĩa'], ['listen', '🎧', 'Nghe'], ['speak', '🎤', 'Nói'], ['mix', '🧩', 'Tổng hợp']];
     const modeRow = el('div', { class: 'mode-row' });
     const lvlWrap = el('div', { class: 'opt-block' }, el('div', { class: 'field-label' }, 'Độ khó'),
       segmented([{ value: 'easy', label: 'Dễ', icon: '🌱' }, { value: 'mid', label: 'Trung bình', icon: '🌿' }, { value: 'hard', label: 'Khó', icon: '🌳' }], o.level, (v) => { o.level = v; draw(); }));
@@ -173,11 +173,11 @@
     const start = el('button', { class: 'btn-main wide', onclick: () => { remember('review', o); Flow.review(Object.assign({}, o, { size: sizeOf() })); } });
     function draw() {
       const auto = o.mode === 'auto';
-      modeRow.replaceChildren(...modes.map(([v, ic, label]) => el('button', { class: 'mode-card' + (o.mode === v ? ' on' : ''), onclick: () => { o.mode = v; Sfx.play('tap'); draw(); } }, el('span', {}, ic), el('b', {}, label))));
+      modeRow.replaceChildren(...modes.map(([v, ic, label]) => el('button', { class: 'mode-card' + (o.mode === v ? ' on' : ''), onclick: () => { o.mode = v; Sfx.play('tap'); draw(); } }, el('span', {}, pic(ic)), el('b', {}, label))));
       lvlWrap.hidden = auto;
       optRow.hidden = auto;
       const m = modes.find(([v]) => v === o.mode);
-      art.replaceChildren(el('span', { class: 'ra-glow' }), el('span', { class: 'ra-ico' }, m[1]));
+      art.replaceChildren(el('span', { class: 'ra-glow' }), el('span', { class: 'ra-ico' }, pic(m[1])));
       dirWrap.hidden = !(o.mode === 'meaning' && o.level === 'easy');
       start.textContent = 'Bắt đầu ôn ' + Math.min(sizeOf(), total) + ' từ';
     }
@@ -195,14 +195,14 @@
   function practice() {
     const t = today();
     const total = poolIds().length;
-    const tile = (icon, title, sub, onClick, cls) => el('button', { class: 'ptile ' + (cls || ''), onclick: onClick }, el('span', { class: 'pt-ico' }, icon), el('b', {}, title), el('small', {}, sub));
+    const tile = (icon, title, sub, onClick, cls) => el('button', { class: 'ptile ' + (cls || ''), onclick: onClick }, el('span', { class: 'pt-ico' }, pic(icon)), el('b', {}, title), el('small', {}, sub));
     return el('section', { class: 'screen fit practice' },
       el('div', { class: 'tab-head' }, el('h1', { class: 'screen-title' }, 'Mài dũa kỹ năng'), el('p', { class: 'muted' }, 'Chọn một hoạt động để luyện thêm')),
       el('div', { class: 'ptiles' },
         tile('📘', 'Ngữ pháp', learnedGrammar().length + ' cấu trúc đã học', grammarPage, 'c1'),
         tile('🎯', 'Bài tập tự chọn', 'Trắc nghiệm, đọc, nghe, nói', workoutPage, 'c2'),
         tile('📖', 'Bài đọc hôm nay', 'Đoạn văn có từ cần ôn', () => Flow.reading(), 'c3'),
-        tile('🗣️', 'Luyện nói', '10 từ, nghe rồi nói theo', () => Flow.review({ mode: 'speak', level: 'easy', size: 10 }), 'c4'),
+        tile('🎤', 'Luyện nói', '10 từ, nghe rồi nói theo', () => Flow.review({ mode: 'speak', level: 'easy', size: 10 }), 'c4'),
         tile('🗂️', 'Kho từ của tôi', total + ' từ · tìm, nghe, nạp thêm', wordBankPage, 'c5'),
         tile('📊', 'Thống kê', minutesToday() + ' phút hôm nay · ' + t.reviewed + ' từ đã ôn', statsPage, 'c6')));
   }
@@ -226,7 +226,7 @@
     const saved = remember('workout') || { types: ['vocab', 'grammar', 'listen'], count: 10 };
     const sel = new Set(saved.types);
     let count = saved.count;
-    const types = [['vocab', '🔤', 'Trắc nghiệm từ vựng'], ['grammar', '📘', 'Trắc nghiệm ngữ pháp'], ['reading', '📖', 'Bài đọc'], ['dialog', '💬', 'Hội thoại'], ['listen', '🎧', 'Bài nghe'], ['speak', '🗣️', 'Bài nói']];
+    const types = [['vocab', '🔤', 'Trắc nghiệm từ vựng'], ['grammar', '📘', 'Trắc nghiệm ngữ pháp'], ['reading', '📖', 'Bài đọc'], ['dialog', '💬', 'Hội thoại'], ['listen', '🎧', 'Bài nghe'], ['speak', '🎤', 'Bài nói']];
     const grid = el('div', { class: 'type-grid' });
     const draw = () => grid.replaceChildren(...types.map(([v, ic, label]) => el('button', { class: 'type-card' + (sel.has(v) ? ' on' : ''), onclick: () => { sel.has(v) ? sel.delete(v) : sel.add(v); Sfx.play('tap'); draw(); } }, el('span', {}, ic), el('b', {}, label), el('i', { class: 'tick' }, '✓'))));
     draw();
@@ -254,7 +254,7 @@
         const learned = !!S.words[w.id];
         const lv = levelOf(w.id);
         return el('button', { class: 'wb-row' + (learned ? '' : ' future'), onclick: () => Voice.speak(w.en) },
-          el('span', { class: 'wb-emoji' }, learned ? (w.emoji || '📝') : '❔'),
+          el('span', { class: 'wb-emoji' }, pic(learned ? (w.emoji || '📝') : '❔')),
           el('div', { class: 'wb-t' }, el('b', {}, w.en), el('small', {}, learned ? w.vi + (w.ipa ? '  ·  ' + w.ipa : '') : 'Bài ' + w.lessonNo + ' · chưa học')),
           el('span', { class: 'lvl-chip', style: { '--c': LEVELS[lv].color } }, learned ? LEVELS[lv].name : 'Chưa học'));
       }));
@@ -303,7 +303,7 @@
       el('small', { class: 'gcard-prev' }, prevLabel + ': ' + prev + ' phút'));
     const runner = el('div', { class: 'runner' },
       el('div', { class: 'speed' }, [0, 1, 2, 3, 4].map((i) => el('i', { style: { '--i': i } }))),
-      el('span', { class: 'runner-emoji' }, met ? '🐆' : '🐢'),
+      el('span', { class: 'runner-emoji' }, pic(met ? '🐆' : '🐢')),
       el('i', { class: 'dust d1' }), el('i', { class: 'dust d2' }));
     const pg = page('Mục tiêu ngày', el('div', { class: 'goal-page' },
       runner,
@@ -327,12 +327,12 @@
     const tile = (s) => {
       const stars = Flow.storyStars(s);
       return el('button', { class: 'story-tile', style: { '--a1': s.art[0], '--a2': s.art[1] }, onclick: () => Flow.story(s) },
-        el('div', { class: 'st-art' }, el('span', { class: 'st-emoji' }, s.icon), el('span', { class: 'st-level' }, s.level), stars >= 10 ? el('span', { class: 'st-solved' }, 'ĐÃ GIẢI') : null),
+        el('div', { class: 'st-art' }, el('span', { class: 'st-emoji' }, pic(s.icon)), el('span', { class: 'st-level' }, s.level), stars >= 10 ? el('span', { class: 'st-solved' }, 'ĐÃ GIẢI') : null),
         el('b', {}, s.title),
         el('div', { class: 'st-bar' }, el('i', { style: { width: stars * 10 + '%' } })),
         el('small', {}, '★ ' + stars + '/10 sao'));
     };
-    const soon = () => el('div', { class: 'story-tile soon' }, el('div', { class: 'st-art' }, el('span', { class: 'st-emoji' }, '❔'), el('span', { class: 'st-level' }, 'A2')), el('b', {}, 'Vụ án mới'), el('div', { class: 'st-bar' }), el('small', {}, 'Sắp có'));
+    const soon = () => el('div', { class: 'story-tile soon' }, el('div', { class: 'st-art' }, el('span', { class: 'st-emoji' }, pic('❔')), el('span', { class: 'st-level' }, 'A2')), el('b', {}, 'Vụ án mới'), el('div', { class: 'st-bar' }), el('small', {}, 'Sắp có'));
     const solved = C.stories.filter((s) => Flow.storyStars(s) >= 10).length;
     const list = C.stories.map(tile);
     while (list.length < 6) list.push(soon());
@@ -348,7 +348,7 @@
   }
   const row = (title, control, stack) => el('div', { class: 'set-row' + (stack ? ' stack' : '') }, el('b', { class: 'set-t' }, title), control);
   const linkRow = (icon, title, sub, onClick, danger) => el('button', { class: 'set-row link' + (danger ? ' danger' : ''), onclick: onClick },
-    el('span', { class: 'set-ico' }, icon), el('div', { class: 'set-t' }, el('b', {}, title), sub ? el('small', {}, sub) : null), el('span', { class: 'chev' }, '›'));
+    el('span', { class: 'set-ico' }, pic(icon)), el('div', { class: 'set-t' }, el('b', {}, title), sub ? el('small', {}, sub) : null), el('span', { class: 'chev' }, '›'));
   function settings() {
     const set = S.set;
     const time = el('input', { class: 'time', type: 'time', value: String(set.remind.h).padStart(2, '0') + ':' + String(set.remind.m).padStart(2, '0') });

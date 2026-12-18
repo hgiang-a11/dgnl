@@ -132,4 +132,10 @@ if (errors.length) {
 }
 const words = C.lessons.reduce((n, l) => n + l.words.length, 0);
 const byPhase = C.phases.filter((p) => !p.soon).map((p) => `${p.id}: ${C.lessons.filter((l) => l.phase === p.id).length} bài`).join(', ');
+// Ảnh 3D cho emoji của từ và truyện (không chặn build: thiếu ảnh thì app hiện emoji chữ)
+new Function('window', readFileSync(join(dir, 'pics.js'), 'utf8'))(win);
+const picKey = (e) => [...String(e)].map((c) => c.codePointAt(0).toString(16)).filter((h) => h !== 'fe0f').join('-');
+const pics = [...C.lessons.flatMap((l) => l.words.map((w) => w.emoji)), ...C.stories.map((s) => s.icon)].filter(Boolean);
+const noPic = [...new Set(pics.filter((e) => !win.PICS.has(picKey(e))))];
+if (noPic.length) console.warn('Chú ý: các emoji chưa có ảnh 3D (chạy lại scripts/make-pics.mjs): ' + noPic.join(' '));
 console.log(`Nội dung hợp lệ: ${C.lessons.length} bài (${byPhase}), ${words} từ, ${C.grammar.length} ngữ pháp, ${C.lessons.filter((l) => l.reading).length} bài đọc, ${C.stories.length} truyện, ${C.talks.length} hội thoại nhập vai.`);

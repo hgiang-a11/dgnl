@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  const { C, el, shuffle, pick, uniqBy, norm, fold, tokens, SPEECH, scoreHeard, speechPass, speechUnits, getWord, grammarOf, lessonWords, Voice, Sfx, buzz } = window.Core;
+  const { C, el, pic, shuffle, pick, uniqBy, norm, fold, tokens, SPEECH, scoreHeard, speechPass, speechUnits, getWord, grammarOf, lessonWords, Voice, Sfx, buzz } = window.Core;
 
   const ICON = {
     close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
@@ -34,7 +34,7 @@
   }
   // Sóng âm: đứng yên, chỉ chuyển động khi đang phát (lớp "playing" ở ô chứa nó)
   const wave = () => el('span', { class: 'wave', 'aria-hidden': 'true' }, [8, 16, 24, 12, 20, 28, 14, 22, 10, 18, 26, 12].map((h, i) => el('i', { style: { height: h + 'px', '--d': i * 70 + 'ms' } })));
-  const emojiCard = (e, small) => el('div', { class: 'emoji-card' + (small ? ' small' : '') }, el('span', { class: 'emoji-main' }, e), el('i', { class: 'spark s1' }), el('i', { class: 'spark s2' }), el('i', { class: 'spark s3' }));
+  const emojiCard = (e, small) => el('div', { class: 'emoji-card' + (small ? ' small' : '') }, el('span', { class: 'emoji-main' }, pic(e)), el('i', { class: 'spark s1' }), el('i', { class: 'spark s2' }), el('i', { class: 'spark s3' }));
   // Phát âm có hiệu ứng (sóng, nút sáng) chỉ trong lúc đang đọc
   let playSeq = 0;
   async function playWith(host, text, rate) {
@@ -273,7 +273,7 @@
       if (off && ex.mute && ex.mute.title) sh.root.querySelector('.ex-title').textContent = ex.mute.title;
       if (ex.passage) sh.stage.append(el('div', { class: 'passage' }, ex.passage.map((l) => el('p', {}, l))));
       if (ex.big) sh.stage.append(el('div', { class: 'big-text' }, ex.big));
-      if (ex.art) sh.stage.append(el('div', { class: 'art-card' }, el('span', { class: 'art-emoji' }, ex.art), el('i', { class: 'art-glow' })));
+      if (ex.art) sh.stage.append(el('div', { class: 'art-card' }, el('span', { class: 'art-emoji' }, pic(ex.art)), el('i', { class: 'art-glow' })));
       else if (ex.emoji) sh.stage.append(emojiCard(ex.emoji));
       if (ex.audio && off) sh.stage.append(el('div', { class: 'big-text muted-text' + ((ex.mute ? ex.mute.text : ex.audio).length > 60 ? ' long' : '') }, ex.mute ? ex.mute.text : ex.audio));
       else if (ex.audio) sh.stage.append(audioHero(ex.audio, ex.autoplay));

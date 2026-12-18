@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  const { el, Native, Sfx } = window.Core;
+  const { el, pic, Native, Sfx } = window.Core;
 
   function toast(msg, icon) {
     document.querySelectorAll('.toast').forEach((t) => t.remove());
@@ -83,7 +83,7 @@
     const wrap = el('div', { class: 'seg' });
     const draw = () => {
       wrap.replaceChildren(...options.map((o) => el('button', { class: 'seg-btn' + (o.value === value ? ' on' : ''), onclick: () => { value = o.value; Sfx.play('tap'); draw(); onChange(value); } },
-        o.icon ? el('span', { class: 'seg-ico' }, o.icon) : null, el('b', {}, o.label), o.sub ? el('small', {}, o.sub) : null)));
+        o.icon ? el('span', { class: 'seg-ico' }, pic(o.icon)) : null, el('b', {}, o.label), o.sub ? el('small', {}, o.sub) : null)));
     };
     draw();
     return wrap;

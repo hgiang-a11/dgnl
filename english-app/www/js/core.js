@@ -41,6 +41,15 @@
     }
     return n;
   }
+  // Ảnh 3D thay cho emoji (Fluent Emoji, đóng gói trong www/img/pic, xem scripts/make-pics.mjs).
+  // Ảnh rộng 1em nên to đúng bằng cỡ chữ của khung chứa; emoji chưa có ảnh thì giữ nguyên chữ.
+  const picKey = (e) => [...String(e)].map((c) => c.codePointAt(0).toString(16)).filter((h) => h !== 'fe0f').join('-');
+  function pic(e) {
+    if (!e) return '';
+    const k = picKey(e);
+    if (!(window.PICS && window.PICS.has(k))) return e;
+    return el('img', { class: 'pic', src: 'img/pic/' + k + '.webp', alt: e, draggable: 'false', decoding: 'async' });
+  }
   const rnd = (n) => Math.floor(Math.random() * n);
   const shuffle = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = rnd(i + 1); [b[i], b[j]] = [b[j], b[i]]; } return b; };
   const pick = (a) => a[rnd(a.length)];
@@ -695,7 +704,7 @@
   };
 
   window.Core = {
-    C, DAY, GAP, LEVELS, $, $$, el, rnd, shuffle, pick, uniqBy, sleep, norm, fold, tokens,
+    C, DAY, GAP, LEVELS, $, $$, el, pic, rnd, shuffle, pick, uniqBy, sleep, norm, fold, tokens,
     SPEECH, HOMOPHONES, speechScore, scoreHeard, speechPass, speechUnits, speechWords, wordEq,
     S, save, resetAll, exportCode, importCode,
     dayKey, today, dayOf, addSeconds, markActive, streakNow, week, accuracy,
