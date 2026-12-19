@@ -18,6 +18,16 @@
     { name: 'Đã ôn', short: 'Ôn', color: '#2dd4bf' },
     { name: 'Đã thuộc', short: 'Thuộc', color: '#ffc940' },
     { name: 'Thông thạo', short: 'Thạo', color: '#34d17a' }];
+  // LÊN CẤP THEO 3 KỸ NĂNG: Từ và nghĩa (m) · Nghe (l) · Nói (s). Độ khó: 1 Dễ · 2 Trung bình · 3 Khó.
+  // Một "vòng" xong khi cả 3 kỹ năng đều đã làm đúng; vòng tính theo độ khó THẤP NHẤT trong 3 kỹ năng (D).
+  // Xong vòng: cấp mới = min(TRẦN[D], max(cấp + 1, NHẢY[D])) – mỗi vòng lên 1 cấp, bị chặn ở các mốc, làm khó thì nhảy cấp.
+  // Không bao giờ xuống cấp. Ngữ pháp dùng cùng quy tắc (ôn 1 lần đúng hết các câu của cấu trúc = xong 1 vòng).
+  const SKILLS = ['m', 'l', 's'];
+  const SKILL_NAMES = { m: 'Từ và nghĩa', l: 'Nghe', s: 'Nói' };
+  const DIFF_NAMES = { 1: 'Dễ', 2: 'Trung bình', 3: 'Khó' };
+  const JUMP = { 1: 2, 2: 4, 3: 5 }; // Dễ → ít nhất Đã học · Trung bình → ít nhất Đã thuộc · Khó → Thông thạo
+  const CAP = { 1: 3, 2: 4, 3: 5 }; // Dễ: tối đa Đã ôn · Trung bình: tối đa Đã thuộc · Khó: tối đa Thông thạo
+  const nextLevel = (level, d) => Math.max(level, Math.min(CAP[d], Math.max(level + 1, JUMP[d])));
 
   // ================= Tiện ích =================
   const $ = (s, r = document) => r.querySelector(s);
@@ -95,17 +105,20 @@
   // MỌI QUY ĐỊNH CHẤM NẰM Ở ĐÂY: số kết quả của bộ nhận giọng được xét và ngưỡng đạt.
   // Ngưỡng đạt (speechPass) được dùng chung cho màu điểm, âm thanh, câu thông báo và kết quả của bài nói.
   const SPEECH = {
-    ALTS: 1, // chỉ chấm kết quả đầu tiên của bộ nhận giọng (tăng lên nếu muốn xét thêm các kết quả dự phòng)
+    ALTS: 5, // xét tối đa 5 kết quả của bộ nhận giọng (kết quả chính + dự phòng), lấy kết quả tốt nhất: ít bị "không nhận từ"
     SHORT: 5, // câu dưới 5 từ: phải đúng hết
     PASS_PCT: 80, // câu từ 5 từ trở lên: đúng ít nhất 80% số từ
     NAME_SLACK: 0.25, // riêng tên riêng (C.names): cho lệch tối đa 1/4 số chữ cái
   };
   // Từ đồng âm: mỗi nhóm được coi là một từ khi chấm. Thêm nhóm mới vào danh sách này.
   const HOMOPHONES = [
-    ['two', 'too', 'to'], ['no', 'know'], ['see', 'sea'], ['four', 'for'], ['one', 'won'], ['eight', 'ate'],
+    ['two', 'too', 'to'], ['no', 'know'], ['see', 'sea', 'c'], ['four', 'for'], ['one', 'won'], ['eight', 'ate'],
     ['right', 'write'], ['hear', 'here'], ['there', 'their'], ['buy', 'by', 'bye'], ['son', 'sun'], ['wear', 'where'],
     ['hour', 'our'], ['meet', 'meat'], ['week', 'weak'], ['new', 'knew'], ['eye', 'i'], ['nose', 'knows'],
-    ['which', 'witch'], ['wait', 'weight'], ['sell', 'cell'], ['be', 'bee'], ['blue', 'blew'], ['hi', 'high'],
+    ['which', 'witch'], ['wait', 'weight'], ['sell', 'cell'], ['be', 'bee', 'b'], ['blue', 'blew'], ['hi', 'high'],
+    // Bộ nhận giọng hay viết từ ngắn thành chữ cái, hoặc theo cách viết Anh / Mỹ khác nhau
+    ['tea', 'tee', 't'], ['you', 'u'], ['are', 'r'], ['why', 'y'], ['oh', 'o'], ['okay', 'ok'], ['mom', 'mum'],
+    ['gray', 'grey'], ['color', 'colour'], ['favorite', 'favourite'],
   ];
   // Viết tắt → viết đầy đủ (I'm = I am). Sở hữu cách như "Lan's" không bị đổi.
   const CONTRACTIONS = {
@@ -166,9 +179,21 @@
   const speechPass = (correct, total) => total > 0 && (total < SPEECH.SHORT ? correct === total : (100 * correct) / total >= SPEECH.PASS_PCT);
   // Chấm một câu: so từng từ theo đúng thứ tự (dãy con chung dài nhất).
   // Trả về: hit = vị trí các từ đọc đúng (để tô xanh), correct/total, pct (% từ đúng), pass (đạt hay không)
+  // Bộ nhận giọng hay tách từ ghép (goodbye → "good bye", grandmother → "grand mother"): ghép lại nếu câu cần đọc có từ đó
+  const bare = (w) => String(w).toLowerCase().replace(/[^a-z']/g, '');
+  function joinSplit(heard, want) {
+    const set = new Set(want);
+    const parts = String(heard || '').split(/\s+/).filter(Boolean);
+    const out = [];
+    for (let i = 0; i < parts.length; i++) {
+      const x = bare(parts[i]), y = i + 1 < parts.length ? bare(parts[i + 1]) : '';
+      if (x && y && set.has(x + y) && !set.has(x)) { out.push(x + y); i++; } else out.push(parts[i]);
+    }
+    return out.join(' ');
+  }
   function speechScore(expected, heard) {
     const a = speechUnits(expected).flatMap((u) => u.words || []);
-    const b = speechWords(heard);
+    const b = speechWords(joinSplit(heard, speechUnits(expected).map((u) => bare(u.raw)).filter(Boolean)));
     const n = a.length, m = b.length;
     const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
     for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = wordEq(a[i], b[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
@@ -190,7 +215,7 @@
   // ================= Lưu trữ =================
   const defaults = () => ({ goal: 15, sfx: true, vibe: true, rate: 0.9, speech: 'auto', remind: { on: false, h: 19, m: 30 } });
   const blank = () => ({
-    v: 2, words: {}, extra: [], lessonsDone: [], lessonDays: {}, days: {}, parts: {},
+    v: 3, words: {}, extra: [], lessonsDone: [], lessonDays: {}, days: {}, parts: {},
     streak: { count: 0, last: '' }, gram: {}, stars: {}, recent: [], lastStory: '', set: defaults(),
   });
   function migrate(s) {
@@ -198,18 +223,29 @@
     const out = Object.assign(b, s);
     out.set = Object.assign(defaults(), s.set || {});
     out.set.remind = Object.assign(defaults().remind, (s.set && s.set.remind) || {});
-    if (s.v !== 2) { // từ bản đầu tiên
+    if (!s.v || s.v < 2) { // từ bản đầu tiên
       if (s.goal) out.set.goal = s.goal;
       out.lessonDays = s.lessonDays || {};
       if (s.lastDoneDay && s.lessonsDone && s.lessonsDone.length) out.lessonDays[s.lessonsDone[s.lessonsDone.length - 1]] = s.lastDoneDay;
       delete out.goal; delete out.lastDoneDay; delete out.lessonDay;
-      out.v = 2;
     }
     // Mỗi bài có 3 phần (3 sao): Từ vựng · Ngữ pháp · Luyện tập. Bài đã học ở bản cũ: coi như xong 2 phần đầu
     if (!s.parts) {
       out.parts = {};
       (out.lessonsDone || []).forEach((id) => { out.parts[id] = [true, true, false]; });
     }
+    // Bản 2.3.21: ngữ pháp có 5 cấp như từ vựng (trước đây 3 độ khó). Giữ tiến độ, không hạ cấp:
+    // độ khó cũ 3 → Đã thuộc · 2 → Đã ôn · 1 → Đã học (nếu đã học phần Ngữ pháp của bài) hoặc Mới
+    if (!s.v || s.v < 3) {
+      Object.keys(out.gram || {}).forEach((gid) => {
+        const g = out.gram[gid];
+        const les = C.lessons.find((l) => l.grammarId === gid);
+        const partDone = !!(les && out.parts[les.id] && out.parts[les.id][1]);
+        const old = g.level || 1;
+        g.level = old >= 3 ? 4 : old === 2 ? 3 : partDone ? 2 : 1;
+      });
+    }
+    out.v = 3;
     return out;
   }
   function load() {
@@ -318,24 +354,50 @@
     S.recent.push(ok ? 1 : 0);
     if (S.recent.length > 100) S.recent.shift();
   }
-  // Áp kết quả ôn tập cho một từ: đúng → lên 1 mức; sai → giữ nguyên mức
-  function applyReview(id, ok) {
-    const st = S.words[id] || (S.words[id] = { level: 1, due: Date.now(), ok: 0, bad: 0 });
+  // Trạng thái kỹ năng của một từ: rd = vòng đang làm, sk = độ khó cao nhất từng làm đúng (0 = chưa làm)
+  const zero3 = () => ({ m: 0, l: 0, s: 0 });
+  function wordSt(id) {
+    const st = S.words[id];
+    if (!st) return null;
+    if (!st.rd) st.rd = zero3();
+    if (!st.sk) st.sk = zero3();
+    return st;
+  }
+  const skillsOf = (id) => { const st = S.words[id]; return { rd: Object.assign(zero3(), st && st.rd), sk: Object.assign(zero3(), st && st.sk) }; };
+  // Ghi một lần làm bài của một từ ở một kỹ năng (m/l/s) và độ khó (1–3).
+  // Đúng: ghi vào vòng; đủ 3 kỹ năng thì lên cấp theo quy tắc ở đầu file. Sai: giữ cấp, từ đến hạn ôn lại ngay.
+  function creditSkill(id, skill, diff, ok) {
+    const st = wordSt(id);
+    if (!st || !SKILLS.includes(skill)) return null;
     const before = st.level;
-    if (ok) { st.level = Math.min(5, st.level + 1); st.ok++; st.due = Date.now() + GAP[st.level] * DAY; }
-    else { st.bad++; st.due = Date.now(); }
-    today().reviewed++;
+    if (!ok) { st.bad++; st.due = Date.now(); return { before, after: before }; }
+    st.ok++;
+    st.sk[skill] = Math.max(st.sk[skill], diff);
+    st.rd[skill] = Math.max(st.rd[skill], diff);
+    if (SKILLS.every((k) => st.rd[k] > 0)) {
+      const d = Math.min(...SKILLS.map((k) => st.rd[k]));
+      st.level = nextLevel(st.level, d);
+      st.rd = zero3();
+      st.due = Date.now() + GAP[st.level] * DAY;
+      return { before, after: st.level, round: d };
+    }
     return { before, after: st.level };
   }
-  // Chọn từ để ôn: đến hạn trước, mức thấp trước, cùng mức thì ngẫu nhiên
-  function pickReview(n, filter) {
+  // Chọn từ để ôn. Thứ tự: từ còn tiến bộ được ở kỹ năng / độ khó đang chọn (vòng chưa có kỹ năng đó ở độ khó này,
+  // cấp chưa chạm trần) → từ đến hạn → cấp thấp → ngẫu nhiên. o có thể là hàm lọc (cách gọi cũ).
+  function pickReview(n, o) {
+    o = typeof o === 'function' ? { filter: o } : o || {};
     const now = Date.now();
     let ids = poolIds();
-    if (filter) ids = ids.filter((id) => filter(INDEX.get(id)));
-    const byLevel = (a, b) => levelOf(a) - levelOf(b);
-    const due = shuffle(ids.filter((id) => S.words[id].due <= now)).sort(byLevel);
-    const later = shuffle(ids.filter((id) => S.words[id].due > now)).sort(byLevel);
-    return due.concat(later).slice(0, n);
+    if (o.filter) ids = ids.filter((id) => o.filter(INDEX.get(id)));
+    const gain = (id) => {
+      if (!o.diff) return 0;
+      if (levelOf(id) >= CAP[o.diff]) return 2;
+      const rd = skillsOf(id).rd;
+      return (o.skill ? [o.skill] : SKILLS).some((k) => rd[k] < o.diff) ? 0 : 1;
+    };
+    return shuffle(ids).map((id) => ({ id, a: gain(id), b: S.words[id].due <= now ? 0 : 1, c: levelOf(id) }))
+      .sort((x, y) => x.a - y.a || x.b - y.b || x.c - y.c).slice(0, n).map((x) => x.id);
   }
   const dueCount = () => poolIds().filter((id) => S.words[id].due <= Date.now()).length;
 
@@ -352,7 +414,10 @@
     p[k] = true;
     S.parts[les.id] = p;
     if (k === 0) { introduceLesson(les.no); completeLesson(les); }
-    if (!S.gram[les.grammarId] && k === 1) S.gram[les.grammarId] = { level: 1, ok: 0, total: 0 };
+    if (k === 1) {
+      const g = S.gram[les.grammarId] || (S.gram[les.grammarId] = { level: 1, ok: 0, total: 0 });
+      g.level = Math.max(g.level || 1, 2);
+    }
     markActive();
     save();
     return first;
@@ -479,19 +544,20 @@
     listeners: new Set(),
     setState(s) { this.state = s; this.listeners.forEach((f) => { try { f(s); } catch (e) { /* bỏ qua */ } }); },
     plugin() { const P = window.Capacitor && window.Capacitor.Plugins; return (P && P.TextToSpeech) || null; },
-    speak(text, rate) {
+    speak(text, rate, pitch) {
       rate = rate || S.set.rate || 0.9;
+      pitch = pitch || 1.0;
       return new Promise((resolve) => {
         let done = false;
         const finish = () => { if (!done) { done = true; clearTimeout(guard); resolve(); } };
         const guard = setTimeout(finish, 4000 + text.length * 160);
         const p = this.plugin();
         try {
-          if (p) { p.speak({ text, lang: 'en-US', rate, pitch: 1.0, volume: 1.0, category: 'ambient' }).then(finish, finish); return; }
+          if (p) { p.speak({ text, lang: 'en-US', rate, pitch, volume: 1.0, category: 'ambient' }).then(finish, finish); return; }
           if ('speechSynthesis' in window) {
             speechSynthesis.cancel();
             const u = new SpeechSynthesisUtterance(text);
-            u.lang = 'en-US'; u.rate = rate;
+            u.lang = 'en-US'; u.rate = rate; u.pitch = pitch;
             const en = speechSynthesis.getVoices().find((v) => /^en(-|_)US/i.test(v.lang)) || speechSynthesis.getVoices().find((v) => /^en/i.test(v.lang));
             if (en) u.voice = en;
             u.onend = finish; u.onerror = finish;
@@ -726,11 +792,12 @@
 
   window.Core = {
     C, DAY, GAP, LEVELS, $, $$, el, pic, rnd, shuffle, pick, uniqBy, sleep, norm, fold, tokens,
-    SPEECH, HOMOPHONES, speechScore, scoreHeard, speechPass, speechUnits, speechWords, wordEq,
+    SPEECH, HOMOPHONES, CONTRACTIONS, speechScore, scoreHeard, speechPass, speechUnits, speechWords, wordEq,
     S, save, resetAll, exportCode, importCode,
     dayKey, today, dayOf, addSeconds, markActive, streakNow, week, accuracy,
     INDEX, getWord, syncExtra, lessonByNo, lessonWords, levelOf, poolIds, learnedWords, levelCounts,
-    introduceLesson, completeLesson, countAnswer, applyReview, pickReview, dueCount,
+    introduceLesson, completeLesson, countAnswer, creditSkill, skillsOf, pickReview, dueCount,
+    SKILLS, SKILL_NAMES, DIFF_NAMES, JUMP, CAP, nextLevel,
     doneToday, currentLesson, lessonState, starsOf, levelNo, grammarOf, learnedGrammar, learnedLessons,
     PART_NAMES, partsOf, nextPart, completePart, phaseProgress, studyStats,
     Sfx, buzz, Fx, Voice, Native,

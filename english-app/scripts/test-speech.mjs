@@ -61,12 +61,21 @@ expectPass('My father goes to the bank', 'My father goes to bank', true); // 5/6
 expectPass('My father goes to the bank', 'father goes to bank', false); // 4/6 = 67%
 // Tô màu: chỉ các từ đọc đúng nằm trong hit
 check('"I have fine book" → chỉ "I", "have" xanh', [...fine.hit].join(',') === '0,1', [...fine.hit].join(','));
-// Chỉ chấm kết quả đầu tiên của bộ nhận giọng
-check('mặc định chỉ xét 1 kết quả', SPEECH.ALTS === 1);
-const first = scoreHeard('I have five books', ['I have fine book', 'I have five books']);
-check('chỉ chấm kết quả đầu tiên → không đạt', first.pass === false);
-check('"Máy nghe được" là đúng kết quả đã chấm', first.heard === 'I have fine book', first.heard);
+// Xét tối đa 5 kết quả của bộ nhận giọng (kết quả chính + dự phòng), lấy kết quả tốt nhất (bản 2.3.21: nói dễ hơn)
+check('xét tối đa 5 kết quả', SPEECH.ALTS === 5);
+const best = scoreHeard('I have five books', ['I have fine book', 'I have five books']);
+check('kết quả dự phòng đúng → đạt', best.pass === true);
+check('"Máy nghe được" là đúng kết quả đã chấm', best.heard === 'I have five books', best.heard);
+const sixth = scoreHeard('book', ['look', 'cook', 'hook', 'took', 'nook', 'book']);
+check('kết quả thứ 6 không được xét', sixth.pass === false);
 check('không nghe được gì → không có kết quả', scoreHeard('hello', ['', '  ']) === null);
+// Từ ghép bị tách đôi, chữ cái thay cho từ ngắn, cách viết Anh / Mỹ
+expectPass('Goodbye, my friend.', 'good bye my friend', true);
+expectPass('grandmother', 'grand mother', true);
+expectPass('I like tea', 'I like T', true);
+expectPass('My favorite color is red', 'my favourite colour is red', true);
+expectPass('I have a cat', 'I have a cat', true);
+expectPass('good morning', 'good morning', true);
 // Ngưỡng đạt dùng chung (cũng dùng cho cả đoạn hội thoại: số câu đạt / số câu)
 check('ngưỡng: 3/4 không đạt', speechPass(3, 4) === false);
 check('ngưỡng: 4/4 đạt', speechPass(4, 4) === true);

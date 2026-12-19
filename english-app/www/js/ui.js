@@ -1,6 +1,6 @@
 /*
- * THÀNH PHẦN GIAO DIỆN DÙNG CHUNG: thông báo, hộp xác nhận, ngăn kéo từ dưới lên,
- * lớp phủ toàn màn hình, vòng tiến độ, nút chọn nhiều mức, số đếm chạy.
+ * THÀNH PHẦN GIAO DIỆN DÙNG CHUNG: thông báo, hộp xác nhận, hộp nổi giữa màn hình (hoặc ngăn kéo từ dưới lên),
+ * lớp phủ toàn màn hình, trang phụ (có thể lồng nhau), vòng tiến độ, nút chọn nhiều mức, số đếm chạy.
  */
 (function () {
   'use strict';
@@ -27,6 +27,7 @@
     });
   }
 
+  // Hộp nổi giữa màn hình (mặc định). opts.bottom: ngăn kéo danh sách từ dưới lên (dùng cho Lộ trình học)
   function sheet(title, content, opts) {
     opts = opts || {};
     let closed = false;
@@ -38,9 +39,9 @@
       setTimeout(() => back.remove(), 260);
       if (opts.onClose) opts.onClose();
     };
-    const back = el('div', { class: 'sheet-back', onclick: (e) => { if (e.target === back) close(); } },
-      el('div', { class: 'sheet' },
-        el('div', { class: 'sheet-grip' }),
+    const back = el('div', { class: 'sheet-back' + (opts.bottom ? '' : ' float'), onclick: (e) => { if (e.target === back) close(); } },
+      el('div', { class: 'sheet' + (opts.cls ? ' ' + opts.cls : '') },
+        opts.bottom ? el('div', { class: 'sheet-grip' }) : null,
         el('div', { class: 'sheet-head' }, el('h2', {}, title), el('button', { class: 'icon-btn', onclick: close, 'aria-label': 'Đóng' }, el('span', { html: window.Ex.ICON.close }))),
         el('div', { class: 'sheet-body' }, content)));
     const unBack = Native.onBack(close);
@@ -56,12 +57,26 @@
     ov.scrollTop = 0;
     document.body.classList.add('in-flow');
   }
+  // Trang cần quay về khi bài đang làm kết thúc (xong hoặc thoát): đặt ngay trước khi mở bài từ một trang con
+  let returnFn = null;
+  function returnTo(fn) { returnFn = fn || null; }
+  const pendingReturn = () => returnFn;
   function closeFlow() {
+    const back = returnFn;
+    returnFn = null;
+    if (back) { if (window.App) window.App.refresh(); back(); return; }
     const ov = document.getElementById('overlay');
     ov.hidden = true;
     ov.replaceChildren();
     document.body.classList.remove('in-flow');
     if (window.App) window.App.refresh();
+  }
+
+  // Mở bài từ một trang con (pg): xong hoặc thoát bài thì quay lại đúng trang con đó (reopen), không về tab Ôn tập
+  async function launch(pg, reopen, run) {
+    if (pg) pg.dispose();
+    returnFn = reopen;
+    try { await run(); } finally { if (returnFn === reopen) { returnFn = null; reopen(); } }
   }
 
   // Vòng tiến độ (SVG), có hiệu ứng chạy khi xuất hiện
@@ -102,13 +117,13 @@
     return node;
   }
 
-  // Trang phụ toàn màn hình có nút quay lại (Thống kê, Kho từ, Ngữ pháp…)
+  // Trang phụ toàn màn hình có nút quay lại (Thống kê, Từ điển, Ngữ pháp…). opts.back: trang cha để quay về (trang lồng nhau)
   const BACK = '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function page(title, content, opts) {
     opts = opts || {};
     let gone = false;
     const dispose = () => { if (!gone) { gone = true; unBack(); } };
-    const close = () => { dispose(); closeFlow(); };
+    const close = () => { dispose(); if (opts.back) { if (window.App) window.App.refresh(); opts.back(); } else closeFlow(); };
     const node = el('div', { class: 'page' + (opts.fit ? ' fit' : '') },
       el('header', { class: 'page-head' }, el('button', { class: 'icon-btn', onclick: close, 'aria-label': 'Quay lại' }, el('span', { html: BACK })), el('h1', {}, title), opts.right || el('span')),
       el('div', { class: 'page-body' + (opts.fit ? ' fit' : '') }, content));
@@ -117,5 +132,5 @@
     return { close, dispose, root: node };
   }
 
-  window.UI = { toast, confirm, sheet, page, openFlow, closeFlow, ring, segmented, countUp };
+  window.UI = { toast, confirm, sheet, page, openFlow, closeFlow, returnTo, pendingReturn, launch, ring, segmented, countUp };
 })();

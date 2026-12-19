@@ -5,7 +5,7 @@
  */
 (function () {
   'use strict';
-  const { C, shuffle, pick, uniqBy, getWord, learnedWords, learnedLessons, lessonByNo, pickReview, tokens } = window.Core;
+  const { C, shuffle, pick, uniqBy, getWord, learnedWords, learnedLessons, lessonByNo, lessonWords, pickReview, tokens } = window.Core;
   // (bài đọc mạch lạc nằm ở les.reading – xem content/readings.js)
 
   // Từ để luyện: đến hạn trước, mức thấp trước
@@ -196,5 +196,59 @@
     return les ? { title: les.title, lines: les.dialog } : null;
   }
 
-  window.Gen = { lowWords, linesOf, allLines, split, forms, cloze, wordIdsIn, listenSegments, comprehension, askFor, passage, readingsFor, passageCloze, qaPairs, qaPairsOf, qaDistractors, talkFor };
+  // ================= Ngữ pháp: câu luyện và chỗ trống theo cấu trúc =================
+  // Từ "chốt" của từng cấu trúc: chỗ trống ưu tiên rơi vào các từ này, đáp án nhiễu lấy trong cùng nhóm.
+  // Cấu trúc không có từ chốt (số nhiều, động từ thêm -s, V-ing…): chỗ trống là từ vựng, nhiễu là các dạng khác của từ đó.
+  const FOCUS = {
+    g01: ['am', 'is', 'are'], g02: ['this', 'that', 'these', 'those'], g03: ['a', 'an'], g04: ['is', 'are', 'am'],
+    g06: ['in', 'on', 'at', 'under'], g09: ['is', 'are'], g10: ['can', "can't"], g11: ['on', 'in', 'at'],
+    g12: ['at', 'in', 'on'], g13: ['a', 'an'], g14: ['to', 'go', 'goes'], g15: ['these', 'those', 'this', 'that'],
+    g17: ['not', "isn't", "aren't"], g18: ['by', 'on', 'in'], g19: ['is', 'are'], g20: ['do', 'does'],
+    g21: ["don't", "doesn't"], g22: ['some', 'any'], g23: ['have', 'has'], g24: ['am', 'is', 'are'], g25: ['was', 'were'],
+  };
+  // Từ cùng loại để bù cho đủ 4 lựa chọn
+  const FILLERS = [['am', 'is', 'are', 'was', 'were', 'be'], ['a', 'an', 'the', 'some'], ['in', 'on', 'at', 'to', 'by', 'under'],
+    ['this', 'that', 'these', 'those'], ['do', 'does', 'did', 'is'], ["don't", "doesn't", "isn't", "aren't", 'not'],
+    ['have', 'has', 'had', 'is'], ['can', "can't", 'do', 'does'], ['some', 'any', 'a', 'many'], ['go', 'goes', 'to', 'going']];
+  // Câu luyện của một cấu trúc: câu ví dụ của 10 từ trong bài + ví dụ của cấu trúc + hội thoại của bài
+  function grammarSentences(g) {
+    const les = lessonByNo(g.lessonNo);
+    const W = les ? lessonWords(les.no) : [];
+    const focus = FOCUS[g.id] || [];
+    const list = W.filter((w) => w && w.ex).map((w) => ({ en: w.ex.en, vi: w.ex.vi, wordId: w.id }))
+      .concat((g.examples || []).map((e) => ({ en: e.en, vi: e.vi })))
+      .concat(((les && les.dialog) || []).map((d) => ({ en: d[1], vi: d[2] })));
+    return uniqBy(list.filter((x) => { const n = tokens(x.en).length; return n >= 2 && n <= 12 && x.vi; }), (x) => x.en.toLowerCase())
+      .map((x) => Object.assign({}, x, { focus: tokens(x.en).some((t) => focus.includes(t)) }));
+  }
+  // Các dạng của một từ để làm đáp án nhiễu: danh từ (số ít / số nhiều), động từ (nguyên mẫu / thêm -s / V-ing)
+  function variants(w) {
+    const [f, ...rest] = w.en.split(' ');
+    const tail = rest.length ? ' ' + rest.join(' ') : '';
+    const s3 = /(s|x|z|ch|sh|o)$/.test(f) ? f + 'es' : /[^aeiou]y$/.test(f) ? f.slice(0, -1) + 'ies' : f + 's';
+    const ing = /ie$/.test(f) ? f.slice(0, -2) + 'ying' : /[^e]e$/.test(f) ? f.slice(0, -1) + 'ing' : /^[^aeiou]*[aeiou][bdgmnprt]$/.test(f) ? f + f.slice(-1) + 'ing' : f + 'ing';
+    const v = w.pos === 'v' || w.pos === 'pv' ? [f, s3, ing] : w.pos === 'n' ? [f, s3] : [f];
+    return v.map((x) => x + tail);
+  }
+  // Chỗ trống cho câu x của cấu trúc g → { before, target, after, options (4 lựa chọn, có đáp án) }
+  function grammarBlank(g, x, pool) {
+    const focus = FOCUS[g.id] || [];
+    const m = focus.length ? x.en.match(new RegExp("(^|[^A-Za-z'])(" + focus.map(esc).join('|') + ")(?![A-Za-z'])", 'i')) : null;
+    if (m) {
+      const start = m.index + m[1].length, target = m[2], low = target.toLowerCase();
+      const fill = (FILLERS.find((f) => f.includes(low)) || []).filter((y) => y !== low && !focus.includes(y));
+      const cap = (y) => (start === 0 ? y[0].toUpperCase() + y.slice(1) : y);
+      const others = shuffle(focus.filter((y) => y !== low)).concat(shuffle(fill)).slice(0, 3).map(cap);
+      return { before: x.en.slice(0, start), target, after: x.en.slice(start + target.length), options: shuffle([target].concat(others)) };
+    }
+    const w = x.wordId ? getWord(x.wordId) : null;
+    const p = w ? split(x.en, w) : null;
+    if (!p) return null;
+    const t = p.target.toLowerCase();
+    const others = uniqBy(variants(w).concat(shuffle((pool || []).filter((y) => y.id !== w.id)).map((y) => y.en)), (y) => y.toLowerCase())
+      .filter((y) => y.toLowerCase() !== t).slice(0, 3);
+    return { before: p.before, target: p.target, after: p.after, options: shuffle([p.target].concat(others)) };
+  }
+
+  window.Gen = { lowWords, linesOf, allLines, split, forms, cloze, wordIdsIn, listenSegments, comprehension, askFor, passage, readingsFor, passageCloze, qaPairs, qaPairsOf, qaDistractors, talkFor, FOCUS, FILLERS, grammarSentences, grammarBlank, variants };
 })();

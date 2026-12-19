@@ -2,6 +2,7 @@
 
 Ứng dụng học tiếng Anh trên điện thoại Android, đi từ A0 đến C2 (hiện có A0 và A1).
 - Không cần mạng sau khi cài, không cần tài khoản. Tiến độ lưu ngay trên máy.
+- Riêng **Bài tập tự chọn** dùng trí tuệ nhân tạo (AI) Claude để viết bài mới: cần mạng và khóa API (mã truy cập) của chính bạn, xem mục 7.
 - Luyện đủ 4 kỹ năng: nghe, nói, đọc, viết. Nhận diện giọng nói dùng bộ nhận giọng của Android, dự phòng bằng Vosk (mã nguồn mở, chạy trên máy).
 - Mọi bài đọc, hội thoại, câu hỏi chỉ dùng từ và ngữ pháp bạn đã học.
 
@@ -38,7 +39,9 @@ Thanh dưới có 4 tab: Trang chủ, Ôn tập, Truyện, Cài đặt.
 - Vòng % góc trái: tiến trình của chương đang học (số sao). Thanh mục tiêu ngày: bấm để xem phút học hôm nay/hôm qua, tuần này/tuần trước và đổi mục tiêu.
 - Chuỗi ngày và 7 ngày trong tuần. Bấm biểu tượng cú để xem thống kê.
 
-**Khi làm bài**: màn làm bài luôn vừa một màn hình (không trượt), từ/hình/câu hỏi nằm giữa theo chiều dọc. Chạm đáp án rồi bấm "Kiểm tra", xem xong bấm "Tiếp tục".
+**Khi làm bài**: màn làm bài luôn vừa một màn hình (không trượt), câu hỏi nằm ngay dưới tiêu đề. Chạm đáp án rồi bấm "Kiểm tra", xem xong bấm "Tiếp tục".
+- Thoát giữa chừng hay làm xong đều quay về đúng trang đã mở bài đó (ví dụ trang "Ôn từ vựng", "Bài đọc"), không về thẳng tab Ôn tập.
+- Các hộp chọn (chọn độ khó, số câu, tạo bài…) hiện nổi giữa màn hình. Riêng "Lộ trình học" vẫn là danh sách kéo từ dưới lên.
 - Mọi chỗ gõ chữ dùng bàn phím riêng của app (có phím cách); gõ nghĩa tiếng Việt không dấu cũng được và chọn từ khung gợi ý. Từ tiếng Anh gõ thẳng lên các gạch.
 - Từ mới và bài nghe chọn từ: kiểm tra xong hiện khung từ che kín đáp án (xanh nếu đúng, đỏ nếu sai) gồm từ, loại từ, phiên âm, nghĩa, câu ví dụ.
 - Bài nghe có nút "Không nghe được" ở góc phải trên cùng: bấm là đổi ngay sang làm bằng chữ.
@@ -46,36 +49,46 @@ Thanh dưới có 4 tab: Trang chủ, Ôn tập, Truyện, Cài đặt.
 - Bài nói: chấm theo từng từ, từ đọc đúng chuyển xanh, sai chuyển đỏ ngay trên câu cần đọc, bên cạnh là % từ đúng; dòng "Máy nghe được" là đúng câu máy đã chấm. Cách chấm xem mục 6. Mức Khó là hội thoại nhập vai: máy hỏi bên trái, bạn đọc câu bên phải, dài ngắn theo cấp độ.
 - Nghe – Khó và phần Luyện tập của bài học: khi câu nghe là câu hỏi (ví dụ "What's your name?"), bạn chọn câu trả lời tiếng Anh phù hợp ("My name is Lan.") chứ không chọn nghĩa. Bài nghe có nút vuông hình loa ở góc phải (đối diện nút X): bấm để đổi sang làm bằng chữ trong 15 phút, nút chuyển thành loa bị chặn; bấm lần nữa để nghe lại. Câu nói bấm "Bỏ qua" được tính là bỏ qua, không tính đúng.
 
-**Tab Ôn tập** (gộp Ôn tập và Luyện tập cũ) trình bày giống trang Thống kê: 4 ô và 1 ô rộng ở trên, bên dưới là phần Hôm nay (số phút, từ mới, từ đã ôn, câu ngữ pháp) và biểu đồ 7 ngày qua:
-- **Từ vựng**: chọn 1 trong 4 loại (Từ và nghĩa, Nghe, Nói, Tổng hợp), rồi chọn độ khó và số câu (10, 20, 30).
-- **Ngữ pháp**: ôn các cấu trúc đã học.
-- **Từ điển**: các từ đã học, có ô tìm từ và lọc theo mức.
-- **Bài tập tự chọn**: chọn dạng câu hỏi và số câu.
+**Tab Ôn tập** trình bày giống trang Thống kê, vừa một màn hình, không cuộn: 4 ô và 1 ô rộng ở trên, bên dưới là phần Hôm nay (số phút, từ mới, từ đã ôn, câu ngữ pháp) và biểu đồ 7 ngày qua (màn hình thấp thì biểu đồ tự ngắn lại):
+- **Từ vựng**: chọn 1 trong 4 loại (Từ và nghĩa, Nghe, Nói, Tổng hợp), rồi chọn độ khó và số từ (10, 20, 30).
+- **Ngữ pháp**: nút lớn "Ôn lại ngữ pháp" và danh sách các cấu trúc đã học kèm cấp của từng cấu trúc.
+- **Từ điển**: các từ đã học, có ô tìm từ, nút sắp xếp và biểu tượng kỹ năng.
+- **Bài tập tự chọn**: Bài đọc, Hội thoại, Nghe hội thoại do AI viết riêng cho bạn (mục 7).
 - **Bài tập kiểm tra**: 4 phần Nghe, Nói, Đọc, Viết. Hiện mới có giao diện, đang khóa (Sắp ra mắt).
 
-Từ có 5 mức: Từ mới → Đã học → Đã ôn → Đã thuộc → Thông thạo. Mức Khó của "Từ và nghĩa" chỉ gồm các đoạn văn (đoạn văn nằm trong khung riêng, dài thì cuộn trong khung); mức Khó của "Nghe" chỉ gồm các câu trong hội thoại/đoạn văn.
-- Mỗi lần ôn chọn ngẫu nhiên 10 hoặc 20 từ, luôn ưu tiên từ ở mức thấp nhất.
-- Đúng thì lên 1 mức, sai thì giữ nguyên mức. Từ càng thuộc càng được hẹn ôn lâu hơn (1, 3, 14 ngày).
-- Chế độ và độ khó:
+**Cấp của từ**: Từ mới → Đã học → Đã ôn → Đã thuộc → Thông thạo. Mỗi từ được luyện theo 3 kỹ năng: Từ và nghĩa, Nghe, Nói.
+- Từ chỉ lên cấp khi đã làm đúng **đủ 3 kỹ năng** (gọi là xong 1 vòng). Ví dụ Từ và nghĩa, Nghe làm ở mức Khó nhưng Nói chỉ ở mức Dễ thì vòng đó tính là Dễ.
+- Mỗi vòng lên 1 cấp, nhưng bị chặn ở mốc của độ khó: Dễ tối đa tới **Đã ôn**, Trung bình tối đa tới **Đã thuộc**, chỉ Khó mới lên được **Thông thạo**.
+- Làm khó thì được nhảy cấp: một vòng Trung bình đưa từ lên ít nhất Đã thuộc, một vòng Khó đưa thẳng lên Thông thạo (kể cả từ mới).
+- Trả lời sai: từ giữ nguyên cấp và được đưa vào ôn lại sớm; câu sai không được tính vào vòng. Từ không bao giờ bị hạ cấp.
+- Mỗi lần ôn ưu tiên từ còn thiếu kỹ năng đang ôn (và chưa chạm mốc), rồi tới từ đến hạn ôn và từ ở cấp thấp. Từ càng thuộc càng được hẹn ôn lâu hơn (1, 3, 14 ngày).
+- Màn kết quả cho biết từ nào lên cấp; nếu không từ nào lên, có dòng nhắc lý do (chưa đủ 3 kỹ năng, hoặc đã chạm mốc của độ khó này).
 
-| Chế độ | Dễ | Trung bình | Khó |
+| Loại | Dễ | Trung bình | Khó |
 |---|---|---|---|
-| Từ và nghĩa | Gõ nghĩa, chọn gợi ý từ kho đã học (Anh→Việt hoặc ngược lại) | Hiện nghĩa tiếng Việt, gõ từ tiếng Anh | Đoạn văn có ô tiếng Việt, chạm từng ô và gõ từ tiếng Anh |
-| Nghe | Nhiều loa và các từ, nghe rồi ghép | Một loa, chọn từ vừa nghe | Nghe từng câu trong hội thoại/đoạn văn, chọn nghĩa A–D |
-| Nói | Nghe mẫu rồi đọc theo, chấm % | Chỉ có từ và phiên âm, tự đọc | Đọc to một câu dài |
-| Tổng hợp | Chọn nghĩa rồi nói, sau đó phần nghe | Viết từ rồi nói (không nghe mẫu), sau đó phần nghe | Điền đoạn văn → trả lời câu hỏi bằng giọng nói (~3 câu) → nghe và trắc nghiệm |
+| Từ và nghĩa | Nối 5 cặp: tiếng Anh bên trái, tiếng Việt bên phải | Hiện nghĩa tiếng Việt, gõ từ tiếng Anh và chọn trong khung gợi ý | Hiện nghĩa tiếng Việt, tự gõ từ tiếng Anh lên các gạch |
+| Nghe | Nhiều loa và các từ, nghe rồi nối | Một loa, chọn từ vừa nghe | Nghe từ tiếng Anh rồi gõ lại từ đó |
+| Nói | Nghe mẫu rồi đọc theo | Chỉ có từ và phiên âm, tự đọc | Chỉ thấy nghĩa tiếng Việt, nói từ tiếng Anh |
+| Tổng hợp | Trộn ngẫu nhiên cả 3 kỹ năng ở mức Dễ; mỗi từ được giao kỹ năng nó còn thiếu trong vòng | Như vậy, ở mức Trung bình | Như vậy, ở mức Khó |
 
-Trang Thống kê mở từ nút biểu đồ ở Trang chủ.
+Phần Nói đã được nới cho dễ đạt hơn: app xét tới 5 kết quả máy nghe được và lấy kết quả tốt nhất, coi chữ cái đọc giống từ là đúng (c = see, u = you…), chấp nhận cách viết Anh/Mỹ (colour = color) và tự ghép từ bị máy tách đôi (good bye = goodbye).
 
-**Ngữ pháp**: mỗi lần 2 cấu trúc × 10 câu. Dễ: chọn từ đúng theo cấu trúc. Trung bình: chọn từ rồi chọn nghĩa câu. Khó: viết lại câu tiếng Anh từ câu tiếng Việt. Đạt từ 80% thì cấu trúc lên độ khó.
+**Từ điển**: không còn ảnh, mỗi từ có loại từ viết tắt (n) danh từ, (v) động từ, (adj) tính từ…
+- Nút sắp xếp cạnh tiêu đề: A→Z, Z→A, cũ→mới, mới→cũ, cấp cao→thấp, cấp thấp→cao (app nhớ lựa chọn).
+- Mỗi dòng có 3 biểu tượng kỹ năng (Aa = Từ và nghĩa, tai nghe = Nghe, micro = Nói): màu cho biết mức cao nhất từng làm đúng (xám chưa làm, xanh lá Dễ, xanh dương Trung bình, vàng Khó); chấm nhỏ là kỹ năng đã luyện trong vòng hiện tại.
+- Chạm vào một từ để xem chi tiết và còn thiếu kỹ năng nào để lên cấp tiếp.
 
-**Bài tập tự chọn**: chọn dạng câu hỏi (trắc nghiệm từ vựng, ngữ pháp, bài đọc, hội thoại, bài nghe, bài nói) và số câu (10/20/30).
+**Ngữ pháp**: mỗi cấu trúc cũng có 5 cấp như từ. Bấm "Ôn lại ngữ pháp" để chọn:
+- 2 cấu trúc đang ở cấp thấp nhất (bấm "Đổi cấu trúc khác" để đổi), độ khó và số câu (10, 20, 30), rồi bấm "Tạo".
+- Dễ: câu tiếng Việt và câu tiếng Anh có chỗ trống, chọn 1 trong 4 từ. Trung bình: xếp các mảnh từ thành câu tiếng Anh. Khó: tự gõ câu tiếng Anh. Tổng hợp: trộn ngẫu nhiên 3 dạng.
+- Chạm một cấu trúc trong danh sách để ôn riêng cấu trúc đó (tự lấy 10 câu).
+- Cấu trúc lên cấp khi làm đúng tất cả các câu của nó trong lần ôn, cùng mốc chặn và nhảy cấp như từ (Tổng hợp tính theo dạng khó nhất đã gặp). Nút "Xem cấu trúc" trong bài để xem lại công thức.
 
 **Bài đọc hôm nay**: đoạn văn liền mạch (của bài đã học) chứa nhiều từ cần ôn nhất; chạm câu để xem nghĩa, chạm từ để tra nghĩa, rồi đọc hiểu và viết từ.
 
 **Truyện trinh thám** (không khóa): đọc → nghe (câu sáng lên khi được đọc) → chép từ → phá án (4 câu hỏi). Tối đa 10 sao mỗi truyện.
 
-**Khác**: kho từ của tôi (tìm kiếm, lọc theo mức), nạp từ bên ngoài (dán danh sách hoặc file .txt/.csv), sao lưu và khôi phục bằng mã, nhắc học mỗi ngày, âm thanh hiệu ứng, rung, tốc độ đọc, chọn bộ nhận giọng nói và thử micro (Cài đặt → Giọng nói).
+**Khác**: nạp từ bên ngoài (dán danh sách hoặc file .txt/.csv), sao lưu và khôi phục bằng mã, nhắc học mỗi ngày, âm thanh hiệu ứng, rung, tốc độ đọc, chọn bộ nhận giọng nói và thử micro (Cài đặt → Giọng nói), nhập khóa AI (Cài đặt → Trợ lý AI).
 
 ## 3. Chạy thử trên máy tính
 
@@ -98,7 +111,9 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `www/js/core.js` | Lưu tiến độ, 5 mức ghi nhớ, giọng đọc, nhận diện giọng nói (Android + Vosk), âm thanh, rung |
 | `www/js/gen.js` | Tạo bài đọc, đoạn điền từ, đoạn nghe, câu hỏi từ những gì đã học |
 | `www/js/exercises.js` | Vẽ từng dạng bài và hàm tạo bài |
-| `www/js/flows.js` | Các luồng học: bài mới, ôn tập, ngữ pháp, bài tập, bài đọc, truyện |
+| `www/js/flows.js` | Các luồng học: bài mới, ôn từ vựng, ôn ngữ pháp, bài đọc, truyện, màn kết quả |
+| `www/js/ai.js` | Bài tập tự chọn bằng AI: hộp tạo bài, gọi Claude, kiểm tra bài AI trả về, lưu bài, trang nhập khóa |
+| `www/vendor/anthropic-sdk.js` | Thư viện chính thức của Anthropic để gọi Claude (đóng gói từ `@anthropic-ai/sdk` bằng `npm run build:sdk`, chỉ được tải khi tạo bài) |
 | `www/js/screens.js` | 4 tab (Trang chủ, Ôn tập, Truyện, Cài đặt) và các trang phụ |
 | `www/js/ui.js`, `app.js` | Thành phần dùng chung, điều hướng, nút Back |
 | `www/css/app.css` | Giao diện và hiệu ứng chuyển động (băng kết quả trồi lên có mép gợn sóng và giấy màu, vệt sáng trên đáp án đúng, chuyển câu trượt ngang, tia chớp khi đúng liên tiếp 5, 10, 15… câu, thẻ số liệu bật lần lượt ở màn kết quả, chữ sáng dần theo lời đọc) |
@@ -109,6 +124,8 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `www/js/content/pics.js` | Danh sách emoji đã có ảnh 3D (emoji không có ảnh thì app hiện emoji chữ như cũ) |
 | `scripts/validate-course.mjs` | Kiểm tra nội dung (chạy `npm run check`) |
 | `scripts/test-speech.mjs` | Kiểm thử tự động bộ chấm đọc từ và câu và phần bật micro (chạy `npm test`) |
+| `scripts/test-levels.mjs` | Kiểm thử quy tắc lên cấp theo 3 kỹ năng, mốc chặn, nhảy cấp, chuyển dữ liệu cũ (chạy `npm test`) |
+| `scripts/test-ai.mjs` | Kiểm thử phần đọc bài AI trả về (ô trống, câu hỏi hỏng) và câu ôn ngữ pháp của cả 25 cấu trúc (chạy `npm test`, không cần mạng) |
 | `scripts/flat/`, `scripts/make-art.mjs` | Bộ vẽ tranh phẳng (`kit.mjs`: bảng màu, nhân vật, dáng người; `objs.mjs`: đồ vật dùng chung; `s01`…`s21.mjs`: cảnh của từng nhóm 5 bài) và chương trình xuất ảnh (chạy: `node scripts/make-art.mjs --sheet xem-truoc.png`, cần Playwright) |
 | `scripts/make-pics.mjs` | Chép ảnh 3D cho mọi emoji app đang dùng và tạo `pics.js` |
 | `scripts/make-icons.py` | Vẽ biểu tượng app và màn hình chào |
@@ -133,13 +150,34 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 
 **Cách chấm đọc từ và câu** (trong `www/js/core.js`, các hàm `speechScore`, `wordEq`, `speechPass`; phần trả lời câu hỏi bằng giọng nói không dùng cách chấm này):
 - Từ phải khớp đúng: "five" mà máy nghe "fine", "books" mà máy nghe "book", "think" mà máy nghe "thin" đều là sai. Chỉ tên riêng trong danh sách `names` của khóa học (Lan, Nam, Lucky…) được lệch tối đa 1/4 số chữ cái.
-- Trước khi so, cả câu mẫu và câu máy nghe được đều được đưa về cùng một dạng để không bắt lỗi oan: chữ số và chữ viết số là một (5 = five, 7:00 = seven o'clock); viết tắt và viết đầy đủ là một (I'm = I am, don't = do not); các từ đồng âm là một (two = too = to, no = know, see = sea…). Danh sách từ đồng âm là `HOMOPHONES`, danh sách viết tắt là `CONTRACTIONS`, đều ở đầu phần chấm trong `core.js`; muốn bổ sung chỉ cần thêm một dòng.
-- Chỉ chấm kết quả đầu tiên của bộ nhận giọng. Số kết quả được xét là hằng số `SPEECH.ALTS` (mặc định 1).
+- Trước khi so, cả câu mẫu và câu máy nghe được đều được đưa về cùng một dạng để không bắt lỗi oan: chữ số và chữ viết số là một (5 = five, 7:00 = seven o'clock); viết tắt và viết đầy đủ là một (I'm = I am, don't = do not); các từ đồng âm là một (two = too = to, no = know, see = sea = c, you = u…; cả cách viết Anh/Mỹ như colour = color). Danh sách từ đồng âm là `HOMOPHONES`, danh sách viết tắt là `CONTRACTIONS`, đều ở đầu phần chấm trong `core.js`; muốn bổ sung chỉ cần thêm một dòng.
+- Xét tối đa 5 kết quả của bộ nhận giọng (kết quả chính và các kết quả dự phòng), lấy kết quả tốt nhất. Số này là hằng số `SPEECH.ALTS`.
+- Từ ghép bị máy tách đôi được ghép lại trước khi chấm ("good bye" → goodbye, "grand mother" → grandmother), nếu câu cần đọc có từ ghép đó.
 - Đạt khi: câu dưới 5 từ phải đúng hết; câu từ 5 từ trở lên đúng ít nhất 80%. Hai con số này là `SPEECH.SHORT` và `SPEECH.PASS_PCT`, dùng chung cho màu điểm, âm thanh, câu thông báo, kết quả cuối và cả hội thoại nhập vai (hội thoại đạt khi số câu đạt cũng theo đúng quy tắc này).
 - Đọc to dùng giọng có sẵn của điện thoại. Nên cài gói giọng tiếng Anh (Mỹ) ngoại tuyến trong Cài đặt → Chuyển văn bản thành giọng nói.
 
-## 7. Giới hạn hiện tại
+## 7. Bài tập tự chọn bằng AI (Claude)
+
+Ba loại bài, mỗi loại có nút lớn để tạo bài mới và danh sách bài đã lưu:
+- **Bài đọc**: AI viết một bài đọc kiểu đề thi có chứa các từ bạn chọn. Mỗi từ đó thành một ô trống hiện nghĩa tiếng Việt, bạn gõ từ tiếng Anh lên các gạch.
+- **Hội thoại**: AI viết hội thoại hỏi – đáp. Máy đọc câu hỏi (bên trái), bạn nói câu trả lời (bên phải).
+- **Nghe hội thoại**: AI viết hội thoại của 2 người (giọng nữ và giọng nam) cùng khoảng 5 câu hỏi trắc nghiệm. Bạn được nghe tối đa 3 lần, bấm "Tiếp tục" thì hiện câu hỏi và không nghe lại được nữa.
+
+Khi tạo bài: app tự chọn tối đa 10 từ ở cấp Đã thuộc và Thông thạo (bấm "Đổi từ" để chọn từ khác trong Từ điển), chọn trình độ A0–C2 rồi bấm "Tạo".
+- Không có mạng thì app báo "Không có internet".
+- Bài mới được giữ tạm trên máy (làm được cả khi tắt mạng) và tự xóa khi làm xong. Bấm nút lưu cạnh tiêu đề để giữ lại lâu dài.
+- Màn kết quả có nút xem lại toàn bộ bài đọc hoặc lời thoại kèm nghĩa.
+- Bài đọc và Hội thoại được tính vào kỹ năng của từ như phần ôn tập: điền đúng một ô = Từ và nghĩa mức Khó, nói đạt một câu = Nói mức Khó. Nghe hội thoại không tính, vì câu hỏi không gắn với từng từ.
+
+**Khóa API** (mã để app được dùng Claude, tính tiền vào tài khoản của bạn):
+1. Tạo tài khoản tại platform.claude.com, nạp tiền (mục Billing), rồi tạo khóa ở mục API keys. Khóa bắt đầu bằng `sk-ant-`.
+2. Trong app: Cài đặt → Trợ lý AI → dán khóa → Lưu khóa → Kiểm tra khóa.
+- Khóa chỉ được lưu trên điện thoại của bạn, không nằm trong mã nguồn, không nằm trong file cài và không đi theo mã sao lưu. Không bao giờ đưa khóa vào mã nguồn: kho mã và link tải đều công khai.
+- App gửi yêu cầu thẳng từ điện thoại tới máy chủ của Anthropic, dùng mẫu Claude Haiku 5.5 (rẻ nhất) với mức suy nghĩ thấp và câu trả lời theo khuôn cố định để tiết kiệm. Mỗi bài tốn chưa tới 0,002 USD.
+- Nên đặt hạn mức chi tiêu hằng tháng trong platform.claude.com để không bị trừ quá tay.
+
+## 8. Giới hạn hiện tại
 
 - Có A0 (10 bài) và A1 (15 bài): 250 từ, 25 điểm ngữ pháp, 4 truyện. A2–C2 sẽ thêm theo mục 5.
-- Hình minh họa dùng emoji.
-- Gỡ ứng dụng là mất tiến độ, hãy dùng "Sao lưu và khôi phục" trước khi đổi máy.
+- Bài tập kiểm tra mới có giao diện, chưa làm được.
+- Gỡ ứng dụng là mất tiến độ, hãy dùng "Sao lưu và khôi phục" trước khi đổi máy. Khóa AI cũng không nằm trong mã sao lưu, đổi máy thì nhập lại.

@@ -6,9 +6,10 @@
   "license": "MIT",
   "scripts": {
     "check": "node scripts/validate-course.mjs",
-    "test": "node scripts/test-speech.mjs",
+    "test": "node scripts/test-speech.mjs && node scripts/test-levels.mjs && node scripts/test-ai.mjs",
     "sync": "npm run check && npx cap sync android",
-    "apk": "npm run sync && cd android && ./gradlew assembleDebug"
+    "apk": "npm run sync && cd android && ./gradlew assembleDebug",
+    "build:sdk": "esbuild scripts/ai-sdk-entry.mjs --bundle --format=iife --platform=browser --target=es2020 --minify --legal-comments=eof --banner:js=\"/*! @anthropic-ai/sdk 1.17.0 (Apache-2.0) https://github.com/anthropics/anthropic-sdk-typescript */\" --outfile=www/vendor/anthropic-sdk.js"
   },
   "dependencies": {
     "@capacitor-community/speech-recognition": "7.0.1",
@@ -20,6 +21,8 @@
     "@capacitor/local-notifications": "8.3.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "8.6.3"
+    "@anthropic-ai/sdk": "1.17.0",
+    "@capacitor/cli": "8.6.3",
+    "esbuild": "0.28.2"
   }
 }

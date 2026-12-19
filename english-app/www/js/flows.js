@@ -1,19 +1,20 @@
 /*
- * CÁC LUỒNG HỌC: bài học mới (mở rương), ôn tập theo chế độ & độ khó, ngữ pháp,
- * bài tập tự chọn, bài đọc hôm nay, truyện trinh thám, màn kết quả.
+ * CÁC LUỒNG HỌC: bài học (3 phần), ôn từ vựng theo kỹ năng & độ khó, ôn ngữ pháp,
+ * bài đọc, truyện trinh thám, màn kết quả. (Bài tập tự chọn bằng AI nằm ở ai.js.)
  */
 (function () {
   'use strict';
   const { C, S, el, pic, shuffle, pick, uniqBy, save, fold, getWord, INDEX, lessonWords, levelOf, LEVELS, introduceLesson, completeLesson,
-    countAnswer, applyReview, pickReview, learnedWords, learnedGrammar, learnedLessons, grammarOf, lessonState, starsOf,
+    countAnswer, creditSkill, skillsOf, SKILLS, CAP, nextLevel, today, pickReview, learnedWords, learnedGrammar, learnedLessons, grammarOf, lessonState, starsOf,
     PART_NAMES, partsOf, nextPart, completePart, Sfx, buzz, Fx, Voice, Native, markActive } = window.Core;
   const { make, sayBtn, emojiCard, ICON } = window.Ex;
   const { toast, confirm, openFlow, closeFlow, countUp } = window.UI;
   const Gen = window.Gen;
 
   const session = { active: false };
-  const MODE_NAMES = { auto: 'Tự động', meaning: 'Từ và nghĩa', listen: 'Nghe', speak: 'Nói', mix: 'Tổng hợp' };
-  const LEVEL_NAMES = { easy: 'Dễ', mid: 'Trung bình', hard: 'Khó' };
+  const MODE_NAMES = { auto: 'Tổng hợp', meaning: 'Từ và nghĩa', listen: 'Nghe', speak: 'Nói', mix: 'Tổng hợp' };
+  const LEVEL_NAMES = { easy: 'Dễ', mid: 'Trung bình', hard: 'Khó', mix: 'Tổng hợp' };
+  const DIFF = { easy: 1, mid: 2, hard: 3 };
 
   // ================= Chạy một phiên bài tập =================
   async function runSession(items, opts) {
@@ -27,6 +28,8 @@
     const unBack = Native.onBack(onExit);
     const queue = items.filter(Boolean).map((ex) => ({ ex, attempt: 0 }));
     const results = new Map();
+    const credits = []; // { id, skill, diff, ok }: lần làm đầu của câu có gắn kỹ năng (dùng để lên cấp từ)
+    const gstat = {}; // gid → { ok, total, diff }: câu ôn ngữ pháp, lần làm đầu
     let done = 0, gem = 0, correct = 0, answers = 0, combo = 0, bestCombo = 0, skipped = 0;
     const shared = { tips: new Set() }; // nhớ trong phiên: hộp ngữ pháp đã xem
     session.active = true;
@@ -38,7 +41,7 @@
         const total = done + queue.length + 1;
         const res = await window.Ex.render(it.ex, { progress: done / total, gem, combo, onExit, exit: exitP, retry: it.attempt > 1, shared, instant });
         instant = false;
-        if (res.exit) return { exited: true, answers, correct, results, bestCombo, skipped };
+        if (res.exit) return { exited: true, answers, correct, results, credits, gstat, bestCombo, skipped };
         // Vừa bấm "Không nghe được" / "Nghe được rồi": vẽ lại câu này ngay tại chỗ, không có hiệu ứng chuyển cảnh
         if (res.redo) { it.attempt--; queue.unshift(it); instant = true; continue; }
         if (res.info) { done++; continue; }
@@ -46,7 +49,18 @@
         answers++;
         countAnswer(res.ok);
         if (res.ok) { correct++; gem++; combo++; bestCombo = Math.max(bestCombo, combo); } else combo = 0;
-        if (it.attempt === 1) (res.words || []).forEach((w) => results.set(w.id, (results.has(w.id) ? results.get(w.id) : true) && w.ok));
+        if (it.attempt === 1) {
+          (res.words || []).forEach((w) => results.set(w.id, (results.has(w.id) ? results.get(w.id) : true) && w.ok));
+          // Bài nghe đang tắt tiếng ("Không nghe được") thì không tính kỹ năng Nghe
+          const ex = it.ex;
+          if (ex.skill && ex.diff && !(ex.skill === 'l' && window.Ex.isMuted())) (res.words || []).forEach((w) => credits.push({ id: w.id, skill: ex.skill, diff: ex.diff, ok: w.ok }));
+          if (ex.gid && ex.gdiff) {
+            const g = gstat[ex.gid] || (gstat[ex.gid] = { ok: 0, total: 0, diff: 0 });
+            g.total++;
+            if (res.ok) g.ok++;
+            g.diff = Math.max(g.diff, ex.gdiff);
+          }
+        }
         if (opts.onAnswer) opts.onAnswer(it.ex, res, it.attempt === 1);
         if (!res.ok && it.attempt === 1 && opts.retry !== false && !res.noRetry) queue.push(it);
         else done++;
@@ -56,19 +70,25 @@
       unBack();
       save();
     }
-    return { exited: false, answers, correct, results, bestCombo, skipped };
+    return { exited: false, answers, correct, results, credits, gstat, bestCombo, skipped };
   }
 
-  // Áp kết quả lên mức ghi nhớ: đúng → lên 1 mức, sai → giữ nguyên
-  function applyResults(results) {
-    const changes = [];
-    results.forEach((ok, id) => {
-      if (!getWord(id) || !S.words[id]) return; // chỉ từ đã có trong kho ôn tập
-      const r = applyReview(id, ok);
-      if (r.after !== r.before) changes.push(Object.assign({ id }, r));
+  // Ghi kết quả phiên vào cấp của từ (r = kết quả runSession). Từ lên cấp khi đủ 3 kỹ năng trong một vòng (xem core.js).
+  // Trả về các từ đã đổi cấp: [{ id, before, after }]
+  function applyResults(r) {
+    const changes = new Map();
+    ((r && r.credits) || []).forEach((c) => {
+      if (!getWord(c.id) || !S.words[c.id]) return; // chỉ từ đã có trong kho ôn tập
+      const x = creditSkill(c.id, c.skill, c.diff, c.ok);
+      if (!x) return;
+      const prev = changes.get(c.id);
+      changes.set(c.id, { id: c.id, before: prev ? prev.before : x.before, after: x.after });
     });
+    let n = 0;
+    ((r && r.results) || new Map()).forEach((ok, id) => { if (S.words[id]) n++; });
+    if (n) today().reviewed += n;
     save();
-    return changes;
+    return [...changes.values()].filter((c) => c.after !== c.before);
   }
 
   // ================= Màn kết quả =================
@@ -95,7 +115,8 @@
         }, at + 120);
         return card;
       }));
-      const changes = (o.changes || []).filter((c) => c.after > c.before).slice(0, 12);
+      const changes = (o.changes || []).filter((c) => c.after > c.before).slice(0, 12)
+        .map((c) => ({ label: getWord(c.id).en, level: c.after })).concat(o.ups || []);
       const node = el('div', { class: 'summary' },
         el('div', { class: 'sum-glow' }),
         still ? null : el('div', { class: 'sum-sweep', 'aria-hidden': 'true' }, el('i')),
@@ -104,8 +125,10 @@
         o.sub ? el('p', { class: 'sum-sub' }, o.sub) : null,
         stars, tiles,
         o.skipped ? el('p', { class: 'sum-skip' }, '⏭ Đã bỏ qua ' + o.skipped + ' câu nói (không tính đúng)') : null,
-        changes.length ? el('div', { class: 'sum-ups' }, el('div', { class: 'sum-ups-t' }, '⬆️ Từ lên mức'),
-          el('div', { class: 'chips' }, changes.map((c) => el('span', { class: 'lvl-chip', style: { '--c': LEVELS[c.after].color } }, getWord(c.id).en + ' · ' + LEVELS[c.after].name)))) : null,
+        changes.length ? el('div', { class: 'sum-ups' }, el('div', { class: 'sum-ups-t' }, o.upsTitle || '⬆️ Từ lên cấp'),
+          el('div', { class: 'chips' }, changes.map((c) => el('span', { class: 'lvl-chip', style: { '--c': LEVELS[c.level].color } }, c.label + ' · ' + LEVELS[c.level].name)))) : null,
+        o.note ? el('p', { class: 'sum-note' }, o.note) : null,
+        o.extra || null,
         el('div', { class: 'sum-actions' },
           o.alt ? el('button', { class: 'btn-soft', onclick: () => { resolve('alt'); } }, o.alt) : null,
           el('button', { class: 'btn-main', onclick: () => resolve('ok') }, o.btn || 'Tiếp tục')));
@@ -170,7 +193,7 @@
     if (r.exited) return null;
     const again = partsOf(les)[k];
     completePart(les, k);
-    const changes = again || k > 0 ? applyResults(r.results) : [];
+    const changes = again || k > 0 ? applyResults(r) : [];
     return { r, again, changes };
   }
 
@@ -209,187 +232,120 @@
   }
   const PART_DESC = ['Từ mới, xáo từ, nghe, nói', 'Cấu trúc ngữ pháp + 10 câu ghép Anh ↔ Việt', 'Đọc đoạn văn, hội thoại, nghe và nói câu'];
 
-  // ================= Ôn tập theo chế độ và độ khó =================
+  // ================= Ôn từ vựng theo kỹ năng và độ khó =================
+  // Từ và nghĩa: Dễ ghép 5 cặp Anh – Việt · Trung bình gõ từ tiếng Anh có gợi ý (Việt → Anh) · Khó gõ vào ô chữ
+  // Nghe: Dễ nghe rồi ghép · Trung bình nghe rồi chọn từ · Khó nghe rồi viết lại
+  // Nói: Dễ nghe rồi đọc theo · Trung bình tự đọc · Khó nhìn nghĩa tiếng Việt, tự nói từ tiếng Anh
+  // Chia từ thành các nhóm đều nhau 3–5 từ (bài ghép cặp cần ít nhất 3 cặp)
+  function matchGroups(arr) {
+    if (arr.length < 3) return [];
+    const k = Math.ceil(arr.length / 5);
+    return Array.from({ length: k }, (_, i) => arr.slice(Math.round((i * arr.length) / k), Math.round(((i + 1) * arr.length) / k)));
+  }
+  function skillItems(skill, d, words, pool) {
+    if (!words.length) return [];
+    if (skill === 'm') {
+      if (d === 1) return words.length >= 3 ? matchGroups(words).map((g) => make.match(g, 'text', 'vi')) : words.map((w) => make.choiceEnVi(w, pool));
+      if (d === 2) return words.map((w) => make.suggest(w, 'vi2en', pool));
+      return words.map((w) => make.typeWord(w));
+    }
+    if (skill === 'l') {
+      if (d === 1) return words.length >= 3 ? matchGroups(words).map((g) => make.match(g, 'audio', 'en')) : words.map((w) => Object.assign(make.listenPick(w, pool), { diff: 1 }));
+      if (d === 2) return words.map((w) => make.listenPick(w, pool));
+      return words.map((w) => make.dictation(w));
+    }
+    if (d === 1) return words.map((w) => make.speakWord(w, 'easy'));
+    if (d === 2) return words.map((w) => make.speakWord(w, 'mid'));
+    return words.map((w) => make.speakMeaning(w));
+  }
+  const MODE_SKILL = { meaning: 'm', listen: 'l', speak: 's' };
   function buildReview(o, ids) {
     const W = ids.map(getWord);
     const pool = learnedWords();
-    const withEx = W.filter((w) => w.ex);
-    const dirAt = (i) => (o.dir === 'mix' ? (i % 2 ? 'vi2en' : 'en2vi') : o.dir || 'en2vi');
-    const groups = (arr, n) => { const out = []; for (let i = 0; i < arr.length; i += n) out.push(arr.slice(i, i + n)); return out; };
-    const L = o.level;
-    switch (o.mode) {
-      case 'meaning':
-        if (L === 'easy') return W.map((w, i) => make.suggest(w, dirAt(i), pool));
-        if (L === 'mid') return W.map((w) => make.typeWord(w));
-        { // Khó: chỉ gồm các đoạn văn mạch lạc có ô tiếng Việt (làm xong đoạn văn là kết thúc, không có từ lẻ)
-          const pc = Gen.passageCloze(W, 6);
-          const list = pc.passages.map((p) => Object.assign(make.cloze(p.items), { title: 'Điền từ · ' + p.title }));
-          return list.length ? list : Gen.cloze(withEx, 6).slice(0, 2).map((items) => Object.assign(make.cloze(items), { title: 'Điền từ vào đoạn văn' }));
-        }
-      case 'listen': {
-        if (L === 'easy') return groups(W, 5).map((g) => (g.length >= 3 ? make.match(g, 'audio', 'en') : g.map((w) => make.listenPick(w, pool)))).flat();
-        if (L === 'mid') return W.map((w) => make.listenPick(w, pool));
-        // Khó: máy đọc một câu hỏi tiếng Anh, chọn câu trả lời tiếng Anh phù hợp (không có từ lẻ)
-        const all = Gen.qaPairs(W);
-        const n = Math.max(6, Math.ceil(W.length / 2));
-        const chosen = shuffle(all).sort((a, b) => b.wordIds.length - a.wordIds.length).slice(0, n);
-        const items = chosen.map((p) => make.listenQA(p, Gen.qaDistractors(p, all)));
-        if (items.length >= 3) return shuffle(items);
-        // Mới học ít bài, chưa đủ câu hỏi: nghe câu và chọn nghĩa
-        return Gen.listenSegments(W, n).map((x) => make.listenLine(x, Gen.allLines()));
-      }
-      case 'speak':
-        if (L === 'easy') return W.map((w) => make.speakWord(w, 'easy'));
-        if (L === 'mid') return W.map((w) => make.speakWord(w, 'mid'));
-        { // Khó: hội thoại nhập vai, máy hỏi – bạn đáp; dài ngắn theo cấp độ
-          const t = Gen.talkFor(W);
-          return t ? [make.talk(t.title, t.lines, learnedWords())] : withEx.slice(0, 10).map(make.speakSentence);
-        }
-      case 'mix': {
-        if (L === 'easy') return W.flatMap((w) => [make.choiceEnVi(w, pool), make.speakWord(w, 'easy')]).concat(W.map((w) => make.listenMeaning(w, pool)));
-        if (L === 'mid') return W.flatMap((w) => [make.typeWord(w), make.speakWord(w, 'mid')]).concat(W.map((w) => make.listenMeaning(w, pool)));
-        const pc = Gen.passageCloze(W, 5);
-        const cloze = pc.passages.slice(0, 1).map((p) => Object.assign(make.cloze(p.items), { title: 'Điền từ · ' + p.title }));
-        const ask = Gen.askFor(W);
-        // Phần nghe: một đoạn văn mạch lạc khác (nếu có) và câu hỏi của đoạn đó
-        const les = Gen.readingsFor(W, 2).slice(-1)[0];
-        const listen = les ? (() => {
-          const text = les.reading.lines.map((l) => l.en).join(' ');
-          return les.reading.questions.map((q) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer] }, { title: 'Nghe đoạn văn rồi trả lời', audio: text, autoplay: false }));
-        })() : [];
-        return cloze
-          .concat(ask ? [make.openSpeak(ask)] : [])
-          .concat(listen);
-      }
-      default: { // Tự động: chọn dạng bài theo mức của từng từ
-        const list = [];
-        const audioGroup = [];
-        W.forEach((w) => {
-          const lv = levelOf(w.id);
-          let kinds = lv <= 2 ? ['enVi', 'listenPick', 'audioMatch'] : lv === 3 ? ['viEn', 'typeWord', 'dictation', 'suggest']
-            : lv === 4 ? ['typeWord', 'dictation', 'build', 'speak'] : ['buildVi', 'speakSentence', 'typeSentence', 'listenBuild'];
-          if (!w.ex) kinds = kinds.filter((k) => !/build|Sentence|listenBuild/.test(k));
-          if (!kinds.length) kinds = ['typeWord'];
-          const k = pick(kinds);
-          if (k === 'audioMatch') { audioGroup.push(w); return; }
-          list.push({ enVi: () => make.choiceEnVi(w, pool), listenPick: () => make.listenPick(w, pool), viEn: () => make.choiceViEn(w, pool),
-            typeWord: () => make.typeWord(w), dictation: () => make.dictation(w), suggest: () => make.suggest(w, 'en2vi', pool),
-            build: () => make.build(w, 'vi2en', pool), speak: () => make.speakWord(w, 'easy'), buildVi: () => make.build(w, 'en2vi', pool),
-            speakSentence: () => make.speakSentence(w), typeSentence: () => make.typeSentence(w), listenBuild: () => make.listenBuild(w, pool) }[k]());
-        });
-        groups(audioGroup, 4).forEach((g) => { if (g.length >= 3) list.push(make.match(g, 'audio', 'vi')); else g.forEach((w) => list.push(make.listenPick(w, pool))); });
-        return shuffle(list);
-      }
-    }
+    const d = DIFF[o.level] || 1;
+    const skill = MODE_SKILL[o.mode];
+    if (skill) return skillItems(skill, d, W, pool);
+    // Tổng hợp: mỗi từ một dạng ngẫu nhiên, ưu tiên kỹ năng từ đó còn thiếu trong vòng hiện tại
+    const by = { m: [], l: [], s: [] };
+    W.forEach((w) => {
+      const rd = skillsOf(w.id).rd;
+      const need = SKILLS.filter((k) => rd[k] < d);
+      by[pick(need.length ? need : SKILLS)].push(w);
+    });
+    return shuffle(SKILLS.flatMap((k) => skillItems(k, d, by[k], pool)));
   }
 
   async function review(o) {
-    o = Object.assign({ mode: 'auto', level: 'easy', dir: 'en2vi', size: 20 }, o);
-    const ids = pickReview(o.size);
-    if (!ids.length) { toast('Chưa có từ để ôn. Hãy mở rương bài học đầu tiên!', '📚'); return; }
-    const items = buildReview(o, ids);
-    const r = await runSession(items);
-    const changes = applyResults(r.results);
-    if (r.exited) { closeFlow(); if (changes.length) toast(changes.length + ' từ đã lên mức', '⬆️'); return; }
+    o = Object.assign({ mode: 'mix', level: 'easy', size: 10 }, o);
+    const ids = pickReview(o.size, { skill: MODE_SKILL[o.mode], diff: DIFF[o.level] || 1 });
+    if (!ids.length) { toast('Chưa có từ để ôn. Hãy học bài đầu tiên ở Trang chủ!', '📚'); return; }
+    const r = await runSession(buildReview(o, ids));
+    const changes = applyResults(r);
+    if (r.exited) { closeFlow(); if (changes.length) toast(changes.length + ' từ đã lên cấp', '⬆️'); return; }
     markActive();
     const pct = r.answers ? Math.round((100 * r.correct) / r.answers) : 0;
-    await summary({ icon: '💪', title: 'Ôn tập xong!', sub: MODE_NAMES[o.mode] + (o.mode === 'auto' ? '' : ' · ' + LEVEL_NAMES[o.level]) + ' · ' + r.results.size + ' từ',
-      stats: [['Từ đã ôn', r.results.size], ['Lên mức', changes.length], ['Chính xác', pct, '%']], changes, confetti: pct >= 80 });
+    // Gợi ý khi không có từ nào lên cấp: đã chạm mốc của độ khó này, hoặc chưa đủ 3 kỹ năng
+    const d = DIFF[o.level] || 1;
+    const capped = d < 3 && ids.some((id) => levelOf(id) >= CAP[d]);
+    const allTop = ids.every((id) => levelOf(id) >= 5);
+    const missed = r.answers > r.correct ? ' Câu trả lời sai chưa được tính.' : '';
+    const note = changes.length || allTop ? null : capped ? 'Mức ' + LEVEL_NAMES[o.level] + ' chỉ giúp từ lên tới ' + LEVELS[CAP[d]].name + '. Chọn mức khó hơn để từ lên cấp tiếp.'
+      : 'Từ chỉ lên cấp khi đã luyện đủ 3 kỹ năng: Từ và nghĩa, Nghe và Nói. Chạm vào một từ trong Từ điển để xem từ đó còn thiếu kỹ năng nào.' + missed;
+    await summary({ icon: '💪', title: 'Ôn tập xong!', sub: MODE_NAMES[o.mode] + ' · ' + LEVEL_NAMES[o.level] + ' · ' + r.results.size + ' từ',
+      stats: [['Từ đã ôn', r.results.size], ['Lên cấp', changes.length], ['Chính xác', pct, '%']], changes, confetti: pct >= 80, note });
     closeFlow();
   }
 
-  // ================= Ngữ pháp: 2 cấu trúc × 10 câu =================
-  function grammarSet(g, lvl) {
-    const W = lessonWords(g.lessonNo);
-    const pool = learnedWords();
-    if (lvl === 1) return shuffle(W).map((w) => make.gFill(g, w, pool));
-    if (lvl === 2) return shuffle(W).slice(0, 5).flatMap((w) => [make.gFill(g, w, pool), make.gMeaning(g, w, W)]);
-    return shuffle(W).map((w) => make.gTranslate(g, w));
+  // ================= Ôn ngữ pháp: 1–2 cấu trúc, Dễ / Trung bình / Khó / Tổng hợp =================
+  // Dễ: câu tiếng Việt + câu tiếng Anh có chỗ trống, chọn 1 trong 4 từ · Trung bình: xếp các mảnh từ thành câu
+  // Khó: tự gõ câu tiếng Anh · Tổng hợp: trộn ngẫu nhiên 3 dạng
+  function grammarSet(g, n, diff, pool) {
+    const ss = Gen.grammarSentences(g);
+    // Câu có từ "chốt" của cấu trúc (am/is/are, in/on/at…) lên trước
+    const order = shuffle(ss.filter((x) => x.focus)).concat(shuffle(ss.filter((x) => !x.focus)));
+    const out = [];
+    for (let i = 0; out.length < n && i < order.length * 2; i++) {
+      const x = order[i % order.length];
+      const d = diff === 'mix' ? 1 + (Math.random() * 3 | 0) : DIFF[diff] || 1;
+      const ex = d === 1 ? make.gFillVi(g, x, pool) : d === 2 ? make.gBuild(g, x) : make.gType(g, x);
+      if (ex) out.push(ex);
+    }
+    return out;
   }
+  // o: { gids: [id…], diff: 'easy' | 'mid' | 'hard' | 'mix', count }
   async function grammar(o) {
-    o = Object.assign({ level: 'auto' }, o);
-    const learned = learnedGrammar();
-    if (!learned.length) { toast('Học xong bài đầu tiên để mở ngữ pháp', '📘'); return; }
-    const picks = shuffle(learned).sort((a, b) => S.gram[a.id].level - S.gram[b.id].level).slice(0, 2);
-    const stat = {};
-    let items = [];
-    picks.forEach((g) => {
-      const lvl = o.level === 'auto' ? S.gram[g.id].level : o.level;
-      stat[g.id] = { ok: 0, total: 0, lvl };
-      items = items.concat([make.gIntro(g)], grammarSet(g, lvl));
-    });
-    const r = await runSession(items, {
-      onAnswer: (ex, res, first) => {
-        if (!first || !ex.gid) return;
-        stat[ex.gid].total++;
-        if (res.ok) stat[ex.gid].ok++;
-        window.Core.today().grammar++;
-      },
-    });
+    o = Object.assign({ diff: 'easy', count: 10 }, o);
+    const gs = (o.gids || []).map(grammarOf).filter((g) => g && S.gram[g.id]);
+    if (!gs.length) { toast('Học phần Ngữ pháp của một bài để mở ôn ngữ pháp', '📘'); return; }
+    const pool = learnedWords();
+    const per = Math.floor(o.count / gs.length);
+    const items = gs.flatMap((g, i) => grammarSet(g, i === gs.length - 1 ? o.count - per * (gs.length - 1) : per, o.diff, pool));
+    if (!items.length) { toast('Chưa đủ câu để ôn cấu trúc này', '📘'); return; }
+    const r = await runSession(items, { onAnswer: (ex, res, first) => { if (first && ex.gid) today().grammar++; } });
     if (r.exited) { closeFlow(); return; }
+    // Đúng hết các câu của một cấu trúc ngay lần đầu → lên cấp (cùng quy tắc với từ: Dễ tối đa Đã ôn, Trung bình tối đa Đã thuộc)
     const ups = [];
-    picks.forEach((g) => {
-      const s = stat[g.id], st = S.gram[g.id];
-      st.ok = (st.ok || 0) + s.ok; st.total = (st.total || 0) + s.total;
-      if (s.total && s.ok / s.total >= 0.8 && s.lvl >= st.level && st.level < 3) { st.level++; ups.push(g.title); }
+    let capped = 0;
+    gs.forEach((g) => {
+      const s = r.gstat[g.id], st = S.gram[g.id];
+      if (!s) return;
+      st.ok = (st.ok || 0) + s.ok;
+      st.total = (st.total || 0) + s.total;
+      if (s.total && s.ok === s.total) {
+        const before = st.level || 1;
+        st.level = nextLevel(before, s.diff);
+        if (st.level > before) ups.push({ label: g.title, level: st.level });
+        else if (before < 5) capped = CAP[s.diff];
+      }
     });
     markActive();
     save();
     const pct = r.answers ? Math.round((100 * r.correct) / r.answers) : 0;
-    await summary({ icon: '📘', title: 'Ôn ngữ pháp xong!', sub: picks.map((g) => g.title).join(' · '),
-      stats: [['Câu đã làm', r.answers], ['Chính xác', pct, '%'], ['Lên độ khó', ups.length]], confetti: pct >= 80,
-      btn: 'Tiếp tục' });
-    if (ups.length) toast('Lên độ khó: ' + ups.join(', '), '🚀');
-    closeFlow();
-  }
-
-  // ================= Bài tập tự chọn =================
-  async function workout(o) {
-    const types = o.types.length ? o.types : ['vocab'];
-    const count = o.count || 10;
-    const per = Math.max(1, Math.ceil(count / types.length));
-    const W = Gen.lowWords(Math.max(count, 12));
-    if (!W.length) { toast('Chưa có từ để làm bài tập. Hãy học bài đầu tiên!', '📚'); return; }
-    const pool = learnedWords();
-    const withEx = W.filter((w) => w.ex);
-    const buckets = [];
-    types.forEach((t) => {
-      const items = [];
-      if (t === 'vocab') items.push(...W.slice(0, per).map((w, i) => (i % 2 ? make.choiceViEn(w, pool) : make.choiceEnVi(w, pool))));
-      if (t === 'grammar') {
-        const gs = learnedGrammar();
-        for (let i = 0; i < per && gs.length; i++) { const g = pick(gs); items.push(make.gFill(g, pick(lessonWords(g.lessonNo)), pool)); }
-      }
-      if (t === 'reading') {
-        Gen.readingsFor(W, 2).forEach((les) => items.push(...les.reading.questions.map((q) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer] },
-          { title: 'Đọc hiểu · ' + les.reading.title, passage: les.reading.lines.map((l) => l.en) }))));
-      }
-      if (t === 'dialog') {
-        const nos = new Set(W.map((w) => w.lessonNo));
-        const ls = learnedLessons();
-        const les = pick(ls.filter((l) => nos.has(l.no)).length ? ls.filter((l) => nos.has(l.no)) : ls);
-        if (les) {
-          const lines = les.dialog.map((d) => ({ en: d[1], vi: d[2], wordIds: Gen.wordIdsIn(d[1], W) }));
-          items.push(...Gen.comprehension(lines, per).map((q) => make.question(q, { title: 'Hội thoại', passage: les.dialog.map((d) => d[0] + ': ' + d[1]) })));
-        }
-      }
-      if (t === 'listen') items.push(...W.slice(0, per).map((w, i) => (i % 2 ? make.listenMeaning(w, pool) : make.listenPick(w, pool))));
-      if (t === 'speak') items.push(...withEx.slice(0, per).map(make.speakSentence));
-      if (items.length) buckets.push(items);
-    });
-    // Lấy xen kẽ từng dạng để dạng nào đã chọn cũng có mặt
-    const items = [];
-    for (let k = 0; items.length < count && buckets.some((b) => b.length); k++) {
-      const b = buckets[k % buckets.length];
-      if (b.length) items.push(b.shift());
-    }
-    if (!items.length) { toast('Chưa đủ nội dung cho các dạng đã chọn. Hãy học thêm bài!', '📚'); return; }
-    const r = await runSession(items);
-    const changes = applyResults(r.results);
-    if (r.exited) { closeFlow(); return; }
-    markActive();
-    const pct = r.answers ? Math.round((100 * r.correct) / r.answers) : 0;
-    await summary({ icon: '🎯', title: 'Hoàn thành bài tập!', stats: [['Câu đúng', r.correct, '/' + r.answers], ['Chính xác', pct, '%'], ['Lên mức', changes.length]], changes, confetti: pct >= 80 });
+    await summary({ icon: '📘', title: 'Ôn ngữ pháp xong!', sub: gs.map((g) => g.title).join(' · ') + ' · ' + LEVEL_NAMES[o.diff],
+      stats: [['Câu đã làm', r.answers], ['Chính xác', pct, '%'], ['Lên cấp', ups.length]], confetti: pct >= 80,
+      ups, upsTitle: '⬆️ Cấu trúc lên cấp',
+      note: ups.length ? null : capped ? 'Đúng hết rồi! Mức này chỉ giúp cấu trúc lên tới ' + LEVELS[capped].name + '. Chọn mức khó hơn để lên cấp tiếp.'
+        : 'Cấu trúc lên cấp khi làm đúng tất cả các câu của cấu trúc đó ngay lần đầu.' });
     closeFlow();
   }
 
@@ -499,10 +455,10 @@
     const items = rd.questions.map((q) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer] }, { title: 'Đọc hiểu', passage: rd.lines.map((l) => l.en) }))
       .concat(copy.map((w) => Object.assign(make.typeWord(w), { title: 'Viết từ trong bài đọc' })));
     const r = await runSession(items);
-    const changes = applyResults(r.results);
+    const changes = applyResults(r);
     if (r.exited) { closeFlow(); return; }
     markActive();
-    await summary({ icon: '📖', title: 'Đọc xong rồi!', stats: [['Câu đúng', r.correct, '/' + r.answers], ['Lên mức', changes.length]], changes, confetti: r.correct === r.answers });
+    await summary({ icon: '📖', title: 'Đọc xong rồi!', stats: [['Câu đúng', r.correct, '/' + r.answers], ['Lên cấp', changes.length]], changes, confetti: r.correct === r.answers });
     closeFlow();
   }
 
@@ -525,7 +481,7 @@
     const items = copy
       .concat(s.questions.map((q, i) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer] }, { title: 'Bước 4/4 · Phá án · Câu ' + (i + 1) })));
     const r = await runSession(items, { retry: false, onAnswer: (ex, res, first) => { if (first && res.ok) got++; } });
-    const changes = applyResults(r.results);
+    const changes = applyResults(r);
     if (r.exited) { closeFlow(); return; }
     const asked = ids.length + s.questions.length;
     earned = 2 + Math.round((8 * got) / asked);
@@ -537,5 +493,5 @@
     closeFlow();
   }
 
-  window.Flow = { runSession, applyResults, summary, lesson, review, grammar, workout, reading, story, storyStars, MODE_NAMES, LEVEL_NAMES, session };
+  window.Flow = { runSession, applyResults, summary, lesson, review, grammar, reading, story, storyStars, readScreen, listenScreen, paragraphNode, MODE_NAMES, LEVEL_NAMES, session };
 })();

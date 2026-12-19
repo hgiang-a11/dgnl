@@ -5,10 +5,11 @@
  */
 (function () {
   'use strict';
-  const { C, S, el, pic, save, fold, LEVELS, INDEX, getWord, lessonWords, levelOf, poolIds, levelCounts, dueCount,
+  const { C, S, el, pic, save, fold, LEVELS, INDEX, getWord, lessonWords, levelOf, poolIds, levelCounts, dueCount, skillsOf,
     today, week, streakNow, accuracy, currentLesson, lessonState, starsOf, levelNo, learnedGrammar, grammarOf,
     syncExtra, resetAll, exportCode, importCode, Sfx, Voice, Native, PART_NAMES, partsOf, nextPart, phaseProgress, studyStats } = window.Core;
-  const { toast, confirm, sheet, page, ring, segmented, countUp } = window.UI;
+  const UI = window.UI;
+  const { toast, confirm, sheet, page, ring, segmented, countUp } = UI;
   const { ICON } = window.Ex;
   const Flow = window.Flow;
 
@@ -142,7 +143,7 @@
     });
     const pp = phaseProgress();
     const sh = sheet('Lộ trình học A0 → C2', el('div', {},
-      el('p', { class: 'muted' }, 'Chương đang học: ' + pp.phase.name + ' · ' + pp.got + '/' + pp.total + ' sao (' + Math.round(pp.pct * 100) + '%). Mỗi bài có 3 sao = 3 phần: Từ vựng, Ngữ pháp, Luyện tập. Học bài nào, phần nào cũng được.'), body));
+      el('p', { class: 'muted' }, 'Chương đang học: ' + pp.phase.name + ' · ' + pp.got + '/' + pp.total + ' sao (' + Math.round(pp.pct * 100) + '%). Mỗi bài có 3 sao = 3 phần: Từ vựng, Ngữ pháp, Luyện tập. Học bài nào, phần nào cũng được.'), body), { bottom: true });
   }
 
   // ================= TAB ÔN TẬP =================
@@ -152,21 +153,22 @@
   function reviewTab() {
     const total = poolIds().length;
     const due = dueCount();
+    const saved = window.AI ? window.AI.loadItems().filter((x) => x.saved).length : 0;
+    // Thẻ gọn: số nằm cạnh biểu tượng, dưới là tên và một dòng mô tả ngắn
     const card = (cls, icon, num, title, sub, onClick) => el('button', { class: 'rv-card ' + cls, onclick: () => { Sfx.play('tap'); onClick(); } },
-      el('span', { class: 'rv-top' }, el('span', { class: 'rv-ico' }, pic(icon)), el('span', { class: 'rv-chev', html: CHEV })),
-      el('b', { class: 'rv-n' }, String(num)), el('span', { class: 'rv-t' }, title), el('small', {}, sub));
-    return el('section', { class: 'screen review stats-page' },
+      el('span', { class: 'rv-top' }, el('span', { class: 'rv-ico' }, pic(icon)), el('b', { class: 'rv-n' }, String(num)), el('span', { class: 'rv-chev', html: CHEV })),
+      el('span', { class: 'rv-t' }, title), el('small', {}, sub));
+    return el('section', { class: 'screen review stats-page rv-fit' },
       el('div', { class: 'tab-head' }, el('h1', { class: 'screen-title' }, 'Ôn tập'),
         el('p', { class: 'muted' }, total ? (due ? due + ' từ đến hạn ôn · ' : '') + total + ' từ đã học' : 'Học bài đầu tiên ở Trang chủ để mở phần ôn tập')),
       el('div', { class: 'rv-grid' },
         card('c1', '🔤', due || total, 'Từ vựng', due ? 'từ cần ôn hôm nay' : 'từ để ôn lại', vocabPage),
         card('c2', '📘', learnedGrammar().length, 'Ngữ pháp', 'cấu trúc đã học', grammarPage),
         card('c3', '📖', total, 'Từ điển', 'tra từ đã học', wordBankPage),
-        card('c4', '🎯', 6, 'Bài tập tự chọn', 'dạng bài để chọn', workoutPage),
+        card('c4', '🎯', saved || 3, 'Bài tập tự chọn', saved ? 'bài AI đã lưu' : 'dạng bài dùng AI', () => window.AI.workoutPage()),
         el('button', { class: 'rv-card rv-test', onclick: () => { Sfx.play('tap'); testPage(); } },
-          el('span', { class: 'rv-top' }, el('span', { class: 'rv-ico' }, pic('📋')), el('span', { class: 'rv-soon' }, el('i', { html: LOCK }), 'Sắp ra mắt')),
-          el('span', { class: 'rv-t' }, 'Bài tập kiểm tra'),
-          el('div', { class: 'rv-skills' }, [['🎧', 'Nghe'], ['🎤', 'Nói'], ['📖', 'Đọc'], ['📝', 'Viết']].map(([ic, t]) => el('span', {}, pic(ic), t))))),
+          el('span', { class: 'rv-ico' }, pic('📋')), el('span', { class: 'rv-t' }, 'Bài tập kiểm tra'),
+          el('span', { class: 'rv-soon' }, el('i', { html: LOCK }), 'Sắp ra mắt'))),
       ...todayWeek());
   }
   function levelBar(counts) {
@@ -175,31 +177,38 @@
       el('div', { class: 'lvl-legend' }, [1, 2, 3, 4, 5].map((l) => el('span', {}, el('i', { style: { background: LEVELS[l].color } }), LEVELS[l].name + ' ', el('b', {}, String(counts[l] || 0))))));
   }
 
-  // Ôn từ vựng: chọn 1 trong 4 loại, rồi chọn độ khó và số câu
+  // Ôn từ vựng: chọn 1 trong 4 loại, rồi chọn độ khó và số từ (hộp nổi giữa màn hình)
+  const VOCAB_DESC = {
+    meaning: ['Ghép 5 từ tiếng Anh với 5 nghĩa tiếng Việt', 'Nhìn nghĩa tiếng Việt, gõ từ tiếng Anh (có gợi ý)', 'Nhìn nghĩa tiếng Việt, tự gõ từng chữ cái'],
+    listen: ['Nghe rồi ghép với từ tiếng Anh', 'Nghe rồi chọn từ đúng', 'Nghe rồi tự viết lại từ tiếng Anh'],
+    speak: ['Nghe máy đọc rồi đọc theo', 'Tự đọc từ, không nghe trước', 'Nhìn nghĩa tiếng Việt, tự nhớ và nói từ tiếng Anh'],
+    mix: ['Trộn ngẫu nhiên các dạng Dễ của 3 kỹ năng', 'Trộn ngẫu nhiên các dạng Trung bình', 'Trộn ngẫu nhiên các dạng Khó'],
+  };
+  const DIFF_SEG = [{ value: 'easy', label: 'Dễ', icon: '🌱' }, { value: 'mid', label: 'Trung bình', icon: '🌿' }, { value: 'hard', label: 'Khó', icon: '🌳' }];
   function vocabPage() {
     const total = poolIds().length;
     if (!total) { toast('Chưa có từ để ôn. Hãy học bài đầu tiên!', '📚'); return; }
-    const saved = remember('review') || {};
-    const modes = [['meaning', '🔤', 'Từ và nghĩa', 'Chọn nghĩa, ghép cặp, gõ từ'], ['listen', '🎧', 'Nghe', 'Nghe rồi chọn hoặc gõ lại'],
-      ['speak', '🎤', 'Nói', 'Đọc to, máy chấm phát âm'], ['mix', '🧩', 'Tổng hợp', 'Trộn đủ các dạng bài']];
+    const modes = [['meaning', '🔤', 'Từ và nghĩa', 'Ghép nghĩa, gõ từ tiếng Anh'], ['listen', '🎧', 'Nghe', 'Nghe rồi ghép, chọn hoặc viết lại'],
+      ['speak', '🎤', 'Nói', 'Đọc theo, tự đọc, tự nhớ từ'], ['mix', '🧩', 'Tổng hợp', 'Trộn ngẫu nhiên cả 3 kỹ năng']];
     const pg = page('Ôn từ vựng', el('div', { class: 'vm' },
-      el('p', { class: 'muted' }, 'Chọn cách ôn. ' + total + ' từ đã học' + (dueCount() ? ', ' + dueCount() + ' từ đến hạn ôn.' : '.')),
+      el('p', { class: 'muted' }, total + ' từ đã học' + (dueCount() ? ', ' + dueCount() + ' từ đến hạn ôn' : '') + '. Từ lên cấp khi luyện đủ 3 kỹ năng: Từ và nghĩa, Nghe, Nói.'),
       el('div', { class: 'vm-grid' }, modes.map(([v, ic, t, d], i) => el('button', { class: 'vm-card c' + (i + 1), onclick: () => { Sfx.play('tap'); setup(v, t); } },
-        el('span', { class: 'vm-ico' }, pic(ic)), el('b', {}, t), el('small', {}, d))))), { fit: true });
+        el('span', { class: 'vm-ico' }, pic(ic)), el('b', {}, t), el('small', {}, d)))),
+      el('p', { class: 'vm-rule' }, '🌱 Dễ: lên tới Đã ôn · 🌿 Trung bình: lên tới Đã thuộc · 🌳 Khó: lên Thông thạo')), { fit: true });
     function setup(mode, title) {
-      const o = { mode, level: ['easy', 'mid', 'hard'].includes(saved.level) ? saved.level : 'easy', dir: saved.dir || 'en2vi', size: [10, 20, 30].includes(saved.size) ? saved.size : 10 };
-      const dirWrap = el('div', { class: 'opt-block' }, el('div', { class: 'field-label' }, 'Chiều hỏi (Anh/Việt)'),
-        segmented([{ value: 'en2vi', label: 'A → V' }, { value: 'vi2en', label: 'V → A' }, { value: 'mix', label: 'Trộn' }], o.dir, (v) => { o.dir = v; }));
+      const saved = remember('review') || {};
+      const o = { mode, level: ['easy', 'mid', 'hard'].includes(saved.level) ? saved.level : 'easy', size: [10, 20, 30].includes(saved.size) ? saved.size : 10 };
+      const desc = el('p', { class: 'mode-desc' });
       const start = el('button', { class: 'btn-main wide' });
-      const draw = () => { dirWrap.hidden = !(mode === 'meaning' && o.level === 'easy'); start.textContent = 'Bắt đầu ' + Math.min(o.size, total) + ' câu'; };
+      const draw = () => { desc.textContent = VOCAB_DESC[mode][{ easy: 0, mid: 1, hard: 2 }[o.level]]; start.textContent = 'Bắt đầu ôn ' + Math.min(o.size, total) + ' từ'; };
       const sh = sheet(title, el('div', { class: 'setup' },
         el('div', { class: 'field-label' }, 'Độ khó'),
-        segmented([{ value: 'easy', label: 'Dễ', icon: '🌱' }, { value: 'mid', label: 'Trung bình', icon: '🌿' }, { value: 'hard', label: 'Khó', icon: '🌳' }], o.level, (v) => { o.level = v; draw(); }),
-        dirWrap,
-        el('div', { class: 'field-label' }, 'Số câu'),
+        segmented(DIFF_SEG, o.level, (v) => { o.level = v; draw(); }),
+        desc,
+        el('div', { class: 'field-label' }, 'Số từ'),
         segmented([{ value: 10, label: '10' }, { value: 20, label: '20' }, { value: 30, label: '30' }], o.size, (v) => { o.size = v; draw(); }),
         start));
-      start.onclick = () => { remember('review', o); sh.close(); pg.dispose(); Flow.review(Object.assign({}, o)); };
+      start.onclick = () => { remember('review', o); sh.close(); UI.launch(pg, vocabPage, () => Flow.review(Object.assign({}, o))); };
       draw();
     }
   }
@@ -217,64 +226,143 @@
       el('button', { class: 'btn-main wide', disabled: true }, 'Sắp ra mắt')), { fit: true });
   }
 
+  // ================= Ôn ngữ pháp: nút lớn "Ôn lại ngữ pháp" + danh sách cấu trúc đã học (5 cấp như từ) =================
+  const glv = (g) => (S.gram[g.id] && S.gram[g.id].level) || 1;
+  const GRAM_DESC = { easy: 'Đọc câu tiếng Việt, chọn từ đúng điền vào câu tiếng Anh', mid: 'Đọc câu tiếng Việt, xếp các mảnh từ thành câu tiếng Anh',
+    hard: 'Đọc câu tiếng Việt, tự gõ cả câu tiếng Anh', mix: 'Trộn ngẫu nhiên cả 3 dạng Dễ, Trung bình, Khó' };
   function grammarPage() {
     const gs = learnedGrammar();
-    if (!gs.length) { toast('Học xong bài đầu tiên để mở ngữ pháp', '📘'); return; }
-    let level = remember('gram') || 'auto';
-    const LV = ['', 'Dễ', 'Trung bình', 'Khó'];
-    const pg = page('Ôn ngữ pháp', el('div', { class: 'setup' },
-      el('p', { class: 'muted' }, 'Mỗi lần ôn 2 cấu trúc, mỗi cấu trúc 10 câu, dùng các từ bạn đã học. Đạt từ 80% trở lên thì cấu trúc đó lên độ khó.'),
-      el('div', { class: 'gram-list' }, gs.map((g) => el('div', { class: 'gram-row' }, el('b', {}, g.title), el('span', { class: 'lvl-tag l' + S.gram[g.id].level }, LV[S.gram[g.id].level])))),
+    if (!gs.length) { toast('Học phần Ngữ pháp của một bài để mở ôn ngữ pháp', '📘'); return; }
+    const reopen = grammarPage;
+    const pg = page('Ôn ngữ pháp', el('div', { class: 'gp' },
+      el('button', { class: 'ai-big gp-big', onclick: () => { Sfx.play('tap'); gramDialog(pg, reopen, null); } },
+        el('span', { class: 'ai-big-ico' }, pic('📘')), el('div', {}, el('b', {}, 'Ôn lại ngữ pháp'), el('small', {}, 'Mỗi lần 2 cấu trúc, ưu tiên cấu trúc cấp thấp'))),
+      el('div', { class: 'sec-head' }, el('h2', {}, 'Cấu trúc đã học'), el('small', { class: 'muted' }, gs.length + ' cấu trúc')),
+      el('div', { class: 'gram-list' }, gs.map((g) => el('button', { class: 'gram-row', onclick: () => { Sfx.play('tap'); gramDialog(pg, reopen, [g]); } },
+        el('div', { class: 'gram-row-t' }, el('b', {}, g.title), el('small', {}, 'Bài ' + g.lessonNo + ' · ' + g.pattern)),
+        el('span', { class: 'lvl-chip', style: { '--c': LEVELS[glv(g)].color } }, LEVELS[glv(g)].name)))),
+      el('p', { class: 'vm-rule' }, 'Đúng hết các câu của một cấu trúc ngay lần đầu thì cấu trúc lên cấp. 🌱 Dễ: tới Đã ôn · 🌿 Trung bình: tới Đã thuộc · 🌳 Khó: lên Thông thạo')));
+  }
+  // Hộp tạo bài ngữ pháp. only = [g]: ôn riêng một cấu trúc (10 câu, không chọn số câu)
+  function gramDialog(pg, reopen, only) {
+    const saved = remember('gram2') || {};
+    const o = { diff: ['easy', 'mid', 'hard', 'mix'].includes(saved.diff) ? saved.diff : 'easy', count: only ? 10 : [10, 20, 30].includes(saved.count) ? saved.count : 10 };
+    // Hai cấu trúc cấp thấp nhất (cùng cấp thì ngẫu nhiên); "Đổi" lấy cặp tiếp theo
+    const order = window.Core.shuffle(learnedGrammar()).sort((a, b) => glv(a) - glv(b));
+    let at = 0;
+    const pair = () => (only || (order.length <= 2 ? order : [order[at % order.length], order[(at + 1) % order.length]]));
+    const box = el('div', { class: 'gd-list' });
+    const drawPair = () => box.replaceChildren(...pair().map((g) => el('div', { class: 'gd-row' }, el('span', {}, '📘'),
+      el('div', { class: 'gd-t' }, el('b', {}, g.title), el('small', {}, g.pattern)),
+      el('span', { class: 'lvl-chip', style: { '--c': LEVELS[glv(g)].color } }, LEVELS[glv(g)].name))));
+    drawPair();
+    const desc = el('p', { class: 'mode-desc' });
+    const go = el('button', { class: 'btn-main wide' }, 'Tạo');
+    const draw = () => { desc.textContent = GRAM_DESC[o.diff]; };
+    const tip = only ? el('div', { class: 'tip' }, el('div', { class: 'tip-t' }, '📘 ' + only[0].pattern), el('div', { class: 'tip-b' }, only[0].tip)) : null;
+    const sh = sheet(only ? 'Ôn: ' + only[0].title : 'Ôn lại ngữ pháp', el('div', { class: 'setup' },
+      el('div', { class: 'field-label' }, only ? 'Cấu trúc' : 'Cấu trúc trong bài ôn'),
+      box,
+      !only && order.length > 2 ? el('button', { class: 'chip-btn gd-swap', onclick: () => { at += 2; Sfx.play('tap'); drawPair(); } }, '↻ Đổi cấu trúc khác') : null,
+      tip,
       el('div', { class: 'field-label' }, 'Độ khó'),
-      segmented([{ value: 'auto', label: 'Tự động' }, { value: 1, label: 'Dễ' }, { value: 2, label: 'TB' }, { value: 3, label: 'Khó' }], level, (v) => { level = v; }),
-      el('p', { class: 'mode-desc' }, 'Dễ: chọn từ đúng theo cấu trúc. Trung bình: chọn từ đúng rồi chọn nghĩa tiếng Việt của câu. Khó: viết lại câu tiếng Anh từ câu tiếng Việt.'),
-      el('button', { class: 'btn-main wide', onclick: () => { remember('gram', level); pg.dispose(); Flow.grammar({ level }); } }, 'Bắt đầu')));
-  }
-
-  function workoutPage() {
-    if (!poolIds().length) { toast('Chưa có từ để làm bài tập. Hãy học bài đầu tiên!', '📚'); return; }
-    const saved = remember('workout') || { types: ['vocab', 'grammar', 'listen'], count: 10 };
-    const sel = new Set(saved.types);
-    let count = saved.count;
-    const types = [['vocab', '🔤', 'Trắc nghiệm từ vựng'], ['grammar', '📘', 'Trắc nghiệm ngữ pháp'], ['reading', '📖', 'Bài đọc'], ['dialog', '💬', 'Hội thoại'], ['listen', '🎧', 'Bài nghe'], ['speak', '🎤', 'Bài nói']];
-    const grid = el('div', { class: 'type-grid' });
-    const draw = () => grid.replaceChildren(...types.map(([v, ic, label]) => el('button', { class: 'type-card' + (sel.has(v) ? ' on' : ''), onclick: () => { sel.has(v) ? sel.delete(v) : sel.add(v); Sfx.play('tap'); draw(); } }, el('span', {}, pic(ic)), el('b', {}, label), el('i', { class: 'tick' }, '✓'))));
+      segmented(DIFF_SEG.concat([{ value: 'mix', label: 'Tổng hợp', icon: '🧩' }]), o.diff, (v) => { o.diff = v; draw(); }),
+      desc,
+      only ? null : el('div', { class: 'field-label' }, 'Số câu'),
+      only ? null : segmented([{ value: 10, label: '10' }, { value: 20, label: '20' }, { value: 30, label: '30' }], o.count, (v) => { o.count = v; }),
+      go), { cls: 'gd-sheet' });
+    go.onclick = () => {
+      if (!only) remember('gram2', { diff: o.diff, count: o.count }); else remember('gram2', Object.assign({}, saved, { diff: o.diff }));
+      const gids = pair().map((g) => g.id);
+      sh.close();
+      UI.launch(pg, reopen, () => Flow.grammar({ gids, diff: o.diff, count: o.count }));
+    };
     draw();
-    const pg = page('Bài tập tự chọn', el('div', { class: 'setup' },
-      el('p', { class: 'muted' }, 'Câu hỏi tạo từ ngữ pháp và từ bạn đã học, lấy từ ở mức thấp nhất trước. Chọn các dạng câu hỏi:'),
-      grid,
-      el('div', { class: 'field-label' }, 'Số câu'), segmented([{ value: 10, label: '10' }, { value: 20, label: '20' }, { value: 30, label: '30' }], count, (v) => { count = v; }),
-      el('button', { class: 'btn-main wide', onclick: () => {
-        if (!sel.size) { toast('Hãy chọn ít nhất một dạng câu hỏi', '☝️'); return; }
-        remember('workout', { types: [...sel], count }); pg.dispose(); Flow.workout({ types: [...sel], count });
-      } }, 'Bắt đầu')));
   }
 
+  // ================= Từ điển: sắp xếp, từ loại, kỹ năng đã luyện =================
+  const POS_ABBR = { n: 'n', v: 'v', adj: 'adj', adv: 'adv', num: 'num', int: 'int', phr: 'phr', pv: 'phr v', q: 'q' };
+  const SORTS = [['az', 'A → Z'], ['za', 'Z → A'], ['old', 'Cũ → mới', 'theo thứ tự đã học'], ['new', 'Mới → cũ', 'từ vừa học lên đầu'], ['hi', 'Cấp cao → thấp'], ['lo', 'Cấp thấp → cao']];
+  const SKILL_ICO = {
+    m: '<svg viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="900" fill="currentColor" font-family="inherit">Aa</text></svg>',
+    l: '<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="3" y="13" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="13" width="5" height="7" rx="2" fill="currentColor"/></svg>',
+    s: ICON.mic,
+  };
+  const SKILL_LABEL = { m: 'Từ và nghĩa', l: 'Nghe', s: 'Nói' };
+  const DIFF_LABEL = ['Chưa luyện', 'Dễ', 'Trung bình', 'Khó'];
+  // Biểu tượng 3 kỹ năng: màu theo mức cao nhất từng đạt (xám chưa luyện · xanh lá Dễ · xanh dương Trung bình · cam Khó), chấm trắng = đã luyện trong đợt lên cấp này
+  const skillDots = (id) => {
+    const { rd, sk } = skillsOf(id);
+    return el('span', { class: 'sk-row' }, ['m', 'l', 's'].map((k) => el('i', { class: 'sk d' + sk[k] + (rd[k] ? ' rd' : ''), title: SKILL_LABEL[k] + ': ' + DIFF_LABEL[sk[k]], html: SKILL_ICO[k] })));
+  };
+  const posTag = (w) => (w.pos && POS_ABBR[w.pos] ? el('span', { class: 'wb-pos' }, '(' + POS_ABBR[w.pos] + ')') : null);
   function wordBankPage() {
     let filter = 0, q = '';
+    let sort = SORTS.some((x) => x[0] === remember('wb-sort')) ? remember('wb-sort') : 'old';
     const list = el('div', { class: 'wb-list' });
     const input = el('input', { class: 'field', type: 'search', placeholder: 'Tìm từ tiếng Anh hoặc tiếng Việt…' });
     const chips = el('div', { class: 'wb-chips' });
-    const ids = () => poolIds(); // chỉ những từ đã mở khóa (đã học hoặc đã nạp)
+    const sortLabel = el('span', {}, '');
+    const sortBtn = el('button', { class: 'chip-btn wb-sort', 'aria-label': 'Sắp xếp', onclick: () => sortDialog() }, el('span', { class: 'ico', html: SORT_ICO }), sortLabel);
+    const sorted = (ids) => {
+      const lvl = (id) => levelOf(id);
+      const en = (id) => getWord(id).en.toLowerCase();
+      const pos = new Map(ids.map((id, i) => [id, i]));
+      const by = {
+        az: (a, b) => en(a).localeCompare(en(b)), za: (a, b) => en(b).localeCompare(en(a)),
+        old: (a, b) => pos.get(a) - pos.get(b), new: (a, b) => pos.get(b) - pos.get(a),
+        hi: (a, b) => lvl(b) - lvl(a) || en(a).localeCompare(en(b)), lo: (a, b) => lvl(a) - lvl(b) || en(a).localeCompare(en(b)),
+      }[sort];
+      return ids.slice().sort(by);
+    };
     const draw = () => {
+      sortLabel.textContent = SORTS.find((x) => x[0] === sort)[1];
       chips.replaceChildren(...[0, 1, 2, 3, 4, 5].map((l) => el('button', { class: 'wb-chip' + (filter === l ? ' on' : ''), style: { '--c': l ? LEVELS[l].color : '#fff' }, onclick: () => { filter = l; draw(); } }, l ? LEVELS[l].name : 'Tất cả')));
       const fq = fold(q);
-      const rows = ids().map(getWord).filter((w) => (!filter || (S.words[w.id] && levelOf(w.id) === filter)) && (!fq || fold(w.en).includes(fq) || fold(w.vi).includes(fq)));
-      list.replaceChildren(...rows.slice(0, 200).map((w) => {
-        const learned = !!S.words[w.id];
+      const rows = sorted(poolIds()).map(getWord).filter((w) => (!filter || levelOf(w.id) === filter) && (!fq || fold(w.en).includes(fq) || fold(w.vi).includes(fq)));
+      list.replaceChildren(...rows.slice(0, 250).map((w) => {
         const lv = levelOf(w.id);
-        return el('button', { class: 'wb-row' + (learned ? '' : ' future'), onclick: () => Voice.speak(w.en) },
-          el('span', { class: 'wb-emoji' }, pic(learned ? (w.emoji || '📝') : '❔')),
-          el('div', { class: 'wb-t' }, el('b', {}, w.en), el('small', {}, learned ? w.vi + (w.ipa ? '  ·  ' + w.ipa : '') : 'Bài ' + w.lessonNo + ' · chưa học')),
-          el('span', { class: 'lvl-chip', style: { '--c': LEVELS[lv].color } }, learned ? LEVELS[lv].name : 'Chưa học'));
+        return el('button', { class: 'wb-row', onclick: () => { Voice.speak(w.en); wordDialog(w); } },
+          el('div', { class: 'wb-t' }, el('b', {}, w.en, posTag(w)), el('small', {}, w.vi + (w.ipa ? '  ·  ' + w.ipa : ''))),
+          skillDots(w.id),
+          el('span', { class: 'lvl-chip', style: { '--c': LEVELS[lv].color } }, LEVELS[lv].name));
       }));
       if (!rows.length) list.append(el('p', { class: 'muted center' }, poolIds().length ? 'Không có từ phù hợp' : 'Chưa có từ nào. Học phần Từ vựng của một bài để mở khóa từ mới.'));
     };
+    function sortDialog() {
+      const sh = sheet('Sắp xếp từ', el('div', { class: 'sort-list' }, SORTS.map(([v, label, sub]) => el('button', { class: 'sort-row' + (v === sort ? ' on' : ''), onclick: () => {
+        sort = v; remember('wb-sort', v); Sfx.play('tap'); sh.close(); draw(); list.scrollTop = 0;
+      } }, el('span', { class: 'sort-dot' }), el('div', {}, el('b', {}, label), sub ? el('small', {}, sub) : null)))), { cls: 'sort-sheet' });
+    }
     input.addEventListener('input', () => { q = input.value; draw(); });
     draw();
-    page('Từ điển', el('div', { class: 'wb' }, levelBar(levelCounts()), input, chips, list,
-      el('button', { class: 'btn-soft wide', onclick: importSheet }, '＋ Nạp thêm từ từ bên ngoài')), { fit: true });
+    page('Từ điển', el('div', { class: 'wb' }, levelBar(levelCounts()), input, chips,
+      el('div', { class: 'sk-legend' }, el('span', {}, el('i', { class: 'sk d1', html: SKILL_ICO.m }), 'Từ & nghĩa'), el('span', {}, el('i', { class: 'sk d1', html: SKILL_ICO.l }), 'Nghe'),
+        el('span', {}, el('i', { class: 'sk d1', html: SKILL_ICO.s }), 'Nói'), el('span', { class: 'sk-key' }, el('b', { class: 'k1' }), 'Dễ', el('b', { class: 'k2' }), 'TB', el('b', { class: 'k3' }), 'Khó'),
+        el('span', { class: 'sk-key' }, el('b', { class: 'kd' }), 'đã luyện đợt này')),
+      list,
+      el('button', { class: 'btn-soft wide', onclick: importSheet }, '＋ Nạp thêm từ từ bên ngoài')), { fit: true, right: sortBtn });
   }
+  // Chi tiết một từ: nghĩa, ví dụ, 3 kỹ năng và điều kiện để lên cấp tiếp
+  function wordDialog(w) {
+    const lv = levelOf(w.id);
+    const { rd, sk } = skillsOf(w.id);
+    const need = lv <= 2 ? 1 : lv === 3 ? 2 : 3;
+    const miss = ['m', 'l', 's'].filter((k) => rd[k] < need).map((k) => SKILL_LABEL[k]);
+    const next = lv >= 5 ? 'Từ này đã ở cấp cao nhất (Thông thạo).'
+      : 'Để lên ' + LEVELS[window.Core.nextLevel(lv, need)].name + ': luyện đủ 3 kỹ năng ở mức ' + DIFF_LABEL[need] + (need < 3 ? ' trở lên' : '') + '.'
+        + (miss.length ? ' Đợt này còn thiếu: ' + miss.join(', ') + '.' : '');
+    const fullPos = w.pos && C.posNames ? C.posNames[w.pos] : '';
+    sheet(w.en, el('div', { class: 'wd' },
+      el('div', { class: 'wd-top' }, window.Ex.sayBtn(w.en, 'mini'), el('div', {}, el('b', {}, w.vi), el('small', {}, [fullPos, w.ipa].filter(Boolean).join(' · '))),
+        el('span', { class: 'lvl-chip', style: { '--c': LEVELS[lv].color } }, LEVELS[lv].name)),
+      w.ex ? el('div', { class: 'wd-ex' }, el('div', {}, el('span', {}, w.ex.en), window.Ex.sayBtn(w.ex.en, 'mini')), el('small', {}, w.ex.vi)) : null,
+      el('div', { class: 'wd-sk' }, ['m', 'l', 's'].map((k) => el('div', { class: 'wd-sk-row' },
+        el('i', { class: 'sk d' + sk[k] + (rd[k] ? ' rd' : ''), html: SKILL_ICO[k] }), el('b', {}, SKILL_LABEL[k]),
+        el('span', {}, 'Cao nhất: ' + DIFF_LABEL[sk[k]]), el('small', {}, rd[k] ? 'Đợt này: đã luyện mức ' + DIFF_LABEL[rd[k]] : 'Đợt này: chưa luyện')))),
+      el('p', { class: 'wd-next' }, next)), { cls: 'wd-sheet' });
+  }
+  const SORT_ICO = '<svg viewBox="0 0 24 24"><path d="M7 4v15M7 19l-3-3M7 19l3-3M17 20V5M17 5l-3 3M17 5l3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   // Phần "Hôm nay" và "7 ngày qua" (dùng ở tab Ôn tập và trang Thống kê)
   function todayWeek() {
@@ -388,6 +476,7 @@
         el('div', { class: 'set-row' }, el('b', { class: 'set-t' }, 'Nhắc học mỗi ngày'), time, toggle(set.remind.on, (v) => { set.remind.on = v; save(); applyRemind(); }))),
       el('div', { class: 'set-group' },
         linkRow('🎙️', 'Giọng nói', 'Bộ nhận giọng: ' + engineName + ' · thử micro', voicePage),
+        linkRow('🤖', 'Trợ lý AI', window.AI && window.AI.getKey() ? 'Đã có khóa API Claude' : 'Nhập khóa API Claude cho Bài tập tự chọn', () => window.AI.settingsPage()),
         linkRow('💾', 'Dữ liệu', 'Nạp từ, sao lưu, khôi phục, xóa tiến độ', dataPage)),
       foot);
   }
@@ -493,5 +582,5 @@
       } }, 'Khôi phục')));
   }
 
-  window.Screens = { home, review: reviewTab, stories, settings, pathSheet, statsPage, goalPage, wordBankPage, grammarPage, workoutPage, vocabPage, testPage, importSheet, carouselState };
+  window.Screens = { home, review: reviewTab, stories, settings, pathSheet, statsPage, goalPage, wordBankPage, grammarPage, vocabPage, testPage, importSheet, carouselState };
 })();
