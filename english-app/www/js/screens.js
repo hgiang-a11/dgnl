@@ -228,6 +228,8 @@
 
   // ================= Ôn ngữ pháp: nút lớn "Ôn lại ngữ pháp" + danh sách cấu trúc đã học (5 cấp như từ) =================
   const glv = (g) => (S.gram[g.id] && S.gram[g.id].level) || 1;
+  // Tên cấp của cấu trúc ngữ pháp: giống từ, riêng cấp 1 gọi là "Mới" (không phải "Từ mới")
+  const gName = (g) => (glv(g) <= 1 ? 'Mới' : LEVELS[glv(g)].name);
   const GRAM_DESC = { easy: 'Đọc câu tiếng Việt, chọn từ đúng điền vào câu tiếng Anh', mid: 'Đọc câu tiếng Việt, xếp các mảnh từ thành câu tiếng Anh',
     hard: 'Đọc câu tiếng Việt, tự gõ cả câu tiếng Anh', mix: 'Trộn ngẫu nhiên cả 3 dạng Dễ, Trung bình, Khó' };
   function grammarPage() {
@@ -240,7 +242,7 @@
       el('div', { class: 'sec-head' }, el('h2', {}, 'Cấu trúc đã học'), el('small', { class: 'muted' }, gs.length + ' cấu trúc')),
       el('div', { class: 'gram-list' }, gs.map((g) => el('button', { class: 'gram-row', onclick: () => { Sfx.play('tap'); gramDialog(pg, reopen, [g]); } },
         el('div', { class: 'gram-row-t' }, el('b', {}, g.title), el('small', {}, 'Bài ' + g.lessonNo + ' · ' + g.pattern)),
-        el('span', { class: 'lvl-chip', style: { '--c': LEVELS[glv(g)].color } }, LEVELS[glv(g)].name)))),
+        el('span', { class: 'lvl-chip', style: { '--c': LEVELS[glv(g)].color } }, gName(g))))),
       el('p', { class: 'vm-rule' }, 'Đúng hết các câu của một cấu trúc ngay lần đầu thì cấu trúc lên cấp. 🌱 Dễ: tới Đã ôn · 🌿 Trung bình: tới Đã thuộc · 🌳 Khó: lên Thông thạo')));
   }
   // Hộp tạo bài ngữ pháp. only = [g]: ôn riêng một cấu trúc (10 câu, không chọn số câu)
@@ -254,7 +256,7 @@
     const box = el('div', { class: 'gd-list' });
     const drawPair = () => box.replaceChildren(...pair().map((g) => el('div', { class: 'gd-row' }, el('span', {}, '📘'),
       el('div', { class: 'gd-t' }, el('b', {}, g.title), el('small', {}, g.pattern)),
-      el('span', { class: 'lvl-chip', style: { '--c': LEVELS[glv(g)].color } }, LEVELS[glv(g)].name))));
+      el('span', { class: 'lvl-chip', style: { '--c': LEVELS[glv(g)].color } }, gName(g)))));
     drawPair();
     const desc = el('p', { class: 'mode-desc' });
     const go = el('button', { class: 'btn-main wide' }, 'Tạo');
