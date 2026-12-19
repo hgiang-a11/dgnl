@@ -57,10 +57,10 @@ Thanh dưới có 4 tab: Trang chủ, Ôn tập, Truyện, Cài đặt.
 - **Bài tập kiểm tra**: 4 phần Nghe, Nói, Đọc, Viết. Hiện mới có giao diện, đang khóa (Sắp ra mắt).
 
 **Cấp của từ**: Từ mới → Đã học → Đã ôn → Đã thuộc → Thông thạo. Mỗi từ được luyện theo 3 kỹ năng: Từ và nghĩa, Nghe, Nói.
-- Từ chỉ lên cấp khi đã làm đúng **đủ 3 kỹ năng** (gọi là xong 1 vòng). Ví dụ Từ và nghĩa, Nghe làm ở mức Khó nhưng Nói chỉ ở mức Dễ thì vòng đó tính là Dễ.
-- Mỗi vòng lên 1 cấp, nhưng bị chặn ở mốc của độ khó: Dễ tối đa tới **Đã ôn**, Trung bình tối đa tới **Đã thuộc**, chỉ Khó mới lên được **Thông thạo**.
-- Làm khó thì được nhảy cấp: một vòng Trung bình đưa từ lên ít nhất Đã thuộc, một vòng Khó đưa thẳng lên Thông thạo (kể cả từ mới).
-- Trả lời sai: từ giữ nguyên cấp và được đưa vào ôn lại sớm; câu sai không được tính vào vòng. Từ không bao giờ bị hạ cấp.
+- Từ chỉ lên cấp khi đã làm đúng **đủ 3 kỹ năng** (gọi là xong 1 đợt). Ví dụ Từ và nghĩa, Nghe làm ở mức Khó nhưng Nói chỉ ở mức Dễ thì đợt đó tính là Dễ.
+- Mỗi đợt lên 1 cấp, nhưng bị chặn ở mốc của độ khó: Dễ tối đa tới **Đã ôn**, Trung bình tối đa tới **Đã thuộc**, chỉ Khó mới lên được **Thông thạo**.
+- Làm khó thì được nhảy cấp: một đợt Trung bình đưa từ lên ít nhất Đã thuộc, một đợt Khó đưa thẳng lên Thông thạo (kể cả từ mới).
+- Trả lời sai: từ giữ nguyên cấp và được đưa vào ôn lại sớm; câu sai không được tính vào đợt. Từ không bao giờ bị hạ cấp.
 - Mỗi lần ôn ưu tiên từ còn thiếu kỹ năng đang ôn (và chưa chạm mốc), rồi tới từ đến hạn ôn và từ ở cấp thấp. Từ càng thuộc càng được hẹn ôn lâu hơn (1, 3, 14 ngày).
 - Màn kết quả cho biết từ nào lên cấp; nếu không từ nào lên, có dòng nhắc lý do (chưa đủ 3 kỹ năng, hoặc đã chạm mốc của độ khó này).
 
@@ -69,13 +69,13 @@ Thanh dưới có 4 tab: Trang chủ, Ôn tập, Truyện, Cài đặt.
 | Từ và nghĩa | Nối 5 cặp: tiếng Anh bên trái, tiếng Việt bên phải | Hiện nghĩa tiếng Việt, gõ từ tiếng Anh và chọn trong khung gợi ý | Hiện nghĩa tiếng Việt, tự gõ từ tiếng Anh lên các gạch |
 | Nghe | Nhiều loa và các từ, nghe rồi nối | Một loa, chọn từ vừa nghe | Nghe từ tiếng Anh rồi gõ lại từ đó |
 | Nói | Nghe mẫu rồi đọc theo | Chỉ có từ và phiên âm, tự đọc | Chỉ thấy nghĩa tiếng Việt, nói từ tiếng Anh |
-| Tổng hợp | Trộn ngẫu nhiên cả 3 kỹ năng ở mức Dễ; mỗi từ được giao kỹ năng nó còn thiếu trong vòng | Như vậy, ở mức Trung bình | Như vậy, ở mức Khó |
+| Tổng hợp | Trộn ngẫu nhiên cả 3 kỹ năng ở mức Dễ; mỗi từ được giao kỹ năng nó còn thiếu trong đợt | Như vậy, ở mức Trung bình | Như vậy, ở mức Khó |
 
 Phần Nói đã được nới cho dễ đạt hơn: app xét tới 5 kết quả máy nghe được và lấy kết quả tốt nhất, coi chữ cái đọc giống từ là đúng (c = see, u = you…), chấp nhận cách viết Anh/Mỹ (colour = color) và tự ghép từ bị máy tách đôi (good bye = goodbye).
 
 **Từ điển**: không còn ảnh, mỗi từ có loại từ viết tắt (n) danh từ, (v) động từ, (adj) tính từ…
 - Nút sắp xếp cạnh tiêu đề: A→Z, Z→A, cũ→mới, mới→cũ, cấp cao→thấp, cấp thấp→cao (app nhớ lựa chọn).
-- Mỗi dòng có 3 biểu tượng kỹ năng (Aa = Từ và nghĩa, tai nghe = Nghe, micro = Nói): màu cho biết mức cao nhất từng làm đúng (xám chưa làm, xanh lá Dễ, xanh dương Trung bình, vàng Khó); chấm nhỏ là kỹ năng đã luyện trong vòng hiện tại.
+- Mỗi dòng có 3 biểu tượng kỹ năng (Aa = Từ và nghĩa, tai nghe = Nghe, micro = Nói): màu cho biết mức cao nhất từng làm đúng (xám chưa làm, xanh lá Dễ, xanh dương Trung bình, vàng Khó); chấm nhỏ là kỹ năng đã luyện trong đợt hiện tại.
 - Chạm vào một từ để xem chi tiết và còn thiếu kỹ năng nào để lên cấp tiếp.
 
 **Ngữ pháp**: mỗi cấu trúc cũng có 5 cấp như từ. Bấm "Ôn lại ngữ pháp" để chọn:
