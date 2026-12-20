@@ -11,7 +11,8 @@ const FILES = ['content/a0.js', 'content/a1.js', 'content/readings.js', 'content
 const store = new Map();
 const localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
 const window = { localStorage, matchMedia: () => ({ matches: false }) };
-const ctx = vm.createContext({ window, localStorage, console, setTimeout, clearTimeout, navigator: {}, TextEncoder });
+const navigator = {};
+const ctx = vm.createContext({ window, localStorage, console, setTimeout, clearTimeout, navigator, TextEncoder });
 for (const f of FILES) vm.runInContext(readFileSync(join(js, f), 'utf8'), ctx, { filename: f });
 const { Core, AI, Gen } = window;
 // Học 5 bài đầu
@@ -28,13 +29,15 @@ const throws = (f) => { try { f(); return false; } catch (e) { return true; } };
 
 console.log('Bài đọc AI → ô trống:');
 {
-  const data = AI.clean('reading', { title: 'At the market', title_vi: 'Ở chợ', sentences: [
-    { en: 'Lan goes to the market with her [[mother]].', vi: 'a' },
-    { en: 'They buy [[apples]] and [[bread]].', vi: 'b' },
-    { en: 'She likes the [[red,]] sweet apples.', vi: 'c' },
-    { en: 'It is [[purple-ish]] and nice.', vi: 'd' },
-    { en: 'They drink water at home.', vi: 'e' },
+  const data = AI.clean('reading', { title: 'At the market', sentences: [
+    'Lan goes to the market with her [[mother]].',
+    'They buy [[apples]] and [[bread]].',
+    'She likes the [[red,]] sweet apples.',
+    'It is [[purple-ish]] and nice.',
+    'They drink water at home.',
+    '   ',
   ] });
+  check('bài đọc: câu là chuỗi, bỏ câu rỗng, nghĩa để trống chờ người học chạm', data.sentences.length === 5 && data.sentences.every((x) => typeof x.en === 'string' && x.vi === '') && !('title_vi' in data));
   const items = AI.clozeItems(data, [id('mother'), id('apple'), id('bread'), id('red'), id('water')]);
   const boxes = items.filter((x) => !x.plain);
   check('có 5 ô (4 từ đánh dấu + 1 từ AI quên đánh dấu)', boxes.length === 5, boxes.map((b) => b.answer).join(','));
@@ -51,18 +54,56 @@ console.log('Bài đọc AI → ô trống:');
 }
 console.log('Kiểm tra dữ liệu AI trả về:');
 {
-  check('bài đọc thiếu tiêu đề bị từ chối', throws(() => AI.clean('reading', { sentences: [{ en: 'a', vi: 'b' }, { en: 'c', vi: 'd' }] })));
-  check('bài đọc 1 câu bị từ chối', throws(() => AI.clean('reading', { title: 't', sentences: [{ en: 'a', vi: 'b' }] })));
-  const t = AI.clean('talk', { title: 't', lines: [{ role: 'Q', en: 'Hi?', vi: 'x' }, { role: 'A', en: 'Hello.', vi: 'y' }, { role: 'Z', en: 'Odd', vi: 'z' }, { role: 'A', en: '', vi: '' }] });
+  check('bài đọc thiếu tiêu đề bị từ chối', throws(() => AI.clean('reading', { sentences: ['a', 'c'] })));
+  check('bài đọc 1 câu bị từ chối', throws(() => AI.clean('reading', { title: 't', sentences: ['a'] })));
+  const t = AI.clean('talk', { title: 't', lines: [{ role: 'Q', en: 'Hi?' }, { role: 'A', en: 'Hello.' }, { role: 'Z', en: 'Odd' }, { role: 'A', en: '' }] });
   check('hội thoại: bỏ dòng rỗng, vai lạ coi là máy hỏi', t.lines.length === 3 && t.lines[2].role === 'Q');
-  check('hội thoại không có câu của người học bị từ chối', throws(() => AI.clean('talk', { title: 't', lines: [{ role: 'Q', en: 'Hi?', vi: '' }, { role: 'Q', en: 'Yo?', vi: '' }] })));
-  const L = { title: 't', lines: [{ who: 'F', en: 'Hi.', vi: '' }, { who: 'M', en: 'Hello.', vi: '' }], questions: [
+  check('hội thoại: mỗi dòng có vi rỗng (dịch khi chạm)', t.lines.every((l) => l.vi === ''));
+  check('hội thoại không có câu của người học bị từ chối', throws(() => AI.clean('talk', { title: 't', lines: [{ role: 'Q', en: 'Hi?' }, { role: 'Q', en: 'Yo?' }] })));
+  const L = { title: 't', lines: [{ who: 'F', en: 'Hi.' }, { who: 'M', en: 'Hello.' }], questions: [
     { q: 'Q1', options: ['a', 'b', 'c', 'd'], answer: 1 }, { q: 'Q2', options: ['a', 'b', 'c', 'd'], answer: 3 },
     { q: 'Q3', options: ['a', 'a', 'c', 'd'], answer: 0 }, { q: 'Q4', options: ['a', 'b', 'c'], answer: 0 }, { q: 'Q5', options: ['a', 'b', 'c', 'd'], answer: 7 }, { q: 'Q6', options: ['w', 'x', 'y', 'z'], answer: 0 }] };
   const l = AI.clean('listen', L);
   check('bài nghe: bỏ câu hỏi trùng lựa chọn, thiếu lựa chọn, sai đáp án', l.questions.length === 3 && l.questions.map((q) => q.q).join() === 'Q1,Q2,Q6');
   check('bài nghe ít hơn 3 câu hỏi bị từ chối', throws(() => AI.clean('listen', Object.assign({}, L, { questions: L.questions.slice(0, 2) }))));
+  check('bài nghe: dòng thoại có vi rỗng', l.lines.every((x) => x.vi === ''));
 }
+console.log('Bớt token: khuôn trả lời, mức trần, lời nhắc:');
+{
+  const keys = (o, out = []) => { if (o && typeof o === 'object') Object.entries(o).forEach(([k, v]) => { if (k === 'properties') out.push(...Object.keys(v)); keys(v, out); }); return out; };
+  ['reading', 'talk', 'listen'].forEach((m) => {
+    const ks = keys(AI.MODES[m].schema);
+    check(m + ': khuôn trả lời không còn vi / title_vi', !ks.includes('vi') && !ks.includes('title_vi'), ks.join(','));
+    check(m + ': không còn mức trần cố định', !('tokens' in AI.MODES[m]));
+  });
+  check('bài đọc: câu là mảng chuỗi', AI.MODES.reading.schema.properties.sentences.items.type === 'string');
+  const want = { reading: { A0: 1000, A1: 1000, A2: 1000, B1: 1500, B2: 1500, C1: 2000, C2: 2000 }, talk: { A0: 1200, C2: 1200 }, listen: { A0: 2000, C2: 2000 } };
+  Object.entries(want).forEach(([m, lv]) => Object.entries(lv).forEach(([l, n]) => check('mức trần ' + m + ' ' + l + ' = ' + n, AI.tokensFor(m, l) === n, String(AI.tokensFor(m, l)))));
+  const W = [Core.getWord(id('apple')), Core.getWord(id('mother'))];
+  const pr = Object.fromEntries(['reading', 'talk', 'listen'].map((m) => [m, AI.MODES[m].prompt(W, 'A1')]));
+  Object.entries(pr).forEach(([m, p]) => {
+    check(m + ': lời nhắc không đòi bản dịch tiếng Việt', !/Vietnamese/i.test(p));
+    check(m + ': lời nhắc bắt dùng đúng dạng từ', /exactly as given \(do not change the form/.test(p) && !/any form/.test(p));
+    check(m + ': vẫn kèm nghĩa tiếng Việt của từ trong danh sách', p.includes('apple (' + W[0].vi + ')'));
+    check(m + ': từ khác không vượt trình độ', /at or below level A1/.test(p));
+  });
+  check('bài đọc: ví dụ [[apple]], không đổi dạng số nhiều/thì', pr.reading.includes('e.g. [[apple]]') && pr.reading.includes('(do not change the form: no plural, no tense change)'));
+  check('hội thoại: từ mục tiêu CHỈ ở lời người học', pr.talk.includes("ONLY in A lines (the learner's lines), never in Q lines") && !/mostly in A lines/.test(pr.talk));
+  check('bài nghe: 5 câu hỏi, đáp án 0-3', pr.listen.includes('exactly 5 multiple-choice') && pr.listen.includes("'answer' is the index (0-3)"));
+}
+console.log('Dịch khi chạm vào câu:');
+await (async () => {
+  const item = { id: 'aitest', mode: 'reading', level: 'A1', words: [], data: AI.clean('reading', { title: 'T', sentences: ['I like [[apples]].', 'It is red.'] }) };
+  item.data.sentences[0].vi = 'Tôi thích táo.';
+  const v = await AI.translateLine(item, 'I like apples.');
+  check('câu đã dịch rồi thì lấy lại, không gọi AI', v === 'Tôi thích táo.');
+  navigator.onLine = false;
+  let msg = '';
+  try { await AI.translateLine(item, 'It is red.'); } catch (e) { msg = e.viMsg; }
+  navigator.onLine = undefined;
+  check('mất mạng: báo "Cần internet để xem nghĩa"', msg === 'Cần internet để xem nghĩa', msg);
+  check('mất mạng: không ghi gì vào bài', item.data.sentences[1].vi === '');
+})();
 console.log('Câu ôn ngữ pháp:');
 {
   let total = 0, bad = 0;

@@ -5,6 +5,9 @@
  * - Tạo bài cần internet. Bài vừa tạo được giữ tạm trên máy (làm được cả khi mất mạng) và tự xóa khi làm xong,
  *   trừ khi bấm nút Lưu cạnh tiêu đề.
  * - Bộ kết nối Claude (vendor/anthropic-sdk.js) chỉ được nạp khi cần, để mở ứng dụng nhanh.
+ * - Tiết kiệm token: AI chỉ viết tiếng Anh. Nghĩa tiếng Việt của một câu chỉ được tạo khi người học chạm vào câu đó
+ *   (translateLine), rồi lưu lại để lần sau không phải gọi AI nữa.
+ * - Số token của mỗi lần gọi được ghi trên máy (localStorage 'hta-ai-usage', 20 lần gần nhất), không gửi đi đâu.
  */
 (function () {
   'use strict';
@@ -20,6 +23,8 @@
   const ITEMS = 'hta-ai-items';
   const MAX_WORDS = 10;
   const MAX_TEMP = 10; // số bài tạm (chưa lưu) giữ tối đa trên máy
+  const USAGE = 'hta-ai-usage';
+  const MAX_USAGE = 20; // số lần gọi AI được ghi lại
 
   // ---------- Lưu trên máy ----------
   const store = {
@@ -75,19 +80,34 @@
     return sdkP;
   }
   const SYSTEM = 'You create English practice material for a Vietnamese learner. Match the requested CEFR level exactly in vocabulary, '
-    + 'grammar and length. Write natural, correct English and natural Vietnamese translations. Keep the content friendly and suitable for all ages.';
-  async function ask(prompt, schema, maxTokens, signal) {
+    + 'grammar and length. Write natural, correct English. Keep the content friendly and suitable for all ages.';
+  // Ghi số token của mỗi lần gọi AI (chỉ lưu trên máy, giữ MAX_USAGE lần gần nhất)
+  function loadUsage() { try { const a = JSON.parse(store.get(USAGE) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function logUsage(msg, info) {
+    const u = msg && msg.usage;
+    if (!u) return;
+    const rec = { at: Date.now(), mode: info.mode || 'other', level: info.level || '', in: u.input_tokens || 0, out: u.output_tokens || 0 };
+    if ((msg.content || []).some((b) => b.type === 'thinking')) rec.think = true; // phần AI tự suy nghĩ cũng tính vào token ra
+    if (msg.stop_reason && msg.stop_reason !== 'end_turn') rec.stop = msg.stop_reason;
+    store.set(USAGE, JSON.stringify(loadUsage().concat([rec]).slice(-MAX_USAGE)));
+  }
+  // info: { mode, level } để ghi token; system: lời dặn riêng; noThink: tắt phần suy nghĩ (cho câu trả lời rất ngắn)
+  async function ask(prompt, schema, maxTokens, signal, info) {
+    info = info || {};
     const key = getKey();
     if (!key) throw new AIError('nokey', 'Chưa có khóa API Claude. Vào Cài đặt → Trợ lý AI để nhập khóa.');
     const Anthropic = await loadSdk();
-    const client = new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true, maxRetries: 2, timeout: 60000 });
-    const msg = await client.messages.create({
+    const client = new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true, maxRetries: 1, timeout: 35000 });
+    const body = {
       model: MODEL,
       max_tokens: maxTokens,
-      system: SYSTEM,
+      system: info.system || SYSTEM,
       messages: [{ role: 'user', content: prompt }],
       output_config: { effort: 'low', format: { type: 'json_schema', schema } },
-    }, { signal });
+    };
+    if (info.noThink) body.thinking = { type: 'disabled' };
+    const msg = await client.messages.create(body, { signal });
+    logUsage(msg, info);
     if (msg.stop_reason === 'refusal') throw new AIError('refusal', 'AI từ chối tạo bài với các từ này. Hãy thử chọn từ khác.');
     if (msg.stop_reason === 'max_tokens') throw new AIError('cut', 'Bài tạo ra quá dài nên bị cắt ngang. Hãy thử lại hoặc chọn trình độ thấp hơn.');
     const text = (msg.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
@@ -127,39 +147,42 @@
   const wordList = (W) => W.map((w) => w.en + ' (' + w.vi + ')').join('; ');
   const obj = (props, req) => ({ type: 'object', properties: props, required: req || Object.keys(props), additionalProperties: false });
   const S_ = { type: 'string' };
+  // AI chỉ viết tiếng Anh (không kèm bản dịch) để bớt token. Nghĩa tiếng Việt tạo khi người học chạm vào câu.
   const MODES = {
     reading: {
-      icon: '📖', name: 'Bài đọc', sub: 'Đoạn văn kiểu đề thi, điền từ còn thiếu', make: 'Tạo bài đọc mới', tokens: 4000,
-      schema: obj({ title: S_, title_vi: S_, sentences: { type: 'array', items: obj({ en: S_, vi: S_ }) } }),
+      icon: '📖', name: 'Bài đọc', sub: 'Đoạn văn kiểu đề thi, điền từ còn thiếu', make: 'Tạo bài đọc mới',
+      schema: obj({ title: S_, sentences: { type: 'array', items: S_ } }),
       prompt: (W, lv) => {
         const c = CEFR[lv];
         return 'Task: write an exam-style reading text (an article, email, notice or short story, like the reading part of an English exam). '
           + 'CEFR level ' + lv + '. Length: ' + c.len + '. Language: ' + c.style + '.\n'
-          + 'Use EVERY target word at least once (any form, e.g. plural or past tense). Wrap each use of a target word in double square brackets, '
-          + 'e.g. [[apples]]. Do not bracket any other word.\n'
+          + 'Use EVERY target word at least once, exactly as given (do not change the form: no plural, no tense change). '
+          + 'Wrap each use of a target word in double square brackets, e.g. [[apple]]. Do not bracket any other word.\n'
+          + 'All other words must be at or below level ' + lv + '.\n'
           + 'Target words: ' + wordList(W) + '.\n'
           + 'Topic idea (ignore it if it does not fit the words): ' + TOPICS[Math.random() * TOPICS.length | 0] + '.\n'
-          + 'Return the text split into sentences, each with its Vietnamese translation (no brackets in the translation), plus a short English title and its Vietnamese translation.';
+          + 'Return a short English title and the text split into sentences.';
       },
     },
     talk: {
-      icon: '💬', name: 'Hội thoại', sub: 'Nhập vai, máy hỏi và bạn nói câu trả lời', make: 'Tạo hội thoại mới', tokens: 3000,
-      schema: obj({ title: S_, title_vi: S_, lines: { type: 'array', items: obj({ role: { type: 'string', enum: ['Q', 'A'] }, en: S_, vi: S_ }) } }),
+      icon: '💬', name: 'Hội thoại', sub: 'Nhập vai, máy hỏi và bạn nói câu trả lời', make: 'Tạo hội thoại mới',
+      schema: obj({ title: S_, lines: { type: 'array', items: obj({ role: { type: 'string', enum: ['Q', 'A'] }, en: S_ }) } }),
       prompt: (W, lv) => {
         const c = CEFR[lv];
         return 'Task: write a role-play conversation for speaking practice. CEFR level ' + lv + ' (' + c.style + ').\n'
-          + 'Q is the app, A is the learner. Exactly ' + c.talk + ' lines, alternating Q, A, Q, A… and starting with Q. '
+          + 'Q is the app, A is the learner. Exactly ' + c.talk + ' lines, alternating Q, A, Q, A... and starting with Q. '
           + 'Q asks a question or says something; A answers naturally. Each A line has ' + c.say + ' and is easy to say aloud.\n'
-          + 'Use EVERY target word at least once, mostly in A lines. Do not use brackets.\n'
+          + 'Use EVERY target word at least once, exactly as given (do not change the form), ONLY in A lines (the learner\'s lines), never in Q lines. '
+          + 'Do not use brackets. All other words at or below level ' + lv + '.\n'
           + 'Target words: ' + wordList(W) + '.\n'
-          + 'Give each line its Vietnamese translation, plus a short English title and its Vietnamese translation.';
+          + 'Return a short English title and the lines.';
       },
     },
     listen: {
-      icon: '🎧', name: 'Nghe hội thoại', sub: 'Nghe 2 người nói, trả lời câu hỏi', make: 'Tạo bài nghe mới', tokens: 4000,
+      icon: '🎧', name: 'Nghe hội thoại', sub: 'Nghe 2 người nói, trả lời câu hỏi', make: 'Tạo bài nghe mới',
       schema: obj({
-        title: S_, title_vi: S_,
-        lines: { type: 'array', items: obj({ who: { type: 'string', enum: ['M', 'F'] }, en: S_, vi: S_ }) },
+        title: S_,
+        lines: { type: 'array', items: obj({ who: { type: 'string', enum: ['M', 'F'] }, en: S_ }) },
         questions: { type: 'array', items: obj({ q: S_, options: { type: 'array', items: S_ }, answer: { type: 'integer', enum: [0, 1, 2, 3] } }) },
       }),
       prompt: (W, lv) => {
@@ -167,27 +190,35 @@
         return 'Task: write a listening test. CEFR level ' + lv + ' (' + c.style + ').\n'
           + 'First a natural conversation between a man (M) and a woman (F), exactly ' + c.listen + ' lines. '
           + 'Then exactly 5 multiple-choice comprehension questions in English about the conversation. Each question has 4 options and '
-          + '"answer" is the index (0-3) of the only correct option. Questions must need careful listening; wrong options must be clearly wrong.\n'
-          + 'Use EVERY target word at least once in the conversation. Do not use brackets.\n'
+          + '\'answer\' is the index (0-3) of the only correct option. Questions must need careful listening; wrong options must be clearly wrong.\n'
+          + 'Use EVERY target word at least once in the conversation, exactly as given (do not change the form). Do not use brackets. '
+          + 'All other words at or below level ' + lv + '.\n'
           + 'Target words: ' + wordList(W) + '.\n'
-          + 'Give each conversation line its Vietnamese translation, plus a short English title and its Vietnamese translation.';
+          + 'Return a short English title, the conversation lines and the questions.';
       },
     },
   };
+  // Mức trần token AI được viết ra cho một bài (bài càng dài theo trình độ thì trần càng cao)
+  function tokensFor(mode, level) {
+    if (mode === 'reading') return /^A/.test(level) ? 1000 : /^B/.test(level) ? 1500 : 2000;
+    if (mode === 'talk') return 1200;
+    return 2000;
+  }
 
   // ---------- Kiểm tra và chuẩn hóa bài AI trả về ----------
   const str = (x) => typeof x === 'string' && x.trim().length > 0;
+  // AI không gửi nghĩa tiếng Việt nữa: mỗi câu/dòng có vi = '' (điền sau, khi người học chạm vào câu)
   function clean(mode, d) {
     if (!d || !str(d.title)) throw new AIError('bad', 'AI trả về bài không đầy đủ. Hãy thử lại.');
-    const out = { title: d.title.trim(), title_vi: str(d.title_vi) ? d.title_vi.trim() : '' };
+    const out = { title: d.title.trim() };
     if (mode === 'reading') {
-      out.sentences = (d.sentences || []).filter((s) => s && str(s.en)).map((s) => ({ en: s.en.trim(), vi: str(s.vi) ? s.vi.trim() : '' }));
+      out.sentences = (d.sentences || []).map((s) => (s && typeof s === 'object' ? s.en : s)).filter(str).map((en) => ({ en: en.trim(), vi: '' }));
       if (out.sentences.length < 2) throw new AIError('bad', 'AI trả về bài đọc quá ngắn. Hãy thử lại.');
     } else if (mode === 'talk') {
-      out.lines = (d.lines || []).filter((l) => l && str(l.en)).map((l) => ({ role: l.role === 'A' ? 'A' : 'Q', en: l.en.trim(), vi: str(l.vi) ? l.vi.trim() : '' }));
+      out.lines = (d.lines || []).filter((l) => l && str(l.en)).map((l) => ({ role: l.role === 'A' ? 'A' : 'Q', en: l.en.trim(), vi: '' }));
       if (out.lines.filter((l) => l.role === 'A').length < 1 || out.lines.length < 2) throw new AIError('bad', 'AI trả về hội thoại không đầy đủ. Hãy thử lại.');
     } else {
-      out.lines = (d.lines || []).filter((l) => l && str(l.en)).map((l) => ({ who: l.who === 'F' ? 'F' : 'M', en: l.en.trim(), vi: str(l.vi) ? l.vi.trim() : '' }));
+      out.lines = (d.lines || []).filter((l) => l && str(l.en)).map((l) => ({ who: l.who === 'F' ? 'F' : 'M', en: l.en.trim(), vi: '' }));
       out.questions = (d.questions || []).filter((q) => q && str(q.q) && Array.isArray(q.options) && q.options.length === 4 && q.options.every(str)
         && new Set(q.options.map((o) => o.trim().toLowerCase())).size === 4 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer <= 3)
         .map((q) => ({ q: q.q.trim(), options: q.options.map((o) => o.trim()), answer: q.answer }));
@@ -237,6 +268,40 @@
     return out;
   }
 
+  // ---------- Nghĩa tiếng Việt của một câu: chỉ tạo khi người học chạm vào câu đó ----------
+  // Lưu vào it.data (và lên máy nếu bài còn được giữ) để lần sau không gọi AI nữa. Không dịch hàng loạt.
+  const TR_SYSTEM = 'You translate English into natural, simple Vietnamese for a Vietnamese learner of English. Keep the exact meaning.';
+  const trWait = new Map(); // câu đang chờ dịch: chạm nhiều lần cũng chỉ gọi AI một lần
+  const viErr = (m) => Object.assign(new Error(m), { viMsg: m });
+  function translateLine(item, text) {
+    const d = item.data;
+    const rows = (item.mode === 'reading' ? d.sentences : d.lines) || [];
+    const row = rows.find((r) => (item.mode === 'reading' ? strip(r.en) : r.en) === text) || null;
+    if (row && row.vi) return Promise.resolve(row.vi);
+    const NO_NET = 'Cần internet để xem nghĩa';
+    if (navigator.onLine === false) return Promise.reject(viErr(NO_NET));
+    const k = item.id + '\n' + text;
+    if (!trWait.has(k)) {
+      trWait.set(k, ask('Translate this English sentence into Vietnamese:\n' + text, obj({ vi: S_ }), 150, undefined,
+        { mode: 'translate', level: item.level, system: TR_SYSTEM, noThink: true })
+        .then((r) => {
+          const vi = r && str(r.vi) ? r.vi.trim() : '';
+          if (!vi) throw new AIError('bad', 'Chưa dịch được câu này. Chạm lại để thử lại.');
+          if (row) { row.vi = vi; if (getItem(item.id)) putItem(item); } // bài tạm đã làm xong (đã tự xóa) thì không lưu lại
+          return vi;
+        }, (e) => {
+          const A = window.Anthropic || {};
+          const offline = navigator.onLine === false || (typeof A.APIConnectionError === 'function' && e instanceof A.APIConnectionError && !(typeof A.APIConnectionTimeoutError === 'function' && e instanceof A.APIConnectionTimeoutError));
+          if (offline) throw viErr(NO_NET);
+          if (e && e.code === 'cut') throw viErr('Câu này dài quá, chưa dịch được.');
+          throw viErr(explain(e) || 'Đã hủy.');
+        })
+        .catch((e) => { throw e && e.viMsg ? e : viErr(explain(e) || 'Chưa dịch được câu này. Chạm lại để thử lại.'); })
+        .finally(() => trWait.delete(k)));
+    }
+    return trWait.get(k);
+  }
+
   // ---------- Chạy bài ----------
   async function runItem(it) {
     if (it.mode === 'reading') return runReading(it);
@@ -264,13 +329,14 @@
     markActive();
     const v = await Flow.summary({ icon: '📖', title: 'Xong bài đọc!', sub: d.title + ' · ' + it.level, stats: [['Ô điền đúng', right, '/' + total], ['Lên cấp', changes.length]],
       changes, confetti: right === total, extra: saveRow(it), alt: 'Xem bài đọc', btn: 'Xong' });
-    if (v === 'alt') await Flow.readScreen({ title: '📖 ' + d.title, hint: (d.title_vi ? d.title_vi + '. ' : '') + 'Chạm vào câu để xem nghĩa, chạm vào từ để tra nghĩa.', lines: d.sentences.map((s) => ({ en: strip(s.en), vi: s.vi })), button: 'Xong' });
+    if (v === 'alt') await Flow.readScreen({ title: '📖 ' + d.title, hint: (d.title_vi ? d.title_vi + '. ' : '') + 'Chạm vào câu để xem nghĩa, chạm vào từ để tra nghĩa.', lines: d.sentences.map((s) => ({ en: strip(s.en), vi: s.vi })), button: 'Xong',
+      translate: (l) => translateLine(it, l.en) });
     closeFlow();
   }
   async function runTalk(it) {
     const d = it.data;
     const W = it.words.map(getWord).filter(Boolean);
-    const ex = Object.assign(make.talk(d.title, d.lines.map((l) => [l.role === 'Q' ? 'A' : 'B', l.en, l.vi]), W), { save: saveCtl(it) });
+    const ex = Object.assign(make.talk(d.title, d.lines.map((l) => [l.role === 'Q' ? 'A' : 'B', l.en, l.vi]), W), { save: saveCtl(it), translate: (l) => translateLine(it, l.en) });
     const r = await Flow.runSession([ex]);
     const changes = Flow.applyResults(r);
     if (r.exited) { closeFlow(); return; }
@@ -278,7 +344,8 @@
     markActive();
     const v = await Flow.summary({ icon: '💬', title: 'Xong hội thoại!', sub: d.title + ' · ' + it.level, stats: [['Câu đã nói', d.lines.filter((l) => l.role === 'A').length], ['Lên cấp', changes.length]],
       changes, confetti: !!r.correct, skipped: r.skipped, extra: saveRow(it), alt: 'Xem lời thoại', btn: 'Xong' });
-    if (v === 'alt') await Flow.readScreen({ title: '💬 ' + d.title, hint: 'A: máy nói · B: bạn nói. Chạm vào câu để xem nghĩa.', lines: d.lines.map((l) => ({ en: l.en, vi: l.vi, who: l.role === 'Q' ? 'A' : 'B' })), button: 'Xong' });
+    if (v === 'alt') await Flow.readScreen({ title: '💬 ' + d.title, hint: 'A: máy nói · B: bạn nói. Chạm vào câu để xem nghĩa.', lines: d.lines.map((l) => ({ en: l.en, vi: l.vi, who: l.role === 'Q' ? 'A' : 'B' })), button: 'Xong',
+      translate: (l) => translateLine(it, l.en) });
     closeFlow();
   }
   // Nghe hội thoại: được nghe tối đa 3 lần (giọng nam / nữ khác nhau), rồi trả lời câu hỏi, không nghe lại được nữa
@@ -340,7 +407,8 @@
       confetti: r.correct === r.answers, extra: saveRow(it), alt: 'Xem lời thoại', btn: 'Xong' });
     if (v === 'alt') await Flow.readScreen({ title: '🎧 ' + d.title, hint: 'Lời thoại và câu trả lời đúng. Chạm vào câu để xem nghĩa.',
       lines: d.lines.map((l) => ({ en: l.en, vi: l.vi, who: l.who === d.lines[0].who ? 'A' : 'B' }))
-        .concat(d.questions.map((q, i) => ({ en: (i + 1) + '. ' + q.q + ' → ' + q.options[q.answer], vi: '' }))), button: 'Xong' });
+        .concat(d.questions.map((q, i) => ({ en: (i + 1) + '. ' + q.q + ' → ' + q.options[q.answer], vi: '', tr: false }))), button: 'Xong',
+      translate: (l) => translateLine(it, l.en) });
     closeFlow();
   }
 
@@ -420,6 +488,7 @@
     const showErr = (msg) => { err.textContent = msg || ''; err.hidden = !msg; };
     const busy = (on) => {
       go.disabled = on || !words.length;
+      go.classList.toggle('busy', on); // vòng xoay và chữ nằm giữa nút, cách nhau một khoảng
       go.replaceChildren(...(on ? [el('span', { class: 'spin' }), el('span', {}, 'Đang tạo bài…')] : [el('span', {}, 'Tạo')]));
       cancel.hidden = !on;
     };
@@ -433,7 +502,7 @@
       busy(true);
       try {
         const W = words.map(getWord).filter(Boolean);
-        const data = clean(mode, await ask(m.prompt(W, level), m.schema, m.tokens, ctrl.signal));
+        const data = clean(mode, await ask(m.prompt(W, level), m.schema, tokensFor(mode, level), ctrl.signal, { mode, level }));
         const it = { id: 'ai' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), mode, level, words: words.slice(), data, created: Date.now(), saved: false, done: false };
         if (mode === 'reading' && !clozeItems(data, it.words).some((x) => !x.plain)) throw new AIError('bad', 'AI chưa dùng từ nào bạn chọn. Hãy thử lại.');
         putItem(it);
@@ -486,6 +555,22 @@
   }
 
   // ---------- Cài đặt → Trợ lý AI ----------
+  const USE_NAMES = { reading: 'Bài đọc', talk: 'Hội thoại', listen: 'Nghe hội thoại', translate: 'Dịch câu', test: 'Kiểm tra khóa' };
+  // Danh sách đơn giản: mỗi lần gọi AI gần đây dùng bao nhiêu token (mới nhất ở trên)
+  function usageList() {
+    const all = loadUsage().slice().reverse();
+    const when = (t) => new Date(t).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+    const rows = all.map((r) => el('div', { class: 'use-row' },
+      el('div', { class: 'use-t' }, el('b', {}, (USE_NAMES[r.mode] || r.mode) + (r.level ? ' · ' + r.level : '')), el('small', {}, when(r.at))),
+      el('div', { class: 'use-n' }, r.in + ' vào · ' + r.out + ' ra' + (r.think ? ' 💭' : '') + (r.stop === 'max_tokens' ? ' ✂️' : ''))));
+    const flags = all.some((r) => r.think || r.stop === 'max_tokens')
+      ? el('p', { class: 'muted small' }, [all.some((r) => r.think) ? '💭 = AI tự suy nghĩ trước khi viết, phần này cũng tính vào token ra.' : '',
+        all.some((r) => r.stop === 'max_tokens') ? '✂️ = bị cắt vì chạm mức trần token.' : ''].filter(Boolean).join(' ')) : null;
+    const sh = sheet(MAX_USAGE + ' lần gọi AI gần nhất', el('div', { class: 'use-list' },
+      el('p', { class: 'muted small' }, 'Token vào: phần app gửi cho AI. Token ra: phần AI viết ra (đắt gấp 5 lần token vào). Chỉ lưu trên máy này.'),
+      rows.length ? el('div', { class: 'use-rows' }, rows) : el('p', { class: 'muted center' }, 'Chưa có lần gọi nào.'), flags,
+      el('button', { class: 'btn-main wide', onclick: () => sh.close() }, 'Đóng')), { cls: 'use-sheet' });
+  }
   function settingsPage(opts) {
     opts = opts || {};
     const status = el('div', { class: 'ai-status' });
@@ -506,26 +591,36 @@
       if (!/^sk-ant-/.test(v) || /\s/.test(v)) { note('Khóa API Claude thường bắt đầu bằng "sk-ant-" và không có dấu cách.'); return; }
       setKey(v); input.value = ''; note('Đã lưu khóa trên máy này.', true); Sfx.play('pop'); draw();
     } }, 'Lưu khóa');
+    // Số token đã dùng (chỉ đọc từ máy này)
+    const usage = el('div', { class: 'ai-usage' });
+    const drawUsage = () => {
+      const all = loadUsage();
+      const last = all.slice().reverse().find((r) => MODES[r.mode]);
+      usage.replaceChildren(el('span', {}, last ? 'Lần tạo gần nhất: ' + last.in + ' token vào, ' + last.out + ' token ra' : 'Chưa tạo bài nào bằng AI.'),
+        all.length ? el('button', { class: 'chip-btn', onclick: usageList }, 'Xem ' + MAX_USAGE + ' lần gần nhất') : null);
+    };
     test.onclick = async () => {
       if (navigator.onLine === false) { note('Không có internet.'); return; }
       test.disabled = true; test.replaceChildren(el('span', { class: 'spin' }), el('span', {}, 'Đang kiểm tra…'));
       try {
-        await ask('Reply with ok = true.', obj({ ok: { type: 'boolean' } }), 300);
+        await ask('Reply with ok = true.', obj({ ok: { type: 'boolean' } }), 300, undefined, { mode: 'test' });
         note('Khóa dùng được. Bạn có thể tạo bài trong Bài tập tự chọn.', true);
       } catch (e) { note(explain(e) || 'Đã hủy.'); }
       test.disabled = false; test.textContent = 'Kiểm tra khóa';
+      drawUsage();
     };
     del.onclick = async () => {
       if (!(await confirm('Xóa khóa API khỏi máy này? Bài đã tạo vẫn còn.', 'Xóa', 'Hủy', true))) return;
       setKey(''); note('Đã xóa khóa.', true); draw();
     };
     draw();
+    drawUsage();
     page('Trợ lý AI', el('div', { class: 'setup ai-set' },
       el('p', { class: 'muted' }, 'Bài tập tự chọn dùng AI Claude Haiku 5.5 để tạo bài đọc, hội thoại và bài nghe theo các từ bạn chọn. Cần internet khi tạo bài và khóa API của riêng bạn.'),
       status,
       el('div', { class: 'field-label' }, 'Khóa API Claude'),
       el('div', { class: 'ai-key-row' }, input, eye),
-      saveBtn, msg, test, del,
+      saveBtn, msg, test, del, usage,
       el('div', { class: 'tip ai-help' }, el('div', { class: 'tip-t' }, '🔒 Khóa được giữ thế nào?'),
         el('div', { class: 'tip-b' }, 'Khóa chỉ lưu trên máy này, không nằm trong mã sao lưu và không gửi đi đâu ngoài máy chủ của Claude khi tạo bài. '
           + 'Đừng chia sẻ khóa cho người khác. Nếu lỡ để lộ, hãy xóa khóa đó và tạo khóa mới.')),
@@ -533,5 +628,5 @@
         el('div', { class: 'tip-b' }, '1. Vào platform.claude.com và đăng nhập.\n2. Mục Billing: nạp tiền (ví dụ 5 USD).\n3. Mục API Keys: bấm Create Key, chép khóa.\n4. Dán khóa vào ô trên rồi bấm Lưu khóa.\nMỗi bài thường tốn chưa tới 0,002 USD.'))), opts.back ? { back: opts.back } : undefined);
   }
 
-  window.AI = { workoutPage, modePage, settingsPage, getKey, setKey, loadItems, itemsOf, clozeItems, clean, explain, MODES, CEFR_LIST };
+  window.AI = { workoutPage, modePage, settingsPage, getKey, setKey, loadItems, itemsOf, clozeItems, clean, explain, translateLine, tokensFor, loadUsage, MODES, CEFR_LIST };
 })();

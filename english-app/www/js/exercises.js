@@ -81,6 +81,15 @@
     await speak(text, rate);
     if (t === playSeq) host.classList.remove('playing');
   }
+  // Nghĩa tiếng Việt của một câu. Câu có sẵn nghĩa thì hiện luôn. Bài AI không kèm nghĩa: hiện "Đang dịch…",
+  // gọi translate(line) (trả về Promise nghĩa tiếng Việt) rồi điền vào. Lỗi thì hiện câu báo (e.viMsg), chạm lại để thử lại.
+  function fillVi(target, line, translate) {
+    if (line.vi || !translate) { target.textContent = line.vi || ''; return; }
+    target.replaceChildren(el('span', { class: 'muted' }, 'Đang dịch…'));
+    if (!line._tr) line._tr = translate(line).then((v) => { line.vi = v; return v; }).finally(() => { line._tr = null; });
+    line._tr.then((v) => { target.textContent = v; },
+      (e) => { target.replaceChildren(el('span', { class: 'muted' }, (e && e.viMsg) || 'Chưa dịch được câu này. Chạm lại để thử lại.')); });
+  }
   const audioHero = (text, autoplay) => {
     const node = el('div', { class: 'audio-hero' });
     const big = el('button', { class: 'say big', 'aria-label': 'Nghe' }, el('span', { class: 'ico', html: ICON.speaker }));
@@ -837,7 +846,7 @@
         const pct = el('span', { class: 'sp-pct', hidden: true });
         const heard = el('div', { class: 'bb-heard', hidden: true });
         const say = iconBtn(ICON.speaker, 'Nghe', (b) => playWith(b, line.en));
-        const tr = iconBtn(ICON.translate, 'Dịch', () => { vi.hidden = !vi.hidden; });
+        const tr = iconBtn(ICON.translate, 'Dịch', () => { vi.hidden = !vi.hidden; if (!vi.hidden && ex.translate) fillVi(vi, line, ex.translate); });
         const node = el('div', { class: 'bb ' + side }, el('div', { class: 'bb-text' }, txt ? txt.node : karText(line.en)), vi, heard, el('div', { class: 'bb-tools' }, say, pct, tr));
         chat.append(node);
         node.scrollIntoView({ block: 'end', behavior: 'smooth' });
@@ -1099,5 +1108,5 @@
       el('div', { class: 'gram-ex' }, g.examples.map((e) => el('div', { class: 'gram-ex-row' }, sayBtn(e.en, 'mini'), el('div', {}, el('b', {}, e.en), el('small', {}, e.vi)))))) }),
   };
 
-  window.Ex = { render, make, ICON, sayBtn, emojiCard, wave, mount, explainFail, micButton, isMuted: muted, chunkText };
+  window.Ex = { render, make, ICON, sayBtn, emojiCard, wave, mount, explainFail, micButton, isMuted: muted, chunkText, fillVi };
 })();

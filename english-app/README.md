@@ -112,7 +112,7 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `www/js/gen.js` | Tạo bài đọc, đoạn điền từ, đoạn nghe, câu hỏi từ những gì đã học |
 | `www/js/exercises.js` | Vẽ từng dạng bài và hàm tạo bài |
 | `www/js/flows.js` | Các luồng học: bài mới, ôn từ vựng, ôn ngữ pháp, bài đọc, truyện, màn kết quả |
-| `www/js/ai.js` | Bài tập tự chọn bằng AI: hộp tạo bài, gọi Claude, kiểm tra bài AI trả về, lưu bài, trang nhập khóa |
+| `www/js/ai.js` | Bài tập tự chọn bằng AI: hộp tạo bài, gọi Claude, kiểm tra bài AI trả về, lưu bài, dịch câu khi chạm, ghi số token, trang nhập khóa |
 | `www/vendor/anthropic-sdk.js` | Thư viện chính thức của Anthropic để gọi Claude (đóng gói từ `@anthropic-ai/sdk` bằng `npm run build:sdk`, chỉ được tải khi tạo bài) |
 | `www/js/screens.js` | 4 tab (Trang chủ, Ôn tập, Truyện, Cài đặt) và các trang phụ |
 | `www/js/ui.js`, `app.js` | Thành phần dùng chung, điều hướng, nút Back |
@@ -125,7 +125,7 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `scripts/validate-course.mjs` | Kiểm tra nội dung (chạy `npm run check`) |
 | `scripts/test-speech.mjs` | Kiểm thử tự động bộ chấm đọc từ và câu và phần bật micro (chạy `npm test`) |
 | `scripts/test-levels.mjs` | Kiểm thử quy tắc lên cấp theo 3 kỹ năng, mốc chặn, nhảy cấp, chuyển dữ liệu cũ (chạy `npm test`) |
-| `scripts/test-ai.mjs` | Kiểm thử phần đọc bài AI trả về (ô trống, câu hỏi hỏng) và câu ôn ngữ pháp của cả 25 cấu trúc (chạy `npm test`, không cần mạng) |
+| `scripts/test-ai.mjs` | Kiểm thử phần đọc bài AI trả về (ô trống, câu hỏi hỏng), khuôn trả lời, mức trần token, lời nhắc gửi AI, dịch khi chạm (lấy lại nghĩa đã lưu, báo khi mất mạng) và câu ôn ngữ pháp của cả 25 cấu trúc (chạy `npm test`, không cần mạng) |
 | `scripts/flat/`, `scripts/make-art.mjs` | Bộ vẽ tranh phẳng (`kit.mjs`: bảng màu, nhân vật, dáng người; `objs.mjs`: đồ vật dùng chung; `s01`…`s21.mjs`: cảnh của từng nhóm 5 bài) và chương trình xuất ảnh (chạy: `node scripts/make-art.mjs --sheet xem-truoc.png`, cần Playwright) |
 | `scripts/make-pics.mjs` | Chép ảnh 3D cho mọi emoji app đang dùng và tạo `pics.js` |
 | `scripts/make-icons.py` | Vẽ biểu tượng app và màn hình chào |
@@ -166,7 +166,8 @@ Ba loại bài, mỗi loại có nút lớn để tạo bài mới và danh sác
 Khi tạo bài: app tự chọn tối đa 10 từ ở cấp Đã thuộc và Thông thạo (bấm "Đổi từ" để chọn từ khác trong Từ điển), chọn trình độ A0–C2 rồi bấm "Tạo".
 - Không có mạng thì app báo "Không có internet".
 - Bài mới được giữ tạm trên máy (làm được cả khi tắt mạng) và tự xóa khi làm xong. Bấm nút lưu cạnh tiêu đề để giữ lại lâu dài.
-- Màn kết quả có nút xem lại toàn bộ bài đọc hoặc lời thoại kèm nghĩa.
+- Màn kết quả có nút xem lại toàn bộ bài đọc hoặc lời thoại.
+- AI chỉ viết tiếng Anh, không kèm bản dịch, để bớt token (đơn vị tính tiền của AI). Muốn xem nghĩa câu nào thì chạm vào câu đó (trong Hội thoại là nút Dịch): app nhờ AI dịch riêng câu đó (cần mạng) rồi lưu lại, lần sau chạm hiện ngay, không tốn thêm. App không dịch cả bài một lúc. Mất mạng thì hiện "Cần internet để xem nghĩa".
 - Bài đọc và Hội thoại được tính vào kỹ năng của từ như phần ôn tập: điền đúng một ô = Từ và nghĩa mức Khó, nói đạt một câu = Nói mức Khó. Nghe hội thoại không tính, vì câu hỏi không gắn với từng từ.
 
 **Khóa API** (mã để app được dùng Claude, tính tiền vào tài khoản của bạn):
@@ -174,6 +175,8 @@ Khi tạo bài: app tự chọn tối đa 10 từ ở cấp Đã thuộc và Th�
 2. Trong app: Cài đặt → Trợ lý AI → dán khóa → Lưu khóa → Kiểm tra khóa.
 - Khóa chỉ được lưu trên điện thoại của bạn, không nằm trong mã nguồn, không nằm trong file cài và không đi theo mã sao lưu. Không bao giờ đưa khóa vào mã nguồn: kho mã và link tải đều công khai.
 - App gửi yêu cầu thẳng từ điện thoại tới máy chủ của Anthropic, dùng mẫu Claude Haiku 5.5 (rẻ nhất) với mức suy nghĩ thấp và câu trả lời theo khuôn cố định để tiết kiệm. Mỗi bài tốn chưa tới 0,002 USD.
+- Mỗi bài có mức trần token AI được viết ra: Bài đọc 1000 (A0–A2), 1500 (B1–B2), 2000 (C1–C2); Hội thoại 1200; Nghe hội thoại 2000; dịch một câu 150. Bài dài quá mức trần thì app báo bị cắt ngang để bạn tạo lại.
+- Cài đặt → Trợ lý AI có dòng "Lần tạo gần nhất: X token vào, Y token ra" và nút "Xem 20 lần gần nhất". Token ra đắt gấp 5 lần token vào. Số liệu này chỉ lưu trên máy, không gửi đi đâu.
 - Nên đặt hạn mức chi tiêu hằng tháng trong platform.claude.com để không bị trừ quá tay.
 
 ## 8. Giới hạn hiện tại

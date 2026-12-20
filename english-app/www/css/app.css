@@ -1275,3 +1275,20 @@ img.pic { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0
 .wd-sk-row .sk { grid-row: 1 / 3; } .wd-sk-row b { font-size: 14px; } .wd-sk-row span { font-size: 13px; font-weight: 800; color: #d6d6ea; }
 .wd-sk-row small { grid-column: 2 / 4; color: var(--muted); font-size: 12px; }
 .wd-next { margin: 0; background: #1c1c30; border-radius: 14px; padding: 10px 12px; color: #d2d2e8; font-size: 14px; line-height: 1.5; border-left: 4px solid var(--purple); }
+
+/* Bản 2.3.23: nút "Đang tạo bài…" – vòng xoay và chữ nằm giữa nút, cách nhau một khoảng */
+.btn-main.busy { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.spin { flex: none; }
+/* Trợ lý AI: số token đã dùng */
+/* Bài đọc AI: ô nghĩa tiếng Việt bám ở đáy khung đọc (đoạn văn dài vẫn thấy nghĩa câu vừa chạm) */
+.para-wrap.live .para-vi { position: sticky; bottom: 0; z-index: 1; flex: none; max-height: 38vh; overflow-y: auto; box-shadow: 0 -12px 18px rgba(12, 12, 24, .9); }
+/* …và nghĩa của từ (thông báo nhỏ) hiện ở phía trên để không che ô nghĩa của câu */
+body.in-flow:has(.para-wrap.live) .toast { bottom: auto; top: calc(78px + var(--sat)); }
+.ai-usage { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--card); border-radius: 14px; padding: 10px 12px; color: #d2d2e8; font-size: 13.5px; font-weight: 700; }
+.ai-usage .chip-btn { flex: none; }
+.use-list { display: flex; flex-direction: column; gap: 10px; }
+.use-list p { margin: 0; line-height: 1.45; }
+.use-rows { display: flex; flex-direction: column; gap: 6px; max-height: 52vh; overflow-y: auto; }
+.use-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border-radius: 12px; padding: 8px 12px; }
+.use-t { display: flex; flex-direction: column; min-width: 0; } .use-t b { font-size: 14px; } .use-t small { color: var(--muted); font-size: 12px; }
+.use-n { flex: none; font-size: 13px; font-weight: 800; color: #d6d6ea; white-space: nowrap; }

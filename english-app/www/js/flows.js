@@ -363,34 +363,42 @@
     if (C.names.includes(t)) return 'tên riêng';
     return null;
   }
-  function lineNode(text, vi, opts) {
+  // translate (không bắt buộc): bài AI không kèm nghĩa, chạm vào câu mới tạo nghĩa (xem Ex.fillVi)
+  function lineNode(text, vi, opts, translate) {
     const viEl = el('div', { class: 'line-vi', hidden: true }, vi);
     const toks = text.split(/([A-Za-z']+)/).map((p) => (/^[A-Za-z']+$/.test(p)
       ? el('span', { class: 'tok', onclick: (e) => { e.stopPropagation(); const g = glossOf(p); toast(g ? p + ' = ' + g : p, '📖'); Voice.speak(p); } }, p) : p));
-    return el('div', { class: 'line' + (opts && opts.who ? ' who-' + opts.who : ''), onclick: () => { viEl.hidden = !viEl.hidden; } },
-      opts && opts.who ? el('span', { class: 'who' }, opts.who) : null, el('p', {}, toks), viEl);
+    return el('div', { class: 'line' + (opts && opts.who ? ' who-' + opts.who : ''), onclick: () => {
+      viEl.hidden = !viEl.hidden;
+      if (!viEl.hidden && translate) window.Ex.fillVi(viEl, opts, translate);
+    } }, opts && opts.who ? el('span', { class: 'who' }, opts.who) : null, el('p', {}, toks), viEl);
   }
   // Đoạn văn liền mạch: chạm vào câu để xem nghĩa câu đó, chạm vào từ để tra nghĩa
-  function paragraphNode(lines) {
+  function paragraphNode(lines, translate) {
     const vi = el('div', { class: 'para-vi' }, el('span', { class: 'muted' }, 'Chạm vào một câu để xem nghĩa tiếng Việt.'));
     let all = false;
     const sents = lines.map((l, i) => {
-      const toks = l.en.split(/([A-Za-z']+)/).map((p) => (/^[A-Za-z']+$/.test(p)
-        ? el('span', { class: 'tok', onclick: (e) => { e.stopPropagation(); const g = glossOf(p); toast(g ? p + ' = ' + g : p, '📖'); Voice.speak(p); } }, p) : p));
-      return el('span', { class: 'sent', onclick: () => {
+      const pick = (speak) => {
         sents.forEach((x, j) => x.classList.toggle('on', j === i));
         all = false;
-        vi.replaceChildren(el('b', {}, l.en), el('span', {}, l.vi), sayBtn(l.en, 'mini'));
-        Voice.speak(l.en);
-      } }, toks, ' ');
+        const viText = el('span', {}, l.vi);
+        vi.replaceChildren(el('b', {}, l.en), viText, sayBtn(l.en, 'mini'));
+        if (translate) window.Ex.fillVi(viText, l, translate);
+        if (speak) Voice.speak(l.en);
+      };
+      // Bài AI (không có nút "Dịch cả đoạn"): chạm vào từ vẫn tra nghĩa từ, đồng thời mở nghĩa của câu chứa từ đó (không đọc cả câu)
+      const toks = l.en.split(/([A-Za-z']+)/).map((p) => (/^[A-Za-z']+$/.test(p)
+        ? el('span', { class: 'tok', onclick: (e) => { e.stopPropagation(); const g = glossOf(p); toast(g ? p + ' = ' + g : p, '📖'); Voice.speak(p); if (translate) pick(false); } }, p) : p));
+      return el('span', { class: 'sent', onclick: () => pick(true) }, toks, ' ');
     });
-    const toggle = el('button', { class: 'chip-btn', onclick: () => {
+    const toggle = el('button', { class: 'chip-btn', hidden: !!translate && !lines.every((l) => l.vi), onclick: () => { // không dịch hàng loạt
       all = !all;
       sents.forEach((x) => x.classList.remove('on'));
       vi.replaceChildren(all ? el('span', { class: 'para-all' }, lines.map((l) => l.vi).join(' ')) : el('span', { class: 'muted' }, 'Chạm vào một câu để xem nghĩa tiếng Việt.'));
       toggle.lastChild.textContent = all ? 'Ẩn bản dịch' : 'Dịch cả đoạn';
     } }, el('span', {}, '🇻🇳 '), el('span', {}, 'Dịch cả đoạn'));
-    return el('div', { class: 'para-wrap' }, el('div', { class: 'para' }, sents), el('div', { class: 'para-tools' }, toggle), vi);
+    // Bài AI: ô nghĩa bám ở đáy khung đọc để chạm câu nào cũng thấy nghĩa ngay, không phải cuộn xuống
+    return el('div', { class: 'para-wrap' + (translate ? ' live' : '') }, el('div', { class: 'para' }, sents), el('div', { class: 'para-tools', hidden: toggle.hidden }, toggle), vi);
   }
   function readScreen(o) {
     return new Promise((resolve) => {
@@ -401,7 +409,8 @@
         el('header', { class: 'ex-top' }, el('button', { class: 'icon-btn', onclick: () => done(false), 'aria-label': 'Đóng' }, el('span', { html: ICON.close })),
           el('div', { class: 'reader-title' }, o.title), o.right || el('span')),
         el('div', { class: 'reader-hint' }, o.hint),
-        dialog ? el('div', { class: 'reader-lines' }, o.lines.map((l, i) => { const n = lineNode(l.en, l.vi, l); n.style.setProperty('--i', i); return n; })) : paragraphNode(o.lines),
+        dialog ? el('div', { class: 'reader-lines' }, o.lines.map((l, i) => { const n = lineNode(l.en, l.vi, l, l.tr === false ? null : o.translate); n.style.setProperty('--i', i); return n; }))
+          : paragraphNode(o.lines, o.translate),
         el('footer', { class: 'ex-foot' }, sayBtn(o.lines.map((l) => l.en).join(' '), 'round'), el('button', { class: 'btn-main', onclick: () => done(true) }, o.button || 'Đọc xong')));
       openFlow(node);
     });
