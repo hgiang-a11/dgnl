@@ -174,7 +174,7 @@ Khi tạo bài: app tự chọn tối đa 10 từ ở cấp Đã thuộc và Th�
 1. Tạo tài khoản tại platform.claude.com, nạp tiền (mục Billing), rồi tạo khóa ở mục API keys. Khóa bắt đầu bằng `sk-ant-`.
 2. Trong app: Cài đặt → Trợ lý AI → dán khóa → Lưu khóa → Kiểm tra khóa.
 - Khóa chỉ được lưu trên điện thoại của bạn, không nằm trong mã nguồn, không nằm trong file cài và không đi theo mã sao lưu. Không bao giờ đưa khóa vào mã nguồn: kho mã và link tải đều công khai.
-- App gửi yêu cầu thẳng từ điện thoại tới máy chủ của Anthropic, dùng mẫu Claude Haiku 5.5 (rẻ nhất) với mức suy nghĩ thấp và câu trả lời theo khuôn cố định để tiết kiệm. Mỗi bài tốn chưa tới 0,002 USD.
+- App gửi yêu cầu thẳng từ điện thoại tới máy chủ của Anthropic, dùng mẫu Claude Haiku 5.5 (rẻ nhất) tắt phần AI tự suy nghĩ trước khi viết (phần này tính vào token ra) và câu trả lời theo khuôn cố định để tiết kiệm. Mỗi bài tốn chưa tới 0,002 USD.
 - Mỗi bài có mức trần token AI được viết ra: Bài đọc 1000 (A0–A2), 1500 (B1–B2), 2000 (C1–C2); Hội thoại 1200; Nghe hội thoại 2000; dịch một câu 150. Bài dài quá mức trần thì app báo bị cắt ngang để bạn tạo lại.
 - Cài đặt → Trợ lý AI có dòng "Lần tạo gần nhất: X token vào, Y token ra" và nút "Xem 20 lần gần nhất". Token ra đắt gấp 5 lần token vào. Số liệu này chỉ lưu trên máy, không gửi đi đâu.
 - Nên đặt hạn mức chi tiêu hằng tháng trong platform.claude.com để không bị trừ quá tay.
