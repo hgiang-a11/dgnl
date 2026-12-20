@@ -77,7 +77,7 @@ console.log('Bớt token: khuôn trả lời, mức trần, lời nhắc:');
     check(m + ': không còn mức trần cố định', !('tokens' in AI.MODES[m]));
   });
   check('bài đọc: câu là mảng chuỗi', AI.MODES.reading.schema.properties.sentences.items.type === 'string');
-  const want = { reading: { A0: 1000, A1: 1000, A2: 1000, B1: 1500, B2: 1500, C1: 2000, C2: 2000 }, talk: { A0: 1200, C2: 1200 }, listen: { A0: 2000, C2: 2000 } };
+  const want = { reading: { A0: 2000, A1: 2000, A2: 2000, B1: 3000, B2: 3000, C1: 4000, C2: 4000 }, talk: { A0: 2400, C2: 2400 }, listen: { A0: 4000, C2: 4000 } };
   Object.entries(want).forEach(([m, lv]) => Object.entries(lv).forEach(([l, n]) => check('mức trần ' + m + ' ' + l + ' = ' + n, AI.tokensFor(m, l) === n, String(AI.tokensFor(m, l)))));
   const W = [Core.getWord(id('apple')), Core.getWord(id('mother'))];
   const pr = Object.fromEntries(['reading', 'talk', 'listen'].map((m) => [m, AI.MODES[m].prompt(W, 'A1')]));

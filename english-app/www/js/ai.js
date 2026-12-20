@@ -91,8 +91,7 @@
     if (msg.stop_reason && msg.stop_reason !== 'end_turn') rec.stop = msg.stop_reason;
     store.set(USAGE, JSON.stringify(loadUsage().concat([rec]).slice(-MAX_USAGE)));
   }
-  // info: { mode, level } để ghi token; system: lời dặn riêng; noThink: tắt phần AI tự suy nghĩ (phần này tính vào token ra,
-  // có lần chiếm hết mức trần làm bài bị cắt) – dùng cho cả lệnh tạo bài lẫn lệnh dịch câu
+  // info: { mode, level } để ghi token; system: lời dặn riêng; noThink: tắt phần suy nghĩ (cho câu trả lời rất ngắn)
   async function ask(prompt, schema, maxTokens, signal, info) {
     info = info || {};
     const key = getKey();
@@ -201,9 +200,9 @@
   };
   // Mức trần token AI được viết ra cho một bài (bài càng dài theo trình độ thì trần càng cao)
   function tokensFor(mode, level) {
-    if (mode === 'reading') return /^A/.test(level) ? 1000 : /^B/.test(level) ? 1500 : 2000;
-    if (mode === 'talk') return 1200;
-    return 2000;
+    if (mode === 'reading') return /^A/.test(level) ? 2000 : /^B/.test(level) ? 3000 : 4000;
+    if (mode === 'talk') return 2400;
+    return 4000;
   }
 
   // ---------- Kiểm tra và chuẩn hóa bài AI trả về ----------
@@ -503,7 +502,7 @@
       busy(true);
       try {
         const W = words.map(getWord).filter(Boolean);
-        const data = clean(mode, await ask(m.prompt(W, level), m.schema, tokensFor(mode, level), ctrl.signal, { mode, level, noThink: true }));
+        const data = clean(mode, await ask(m.prompt(W, level), m.schema, tokensFor(mode, level), ctrl.signal, { mode, level }));
         const it = { id: 'ai' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), mode, level, words: words.slice(), data, created: Date.now(), saved: false, done: false };
         if (mode === 'reading' && !clozeItems(data, it.words).some((x) => !x.plain)) throw new AIError('bad', 'AI chưa dùng từ nào bạn chọn. Hãy thử lại.');
         putItem(it);

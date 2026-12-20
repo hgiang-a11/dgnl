@@ -136,7 +136,7 @@ jobs:
           p = pathlib.Path('android/app/build.gradle')
           s = p.read_text(encoding='utf-8')
           s = re.sub(r'versionCode \d+', 'versionCode ' + n, s, count=1)
-          s = re.sub(r'versionName "[^"]*"', 'versionName "2.3.' + n + '"', s, count=1)
+          s = re.sub(r'versionName "[^"]*"', 'versionName "2.3.' + str(int(n) - 1) + '"', s, count=1)  # tên bản lùi 1 số (bản 2.3.24 cũ đã bỏ)
           s = re.sub(r'applicationId "[^"]*"', 'applicationId "' + os.environ['APP_ID'] + '"', s, count=1)
           ks = os.environ['HTA_KEYSTORE']
           s = s.replace('android {', """android {
