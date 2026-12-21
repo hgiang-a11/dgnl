@@ -2,7 +2,7 @@
 
 Ứng dụng học tiếng Anh trên điện thoại Android, đi từ A0 đến C2 (hiện có A0 và A1).
 - Không cần mạng sau khi cài, không cần tài khoản. Tiến độ lưu ngay trên máy.
-- Riêng **Bài tập tự chọn** dùng trí tuệ nhân tạo (AI) Claude để viết bài mới: cần mạng và khóa API (mã truy cập) của chính bạn, xem mục 7.
+- Riêng **Bài tập tự chọn** và **Bài tập kiểm tra** dùng trí tuệ nhân tạo (AI) Claude để viết bài mới: cần mạng và khóa API (mã truy cập) của chính bạn, xem mục 7 và 8.
 - Luyện đủ 4 kỹ năng: nghe, nói, đọc, viết. Nhận diện giọng nói dùng bộ nhận giọng của Android, dự phòng bằng Vosk (mã nguồn mở, chạy trên máy).
 - Mọi bài đọc, hội thoại, câu hỏi chỉ dùng từ và ngữ pháp bạn đã học.
 
@@ -54,7 +54,7 @@ Thanh dưới có 4 tab: Trang chủ, Ôn tập, Truyện, Cài đặt.
 - **Ngữ pháp**: nút lớn "Ôn lại ngữ pháp" và danh sách các cấu trúc đã học kèm cấp của từng cấu trúc.
 - **Từ điển**: các từ đã học, có ô tìm từ, nút sắp xếp và biểu tượng kỹ năng.
 - **Bài tập tự chọn**: Bài đọc, Hội thoại, Nghe hội thoại do AI viết riêng cho bạn (mục 7).
-- **Bài tập kiểm tra**: 4 phần Nghe, Nói, Đọc, Viết. Hiện mới có giao diện, đang khóa (Sắp ra mắt).
+- **Bài tập kiểm tra**: bài thi có đồng hồ theo kiểu TOEIC, 4 kỹ năng Nghe, Đọc, Nói, Viết, đề do AI soạn từ các từ bạn đã học (mục 8).
 
 **Cấp của từ**: Từ mới → Đã học → Đã ôn → Đã thuộc → Thông thạo. Mỗi từ được luyện theo 3 kỹ năng: Từ và nghĩa, Nghe, Nói.
 - Từ chỉ lên cấp khi đã làm đúng **đủ 3 kỹ năng** (gọi là xong 1 đợt). Ví dụ Từ và nghĩa, Nghe làm ở mức Khó nhưng Nói chỉ ở mức Dễ thì đợt đó tính là Dễ.
@@ -112,7 +112,8 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `www/js/gen.js` | Tạo bài đọc, đoạn điền từ, đoạn nghe, câu hỏi từ những gì đã học |
 | `www/js/exercises.js` | Vẽ từng dạng bài và hàm tạo bài |
 | `www/js/flows.js` | Các luồng học: bài mới, ôn từ vựng, ôn ngữ pháp, bài đọc, truyện, màn kết quả |
-| `www/js/ai.js` | Bài tập tự chọn bằng AI: hộp tạo bài, gọi Claude, kiểm tra bài AI trả về, lưu bài, dịch câu khi chạm, ghi số token, trang nhập khóa |
+| `www/js/ai.js` | Bài tập tự chọn bằng AI: hộp tạo bài, gọi Claude, kiểm tra bài AI trả về, lưu bài, dịch câu khi chạm, ghi số token, trang nhập khóa. Phần gọi Claude và ghi token dùng chung cho Bài tập kiểm tra |
+| `www/js/exam.js` | Bài tập kiểm tra: màn chính, hộp chọn, chọn từ theo cấp, gọi AI soạn đề, kiểm tra đề AI trả về, 4 phần thi, đồng hồ đếm ngược, chấm điểm, màn kết quả, xem lại, lịch sử 20 lần |
 | `www/vendor/anthropic-sdk.js` | Thư viện chính thức của Anthropic để gọi Claude (đóng gói từ `@anthropic-ai/sdk` bằng `npm run build:sdk`, chỉ được tải khi tạo bài) |
 | `www/js/screens.js` | 4 tab (Trang chủ, Ôn tập, Truyện, Cài đặt) và các trang phụ |
 | `www/js/ui.js`, `app.js` | Thành phần dùng chung, điều hướng, nút Back |
@@ -126,6 +127,7 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `scripts/test-speech.mjs` | Kiểm thử tự động bộ chấm đọc từ và câu và phần bật micro (chạy `npm test`) |
 | `scripts/test-levels.mjs` | Kiểm thử quy tắc lên cấp theo 3 kỹ năng, mốc chặn, nhảy cấp, chuyển dữ liệu cũ (chạy `npm test`) |
 | `scripts/test-ai.mjs` | Kiểm thử phần đọc bài AI trả về (ô trống, câu hỏi hỏng), khuôn trả lời, mức trần token, lời nhắc gửi AI, dịch khi chạm (lấy lại nghĩa đã lưu, báo khi mất mạng) và câu ôn ngữ pháp của cả 25 cấu trúc (chạy `npm test`, không cần mạng) |
+| `scripts/test-exam.mjs` | Kiểm thử Bài tập kiểm tra: chọn từ theo cấp, lời nhắc và khuôn trả lời gửi AI, kiểm tra đề AI trả về, tách câu phần Nói, chấm phần Viết, tính điểm, lịch sử, số lần gọi AI và mức trần token (dùng AI giả, chạy `npm test`, không cần mạng) |
 | `scripts/flat/`, `scripts/make-art.mjs` | Bộ vẽ tranh phẳng (`kit.mjs`: bảng màu, nhân vật, dáng người; `objs.mjs`: đồ vật dùng chung; `s01`…`s21.mjs`: cảnh của từng nhóm 5 bài) và chương trình xuất ảnh (chạy: `node scripts/make-art.mjs --sheet xem-truoc.png`, cần Playwright) |
 | `scripts/make-pics.mjs` | Chép ảnh 3D cho mọi emoji app đang dùng và tạo `pics.js` |
 | `scripts/make-icons.py` | Vẽ biểu tượng app và màn hình chào |
@@ -179,8 +181,29 @@ Khi tạo bài: app tự chọn tối đa 10 từ ở cấp Đã thuộc và Th�
 - Cài đặt → Trợ lý AI có dòng "Lần tạo gần nhất: X token vào, Y token ra" và nút "Xem 20 lần gần nhất". Token ra đắt gấp 5 lần token vào. Số liệu này chỉ lưu trên máy, không gửi đi đâu.
 - Nên đặt hạn mức chi tiêu hằng tháng trong platform.claude.com để không bị trừ quá tay.
 
-## 8. Giới hạn hiện tại
+## 8. Bài tập kiểm tra
+
+Ôn tập → Bài tập kiểm tra. Đề do AI viết mới mỗi lần, từ các từ bạn đã học (cần internet và khóa API như mục 7). AI chỉ viết chữ tiếng Anh; app tự chọn từ, xáo đáp án, tạo chỗ trống, chấm điểm, bấm giờ và lưu kết quả.
+
+- **Bài tổng hợp** (nút lớn trên cùng): Nghe → Đọc → Nói → Viết, 20 từ, một đồng hồ cho cả bài. Bên dưới là 4 dòng Nghe, Nói, Đọc, Viết để làm riêng từng kỹ năng (8 từ). Mỗi dòng hiện điểm gần nhất; bấm vào điểm để xem lịch sử.
+- **Hộp chọn** trước khi làm: trình độ A0–C2, thời gian 5 · 10 · 15 · 20 · 30 phút (mặc định 20 phút cho bài tổng hợp, 10 phút cho một kỹ năng; app nhớ lựa chọn lần trước) và dòng số từ, ví dụ "20 từ: mỗi cấp 5 từ".
+- **Chọn từ** (app chọn, không phải AI): chỉ lấy từ ở cấp Đã học, Đã ôn, Đã thuộc, Thông thạo. Bài tổng hợp lấy mỗi cấp 5 từ, bài một kỹ năng mỗi cấp 2 từ; cấp nào thiếu thì lấy bù ở cấp bên cạnh (ưu tiên cấp cao hơn). Dưới 8 từ thì app báo "Cần học thêm từ để làm bài kiểm tra" và khóa nút Bắt đầu. Bài tổng hợp chia 20 từ cho 4 phần, phần nào cũng có đủ các cấp.
+- **4 dạng bài**:
+  - **Nghe** (giống TOEIC Part 3): hội thoại nam – nữ, **chỉ được nghe 1 lần**, không nghe lại. Sau đó trả lời 3 câu hỏi trắc nghiệm hiện bằng chữ (không đọc lên); thứ tự đáp án được xáo trộn.
+  - **Đọc** (giống TOEIC Part 5): mỗi câu có một chỗ trống, chọn 1 trong 4 đáp án; đáp án đúng là từ đã học.
+  - **Nói**: đọc to 2 đoạn ngắn (30–45 từ), app tách thành từng câu và chấm % số từ đọc đúng, không có giọng đọc mẫu. Nếu micro hoặc bộ nhận giọng nói bị lỗi, bấm "Bỏ qua phần Nói": phần này không tính vào tổng. Điểm Nói chỉ là ước lượng.
+  - **Viết**: mỗi câu cho 1 từ đã học (kèm nghĩa), 1 từ phụ và một tình huống ngắn; bạn gõ 1 câu tiếng Anh bằng bàn phím của app (có phím viết hoa và hàng dấu câu). App chấm: dùng từ đã học 40 điểm (dạng nào cũng được), dùng từ phụ 25, viết hoa đầu câu và có dấu chấm câu ở cuối 20, dài 5–25 từ 15. Nộp xong hiện câu mẫu của AI. App chỉ kiểm tra cách dùng từ và hình thức câu, không chấm ngữ pháp.
+- **Đồng hồ** nằm ở góc phải trên cùng của mọi màn trong bài, đúng chỗ nút "Không nghe được" ở các bài thường (trong bài kiểm tra không có nút đó). Đồng hồ chạy từ lúc đề đã soạn xong (thời gian AI soạn đề không tính), còn dưới 1 phút thì chuyển đỏ.
+  - Hết giờ: app dừng ngay (kể cả đang phát hội thoại hay đang nghe micro) và sang màn kết quả. Câu chưa làm tính sai; đáp án đang chọn và câu đang viết dở vẫn được chấm.
+  - Bấm X giữa chừng: app hỏi "Thoát bài kiểm tra? Kết quả sẽ không được lưu".
+- **Điểm** (0–100): Nghe, Đọc = % câu đúng; Nói = trung bình % từ đọc đúng; Viết = trung bình điểm các câu; Tổng = trung bình các phần đã làm. Màn kết quả có điểm từng phần, thời gian đã làm và dòng "Mạnh nhất… · Cần luyện…". Đây là điểm ước lượng trong app, không phải điểm TOEIC chính thức (app không quy đổi sang thang 10–990).
+- **Xem lại**: lời thoại phần Nghe (chạm câu để xem nghĩa) và đáp án đúng, đáp án phần Đọc, % từng câu phần Nói, câu mẫu phần Viết và danh sách "Từ cần ôn thêm".
+- **Nhờ AI nhận xét ngữ pháp** (không bắt buộc): chỉ khi bạn bấm nút này, app mới gửi các câu bạn đã viết cho AI, 1 lần cho cả bài, và hiện nhận xét tiếng Việt cho từng câu (có câu sửa nếu sai). App không tự gọi.
+- Bài kiểm tra không làm thay đổi cấp của từ và không lưu đề. App chỉ lưu điểm của 20 lần gần nhất trên máy.
+- **Gọi AI**: bài tổng hợp đúng 1 lần gọi cho cả 4 phần (mức trần 8000 token, chờ tối đa 90 giây); bài một kỹ năng 1 lần gọi (mức trần Nghe 5000, Đọc 3500, Nói 2500, Viết 3500). Phần nào AI viết sai, app gọi lại riêng phần đó đúng 1 lần; vẫn sai thì bỏ phần đó, báo bằng tiếng Việt và chấm các phần còn lại. Nhận xét ngữ pháp: mức trần 800, không suy nghĩ ngầm. Số token được ghi vào "20 lần gọi AI gần nhất" với tên "Bài kiểm tra" và "Nhận xét bài viết". Một bài tổng hợp tốn tối đa khoảng 0,004 USD.
+
+## 9. Giới hạn hiện tại
 
 - Có A0 (10 bài) và A1 (15 bài): 250 từ, 25 điểm ngữ pháp, 4 truyện. A2–C2 sẽ thêm theo mục 5.
-- Bài tập kiểm tra mới có giao diện, chưa làm được.
+- Điểm Bài tập kiểm tra chỉ là ước lượng trong app: điểm Nói dựa vào bộ nhận giọng nói, phần Viết không chấm ngữ pháp (trừ khi bấm nhờ AI nhận xét). Cần internet để soạn đề.
 - Gỡ ứng dụng là mất tiến độ, hãy dùng "Sao lưu và khôi phục" trước khi đổi máy. Khóa AI cũng không nằm trong mã sao lưu, đổi máy thì nhập lại.

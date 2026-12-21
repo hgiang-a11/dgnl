@@ -502,5 +502,5 @@
     closeFlow();
   }
 
-  window.Flow = { runSession, applyResults, summary, lesson, review, grammar, reading, story, storyStars, readScreen, listenScreen, paragraphNode, MODE_NAMES, LEVEL_NAMES, session };
+  window.Flow = { runSession, applyResults, summary, lesson, review, grammar, reading, story, storyStars, readScreen, listenScreen, paragraphNode, lineNode, MODE_NAMES, LEVEL_NAMES, session };
 })();

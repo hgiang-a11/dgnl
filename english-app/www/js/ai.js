@@ -8,6 +8,7 @@
  * - Tiết kiệm token: AI chỉ viết tiếng Anh. Nghĩa tiếng Việt của một câu chỉ được tạo khi người học chạm vào câu đó
  *   (translateLine), rồi lưu lại để lần sau không phải gọi AI nữa.
  * - Số token của mỗi lần gọi được ghi trên máy (localStorage 'hta-ai-usage', 20 lần gần nhất), không gửi đi đâu.
+ * - Bài tập kiểm tra (exam.js) dùng chung phần gọi AI ở đây (ask, explain, CEFR, translateLine…).
  */
 (function () {
   'use strict';
@@ -91,13 +92,14 @@
     if (msg.stop_reason && msg.stop_reason !== 'end_turn') rec.stop = msg.stop_reason;
     store.set(USAGE, JSON.stringify(loadUsage().concat([rec]).slice(-MAX_USAGE)));
   }
-  // info: { mode, level } để ghi token; system: lời dặn riêng; noThink: tắt phần suy nghĩ (cho câu trả lời rất ngắn)
+  // info: { mode, level } để ghi token; system: lời dặn riêng; noThink: tắt phần suy nghĩ (cho câu trả lời rất ngắn);
+  // timeout: thời gian chờ tối đa (mili giây, mặc định 35000; đề Bài tập kiểm tra tổng hợp dài nên chờ 90000)
   async function ask(prompt, schema, maxTokens, signal, info) {
     info = info || {};
     const key = getKey();
     if (!key) throw new AIError('nokey', 'Chưa có khóa API Claude. Vào Cài đặt → Trợ lý AI để nhập khóa.');
     const Anthropic = await loadSdk();
-    const client = new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true, maxRetries: 1, timeout: 35000 });
+    const client = new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true, maxRetries: 1, timeout: info.timeout || 35000 });
     const body = {
       model: MODEL,
       max_tokens: maxTokens,
@@ -555,7 +557,7 @@
   }
 
   // ---------- Cài đặt → Trợ lý AI ----------
-  const USE_NAMES = { reading: 'Bài đọc', talk: 'Hội thoại', listen: 'Nghe hội thoại', translate: 'Dịch câu', test: 'Kiểm tra khóa' };
+  const USE_NAMES = { reading: 'Bài đọc', talk: 'Hội thoại', listen: 'Nghe hội thoại', translate: 'Dịch câu', test: 'Kiểm tra khóa', exam: 'Bài kiểm tra', 'exam-fb': 'Nhận xét bài viết' };
   // Danh sách đơn giản: mỗi lần gọi AI gần đây dùng bao nhiêu token (mới nhất ở trên)
   function usageList() {
     const all = loadUsage().slice().reverse();
@@ -595,7 +597,7 @@
     const usage = el('div', { class: 'ai-usage' });
     const drawUsage = () => {
       const all = loadUsage();
-      const last = all.slice().reverse().find((r) => MODES[r.mode]);
+      const last = all.slice().reverse().find((r) => MODES[r.mode] || r.mode === 'exam');
       usage.replaceChildren(el('span', {}, last ? 'Lần tạo gần nhất: ' + last.in + ' token vào, ' + last.out + ' token ra' : 'Chưa tạo bài nào bằng AI.'),
         all.length ? el('button', { class: 'chip-btn', onclick: usageList }, 'Xem ' + MAX_USAGE + ' lần gần nhất') : null);
     };
@@ -628,5 +630,7 @@
         el('div', { class: 'tip-b' }, '1. Vào platform.claude.com và đăng nhập.\n2. Mục Billing: nạp tiền (ví dụ 5 USD).\n3. Mục API Keys: bấm Create Key, chép khóa.\n4. Dán khóa vào ô trên rồi bấm Lưu khóa.\nMỗi bài thường tốn chưa tới 0,002 USD.'))), opts.back ? { back: opts.back } : undefined);
   }
 
-  window.AI = { workoutPage, modePage, settingsPage, getKey, setKey, loadItems, itemsOf, clozeItems, clean, explain, translateLine, tokensFor, loadUsage, MODES, CEFR_LIST };
+  window.AI = { workoutPage, modePage, settingsPage, getKey, setKey, loadItems, itemsOf, clozeItems, clean, explain, translateLine, tokensFor, loadUsage, MODES, CEFR_LIST,
+    // dùng chung cho Bài tập kiểm tra (exam.js)
+    ask, AIError, CEFR, wordList, obj, S_, defaultLevel, remember, saveRow };
 })();

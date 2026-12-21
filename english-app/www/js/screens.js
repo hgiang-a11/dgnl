@@ -148,7 +148,6 @@
 
   // ================= TAB ÔN TẬP =================
   // ================= TAB ÔN TẬP (gộp Ôn tập và Luyện tập) =================
-  const LOCK = '<svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z" fill="currentColor"/></svg>';
   const CHEV = '<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function reviewTab() {
     const total = poolIds().length;
@@ -168,7 +167,7 @@
         card('c4', '🎯', saved || 3, 'Bài tập tự chọn', saved ? 'bài AI đã lưu' : 'dạng bài dùng AI', () => window.AI.workoutPage()),
         el('button', { class: 'rv-card rv-test', onclick: () => { Sfx.play('tap'); testPage(); } },
           el('span', { class: 'rv-ico' }, pic('📋')), el('span', { class: 'rv-t' }, 'Bài tập kiểm tra'),
-          el('span', { class: 'rv-soon' }, el('i', { html: LOCK }), 'Sắp ra mắt'))),
+          el('small', { class: 'rv-sub' }, '4 kỹ năng · có đồng hồ'), el('span', { class: 'rv-chev', html: CHEV }))),
       ...todayWeek());
   }
   function levelBar(counts) {
@@ -213,18 +212,8 @@
     }
   }
 
-  // Bài tập kiểm tra: 4 phần Nghe, Nói, Đọc, Viết. Hiện mới có giao diện, phần thi sẽ làm sau.
-  function testPage() {
-    const parts = [['🎧', 'Nghe', 'Nghe hội thoại và đoạn văn, trả lời câu hỏi'], ['🎤', 'Nói', 'Đọc to và trả lời bằng giọng nói'],
-      ['📖', 'Đọc', 'Đọc hiểu đoạn văn, điền từ còn thiếu'], ['📝', 'Viết', 'Viết câu và đoạn ngắn theo gợi ý']];
-    page('Bài tập kiểm tra', el('div', { class: 'tp' },
-      el('div', { class: 'tp-hero' }, el('span', { class: 'tp-ico' }, pic('📋')),
-        el('p', {}, 'Bài kiểm tra tổng hợp đi qua 4 phần, dùng từ và ngữ pháp bạn đã học để đánh giá trình độ.')),
-      el('div', { class: 'tp-list' }, parts.map(([ic, t, d], i) => el('div', { class: 'tp-row' },
-        el('span', { class: 'tp-no' }, String(i + 1)), el('span', { class: 'tp-pic' }, pic(ic)),
-        el('div', { class: 'tp-txt' }, el('b', {}, t), el('small', {}, d)), el('i', { class: 'tp-lock', html: LOCK })))),
-      el('button', { class: 'btn-main wide', disabled: true }, 'Sắp ra mắt')), { fit: true });
-  }
+  // Bài tập kiểm tra: 4 kỹ năng Nghe, Nói, Đọc, Viết, có đồng hồ (xem exam.js)
+  function testPage() { window.Exam.page(); }
 
   // ================= Ôn ngữ pháp: nút lớn "Ôn lại ngữ pháp" + danh sách cấu trúc đã học (5 cấp như từ) =================
   const glv = (g) => (S.gram[g.id] && S.gram[g.id].level) || 1;
