@@ -75,6 +75,8 @@
     if (!e) return '';
     // Ảnh minh họa riêng cho từ (vẽ sẵn trong www/img/art, xem scripts/make-art.mjs)
     if (String(e).startsWith('art:')) return el('img', { class: 'pic art', src: 'img/art/' + String(e).slice(4) + '.webp', alt: '', draggable: 'false', decoding: 'async' });
+    // Bìa và chân dung nhân vật của các vụ án (www/img/case, xem scripts/make-cases.mjs)
+    if (String(e).startsWith('case:')) return el('img', { class: 'pic case', src: 'img/case/' + String(e).slice(5) + '.webp', alt: '', draggable: 'false', decoding: 'async' });
     const k = picKey(e);
     if (!(window.PICS && window.PICS.has(k))) return e;
     return el('img', { class: 'pic', src: 'img/pic/' + k + '.webp', alt: e, draggable: 'false', decoding: 'async' });
@@ -216,7 +218,7 @@
   const defaults = () => ({ goal: 15, sfx: true, vibe: true, rate: 0.9, speech: 'auto', remind: { on: false, h: 19, m: 30 } });
   const blank = () => ({
     v: 3, words: {}, extra: [], lessonsDone: [], lessonDays: {}, days: {}, parts: {},
-    streak: { count: 0, last: '' }, gram: {}, stars: {}, recent: [], lastStory: '', set: defaults(),
+    streak: { count: 0, last: '' }, gram: {}, stars: {}, cases: {}, recent: [], lastStory: '', set: defaults(),
   });
   function migrate(s) {
     const b = blank();

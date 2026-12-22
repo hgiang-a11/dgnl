@@ -351,8 +351,36 @@
 
   // ================= Màn đọc (bài đọc, truyện) =================
   const GLOSS = (() => { const m = new Map(); INDEX.forEach((w) => m.set(w.en.toLowerCase(), w.vi)); return m; })();
+  // Bảng nghĩa riêng của vụ án đang chơi (js/cases.js đặt khi mở vụ án, bỏ khi thoát): tra trước từ điển của khóa học
+  let caseGloss = null; // { map: { từ: nghĩa }, names: Set tên riêng }
+  function useGloss(map, names) { caseGloss = map ? { map, names: new Set(names || []) } : null; }
+  // Các dạng gốc có thể có của một từ: walked → walk, making → make, stopped → stop, stories → story…
+  function baseForms(t) {
+    const out = [];
+    const cut = (n, tail) => out.push(t.slice(0, t.length - n) + (tail || ''));
+    if (/ies$/.test(t)) cut(3, 'y');
+    if (/es$/.test(t)) cut(2);
+    if (/s$/.test(t) && !/ss$/.test(t)) cut(1);
+    if (/ied$/.test(t)) cut(3, 'y');
+    if (/ed$/.test(t)) { cut(1); cut(2); if (/(.)\1ed$/.test(t)) cut(3); }
+    if (/ing$/.test(t)) { cut(3); cut(3, 'e'); if (/(.)\1ing$/.test(t)) cut(4); }
+    return out.filter((x) => x.length > 2);
+  }
+  function lookIn(map, low) {
+    if (map[low]) return map[low];
+    const t = low.replace(/'s?$/, '');
+    if (map[t]) return map[t];
+    const b = baseForms(t).find((x) => map[x]);
+    return b ? map[b] : null;
+  }
   function glossOf(token) {
-    const low = token.toLowerCase();
+    const low = token.toLowerCase().replace(/^'+/, '');
+    if (caseGloss) {
+      // Tên nhân vật viết hoa (Bell, Grey…) là tên riêng, dù trùng với một từ thường
+      if (caseGloss.names.has(token.replace(/^'+|'s?$/g, ''))) return 'tên riêng';
+      const own = lookIn(caseGloss.map, low);
+      if (own) return own;
+    }
     const G = C.gloss || {};
     if (G[low]) return G[low];
     const t = low.replace(/'s$/, '');
@@ -363,11 +391,13 @@
     if (C.names.includes(t)) return 'tên riêng';
     return null;
   }
+  // Chữ tiếng Anh tách từng từ: chạm vào từ để xem nghĩa và nghe đọc
+  const wordNodes = (text) => text.split(/([A-Za-z']+)/).map((p) => (/^[A-Za-z']+$/.test(p) && /[A-Za-z]/.test(p)
+    ? el('span', { class: 'tok', onclick: (e) => { e.stopPropagation(); const g = glossOf(p); toast(g ? p + ' = ' + g : p, '📖'); Voice.speak(p); } }, p) : p));
   // translate (không bắt buộc): bài AI không kèm nghĩa, chạm vào câu mới tạo nghĩa (xem Ex.fillVi)
   function lineNode(text, vi, opts, translate) {
     const viEl = el('div', { class: 'line-vi', hidden: true }, vi);
-    const toks = text.split(/([A-Za-z']+)/).map((p) => (/^[A-Za-z']+$/.test(p)
-      ? el('span', { class: 'tok', onclick: (e) => { e.stopPropagation(); const g = glossOf(p); toast(g ? p + ' = ' + g : p, '📖'); Voice.speak(p); } }, p) : p));
+    const toks = wordNodes(text);
     return el('div', { class: 'line' + (opts && opts.who ? ' who-' + opts.who : ''), onclick: () => {
       viEl.hidden = !viEl.hidden;
       if (!viEl.hidden && translate) window.Ex.fillVi(viEl, opts, translate);
@@ -502,5 +532,5 @@
     closeFlow();
   }
 
-  window.Flow = { runSession, applyResults, summary, lesson, review, grammar, reading, story, storyStars, readScreen, listenScreen, paragraphNode, lineNode, MODE_NAMES, LEVEL_NAMES, session };
+  window.Flow = { runSession, applyResults, summary, lesson, review, grammar, reading, story, storyStars, readScreen, listenScreen, paragraphNode, lineNode, wordNodes, glossOf, useGloss, MODE_NAMES, LEVEL_NAMES, session };
 })();

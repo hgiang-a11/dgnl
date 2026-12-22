@@ -15,6 +15,8 @@
     lessons: D.lessons,
     grammar: D.grammar,
     stories: D.stories,
+    cases: D.cases || [], // vụ án của tab Truyện (cases-a0.js … cases-c2.js)
+    caseWords: D.caseWords || {}, // nghĩa các từ hay gặp trong vụ án từ A2 trở lên (cases-gloss.js)
     talks: D.talks || [],
     pos: D.pos || {},
     posNames: D.posNames || {},

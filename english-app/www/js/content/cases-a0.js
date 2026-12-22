@@ -1,0 +1,201 @@
+/* Vụ án trình độ A0: kể hoàn toàn ở thì hiện tại đơn, câu 3–8 từ, mỗi vụ tối đa 8 từ mới.
+   "truth" là sự thật của vụ án, viết trước lời thoại: mọi lời khai phải khớp với nó, chỉ thủ phạm nói dối về vụ án.
+   Kiểm tra bằng scripts/check-cases.mjs. */
+(function () {
+  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [], stories: [] });
+  const T = (en, vi) => ({ en, vi });
+  const K = (id, en, vi) => ({ id, en, vi });
+  (D.cases = D.cases || []).push(
+    // ─────────────────────────── 1. Chiếc bánh biến mất ───────────────────────────
+    {
+      id: 'c-a0-1', level: 'A0', title: 'Chiếc bánh biến mất', titleEn: 'The Birthday Cake', icon: 'case:c-a0-1', art: ['#ffb26b', '#e0568a'],
+      truth: {
+        culprit: 'p2',
+        motive: 'Hôm nay cũng là sinh nhật của Mai nhưng không ai biết. Nhìn chiếc bánh ghi tên Lan, Mai tủi thân nên giấu nó đi.',
+        how: 'Lúc bảy giờ, khi Lan ở trong phòng, Mai vào bếp và cất chiếc bánh vào túi xách. Đường trên bánh rơi ra bàn và dính vào túi.',
+        timeline: [
+          '18:30 – Mẹ đặt chiếc bánh trắng lên bàn bếp.',
+          '19:00 – Ông ngồi trên ghế sofa, chân đau không đi được, bên cạnh chỉ có con mèo. Qua cửa sổ, ông thấy Nam ngoài đường với chiếc xe đạp.',
+          '19:00 – Lan ở trong phòng mình. Mai một mình vào bếp, cất chiếc bánh vào túi.',
+          '19:10 – Lan mở cửa bếp: bánh đã mất, trên bàn còn ít đường.',
+          '19:30 – Con mèo ngửi chiếc túi của Mai, mũi dính đường.',
+        ],
+        lie: { by: 'p2.q1', refuted: ['k1'] },
+        points: ['k1', 'k7'],
+        clears: { p1: ['k6'], p3: ['k2'] },
+        why: 'Nam ở ngoài đường lúc bảy giờ (k2), Ông không đi được (k6). Mai nói mình ở cùng Ông (k3) nhưng bên Ông chỉ có con mèo (k1). Túi của Mai dính đường (k7) và Mai không muốn mở nó (k4).',
+      },
+      intro: [
+        T("It is night. The rain is cold.", 'Trời đã tối. Ngoài kia mưa lạnh buốt.'),
+        T("But Lan's home is warm and happy.", 'Nhưng nhà của Lan thì ấm áp và vui vẻ.'),
+        T("Today is her birthday!", 'Hôm nay là sinh nhật của bạn ấy!'),
+        T("There is a white cake in the kitchen.", 'Trong bếp có một chiếc bánh kem trắng tinh.'),
+        T("At seven o'clock, Lan is in her room.", 'Lúc bảy giờ, Lan ở trong phòng mình.'),
+        T("Then she opens the kitchen door…", 'Rồi bạn ấy mở cửa bếp…'),
+        T("There is only sugar on the table.", 'Trên bàn chỉ còn lại một ít đường.'),
+        T("Where is the cake? Who has it?", 'Chiếc bánh đâu rồi? Ai đang giữ nó?'),
+      ],
+      mission: T("You are the detective. Ask Grandfather, Mai and Nam. Help Lan, please!", 'Bạn là thám tử. Hãy hỏi Ông, Mai và Nam. Giúp Lan với nhé!'),
+      twist: [
+        T("The cat walks to Lan.", 'Con mèo đi tới bên Lan.'),
+        T("Look at its nose! It is white.", 'Nhìn mũi nó kìa! Trắng xóa.'),
+        T("It is sugar! The cake is in this home!", 'Là đường! Chiếc bánh vẫn còn trong nhà này!'),
+      ],
+      people: [
+        {
+          id: 'p1', name: 'Grandfather', icon: 'case:c-a0-1-p1', sex: 'M', role: T("Lan's grandfather", 'Ông của Lan'),
+          asks: [
+            { id: 'q1', need: [], q: T("Where are you at seven o'clock?", 'Lúc bảy giờ ông ở đâu ạ?'),
+              a: [T("I sit on my warm couch.", 'Ông ngồi trên chiếc ghế sofa ấm áp của ông.'), T("Only the cat is with me.", 'Chỉ có con mèo ở cạnh ông thôi.')],
+              clue: K('k1', "At seven, only the cat is with Grandfather.", 'Lúc bảy giờ, bên cạnh Ông chỉ có con mèo.') },
+            { id: 'q2', need: [], q: T("Where is Nam at seven o'clock?", 'Lúc bảy giờ Nam ở đâu ạ?'),
+              a: [T("I look at the street.", 'Ông nhìn ra đường.'), T("Nam is there with his bike.", 'Nam ở ngoài đó với chiếc xe đạp của nó.')],
+              clue: K('k2', "At seven, Nam is in the street.", 'Lúc bảy giờ, Nam ở ngoài đường.') },
+            { id: 'q3', need: [], q: T("Do you like birthday cake?", 'Ông có thích bánh sinh nhật không ạ?'),
+              a: [T("No, I love hot soup.", 'Không, ông thích súp nóng cơ.'), T("My old mouth is happy with soup!", 'Cái miệng già này có súp là vui rồi!')] },
+          ],
+          wrong: T("Grandfather can't walk today. He can't go to the kitchen.", 'Hôm nay Ông không đi được. Ông không thể tới nhà bếp.'),
+        },
+        {
+          id: 'p2', name: 'Mai', icon: 'case:c-a0-1-p2', sex: 'F', role: T("Lan's friend", 'Bạn của Lan'),
+          asks: [
+            { id: 'q1', need: [], q: T("Where are you at seven o'clock?", 'Lúc bảy giờ bạn ở đâu?'),
+              a: [T("I am with Grandfather.", 'Mình ở cùng Ông.'), T("We listen to music.", 'Hai ông cháu nghe nhạc.')],
+              clue: K('k3', "Mai says: “I am with Grandfather at seven.”", 'Mai nói: “Lúc bảy giờ mình ở cùng Ông.”') },
+            { id: 'q2', need: [], q: T("What is in your bag, Mai?", 'Trong túi của bạn có gì vậy, Mai?'),
+              a: [T("My coat and my book.", 'Áo khoác và sách của mình.'), T("Please don't open it!", 'Làm ơn đừng mở nó ra!')],
+              clue: K('k4', "Mai doesn't want to open her bag.", 'Mai không muốn mở túi của mình.') },
+            { id: 'q3', need: [], q: T("Are you happy today, Mai?", 'Hôm nay bạn có vui không, Mai?'),
+              a: [T("It is a happy day for Lan.", 'Hôm nay là ngày vui của Lan.'), T("It is not my day.", 'Không phải ngày của mình.')],
+              clue: K('k5', "Mai is not happy today.", 'Hôm nay Mai không vui.') },
+          ],
+        },
+        {
+          id: 'p3', name: 'Nam', icon: 'case:c-a0-1-p3', sex: 'M', role: T("Lan's brother", 'Anh trai của Lan'),
+          asks: [
+            { id: 'q1', need: [], q: T("Are you hungry, Nam?", 'Bạn có đói không, Nam?'),
+              a: [T("Yes, I can eat ten cakes!", 'Có, mình ăn được mười cái bánh luôn!'), T("But I don't have Lan's cake.", 'Nhưng mình không giữ bánh của Lan.')] },
+            { id: 'q2', need: [], q: T("Can Grandfather walk to the kitchen?", 'Ông có đi được tới bếp không?'),
+              a: [T("No, his leg is bad today.", 'Không, hôm nay chân Ông đau.'), T("He can't walk.", 'Ông không đi được.')],
+              clue: K('k6', "Grandfather can't walk today.", 'Hôm nay Ông không đi được.') },
+            { id: 'q3', need: [], q: T("Look at Mai's bag. What is on it?", 'Nhìn túi của Mai kìa. Trên đó có gì vậy?'),
+              a: [T("There is white sugar on it!", 'Có đường trắng dính trên đó!'), T("Is her bag a cake?", 'Túi của bạn ấy là cái bánh à?')],
+              clue: K('k7', "There is white sugar on Mai's bag.", 'Trên túi của Mai có dính đường trắng.') },
+          ],
+          wrong: T("At seven, Nam is in the street. He isn't in the kitchen.", 'Lúc bảy giờ, Nam ở ngoài đường. Bạn ấy không ở trong bếp.'),
+        },
+      ],
+      question: T("Who has Lan's birthday cake?", 'Ai đang giữ bánh sinh nhật của Lan?'),
+      ending: [
+        T("You look at Mai's bag.", 'Bạn nhìn vào chiếc túi của Mai.'),
+        T("“Only the cat is with Grandfather, Mai.”", '“Bên cạnh Ông chỉ có con mèo thôi, Mai à.”'),
+        T("“And there is sugar on your bag.”", '“Và trên túi của bạn có dính đường.”'),
+        T("Mai opens her bag. The cake is in it.", 'Mai mở túi ra. Chiếc bánh nằm trong đó.'),
+        T("“I'm sorry, Lan. Today is my birthday too.”", '“Mình xin lỗi, Lan. Hôm nay cũng là sinh nhật của mình.”'),
+        T("“But no one knows.”", '“Nhưng chẳng ai biết cả.”'),
+        T("Lan isn't angry. She writes Mai's name on the cake.", 'Lan không giận. Bạn ấy viết tên Mai lên chiếc bánh.'),
+        T("Now the cake has two names.", 'Giờ chiếc bánh có hai cái tên.'),
+        T("“Happy birthday, Lan! Happy birthday, Mai!”", '“Chúc mừng sinh nhật Lan! Chúc mừng sinh nhật Mai!”'),
+      ],
+      gloss: { kitchen: 'nhà bếp', only: 'chỉ', detective: 'thám tử', me: 'tôi, mình', say: 'nói', bad: 'tệ, đau', old: 'già' },
+    },
+
+    // ─────────────────────────── 2. Chú thỏ trắng mất tích ───────────────────────────
+    {
+      id: 'c-a0-2', level: 'A0', title: 'Chú thỏ mất tích', titleEn: 'The White Rabbit', icon: 'case:c-a0-2', art: ['#8fd3f4', '#5b7fd6'],
+      names: ['Snow', 'Tom'],
+      truth: {
+        culprit: 'p1',
+        motive: 'Bà đã già và cô đơn, tối nào Snow cũng ngồi cạnh bà. Bố sắp bán Snow cho bác Ben, bà không nỡ xa nó.',
+        how: 'Hai giờ đêm, bà đi qua tuyết tới phòng của Snow, ủ nó trong áo khoác rồi mang về giấu trên giường mình.',
+        timeline: [
+          '20:00 – Snow ngồi cạnh Bà như mọi tối.',
+          '21:00 – Lucy sang nhà bác Ben, ngủ trong phòng của con gái bác.',
+          '02:00 – Bò của bác Ben ốm nên bác còn thức. Bác thấy Bà đi trong tuyết.',
+          '02:10 – Bà mang Snow về giường mình. Trên tuyết còn dấu giày nhỏ, áo khoác dính lông thỏ trắng và ngắn.',
+          '06:00 – Tom mở cửa phòng của Snow: không thấy nó đâu.',
+        ],
+        lie: { by: 'p1.q1', refuted: ['k6'] },
+        points: ['k6', 'k9'],
+        clears: { p2: ['k8'], p3: ['k5'] },
+        why: 'Lucy ở nhà bác Ben cả đêm (k5). Dấu giày nhỏ, giày bác Ben to (k8), mà bác cũng có sẵn tiền để mua (k4). Bà nói ban đêm không dậy (k1) nhưng bác Ben thấy bà đi trong tuyết (k6). Sợi trắng trên áo bà thì ngắn (k2), tóc bà lại dài (k9).',
+      },
+      intro: [
+        T("It is winter. The farm is white.", 'Mùa đông đã về. Cả nông trại trắng xóa.'),
+        T("Tom has a white rabbit.", 'Tom có một chú thỏ trắng.'),
+        T("Its name is Snow.", 'Tên nó là Snow.'),
+        T("It is early, and the wind is cold.", 'Trời còn sớm, gió lạnh căm căm.'),
+        T("“Good morning, Snow!” Tom opens the door.", '“Chào buổi sáng, Snow!” Tom mở cửa.'),
+        T("But Snow isn't there!", 'Nhưng Snow không có ở đó!'),
+        T("There are shoe prints in the snow.", 'Trên tuyết có những dấu giày.'),
+        T("Tom is scared. Where is his friend?", 'Tom sợ lắm. Bạn của cậu đang ở đâu?'),
+      ],
+      mission: T("You are the detective. Ask Grandmother, Ben and Lucy. Who has Snow?", 'Bạn là thám tử. Hãy hỏi Bà, bác Ben và Lucy. Ai đang giữ Snow?'),
+      twist: [
+        T("Tom opens the fridge.", 'Tom mở tủ lạnh.'),
+        T("Two apples aren't there!", 'Thiếu mất hai quả táo!'),
+        T("Snow loves apples… Is Snow at home?", 'Snow rất thích táo… Nó vẫn còn trong nhà ư?'),
+      ],
+      people: [
+        {
+          id: 'p1', name: 'Grandmother', icon: 'case:c-a0-2-p1', sex: 'F', role: T("Tom's grandmother", 'Bà của Tom'),
+          asks: [
+            { id: 'q1', need: [], q: T("Do you get up at night?", 'Ban đêm bà có dậy không ạ?'),
+              a: [T("No, I am old and tired.", 'Không, bà già rồi, mệt lắm.'), T("I sleep and I don't get up.", 'Bà ngủ, bà không dậy đâu.')],
+              clue: K('k1', "Grandmother says: “I don't get up at night.”", 'Bà nói: “Ban đêm bà không dậy.”') },
+            { id: 'q2', need: [], q: T("What is on your coat?", 'Trên áo khoác của bà có gì thế ạ?'),
+              a: [T("It is my white hair.", 'Tóc bạc của bà đấy mà.'), T("I am old, you know!", 'Bà già rồi, cháu biết đấy!')],
+              clue: K('k2', "Grandmother's coat has short white hair on it.", 'Trên áo khoác của Bà có những sợi trắng và ngắn.') },
+            { id: 'q3', need: [], q: T("Do you love Snow?", 'Bà có thương Snow không ạ?'),
+              a: [T("Yes, Snow sits with me in the evening.", 'Có chứ, tối nào Snow cũng ngồi với bà.'), T("Then the night isn't long.", 'Nhờ thế mà đêm không dài.')],
+              clue: K('k3', "Snow sits with Grandmother in the evening.", 'Buổi tối, Snow ngồi cùng Bà.') },
+          ],
+        },
+        {
+          id: 'p2', name: 'Ben', icon: 'case:c-a0-2-p2', sex: 'M', role: T("A farmer", 'Bác nông dân hàng xóm'),
+          asks: [
+            { id: 'q1', need: [], q: T("Do you want Snow, Ben?", 'Bác có muốn có Snow không, bác Ben?'),
+              a: [T("Yes, I want to buy Snow.", 'Có, bác muốn mua Snow.'), T("Look, this is the money!", 'Nhìn này, tiền đây!')],
+              clue: K('k4', "Ben has the money to buy Snow.", 'Bác Ben có sẵn tiền để mua Snow.') },
+            { id: 'q2', need: [], q: T("Where is Lucy at night?", 'Ban đêm Lucy ở đâu ạ?'),
+              a: [T("She is at my home.", 'Con bé ở nhà bác.'), T("She sleeps in my daughter's room.", 'Nó ngủ trong phòng con gái bác.')],
+              clue: K('k5', "At night, Lucy is at Ben's home.", 'Ban đêm, Lucy ở nhà bác Ben.') },
+            { id: 'q3', need: [], q: T("Are you tired today, Ben?", 'Hôm nay bác có mệt không, bác Ben?'),
+              a: [T("Yes, I help my sick cow at night.", 'Mệt chứ, ban đêm bác phải chăm con bò ốm.'), T("At two, Grandmother walks in the snow!", 'Lúc hai giờ, Bà đi trong tuyết đấy!')],
+              clue: K('k6', "At two, Grandmother walks in the snow.", 'Lúc hai giờ đêm, Bà đi trong tuyết.') },
+          ],
+          wrong: T("The prints are small, but Ben's shoes aren't. He has the money for Snow too.", 'Dấu giày thì nhỏ, còn giày của bác Ben thì không. Bác ấy cũng có sẵn tiền để mua Snow.'),
+        },
+        {
+          id: 'p3', name: 'Lucy', icon: 'case:c-a0-2-p3', sex: 'F', role: T("Tom's sister", 'Chị gái của Tom'),
+          asks: [
+            { id: 'q1', need: [], q: T("Why are you angry, Lucy?", 'Sao bạn giận vậy, Lucy?'),
+              a: [T("Father wants to sell Snow!", 'Bố muốn bán Snow!'), T("Snow is family, not money!", 'Snow là gia đình, không phải tiền!')],
+              clue: K('k7', "Lucy doesn't want to sell Snow.", 'Lucy không muốn bán Snow.') },
+            { id: 'q2', need: [], q: T("Are the shoe prints Ben's?", 'Dấu giày đó có phải của bác Ben không?'),
+              a: [T("No, the prints are small.", 'Không, dấu giày nhỏ lắm.'), T("Ben's shoes are big!", 'Giày của bác Ben to đùng!')],
+              clue: K('k8', "The prints are small; Ben's shoes are big.", 'Dấu giày thì nhỏ, còn giày của bác Ben thì to.') },
+            { id: 'q3', need: [], q: T("Is Grandmother's hair short?", 'Tóc của Bà có ngắn không?'),
+              a: [T("No, her hair is long.", 'Không, tóc Bà dài lắm.'), T("It is a long white snake!", 'Dài như một con rắn trắng ấy!')],
+              clue: K('k9', "Grandmother's hair is long, not short.", 'Tóc của Bà dài, không ngắn.') },
+          ],
+          wrong: T("At night, Lucy is at Ben's home. She can't open Snow's door.", 'Ban đêm, Lucy ở nhà bác Ben. Bạn ấy không thể mở cửa phòng của Snow.'),
+        },
+      ],
+      question: T("Who has the white rabbit?", 'Ai đang giữ chú thỏ trắng?'),
+      ending: [
+        T("You sit by Grandmother.", 'Bạn ngồi xuống cạnh Bà.'),
+        T("“At two, you walk in the snow.”", '“Lúc hai giờ, bà đi trong tuyết.”'),
+        T("“Your hair is long, but this is short.”", '“Tóc bà dài, mà sợi này lại ngắn.”'),
+        T("Grandmother looks at her bed. A white nose says hello!", 'Bà nhìn về phía giường. Một chiếc mũi trắng ló ra chào!'),
+        T("“I'm sorry, Tom. The night is long, and I am old.”", '“Bà xin lỗi, Tom. Đêm thì dài, mà bà thì già rồi.”'),
+        T("“With Snow, I'm not sad.”", '“Có Snow, bà không buồn nữa.”'),
+        T("Father looks at the money and at Grandmother.", 'Bố nhìn số tiền, rồi nhìn Bà.'),
+        T("“Snow is our family,” he says.", '“Snow là người nhà mình,” bố nói.'),
+        T("Now Tom sits with her in the evening.", 'Từ nay, buổi tối Tom cũng ngồi cùng Bà.'),
+        T("And the night isn't long.", 'Và đêm không còn dài nữa.'),
+      ],
+      gloss: { farm: 'nông trại', print: 'dấu in lại (dấu giày)', detective: 'thám tử', small: 'nhỏ', big: 'to, lớn', me: 'tôi, bà', say: 'nói', her: 'bà ấy, cô ấy; của bà ấy', hair: 'tóc, lông', old: 'già', by: 'bên cạnh', get: 'thức dậy (get up)', up: 'dậy (get up)' },
+    },
+  );
+})();
