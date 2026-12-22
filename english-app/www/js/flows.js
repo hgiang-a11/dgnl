@@ -445,41 +445,6 @@
       openFlow(node);
     });
   }
-  function listenScreen(o) {
-    return new Promise((resolve) => {
-      const unBack = Native.onBack(() => done(false));
-      const done = (v) => { unBack(); Voice.stop(); resolve(v); };
-      const rows = o.lines.map((l) => el('div', { class: 'k-line' }, l.en));
-      const main = el('button', { class: 'btn-main', disabled: true, onclick: () => done(true) }, 'Tiếp tục');
-      let playing = false;
-      const play = async (rate) => {
-        if (playing) return;
-        playing = true;
-        playBtn.disabled = slowBtn.disabled = true;
-        for (let i = 0; i < rows.length; i++) {
-          if (!node.isConnected) return;
-          rows.forEach((r, j) => r.classList.toggle('on', j === i));
-          rows[i].scrollIntoView({ block: 'center', behavior: 'smooth' });
-          await Voice.speak(o.lines[i].en, rate);
-        }
-        rows.forEach((r) => r.classList.remove('on'));
-        playing = false;
-        playBtn.disabled = slowBtn.disabled = false;
-        playBtn.lastChild.textContent = 'Nghe lại';
-        main.disabled = false;
-      };
-      const playBtn = el('button', { class: 'btn-soft wide', onclick: () => play() }, el('span', { class: 'ico', html: ICON.speaker }), el('span', {}, 'Nghe cả đoạn'));
-      const slowBtn = el('button', { class: 'btn-soft wide', onclick: () => play(0.65) }, el('span', { class: 'ico', html: ICON.slow }), el('span', {}, 'Nghe chậm'));
-      const node = el('div', { class: 'reader' },
-        el('header', { class: 'ex-top' }, el('button', { class: 'icon-btn', onclick: () => done(false), 'aria-label': 'Đóng' }, el('span', { html: ICON.close })),
-          el('div', { class: 'reader-title' }, o.title), o.right || el('span')),
-        el('div', { class: 'reader-hint' }, o.hint),
-        el('div', { class: 'karaoke' }, rows),
-        el('div', { class: 'listen-actions' }, playBtn, slowBtn),
-        el('footer', { class: 'ex-foot' }, main));
-      openFlow(node);
-    });
-  }
 
   // ================= Bài đọc hôm nay: đoạn văn mạch lạc chứa nhiều từ cần ôn nhất =================
   async function reading() {
@@ -501,36 +466,5 @@
     closeFlow();
   }
 
-  // ================= Truyện trinh thám =================
-  const storyStars = (s) => S.stars[s.id] || 0;
-  async function story(s) {
-    S.lastStory = s.id;
-    save();
-    let earned = 0;
-    const keep = () => { S.stars[s.id] = Math.max(storyStars(s), Math.min(10, earned)); save(); };
-    const right = () => el('span', { class: 'stars-pill' }, '★ ' + Math.max(earned, storyStars(s)) + '/10');
-    if (!(await readScreen({ title: s.icon + ' ' + s.title, right: right(), hint: 'Bước 1/4 · Đọc truyện. Chạm vào câu để xem nghĩa, chạm vào từ để tra nghĩa.', lines: s.lines }))) { closeFlow(); return; }
-    earned = 1; keep();
-    if (!(await listenScreen({ title: s.icon + ' ' + s.title, right: right(), hint: 'Bước 2/4 · Nghe truyện, mỗi câu sáng lên khi được đọc.', lines: s.lines }))) { closeFlow(); return; }
-    earned = 2; keep();
-    const text = s.lines.map((l) => l.en).join(' ');
-    const ids = shuffle([...new Set(Gen.wordIdsIn(text, learnedWords()))]).slice(0, 4);
-    let got = 0;
-    const copy = ids.map((id) => Object.assign(make.typeWord(getWord(id)), { title: 'Bước 3/4 · Viết từ trong truyện', tag: 'copy' }));
-    const items = copy
-      .concat(s.questions.map((q, i) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer] }, { title: 'Bước 4/4 · Phá án · Câu ' + (i + 1) })));
-    const r = await runSession(items, { retry: false, onAnswer: (ex, res, first) => { if (first && res.ok) got++; } });
-    const changes = applyResults(r);
-    if (r.exited) { closeFlow(); return; }
-    const asked = ids.length + s.questions.length;
-    earned = 2 + Math.round((8 * got) / asked);
-    keep();
-    markActive();
-    const best = storyStars(s);
-    await summary({ icon: best >= 10 ? '🕵️' : '🔎', title: best >= 10 ? 'Đã giải xong vụ án!' : 'Hoàn thành ' + Math.min(10, earned) + '/10 sao',
-      sub: s.title, stats: [['Câu đúng', got, '/' + (ids.length + s.questions.length)], ['Số sao', best, '/10']], changes, confetti: best >= 10, btn: 'Về danh sách truyện' });
-    closeFlow();
-  }
-
-  window.Flow = { runSession, applyResults, summary, lesson, review, grammar, reading, story, storyStars, readScreen, listenScreen, paragraphNode, lineNode, wordNodes, glossOf, useGloss, MODE_NAMES, LEVEL_NAMES, session };
+  window.Flow = { runSession, applyResults, summary, lesson, review, grammar, reading, readScreen, paragraphNode, lineNode, wordNodes, glossOf, useGloss, MODE_NAMES, LEVEL_NAMES, session };
 })();

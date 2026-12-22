@@ -9,7 +9,7 @@ import vm from 'node:vm';
 const js = join(dirname(fileURLToPath(import.meta.url)), '..', 'www', 'js');
 const window = {};
 const ctx = vm.createContext({ window, console, setTimeout, clearTimeout });
-for (const f of ['content/a0.js', 'content/a1.js', 'content/readings.js', 'content/talks.js', 'content/pos.js', 'content/stories.js', 'content/course.js', 'core.js']) {
+for (const f of ['content/a0.js', 'content/a1.js', 'content/readings.js', 'content/talks.js', 'content/pos.js', 'content/course.js', 'core.js']) {
   vm.runInContext(readFileSync(join(js, f), 'utf8'), ctx, { filename: f });
 }
 const { SPEECH, speechScore, scoreHeard, speechPass, wordEq, Voice } = window.Core;

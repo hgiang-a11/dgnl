@@ -2,7 +2,7 @@
    "truth" là sự thật của vụ án, viết trước lời thoại: mọi lời khai phải khớp với nó, chỉ thủ phạm nói dối về vụ án.
    Kiểm tra bằng scripts/check-cases.mjs. */
 (function () {
-  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [], stories: [] });
+  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [] });
   const T = (en, vi) => ({ en, vi });
   const K = (id, en, vi) => ({ id, en, vi });
   (D.cases = D.cases || []).push(

@@ -5,7 +5,7 @@
  * Câu hỏi: [câu hỏi, đáp án đúng, 3 đáp án sai] — app tự xáo thứ tự. Kiểm tra: npm run check
  */
 (function () {
-  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [], stories: [] });
+  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [] });
   const R = (no, o) => {
     const les = D.lessons.find((l) => l.no === no);
     if (!les) throw new Error('Không có bài ' + no);

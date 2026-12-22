@@ -87,14 +87,13 @@ Phần Nói đã được nới cho dễ đạt hơn: app xét tới 5 kết qu�
 
 **Bài đọc hôm nay**: đoạn văn liền mạch (của bài đã học) chứa nhiều từ cần ôn nhất; chạm câu để xem nghĩa, chạm từ để tra nghĩa, rồi đọc hiểu và viết từ.
 
-**Tab Truyện – Vụ án**: 14 truyện trinh thám kể bằng tin nhắn, mỗi trình độ (A0, A1, A2, B1, B2, C1, C2) có 2 vụ. Mở hết, không khóa theo bài học, không cần mạng, không dùng AI. Bạn là thám tử:
+**Tab Truyện**: 14 truyện trinh thám kể bằng tin nhắn, mỗi trình độ (A0, A1, A2, B1, B2, C1, C2) có 2 vụ. Mở hết, không khóa theo bài học, không cần mạng, không dùng AI. Bạn là thám tử:
 1. **Mở đầu**: tin nhắn kể chuyện hiện lần lượt ("đang gõ…"), chờ lâu hay mau tùy câu dài ngắn; chạm màn hình để hiện ngay. Cuối phần này bạn được giao nhiệm vụ.
-2. **Điều tra**: chạm vào một nhân vật rồi chọn câu hỏi có sẵn (không nói, không gõ), đổi người lúc nào cũng được. Câu trả lời có manh mối thì hiện thẻ "Manh mối mới" và tự ghi vào Sổ manh mối (nút góc phải trên cùng). Từ A2, một số câu bị khóa "Cần thêm manh mối" cho tới khi bạn tìm ra điều liên quan từ người khác; mở được câu mới thì tên người đó có nhãn "Câu hỏi mới". Được khoảng nửa số manh mối thì có biến cố.
+2. **Điều tra**: chạm vào một nhân vật rồi chọn câu hỏi có sẵn (không nói, không gõ), đổi người lúc nào cũng được. Câu trả lời có manh mối thì hiện thẻ "New clue" (manh mối mới) và tự ghi vào Sổ manh mối (nút góc phải trên cùng). Từ A2, một số câu bị khóa "You need more clues" (cần thêm manh mối) cho tới khi bạn tìm ra điều liên quan từ người khác; mở được câu mới thì tên người đó có nhãn "Câu hỏi mới". Được khoảng nửa số manh mối thì có biến cố.
 3. **Giải mã**: đủ mọi manh mối mới bấm được. Chọn một người rồi "Kết luận". Đúng thì xem đoạn kết và vụ án được đánh dấu "ĐÃ GIẢI"; sai thì app cho biết vì sao không phải người đó (không lộ thủ phạm), rồi bạn chọn "Xem lại manh mối" hoặc "Làm lại từ đầu".
-- Mỗi tin nhắn có nút nghe và nút dịch (nghĩa mặc định ẩn); chạm vào từ để xem nghĩa. Giọng nữ cao hơn, giọng nam trầm hơn. Ở A0 và A1, câu hỏi có sẵn dòng tiếng Việt bên dưới.
+- Mỗi tin nhắn có nút nghe và nút dịch (nghĩa mặc định ẩn); chạm vào từ để xem nghĩa. Giọng nữ cao hơn, giọng nam trầm hơn.
+- Khung hỏi chuyện chỉ hiện tiếng Anh ở mọi trình độ (cả câu hỏi, nút bấm, thẻ manh mối); nghĩa tiếng Việt chỉ hiện khi bấm nút dịch hoặc chạm vào từ.
 - Thoát giữa chừng thì lần sau vào tiếp đúng chỗ. Vụ đã giải chơi lại được mà không mất dấu "ĐÃ GIẢI". Chơi vụ án không làm đổi cấp của từ vựng.
-
-**Tab Truyện – Truyện ngắn** (cuối trang, không khóa): đọc → nghe (câu sáng lên khi được đọc) → chép từ → phá án (4 câu hỏi). Tối đa 10 sao mỗi truyện.
 
 **Khác**: nạp từ bên ngoài (dán danh sách hoặc file .txt/.csv), sao lưu và khôi phục bằng mã, nhắc học mỗi ngày, âm thanh hiệu ứng, rung, tốc độ đọc, chọn bộ nhận giọng nói và thử micro (Cài đặt → Giọng nói), nhập khóa AI (Cài đặt → Trợ lý AI).
 
@@ -115,13 +114,12 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `www/js/content/readings.js` | Đoạn văn liền mạch, câu hỏi đọc hiểu và hội thoại của từng bài (tự viết) |
 | `www/js/content/talks.js` | Hội thoại nhập vai cho phần Nói – Khó (tự viết, dài dần theo cấp độ) |
 | `www/js/content/pos.js` | Loại từ của từng từ (danh từ, động từ, tính từ…) |
-| `www/js/content/stories.js` | 4 truyện ngắn có chấm sao |
 | `www/js/content/cases-a0.js` … `cases-c2.js` | 14 vụ án, mỗi trình độ một file 2 vụ (tự viết). Mỗi vụ có phần `truth` ghi sự thật (thủ phạm, lý do, cách làm, ai ở đâu lúc mấy giờ, vì sao suy ra được), rồi tới lời kể, nhân vật, câu hỏi, manh mối, đoạn kết và bảng nghĩa `gloss` |
 | `www/js/content/cases-gloss.js` | Nghĩa của các từ hay gặp trong vụ án từ A2 trở lên (app chưa có từ điển cho các cấp này) |
 | `www/js/core.js` | Lưu tiến độ, 5 mức ghi nhớ, giọng đọc, nhận diện giọng nói (Android + Vosk), âm thanh, rung |
 | `www/js/gen.js` | Tạo bài đọc, đoạn điền từ, đoạn nghe, câu hỏi từ những gì đã học |
 | `www/js/exercises.js` | Vẽ từng dạng bài và hàm tạo bài |
-| `www/js/flows.js` | Các luồng học: bài mới, ôn từ vựng, ôn ngữ pháp, bài đọc, truyện, màn kết quả |
+| `www/js/flows.js` | Các luồng học: bài mới, ôn từ vựng, ôn ngữ pháp, bài đọc, màn kết quả |
 | `www/js/cases.js` | Vụ án: luật chơi (mở khóa câu hỏi, đủ manh mối, biến cố), kể tin nhắn, hỏi chuyện, Sổ manh mối, giải mã, lưu chỗ đang chơi |
 | `www/js/ai.js` | Bài tập tự chọn bằng AI: hộp tạo bài, gọi Claude, kiểm tra bài AI trả về, lưu bài, dịch câu khi chạm, ghi số token, trang nhập khóa. Phần gọi Claude và ghi token dùng chung cho Bài tập kiểm tra |
 | `www/js/exam.js` | Bài tập kiểm tra: màn chính, hộp chọn, chọn từ theo cấp, gọi AI soạn đề, kiểm tra đề AI trả về, 4 phần thi, đồng hồ đếm ngược, chấm điểm, màn kết quả, xem lại, lịch sử 20 lần |
@@ -150,7 +148,7 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 ## 5. Thêm bài học mới (A2 trở đi)
 
 1. Tạo file `www/js/content/a2.js` theo mẫu `a1.js` (dùng lệnh trong `docs/PROMPT_TAO_NOI_DUNG.md` để AI viết).
-2. Thêm dòng `<script src="js/content/a2.js"></script>` vào `www/index.html` trước `stories.js`, và thêm `'a2.js'` vào danh sách file trong `scripts/validate-course.mjs`.
+2. Thêm dòng `<script src="js/content/a2.js"></script>` vào `www/index.html` trước `cases-gloss.js`, và thêm `'a2.js'` vào danh sách file trong `scripts/validate-course.mjs`.
 3. Vẽ cảnh cho từ mới trong `scripts/flat/` rồi chạy `node scripts/make-art.mjs` (chương trình báo lỗi nếu còn từ chưa có cảnh). Nếu mã nguồn dùng emoji giao diện mới, vẽ thêm hình trong `scripts/flat/icons.mjs` rồi chạy `node scripts/make-pics.mjs` (cũng báo lỗi nếu thiếu hình).
 4. Chạy `npm run check` và `npm test`. Bộ kiểm tra báo lỗi nếu câu nào dùng từ chưa học, cụm ghép câu không khớp, bài không đủ 10 từ, từ bị lặp…; `npm test` kiểm tra bộ chấm đọc.
 5. Đẩy mã lên nhánh làm việc. GitHub tự đóng gói APK mới.
@@ -220,7 +218,7 @@ Khi tạo bài: app tự chọn tối đa 10 từ ở cấp Đã thuộc và Th�
 
 ## 9. Giới hạn hiện tại
 
-- Có A0 (10 bài) và A1 (15 bài): 250 từ, 25 điểm ngữ pháp, 4 truyện ngắn. Bài học A2–C2 sẽ thêm theo mục 5; riêng Vụ án đã có đủ A0–C2.
+- Có A0 (10 bài) và A1 (15 bài): 250 từ, 25 điểm ngữ pháp, 14 vụ án. Bài học A2–C2 sẽ thêm theo mục 5; riêng Vụ án đã có đủ A0–C2.
 - Vụ án dùng giọng đọc có sẵn của điện thoại, giọng nam và nữ chỉ khác nhau ở độ cao.
 - Điểm Bài tập kiểm tra chỉ là ước lượng trong app: điểm Nói dựa vào bộ nhận giọng nói, phần Viết không chấm ngữ pháp (trừ khi bấm nhờ AI nhận xét). Cần internet để soạn đề.
 - Gỡ ứng dụng là mất tiến độ, hãy dùng "Sao lưu và khôi phục" trước khi đổi máy. Khóa AI cũng không nằm trong mã sao lưu, đổi máy thì nhập lại.

@@ -56,7 +56,6 @@
   const LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   const LENS = '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8" fill="rgba(170,215,255,.3)" stroke="currentColor" stroke-width="2.7"/><path d="M15.2 15.2l5.6 5.6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>';
   const BOOK = '<svg viewBox="0 0 24 24"><path d="M6.5 3.5H18a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 8h3M3.5 12h3M3.5 16h3M10.5 8.5h5M10.5 12h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  const easy = (c) => /^A[01]$/.test(c.level);
   const state = (c) => S.cases[c.id];
   const person = (c, id) => c.people.find((p) => p.id === id);
   const countWords = (t) => t.split(/\s+/).filter(Boolean).length;
@@ -102,11 +101,12 @@
   }
   const bubble = (line, o) => el('div', { class: 'bb ' + (o.right ? 'right' : 'left') + (o.cls ? ' ' + o.cls : '') }, o.tag ? el('div', { class: 'cs-tag' }, o.tag) : null, talkBits(line, o.pitch));
   const tell = (line) => bubble(line, { cls: 'tell' });
-  const clueCard = (k) => el('div', { class: 'cs-clue' }, el('div', { class: 'cs-tag' }, lens(), 'Manh mối mới'), talkBits(k));
+  const clueCard = (k) => el('div', { class: 'cs-clue' }, el('div', { class: 'cs-tag' }, lens(), 'New clue'), talkBits(k));
 
   // Kể lần lượt từng tin: "đang gõ…" rồi tới tin nhắn, chờ theo độ dài câu. Chạm khung chat để hiện ngay tin kế tiếp.
   // items: [{ make: () => Node, words, right, now (hiện luôn, không gõ), then (chạy khi đã hiện) }]
-  function teller(c, chat) {
+  // typing: chữ cạnh ba chấm (khung hỏi chuyện dùng tiếng Anh, phần kể chuyện dùng tiếng Việt)
+  function teller(c, chat, typing) {
     let wake = null;
     const alive = () => chat.isConnected;
     const rest = (ms) => new Promise((ok) => {
@@ -128,7 +128,7 @@
       for (let i = 0; i < items.length; i++) {
         const it = items[i];
         if (!tapped && !it.now) {
-          const dots = el('div', { class: 'bb left cs-typing' + (it.cls ? ' ' + it.cls : ''), 'aria-label': 'Đang gõ' }, el('i'), el('i'), el('i'), el('span', {}, 'đang gõ…'));
+          const dots = el('div', { class: 'bb left cs-typing' + (it.cls ? ' ' + it.cls : ''), 'aria-label': 'Đang gõ' }, el('i'), el('i'), el('i'), el('span', {}, typing || 'đang gõ…'));
           chat.append(dots);
           bottom(chat, true);
           await rest(Math.min(1700, 600 + it.words * 55));
@@ -147,7 +147,7 @@
     }
     return { run, skip };
   }
-  const hintBar = (tl) => el('button', { class: 'cs-hint', onclick: () => tl.skip() }, 'Chạm màn hình để hiện ngay');
+  const hintBar = (tl, text) => el('button', { class: 'cs-hint', onclick: () => tl.skip() }, text || 'Chạm màn hình để hiện ngay');
 
   // ================= Khung trang =================
   let cur = null;
@@ -238,7 +238,7 @@
       const left = p.asks.filter((q) => !isAsked(st, p, q)).length;
       return el('button', { class: 'cs-person' + (n === t ? ' full' : ''), style: { '--i': i }, onclick: () => { Sfx.play('tap'); talk(c, p); } },
         el('span', { class: 'cs-face' }, pic(p.icon)),
-        el('span', { class: 'cs-who' }, el('b', {}, p.name), el('span', {}, p.role.en), easy(c) ? el('small', {}, p.role.vi) : null),
+        el('span', { class: 'cs-who' }, el('b', {}, p.name), el('span', {}, p.role.en)),
         el('span', { class: 'cs-n' }, newAsks(p, st) ? el('em', {}, 'Câu hỏi mới') : null, tally(p, st), left ? null : el('small', {}, 'Đã hỏi hết')));
     });
     const go = el('button', { class: 'btn-main cs-solve' + (miss ? '' : ' glow'), disabled: miss > 0, onclick: () => { Sfx.play('open'); solve(c); } },
@@ -253,15 +253,15 @@
   }
 
   // ================= Điều tra: hỏi chuyện một người =================
+  // Màn này không hiện tiếng Việt ở mọi trình độ: nghĩa chỉ có khi bấm nút dịch hoặc chạm vào từ
   function talk(c, p) {
     const st = state(c);
     st.step = 'ask';
     st.who = p.id;
     save();
     const pitch = PITCH[p.sex];
-    const role = el('small', { hidden: !easy(c) }, p.role.vi);
     const chat = el('div', { class: 'chat cs-chat' },
-      el('div', { class: 'cs-profile', onclick: () => { role.hidden = false; } }, el('span', { class: 'cs-face big' }, pic(p.icon)), el('b', {}, p.name), el('span', {}, Flow.wordNodes(p.role.en)), role));
+      el('div', { class: 'cs-profile' }, el('span', { class: 'cs-face big' }, pic(p.icon)), el('b', {}, p.name), el('span', {}, Flow.wordNodes(p.role.en))));
     const answer = (x) => bubble(x, { pitch });
     // Vẽ lại những câu đã hỏi người này, đúng thứ tự đã hỏi
     const marks = {};
@@ -272,24 +272,24 @@
       chat.append(marks[q.id], ...q.a.map(answer));
       if (q.clue) chat.append(clueCard(q.clue));
     });
-    const tl = teller(c, chat);
+    const tl = teller(c, chat, 'typing…');
     const panel = el('div', { class: 'cs-asks' });
     const back = () => { Sfx.play('tap'); list(c); };
     const askBtn = (q) => {
-      const vi = el('small', { hidden: !easy(c) }, q.q.vi);
+      const vi = el('small', { hidden: true }, q.q.vi);
       const b = el('button', { class: 'cs-ask', onclick: () => choose(q) }, el('span', {}, q.q.en), vi);
-      return el('div', { class: 'cs-ask-row' }, b, easy(c) ? null : ico(ICON.translate, 'Dịch câu hỏi', (t) => { vi.hidden = !vi.hidden; t.classList.toggle('on', !vi.hidden); }));
+      return el('div', { class: 'cs-ask-row' }, b, ico(ICON.translate, 'Dịch câu hỏi', (t) => { vi.hidden = !vi.hidden; t.classList.toggle('on', !vi.hidden); }));
     };
-    const lockBtn = () => el('button', { class: 'cs-ask lock', onclick: () => toast('Hãy hỏi những người khác để mở câu này', '🔎') }, el('span', { class: 'ico', html: LOCK }), el('span', {}, 'Cần thêm manh mối'));
+    const lockBtn = () => el('button', { class: 'cs-ask lock', onclick: () => toast('Talk to the other people first', '🔎') }, el('span', { class: 'ico', html: LOCK }), el('span', {}, 'You need more clues'));
     const doneBtn = (q) => el('button', { class: 'cs-ask done', onclick: () => { if (marks[q.id]) marks[q.id].scrollIntoView({ block: 'start', behavior: 'smooth' }); } }, el('span', { class: 'ico', html: ICON.check }), el('span', {}, q.q.en));
     function draw() {
       const open = p.asks.filter((q) => !isAsked(st, p, q) && isOpen(st, q));
       const locked = p.asks.filter((q) => !isOpen(st, q));
       const done = p.asks.filter((q) => isAsked(st, p, q));
       panel.replaceChildren(
-        el('div', { class: 'cs-asks-head' }, el('b', {}, open.length ? 'Chọn một câu để hỏi' : locked.length ? 'Tạm thời hết câu để hỏi' : 'Bạn đã hỏi hết các câu'), tally(p, st)),
+        el('div', { class: 'cs-asks-head' }, el('b', {}, open.length ? 'Choose a question' : locked.length ? 'No more questions for now' : 'No more questions'), tally(p, st)),
         el('div', { class: 'cs-asks-list' }, open.map(askBtn), locked.map(lockBtn), done.map(doneBtn)));
-      if (!open.length) panel.append(el('button', { class: 'btn-main', onclick: back }, canSolve(c, st) ? 'Về danh sách để giải mã' : 'Hỏi người khác'));
+      if (!open.length) panel.append(el('button', { class: 'btn-main', onclick: back }, canSolve(c, st) ? 'Solve the case' : 'Talk to another person'));
     }
     let busy = false;
     async function choose(q) {
@@ -300,12 +300,12 @@
       save();
       Sfx.play('tap');
       quiet();
-      panel.replaceChildren(hintBar(tl));
+      panel.replaceChildren(hintBar(tl, 'Tap to see it now'));
       const items = [{ now: true, make: () => (marks[q.id] = bubble(q.q, { right: true })), words: 1 }]
         .concat(q.a.map((x) => ({ make: () => answer(x), words: countWords(x.en) })));
       if (r.clue) items.push({ now: true, make: () => clueCard(r.clue), words: 1, then: () => { Sfx.play('star'); redrawNote(c); } });
       const who = [...new Set(r.opened.map((k) => k.split('.')[0]))].map((id) => person(c, id).name);
-      if (who.length) items.push({ now: true, make: () => el('div', { class: 'cs-sys' }, 'Có câu hỏi mới cho ' + who.join(', ')), words: 1 });
+      if (who.length) items.push({ now: true, make: () => el('div', { class: 'cs-sys' }, 'New question for ' + who.join(', ')), words: 1 });
       const ok = await tl.run(items);
       busy = false;
       if (!ok) return;

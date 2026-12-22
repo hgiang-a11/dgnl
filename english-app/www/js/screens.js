@@ -416,7 +416,7 @@
   }
 
   // ================= TAB TRUYỆN =================
-  // Vụ án chia theo trình độ (js/cases.js), cuối trang là các truyện ngắn có chấm sao
+  // Vụ án chia theo trình độ (js/cases.js)
   function stories() {
     const { Cases } = window;
     const caseTile = (c, color) => {
@@ -427,14 +427,6 @@
         el('div', { class: 'st-bar' }, el('i', { style: { width: p.part * 100 + '%' } })),
         el('small', {}, p.text));
     };
-    const tile = (s) => {
-      const stars = Flow.storyStars(s);
-      return el('button', { class: 'story-tile', style: { '--a1': s.art[0], '--a2': s.art[1] }, onclick: () => Flow.story(s) },
-        el('div', { class: 'st-art' }, el('span', { class: 'st-emoji' }, pic(s.icon)), el('span', { class: 'st-level' }, s.level), stars >= 10 ? el('span', { class: 'st-solved' }, 'ĐÃ GIẢI') : null),
-        el('b', {}, s.title),
-        el('div', { class: 'st-bar' }, el('i', { style: { width: stars * 10 + '%' } })),
-        el('small', {}, '★ ' + stars + '/10 sao'));
-    };
     const levels = C.phases.map((p) => {
       const list = C.cases.filter((c) => c.level === p.id);
       return list.length ? el('section', { class: 'cs-level' },
@@ -443,10 +435,7 @@
     });
     return el('section', { class: 'screen stories' },
       el('div', { class: 'st-hero' }, el('div', {}, el('h1', {}, 'Vụ án'), el('p', {}, 'Bạn là thám tử. Đã phá ' + Cases.solvedCount() + '/' + C.cases.length + ' vụ án')), el('div', { class: 'mascot' }, '🕵️')),
-      levels,
-      el('section', { class: 'cs-level' },
-        el('header', {}, el('b', {}, 'Truyện ngắn'), el('small', {}, C.stories.filter((s) => Flow.storyStars(s) >= 10).length + '/' + C.stories.length + ' truyện')),
-        el('div', { class: 'cs-grid' }, C.stories.map(tile))));
+      levels);
   }
 
   // ================= TAB CÀI ĐẶT =================

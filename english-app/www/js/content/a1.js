@@ -2,7 +2,7 @@
  * CẤP A1 – SƠ CẤP (bài 11–25). Cùng định dạng và quy tắc với a0.js.
  */
 (function () {
-  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [], stories: [] });
+  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [] });
   const W = (en, vi, ipa, emoji, exEn, exVi, enCh, viCh) => ({ en, vi, ipa, emoji, ex: { en: exEn, vi: exVi, enChunks: enCh, viChunks: viCh } });
   const L = (no, title, icon, grammarId, words, more) => D.lessons.push({
     id: 'A1-' + String(no).padStart(2, '0'), no, phase: 'A1', title, icon, grammarId, words,

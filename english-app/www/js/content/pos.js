@@ -3,7 +3,7 @@
  * num số từ · int thán từ · phr cụm từ · pv cụm động từ · q từ để hỏi. Kiểm tra: npm run check
  */
 (function () {
-  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [], stories: [] });
+  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [] });
   const P = {};
   const add = (code, list) => list.split(',').forEach((w) => { P[w.trim().toLowerCase()] = code; });
   add('int', 'hello, goodbye, yes, no');

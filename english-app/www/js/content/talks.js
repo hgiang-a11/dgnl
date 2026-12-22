@@ -4,7 +4,7 @@
  * Người mới (chưa tới bài của hội thoại đầu tiên) sẽ luyện bằng hội thoại ngắn của chính bài học.
  */
 (function () {
-  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [], stories: [] });
+  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [] });
   D.talks = D.talks || [];
   const T = (o) => D.talks.push(o);
 

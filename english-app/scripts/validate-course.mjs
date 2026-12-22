@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'www', 'js', 'content');
 const win = {};
-for (const f of ['a0.js', 'a1.js', 'readings.js', 'talks.js', 'pos.js', 'stories.js', 'course.js']) new Function('window', readFileSync(join(dir, f), 'utf8'))(win);
+for (const f of ['a0.js', 'a1.js', 'readings.js', 'talks.js', 'pos.js', 'course.js']) new Function('window', readFileSync(join(dir, f), 'utf8'))(win);
 const C = win.COURSE;
 
 const errors = [];
@@ -95,21 +95,7 @@ C.grammar.forEach((g) => {
   g.examples.forEach((e) => checkScope(e.en, last, `${g.id} ví dụ`));
 });
 
-// 3. Truyện
-C.stories.forEach((s) => {
-  if (s.requiresLesson > last) err(`${s.id}: cần bài ${s.requiresLesson} nhưng chỉ có ${last} bài.`);
-  s.lines.forEach((ln) => checkScope(ln.en, s.requiresLesson, `${s.id} "${s.title}"`));
-  if (s.questions.length !== 4) err(`${s.id}: cần đúng 4 câu hỏi.`);
-  s.questions.forEach((q) => {
-    if (q.answer < 0 || q.answer >= q.options.length) err(`${s.id}: đáp án câu hỏi không hợp lệ.`);
-    // Đáp án là tiếng Anh khi không có dấu và phần lớn các từ có trong khóa học (tránh nhầm "Anh trai")
-    const all = allowedUpTo(last);
-    const isEnglish = (o) => /^[\x00-\x7F]+$/.test(o) && tokens(o).filter((t) => known(t, all)).length * 2 > tokens(o).length;
-    q.options.forEach((o) => { if (isEnglish(o)) checkScope(o, s.requiresLesson, `${s.id} đáp án`); });
-  });
-});
-
-// 4. Hội thoại nhập vai (phần Nói – Khó)
+// 3. Hội thoại nhập vai (phần Nói – Khó)
 C.talks.forEach((t) => {
   if (t.requiresLesson > last) err(`${t.id}: cần bài ${t.requiresLesson} nhưng chỉ có ${last} bài.`);
   if (!t.lines || t.lines.length < 6) err(`${t.id}: hội thoại cần ít nhất 6 câu.`);
@@ -119,7 +105,7 @@ C.talks.forEach((t) => {
   });
 });
 
-// 5. Loại từ: từ nào cũng phải có
+// 4. Loại từ: từ nào cũng phải có
 C.lessons.forEach((les) => les.words.forEach((w) => {
   const code = C.pos[w.en.toLowerCase()];
   if (!code || !C.posNames[code]) err(`${les.id} "${w.en}": thiếu loại từ (pos.js).`);
@@ -132,10 +118,10 @@ if (errors.length) {
 }
 const words = C.lessons.reduce((n, l) => n + l.words.length, 0);
 const byPhase = C.phases.filter((p) => !p.soon).map((p) => `${p.id}: ${C.lessons.filter((l) => l.phase === p.id).length} bài`).join(', ');
-// Ảnh 3D cho emoji của từ và truyện (không chặn build: thiếu ảnh thì app hiện emoji chữ)
+// Ảnh 3D cho emoji của từ (không chặn build: thiếu ảnh thì app hiện emoji chữ)
 new Function('window', readFileSync(join(dir, 'pics.js'), 'utf8'))(win);
 const picKey = (e) => [...String(e)].map((c) => c.codePointAt(0).toString(16)).filter((h) => h !== 'fe0f').join('-');
-const pics = [...C.lessons.flatMap((l) => l.words.map((w) => w.emoji)), ...C.stories.map((s) => s.icon)].filter(Boolean);
+const pics = C.lessons.flatMap((l) => l.words.map((w) => w.emoji)).filter(Boolean);
 const noPic = [...new Set(pics.filter((e) => !win.PICS.has(picKey(e))))];
 if (noPic.length) console.warn('Chú ý: các emoji chưa có ảnh 3D (chạy lại scripts/make-pics.mjs): ' + noPic.join(' '));
-console.log(`Nội dung hợp lệ: ${C.lessons.length} bài (${byPhase}), ${words} từ, ${C.grammar.length} ngữ pháp, ${C.lessons.filter((l) => l.reading).length} bài đọc, ${C.stories.length} truyện, ${C.talks.length} hội thoại nhập vai.`);
+console.log(`Nội dung hợp lệ: ${C.lessons.length} bài (${byPhase}), ${words} từ, ${C.grammar.length} ngữ pháp, ${C.lessons.filter((l) => l.reading).length} bài đọc, ${C.talks.length} hội thoại nhập vai.`);

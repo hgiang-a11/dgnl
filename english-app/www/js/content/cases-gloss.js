@@ -2,7 +2,7 @@
    Mỗi dòng "từ=nghĩa". Chỉ ghi dạng gốc; dạng thêm s, es, ed, ing được Flow.glossOf tự đưa về dạng gốc.
    Từ có nghĩa khác trong một vụ án thì ghi ở bảng "gloss" của vụ đó (bảng riêng được tra trước). A0 và A1 không dùng bảng này. */
 (function () {
-  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [], stories: [] });
+  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [] });
   const TEXT = `
 a=một
 able=có thể, có khả năng

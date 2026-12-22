@@ -218,7 +218,7 @@
   const defaults = () => ({ goal: 15, sfx: true, vibe: true, rate: 0.9, speech: 'auto', remind: { on: false, h: 19, m: 30 } });
   const blank = () => ({
     v: 3, words: {}, extra: [], lessonsDone: [], lessonDays: {}, days: {}, parts: {},
-    streak: { count: 0, last: '' }, gram: {}, stars: {}, cases: {}, recent: [], lastStory: '', set: defaults(),
+    streak: { count: 0, last: '' }, gram: {}, cases: {}, recent: [], set: defaults(),
   });
   function migrate(s) {
     const b = blank();

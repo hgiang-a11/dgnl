@@ -46,17 +46,8 @@ G({ id: 'g26', lessonNo: 26, title: 'Tên ngữ pháp', pattern: 'công thức',
   allow: ['từ', 'chức', 'năng'] });
 ```
 
-## Thêm truyện trinh thám (trong `stories.js`)
-
-```js
-S({ id: 's05', title: 'Tên truyện', icon: '🕵️', level: 'A2', requiresLesson: 30, art: ['#màu1', '#màu2'],
-  lines: [ln('Câu một.', 'Nghĩa một.'), /* 8–12 câu */],
-  questions: [{ q: 'Câu hỏi?', options: ['Đáp án đúng', 'Sai 1', 'Sai 2', 'Sai 3'], answer: 0 }, /* đúng 4 câu */] });
-```
-
 ## `npm run check` sẽ báo lỗi khi
 
 - câu nào dùng từ chưa học tính đến bài đó,
 - cụm ghép câu không khớp câu gốc, hoặc câu ví dụ không chứa từ,
-- bài không đủ 10 từ, từ bị lặp giữa các bài, thiếu hội thoại / câu hỏi nói / ngữ pháp,
-- truyện cần bài chưa có, hoặc không đủ 4 câu hỏi.
+- bài không đủ 10 từ, từ bị lặp giữa các bài, thiếu hội thoại / câu hỏi nói / ngữ pháp.

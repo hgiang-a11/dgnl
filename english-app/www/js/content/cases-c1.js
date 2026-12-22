@@ -1,7 +1,7 @@
 /* Vụ án trình độ C1: câu 12–24 từ, mỗi lời khai 3–5 câu. Có 1 người vô tội giấu chuyện riêng (truth.hides); có câu hỏi không cho manh mối.
    "truth" viết trước lời thoại: mọi lời khai phải khớp với nó, chỉ thủ phạm nói dối về vụ án. Kiểm tra bằng scripts/check-cases.mjs. */
 (function () {
-  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [], stories: [] });
+  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [] });
   const T = (en, vi) => ({ en, vi });
   const K = (id, en, vi) => ({ id, en, vi });
   (D.cases = D.cases || []).push(

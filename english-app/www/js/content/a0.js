@@ -4,7 +4,7 @@
  * (grammar.allow) và từ bổ sung của bài (extra). Kiểm tra: npm run check
  */
 (function () {
-  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [], stories: [] });
+  const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [] });
   const W = (en, vi, ipa, emoji, exEn, exVi, enCh, viCh) => ({ en, vi, ipa, emoji, ex: { en: exEn, vi: exVi, enChunks: enCh, viChunks: viCh } });
   const L = (no, title, icon, grammarId, words, more) => D.lessons.push({
     id: 'A0-' + String(no).padStart(2, '0'), no, phase: 'A0', title, icon, grammarId, words,
