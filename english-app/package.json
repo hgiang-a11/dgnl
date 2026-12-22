@@ -5,7 +5,7 @@
   "description": "Ứng dụng học tiếng Anh mỗi ngày, chạy trên Android, không cần mạng và không cần tài khoản",
   "license": "MIT",
   "scripts": {
-    "check": "node scripts/validate-course.mjs",
+    "check": "node scripts/validate-course.mjs && node scripts/check-cases.mjs",
     "test": "node scripts/test-speech.mjs && node scripts/test-levels.mjs && node scripts/test-ai.mjs && node scripts/test-exam.mjs",
     "sync": "npm run check && npx cap sync android",
     "apk": "npm run sync && cd android && ./gradlew assembleDebug",

@@ -102,7 +102,7 @@
         T("At ten o'clock, there is hot soup on ten tables.", 'Mười giờ, súp nóng có mặt trên mười chiếc bàn.'),
         T("And by the red door, Leo is singing.", 'Và bên cánh cửa đỏ, Leo đang hát.'),
       ],
-      gloss: { boss: 'ông chủ, bà chủ', kitchen: 'nhà bếp', detective: 'thám tử', flower: 'bông hoa', say: 'nói', me: 'tôi', sing: 'hát', head: 'trưởng, đứng đầu', by: 'bên cạnh', old: 'già' },
+      gloss: { boss: 'ông chủ, bà chủ', kitchen: 'nhà bếp', detective: 'thám tử', flower: 'bông hoa', say: 'nói', me: 'tôi', sing: 'hát', head: 'trưởng, đứng đầu', by: 'bên cạnh', old: 'già', her: 'cô ấy; của cô ấy' },
     },
 
     // ─────────────────────────── 2. Bài kiểm tra bị mất ───────────────────────────
@@ -202,7 +202,7 @@
         T("On Monday, there is a new test with no snake.", 'Thứ Hai, có một bài kiểm tra mới, không có con rắn nào.'),
         T("Anna doesn't have a ten, but she is happy.", 'Anna không được điểm mười, nhưng em vui.'),
       ],
-      gloss: { detective: 'thám tử', quiet: 'yên tĩnh', word: 'từ, chữ', say: 'nói', number: 'số', always: 'luôn luôn', new: 'mới', by: 'bên cạnh', her: 'cô ấy, bà ấy; của cô ấy' },
+      gloss: { detective: 'thám tử', quiet: 'yên tĩnh', word: 'từ, chữ', say: 'nói', number: 'số', always: 'luôn luôn', new: 'mới', by: 'bên cạnh', her: 'cô ấy, bà ấy; của cô ấy', clean: 'sạch', worker: 'nhân viên, người làm' },
     },
   );
 })();
