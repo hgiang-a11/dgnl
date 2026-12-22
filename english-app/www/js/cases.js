@@ -92,7 +92,13 @@
     const vi = el('div', { class: 'bb-vi', hidden: true }, line.vi);
     return [el('div', { class: 'bb-text' }, Flow.wordNodes(line.en)), vi,
       el('div', { class: 'bb-tools' }, ico(ICON.speaker, 'Nghe', (b) => play(b, line.en, pitch)),
-        ico(ICON.translate, 'Dịch', (b) => { vi.hidden = !vi.hidden; b.classList.toggle('on', !vi.hidden); hold(1500); }))];
+        ico(ICON.translate, 'Dịch', (b) => {
+          vi.hidden = !vi.hidden;
+          b.classList.toggle('on', !vi.hidden);
+          if (vi.hidden) return;
+          hold(1500 + countWords(line.vi) * 280); // để kịp đọc nghĩa trước khi tin mới hiện
+          b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }))];
   }
   const bubble = (line, o) => el('div', { class: 'bb ' + (o.right ? 'right' : 'left') + (o.cls ? ' ' + o.cls : '') }, o.tag ? el('div', { class: 'cs-tag' }, o.tag) : null, talkBits(line, o.pitch));
   const tell = (line) => bubble(line, { cls: 'tell' });

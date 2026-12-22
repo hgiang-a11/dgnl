@@ -1480,7 +1480,7 @@ body.in-flow:has(.case-page) .toast { bottom: auto; top: calc(72px + var(--sat))
 .cs-who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; } .cs-who b { font-size: 17px; font-weight: 900; line-height: 1.2; } .cs-who span { font-size: 13.5px; color: #c9c9de; font-weight: 700; line-height: 1.3; } .cs-who small { font-size: 12.5px; color: var(--muted); line-height: 1.3; }
 .cs-n { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; } .cs-n em { font-style: normal; font-size: 11px; font-weight: 900; color: #fff; background: #ff5a6a; border-radius: 8px; padding: 2px 7px; } .cs-n small { font-size: 11.5px; color: var(--muted); font-weight: 800; }
 .cs-person.full .cs-count { color: #7fe3a8; }
-.cs-solve { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; } .cs-solve .ico { width: 20px; height: 20px; } .cs-solve small { font-size: 13.5px; font-weight: 800; opacity: .95; }
+.cs-solve { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; } .cs-solve .ico { width: 20px; height: 20px; } .cs-solve small { font-size: 13.5px; font-weight: 800; opacity: .95; } .cs-solve > * { white-space: nowrap; }
 .cs-solve:disabled { color: #9b9bb8; }
 
 /* Giải mã, kết luận sai, Sổ manh mối */
@@ -1498,4 +1498,5 @@ body.in-flow:has(.case-page) .toast { bottom: auto; top: calc(72px + var(--sat))
 .cs-book .cs-face { width: 38px; height: 38px; border-radius: 12px; }
 .cs-item { display: flex; flex-direction: column; padding: 9px 12px 4px; border-radius: 14px; background: rgba(255, 213, 74, .09); border-left: 4px solid var(--yellow); color: #fff3cf; } .cs-item .bb-text { font-size: 16px; line-height: 1.4; }
 .cs-left { margin: 0; font-size: 13px; color: var(--muted); font-weight: 700; }
-@media (max-height: 640px) { .cs-cover { height: 78px; } .cs-face.big { width: 64px; height: 64px; border-radius: 20px; } .cs-card .cs-face { width: 64px; height: 64px; border-radius: 20px; } }
+@media (max-height: 720px) { .cs-cover { height: 66px; } .cs-face.big { width: 64px; height: 64px; border-radius: 20px; } .cs-face.huge { width: 88px; height: 88px; border-radius: 27px; } .cs-wrong { padding-top: 4px; } .cs-card .cs-face { width: 64px; height: 64px; border-radius: 20px; } }
+@media (max-width: 340px) { .cs-solve { font-size: 16px; padding-left: 8px; padding-right: 8px; } .cs-solve small { font-size: 12.5px; } }
