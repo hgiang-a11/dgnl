@@ -536,11 +536,6 @@ body.in-flow .toast { bottom: calc(100px + var(--sab)); }
 .heard { text-align: center; color: var(--muted); font-size: 15px; font-style: italic; min-height: 20px; }
 .heard.big { font-size: 17px; color: #e5e5f5; }
 .self { display: flex; gap: 10px; } .self .opt { flex: 1; font-size: 16px; animation: none; }
-.question-card { background: linear-gradient(135deg, #1e1a3c, #16243e); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 8px; border: 1px solid #2f2a5a; }
-.q-en { display: flex; align-items: center; gap: 10px; justify-content: space-between; font-size: 24px; font-weight: 900; }
-.q-vi { color: var(--yellow); font-weight: 700; } .q-note { color: var(--muted); font-size: 14px; }
-.question-card .chip-btn { align-self: flex-start; }
-.sample { background: rgba(0, 0, 0, .25); border-radius: 14px; padding: 10px 12px; line-height: 1.5; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; animation: rise .3s var(--ease); }
 
 /* Thẻ ngữ pháp, thẻ chia phần */
 .gram-card { display: flex; flex-direction: column; gap: 12px; }
@@ -670,12 +665,7 @@ body.in-flow .toast { bottom: calc(100px + var(--sab)); }
 .match.study .col:first-child .mt { color: #fff; }
 .match.study .col:last-child .mt { color: #ffe9a8; }
 .btn-main.shuffle-btn { background: linear-gradient(135deg, #ffd54a, #ffad2e); color: #3b2500; box-shadow: 0 5px 0 #b07800, 0 10px 24px rgba(255, 180, 40, .3); }
-/* Câu có gạch chấm dưới từng cụm, chạm để xem nghĩa */
-.chunks { line-height: 1.6; }
-.chunk { position: relative; }
-.chunk.has-hint { border-bottom: 2px dotted rgba(255, 255, 255, .45); cursor: pointer; }
-.chunk-tip { position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); z-index: 5; background: #fff; color: #141420; font-size: 15px; font-weight: 800; padding: 6px 10px; border-radius: 10px; white-space: nowrap; box-shadow: 0 8px 20px rgba(0, 0, 0, .4); animation: pop .25s var(--spring); }
-.chunk-tip::before { content: ''; position: absolute; left: 50%; top: -6px; margin-left: -6px; border: 6px solid transparent; border-top: 0; border-bottom-color: #fff; }
+/* Nút "Xem cấu trúc" ở bài ngữ pháp */
 .tip-wrap { display: flex; flex-direction: column; gap: 8px; }
 .tip-wrap .tip-toggle { align-self: flex-start; }
 .sum-skip { margin: 0; color: #c3c8e8; font-size: 14px; font-weight: 700; position: relative; }
@@ -1141,6 +1131,26 @@ img.pic { display: inline-block; width: 1.1em; height: 1.1em; vertical-align: -0
 /* Bài tập: câu hỏi nằm ngay dưới tiêu đề; bài ghép cặp và bài nói vẫn căn giữa */
 .ex-stage::before { flex: 0 0 0; }
 .match-ex .ex-stage::before, .speak-ex .ex-stage::before { flex: 1 1 0; }
+/* Viết câu và xếp câu trên máy màn hình thấp: thu gọn để câu hỏi, câu trả lời và nút Trợ giúp cùng vừa một màn, không phải cuộn */
+@media (max-height: 760px) {
+  .type-ex:not(.write-ex) .type-box { min-height: 78px; padding: 9px 14px; }
+  .type-ex:not(.write-ex) .ex-stage > * + *, .build-ex .ex-stage > * + * { margin-top: 10px; }
+  .build-ex .chip { padding: 8px 13px; font-size: 17px; }
+  .build-ex .bank { gap: 8px; }
+  .build-ex .answer-row { min-height: 66px; padding: 8px; gap: 7px; }
+}
+@media (max-height: 700px) {
+  .type-ex:not(.write-ex) .retry-tag, .build-ex .retry-tag { margin-top: 8px; padding: 3px 10px; }
+  .type-ex:not(.write-ex) .ex-title, .build-ex .ex-title { font-size: 21px; margin: 8px 0 2px; }
+  .type-ex:not(.write-ex) .ex-stage > * + *, .build-ex .ex-stage > * + * { margin-top: 8px; }
+  .type-ex:not(.write-ex) .ex-stage .chip-btn, .build-ex .ex-stage .chip-btn { padding: 6px 12px; font-size: 14px; }
+  .type-ex:not(.write-ex) .ex-prompt, .build-ex .ex-prompt { font-size: 18px; }
+  .type-ex:not(.write-ex) .type-box { min-height: 70px; padding: 7px 14px; font-size: 18px; }
+  .type-ex:not(.write-ex) .kb { gap: 6px; padding-top: 4px; }
+  .type-ex:not(.write-ex) .kb-key { height: 40px; } .type-ex:not(.write-ex) .kb-key.space { height: 36px; }
+  .build-ex .chip { padding: 5px 11px; font-size: 16px; }
+  .build-ex .bank, .build-ex .answer-row { gap: 6px; }
+}
 .ex-title-row { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; }
 .ex-title-row .ex-title { flex: 1; min-width: 0; margin: 0; }
 .save-btn { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #9a9ab8; background: rgba(255, 255, 255, .06); }

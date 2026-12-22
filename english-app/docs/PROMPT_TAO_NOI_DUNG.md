@@ -1,7 +1,7 @@
 # Mẫu lệnh để AI viết thêm bài học
 
 Dùng mẫu này để AI viết một bài mới (10 từ + 1 điểm ngữ pháp + hội thoại + câu hỏi nói).
-Dán kết quả vào file cấp tương ứng (ví dụ `www/js/content/a2.js`), rồi chạy `npm run check`.
+Dán khối `L(…)` và `G(…)` vào file cấp tương ứng (ví dụ `www/js/content/a2.js`), dán khối `g26: {…}` vào `www/js/content/drills.js`, rồi chạy `npm run check`.
 
 ## Lệnh gửi cho AI
 
@@ -23,6 +23,11 @@ Yêu cầu bắt buộc:
 5. Câu hỏi nói (ask): 1 câu hỏi tiếng Anh, nghĩa tiếng Việt, và câu trả lời mẫu khoảng 3 câu.
 6. Ngữ pháp: title, pattern (công thức ngắn), explain (giải thích tiếng Việt dễ hiểu), tip (3 dòng),
    examples (ít nhất 2 câu), allow (từ chức năng mới được phép dùng từ bài này).
+7. Câu luyện của cấu trúc (khối g26). Mỗi câu: tiếng Anh có đúng một chỗ trong [ngoặc vuông] là điểm ngữ pháp đang học,
+   nghĩa tiếng Việt, 3 đáp án sai cách nhau bằng dấu / (dễ nhầm nhất đứng đầu; điền vào phải thành câu sai).
+   - easy: 8–10 câu ngắn, từ dễ tới khó, 5 câu đầu chỉ dùng từ của các bài trước.
+   - mix: 8–11 câu, câu nào cũng có ít nhất một từ của bài, cả nhóm dùng ít nhất 7 trong 10 từ.
+   - talk: hội thoại A-B-A-B hoặc A-B-A-B-A, B nói đúng 2 câu và có dùng từ của bài.
 
 Trả về DUY NHẤT khối JavaScript theo mẫu bên dưới, không giải thích thêm.
 ```
@@ -46,8 +51,27 @@ G({ id: 'g26', lessonNo: 26, title: 'Tên ngữ pháp', pattern: 'công thức',
   allow: ['từ', 'chức', 'năng'] });
 ```
 
+Câu luyện (dán vào `drills.js`):
+
+```js
+g26: {
+  easy: [
+    ['She [is] happy.', 'Cô ấy vui.', 'are/am/be'],
+    // ... 8–10 câu
+  ],
+  mix: [
+    ['My sister [is] a doctor.', 'Chị gái tôi là bác sĩ.', 'are/am/be', ['cách viết khác cũng đúng (nếu có)']],
+    // ... 8–11 câu
+  ],
+  talk: [
+    ['A', 'Câu máy nói.', 'Nghĩa.'], ['B', 'Câu người học nói.', 'Nghĩa.'], ['A', '…', '…'], ['B', '…', '…'],
+  ],
+},
+```
+
 ## `npm run check` sẽ báo lỗi khi
 
 - câu nào dùng từ chưa học tính đến bài đó,
 - cụm ghép câu không khớp câu gốc, hoặc câu ví dụ không chứa từ,
-- bài không đủ 10 từ, từ bị lặp giữa các bài, thiếu hội thoại / câu hỏi nói / ngữ pháp.
+- bài không đủ 10 từ, từ bị lặp giữa các bài, thiếu hội thoại / câu hỏi nói / ngữ pháp,
+- câu luyện thiếu chỗ khuyết, đáp án sai bị trùng, hai câu cùng nghĩa, thiếu câu, hoặc câu của sao 3 không có từ của bài.

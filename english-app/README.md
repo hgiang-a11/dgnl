@@ -34,9 +34,11 @@ Thanh dưới có 4 tab: Trang chủ, Ôn tập, Truyện, Cài đặt.
 **Trang chủ**
 - Băng chuyền bài học: vuốt ngang để xem các bài. Không khóa bài: bài chưa học chỉ giấu từ vựng (dấu ?), học được ngay.
 - Mỗi bài có 3 sao = 3 phần, chạm vào sao để học phần đó, hoặc bấm nút trên thẻ để học phần tiếp theo:
-  1. **Từ vựng**: từ mới (chọn bản dịch, có hình lớn) → xáo từ (xem các cặp rồi bấm "Xáo trộn" để ghép) → nghe → nói.
-  2. **Ngữ pháp**: giới thiệu cấu trúc + 10 câu ghép Việt → Anh và Anh → Việt; chạm vào cụm có gạch chấm để xem nghĩa.
-  3. **Luyện tập**: đọc đoạn văn của bài (liền mạch, có câu hỏi), nghe hội thoại, nghe và ghép câu, đọc to câu, trả lời bằng giọng nói, viết câu.
+  1. **Từ vựng** (10 từ, chia 2 đợt, mỗi đợt 5 từ). Mỗi đợt: hình và từ tiếng Anh, chọn 1 trong 2 nghĩa (nghĩa sai lấy ngẫu nhiên trong 9 từ còn lại của bài) → cột 5–5 (xem các cặp rồi bấm "Xáo trộn" để ghép) → nghe, chọn 1 trong 4 từ. Xong 2 đợt thì xáo cả 10 từ: 5 từ để nghe rồi nói theo, 5 từ còn lại để nghe rồi viết lên các gạch.
+  2. **Ngữ pháp** (mỗi bài một cấu trúc, câu có từ đơn giản trước): thẻ giới thiệu → 5 câu chọn từ điền vào chỗ khuyết, luôn khuyết đúng điểm ngữ pháp đang học → 5 câu xếp từ → 2 câu tự viết từ tiếng Việt sang tiếng Anh.
+  3. **Thực hành** (dùng từ của bài trong cấu trúc của bài): cột nghe 5–5 → 5 câu xếp từ → hội thoại ngắn, máy nói trước, bạn nói 2 câu → 2 câu tự viết.
+- Cả 3 phần đều kết thúc bằng việc làm lại các câu đã sai (mỗi câu một lần), trừ các bài cột 5–5. Câu nói đã bấm "Bỏ qua" không bị hỏi lại.
+- Câu xếp và câu tự viết chấp nhận nhiều cách viết đúng (đổi chỗ từ chỉ thời gian, viết tắt hay viết đủ…). Viết đúng nhưng khác câu mẫu thì app hiện thêm câu mẫu.
 - Vòng % góc trái: tiến trình của chương đang học (số sao). Thanh mục tiêu ngày: bấm để xem phút học hôm nay/hôm qua, tuần này/tuần trước và đổi mục tiêu.
 - Chuỗi ngày và 7 ngày trong tuần. Bấm biểu tượng cú để xem thống kê.
 
@@ -47,8 +49,8 @@ Thanh dưới có 4 tab: Trang chủ, Ôn tập, Truyện, Cài đặt.
 - Từ mới và bài nghe chọn từ: kiểm tra xong hiện khung từ che kín đáp án (xanh nếu đúng, đỏ nếu sai) gồm từ, loại từ, phiên âm, nghĩa, câu ví dụ.
 - Bài nghe có nút "Không nghe được" ở góc phải trên cùng: bấm là đổi ngay sang làm bằng chữ.
 - Bài nối cột: nút "Tiếp tục" xám cho tới khi ghép đúng hết; chọn sai chỉ hiện đỏ rồi tự bỏ chọn.
-- Bài nói: chấm theo từng từ, từ đọc đúng chuyển xanh, sai chuyển đỏ ngay trên câu cần đọc, bên cạnh là % từ đúng; dòng "Máy nghe được" là đúng câu máy đã chấm. Cách chấm xem mục 6. Mức Khó là hội thoại nhập vai: máy hỏi bên trái, bạn đọc câu bên phải, dài ngắn theo cấp độ.
-- Nghe – Khó và phần Luyện tập của bài học: khi câu nghe là câu hỏi (ví dụ "What's your name?"), bạn chọn câu trả lời tiếng Anh phù hợp ("My name is Lan.") chứ không chọn nghĩa. Bài nghe có nút vuông hình loa ở góc phải (đối diện nút X): bấm để đổi sang làm bằng chữ trong 15 phút, nút chuyển thành loa bị chặn; bấm lần nữa để nghe lại. Câu nói bấm "Bỏ qua" được tính là bỏ qua, không tính đúng.
+- Bài nói: chấm theo từng từ, từ đọc đúng chuyển xanh, sai chuyển đỏ ngay trên câu cần đọc, bên cạnh là % từ đúng; dòng "Máy nghe được" là đúng câu máy đã chấm. Cách chấm xem mục 6. Hội thoại (sao 3 của bài học): máy nói bên trái, bạn đọc câu bên phải.
+- Bài nghe có nút vuông hình loa ở góc phải (đối diện nút X): bấm để đổi sang làm bằng chữ trong 15 phút, nút chuyển thành loa bị chặn; bấm lần nữa để nghe lại. Câu nói bấm "Bỏ qua" được tính là bỏ qua, không tính đúng.
 
 **Tab Ôn tập** trình bày giống trang Thống kê, vừa một màn hình, không cuộn: 4 ô và 1 ô rộng ở trên, bên dưới là phần Hôm nay (số phút, từ mới, từ đã ôn, câu ngữ pháp) và biểu đồ 7 ngày qua (màn hình thấp thì biểu đồ tự ngắn lại):
 - **Từ vựng**: chọn 1 trong 4 loại (Từ và nghĩa, Nghe, Nói, Tổng hợp), rồi chọn độ khó và số từ (10, 20, 30).
@@ -85,8 +87,6 @@ Phần Nói đã được nới cho dễ đạt hơn: app xét tới 5 kết qu�
 - Chạm một cấu trúc trong danh sách để ôn riêng cấu trúc đó (tự lấy 10 câu).
 - Cấu trúc lên cấp khi làm đúng tất cả các câu của nó trong lần ôn, cùng mốc chặn và nhảy cấp như từ (Tổng hợp tính theo dạng khó nhất đã gặp). Nút "Xem cấu trúc" trong bài để xem lại công thức.
 
-**Bài đọc hôm nay**: đoạn văn liền mạch (của bài đã học) chứa nhiều từ cần ôn nhất; chạm câu để xem nghĩa, chạm từ để tra nghĩa, rồi đọc hiểu và viết từ.
-
 **Tab Truyện**: 14 truyện trinh thám kể bằng tin nhắn, mỗi trình độ (A0, A1, A2, B1, B2, C1, C2) có 2 vụ. Mở hết, không khóa theo bài học, không cần mạng, không dùng AI. Bạn là thám tử:
 1. **Mở đầu**: tin nhắn kể chuyện hiện lần lượt ("đang gõ…"), chờ lâu hay mau tùy câu dài ngắn; chạm màn hình để hiện ngay. Cuối phần này bạn được giao nhiệm vụ.
 2. **Điều tra**: chạm vào một nhân vật rồi chọn câu hỏi có sẵn (không nói, không gõ), đổi người lúc nào cũng được. Câu trả lời có manh mối thì hiện thẻ "New clue" (manh mối mới) và tự ghi vào Sổ manh mối (nút góc phải trên cùng). Từ A2, một số câu bị khóa "You need more clues" (cần thêm manh mối) cho tới khi bạn tìm ra điều liên quan từ người khác; mở được câu mới thì tên người đó có nhãn "Câu hỏi mới". Được khoảng nửa số manh mối thì có biến cố.
@@ -111,7 +111,8 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | Thư mục / file | Việc của nó |
 |---|---|
 | `www/js/content/a0.js`, `a1.js` | Nội dung từng cấp: từ, câu ví dụ, hội thoại, câu hỏi nói, ngữ pháp |
-| `www/js/content/readings.js` | Đoạn văn liền mạch, câu hỏi đọc hiểu và hội thoại của từng bài (tự viết) |
+| `www/js/content/drills.js` | Câu luyện của sao 2 và sao 3 cho 25 cấu trúc ngữ pháp: chỗ khuyết, đáp án sai, các cách viết khác cũng đúng, hội thoại ngắn (tự viết) |
+| `www/js/content/readings.js` | Đoạn văn liền mạch, câu hỏi đọc hiểu (từ bản 2.4.2 chưa có màn nào mở) và hội thoại của từng bài (tự viết) |
 | `www/js/content/talks.js` | Hội thoại nhập vai cho phần Nói – Khó (tự viết, dài dần theo cấp độ) |
 | `www/js/content/pos.js` | Loại từ của từng từ (danh từ, động từ, tính từ…) |
 | `www/js/content/cases-a0.js` … `cases-c2.js` | 14 vụ án, mỗi trình độ một file 2 vụ (tự viết). Mỗi vụ có phần `truth` ghi sự thật (thủ phạm, lý do, cách làm, ai ở đâu lúc mấy giờ, vì sao suy ra được), rồi tới lời kể, nhân vật, câu hỏi, manh mối, đoạn kết và bảng nghĩa `gloss` |
@@ -137,6 +138,7 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `scripts/check-cases.mjs` | Kiểm tra 14 vụ án (chạy cùng `npm run check`): đủ số tin, nhân vật, câu hỏi và độ dài câu theo trình độ; đúng 1 thủ phạm; thử hết mọi thứ tự hỏi xem có câu nào bị khóa mãi không; mọi từ đều có nghĩa; đủ hình. `node scripts/check-cases.mjs --clues c-b1-1` in riêng các manh mối để đọc lại |
 | `scripts/test-speech.mjs` | Kiểm thử tự động bộ chấm đọc từ và câu và phần bật micro (chạy `npm test`) |
 | `scripts/test-levels.mjs` | Kiểm thử quy tắc lên cấp theo 3 kỹ năng, mốc chặn, nhảy cấp, chuyển dữ liệu cũ (chạy `npm test`) |
+| `scripts/test-lesson.mjs` | Kiểm thử quy trình 3 sao của cả 25 bài: đúng thứ tự, đúng số câu, đúng từ, câu sai được làm lại ở cuối, đáp án sai không thành câu đúng (chạy `npm test`) |
 | `scripts/test-ai.mjs` | Kiểm thử phần đọc bài AI trả về (ô trống, câu hỏi hỏng), khuôn trả lời, mức trần token, lời nhắc gửi AI, dịch khi chạm (lấy lại nghĩa đã lưu, báo khi mất mạng) và câu ôn ngữ pháp của cả 25 cấu trúc (chạy `npm test`, không cần mạng) |
 | `scripts/test-exam.mjs` | Kiểm thử Bài tập kiểm tra: chọn từ theo cấp, lời nhắc và khuôn trả lời gửi AI, kiểm tra đề AI trả về, tách câu phần Nói, chấm phần Viết, tính điểm, lịch sử, số lần gọi AI và mức trần token (dùng AI giả, chạy `npm test`, không cần mạng) |
 | `scripts/flat/`, `scripts/make-art.mjs` | Bộ vẽ tranh phẳng (`kit.mjs`: bảng màu, nhân vật, dáng người; `objs.mjs`: đồ vật dùng chung; `s01`…`s21.mjs`: cảnh của từng nhóm 5 bài) và chương trình xuất ảnh (chạy: `node scripts/make-art.mjs --sheet xem-truoc.png`, cần Playwright) |
@@ -148,7 +150,7 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 ## 5. Thêm bài học mới (A2 trở đi)
 
 1. Tạo file `www/js/content/a2.js` theo mẫu `a1.js` (dùng lệnh trong `docs/PROMPT_TAO_NOI_DUNG.md` để AI viết).
-2. Thêm dòng `<script src="js/content/a2.js"></script>` vào `www/index.html` trước `cases-gloss.js`, và thêm `'a2.js'` vào danh sách file trong `scripts/validate-course.mjs`.
+2. Thêm dòng `<script src="js/content/a2.js"></script>` vào `www/index.html` trước `cases-gloss.js`, và thêm `'a2.js'` vào danh sách file trong `scripts/validate-course.mjs`. Soạn câu luyện của cấu trúc mới (`g26`…) vào `www/js/content/drills.js` (cách viết ghi ở đầu file).
 3. Vẽ cảnh cho từ mới trong `scripts/flat/` rồi chạy `node scripts/make-art.mjs` (chương trình báo lỗi nếu còn từ chưa có cảnh). Nếu mã nguồn dùng emoji giao diện mới, vẽ thêm hình trong `scripts/flat/icons.mjs` rồi chạy `node scripts/make-pics.mjs` (cũng báo lỗi nếu thiếu hình).
 4. Chạy `npm run check` và `npm test`. Bộ kiểm tra báo lỗi nếu câu nào dùng từ chưa học, cụm ghép câu không khớp, bài không đủ 10 từ, từ bị lặp…; `npm test` kiểm tra bộ chấm đọc.
 5. Đẩy mã lên nhánh làm việc. GitHub tự đóng gói APK mới.

@@ -231,7 +231,7 @@
       if (s.lastDoneDay && s.lessonsDone && s.lessonsDone.length) out.lessonDays[s.lessonsDone[s.lessonsDone.length - 1]] = s.lastDoneDay;
       delete out.goal; delete out.lastDoneDay; delete out.lessonDay;
     }
-    // Mỗi bài có 3 phần (3 sao): Từ vựng · Ngữ pháp · Luyện tập. Bài đã học ở bản cũ: coi như xong 2 phần đầu
+    // Mỗi bài có 3 phần (3 sao): Từ vựng · Ngữ pháp · Thực hành. Bài đã học ở bản cũ: coi như xong 2 phần đầu
     if (!s.parts) {
       out.parts = {};
       (out.lessonsDone || []).forEach((id) => { out.parts[id] = [true, true, false]; });
@@ -404,7 +404,7 @@
   const dueCount = () => poolIds().filter((id) => S.words[id].due <= Date.now()).length;
 
   // ================= Bài học: 3 phần = 3 sao, học bài nào / phần nào cũng được, không khóa =================
-  const PART_NAMES = ['Từ vựng', 'Ngữ pháp', 'Luyện tập'];
+  const PART_NAMES = ['Từ vựng', 'Ngữ pháp', 'Thực hành'];
   const doneToday = () => Object.values(S.lessonDays).filter((d) => d === dayKey()).length;
   const partsOf = (les) => (S.parts[les.id] || [false, false, false]).slice(0, 3);
   const starsOf = (les) => partsOf(les).filter(Boolean).length;
@@ -620,6 +620,7 @@
         if (l.reading) l.reading.lines.forEach((x) => tokens(x.en).forEach((t) => set.add(t)));
         if (l.ask) tokens(l.ask.q + ' ' + l.ask.sample).forEach((t) => set.add(t));
       });
+      Object.values(C.drills || {}).forEach((d) => d.talk.forEach((x) => tokens(x[1]).forEach((t) => set.add(t)))); // hội thoại của sao 3
       C.grammar.forEach((g) => g.allow.forEach((t) => set.add(t)));
       (C.talks || []).forEach((t) => t.lines.forEach((x) => tokens(x[1]).forEach((w) => set.add(w))));
       S.extra.forEach((w) => tokens(w.en).forEach((t) => set.add(t)));

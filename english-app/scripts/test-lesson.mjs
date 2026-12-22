@@ -1,0 +1,173 @@
+// Kiểm thử quy trình học 3 sao ở Trang chủ (Flow.lessonItems và Flow.runSession trong www/js/flows.js) trên cả 25 bài:
+// đúng thứ tự, đúng số câu, đúng từ, và câu sai được làm lại ở cuối. Chạy: npm test
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import vm from 'node:vm';
+
+const js = join(dirname(fileURLToPath(import.meta.url)), '..', 'www', 'js');
+const FILES = ['content/a0.js', 'content/a1.js', 'content/readings.js', 'content/talks.js', 'content/pos.js', 'content/drills.js', 'content/course.js',
+  'core.js', 'gen.js', 'exercises.js', 'ui.js', 'flows.js'];
+const store = new Map();
+const localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
+const window = { localStorage, matchMedia: () => ({ matches: false }) };
+const ctx = vm.createContext({ window, localStorage, console, setTimeout, clearTimeout, navigator: {}, TextEncoder });
+for (const f of FILES) vm.runInContext(readFileSync(join(js, f), 'utf8'), ctx, { filename: f });
+const { Core, Ex, Flow, Gen } = window;
+const { C, S, norm, tokens, lessonWords, grammarOf } = Core;
+
+let failed = 0, passed = 0;
+function check(name, cond, info) {
+  if (cond) { passed++; return; }
+  failed++;
+  console.error('  ✗ ' + name + (info ? '  → ' + info : ''));
+}
+const RUNS = 30; // các bài có phần ngẫu nhiên: thử nhiều lần
+const uniq = (a) => new Set(a).size === a.length;
+const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+const sameSet = (a, b) => same([...a].sort(), [...b].sort());
+
+// Tên từng loại màn, và thứ tự của 3 sao đúng như yêu cầu
+const typeOf = (ex) => ({
+  choice: ex.art ? 'hình + 2 nghĩa' : ex.audio ? 'nghe chọn từ' : ex.gdiff === 1 ? 'điền từ' : '?',
+  match: ex.study ? 'cột 5–5' : ex.left === 'audio' ? 'cột nghe 5–5' : '?',
+  speak: 'nghe rồi nói', type: ex.audio ? 'nghe rồi viết' : ex.gdiff === 3 ? 'tự viết câu' : '?',
+  build: 'xếp câu', talk: 'hội thoại', info: 'giới thiệu',
+}[ex.kind] || '?');
+const x5 = (t) => Array(5).fill(t);
+const round = [...x5('hình + 2 nghĩa'), 'cột 5–5', ...x5('nghe chọn từ')];
+const ORDER = [
+  [...round, ...round, ...x5('nghe rồi nói'), ...x5('nghe rồi viết')],
+  ['giới thiệu', ...x5('điền từ'), ...x5('xếp câu'), 'tự viết câu', 'tự viết câu'],
+  ['cột nghe 5–5', ...x5('xếp câu'), 'hội thoại', 'tự viết câu', 'tự viết câu'],
+];
+const of = (items, t) => items.filter((ex) => typeOf(ex) === t);
+
+// Từng sao của một bài: trả về các lỗi tìm thấy
+const CHECKS = [
+  (les, items) => {
+    const err = [], W = lessonWords(les.no).map((w) => w.id), five = [W.slice(0, 5), W.slice(5)];
+    const isWord = (o) => W.includes(o.id);
+    [0, 1].forEach((r) => {
+      const part = items.slice(r * 11, r * 11 + 11), pics = part.slice(0, 5), pick = part.slice(6);
+      if (!same(pics.map((e) => e.wordId), five[r])) err.push('đợt ' + (r + 1) + ': hình không đúng 5 từ của đợt');
+      if (!pics.every((e) => e.options.length === 2 && uniq(e.options.map((o) => o.label)) && e.options.every(isWord) && e.options.some((o) => o.id === e.wordId) && e.correctId === e.wordId)) err.push('hình: phải có 1 nghĩa đúng và 1 nghĩa sai trong 9 từ còn lại của bài');
+      if (!sameSet(part[5].pairs.map((p) => p.id), five[r])) err.push('cột 5–5 không đúng 5 từ của đợt');
+      if (!sameSet(pick.map((e) => e.wordId), five[r])) err.push('phần nghe không đúng 5 từ của đợt');
+      const met = r ? W : five[0];
+      if (!pick.every((e) => e.options.length === 4 && uniq(e.options.map((o) => o.label)) && e.options.every((o) => met.includes(o.id)) && e.options.some((o) => o.id === e.wordId))) err.push('nghe: phải có 4 từ đã gặp trong bài');
+    });
+    const say = of(items, 'nghe rồi nói'), write = of(items, 'nghe rồi viết');
+    if (!sameSet(say.concat(write).map((e) => e.wordId), W)) err.push('5 từ nói và 5 từ viết phải chia đúng 10 từ, không trùng');
+    if (!say.every((e) => e.autoplay && e.allowListen)) err.push('phần nói phải tự đọc mẫu và nghe lại được');
+    if (!write.every((e) => e.audio === e.answer && e.skill === 'l' && e.diff === 3)) err.push('phần viết phải là mức Khó của phần Nghe');
+    return err;
+  },
+  (les, items, replay) => {
+    const err = [], easy = Gen.drills(grammarOf(les.grammarId)).easy.map((x) => x.en);
+    const fill = of(items, 'điền từ'), build = of(items, 'xếp câu'), type = of(items, 'tự viết câu');
+    if (!items.slice(1).every((e) => e.gid === les.grammarId)) err.push('có câu của cấu trúc khác');
+    if (!replay && !same(fill.map((e) => e.explain), easy.slice(0, 5))) err.push('lần đầu phải bắt đầu bằng 5 câu dễ nhất');
+    const seen = fill.map((e) => e.explain).concat(build.map((e) => e.answer));
+    if (!uniq(fill.map((e) => e.explain)) || !uniq(build.map((e) => e.answer)) || type[0].answer === type[1].answer) err.push('có câu bị lặp trong cùng một phần');
+    if (!type.every((e) => seen.filter((x) => x === e.answer).length === 1)) err.push('câu tự viết phải là câu mới gặp một lần');
+    if (!easy.slice(0, 10).every((x) => replay || seen.includes(x))) err.push('còn câu chưa được luyện');
+    return err;
+  },
+  (les, items) => {
+    const err = [], W = lessonWords(les.no).map((w) => w.id), D = Gen.drills(grammarOf(les.grammarId));
+    const pairs = items[0].pairs.map((p) => p.id), lines = of(items, 'hội thoại')[0].lines;
+    const sent = items.filter((e) => e.gid), used = new Set(sent.flatMap((e) => e.wordIds));
+    if (!uniq(pairs) || !pairs.every((id) => W.includes(id))) err.push('cột nghe phải là 5 từ của bài');
+    if (pairs.filter((id) => used.has(id)).length < Math.min(5, used.size)) err.push('cột nghe chưa ưu tiên từ có trong các câu sau đó');
+    if (!uniq(sent.map((e) => e.answer))) err.push('5 câu xếp và 2 câu viết phải khác nhau');
+    if (!sent.every((e) => e.gid === les.grammarId && e.wordIds.length && D.mix.some((x) => x.en === e.answer))) err.push('mỗi câu phải có từ của bài và đúng cấu trúc của bài');
+    if (lines[0].who !== 'A' || lines.filter((l) => l.who === 'B').length !== 2 || !of(items, 'hội thoại')[0].redo) err.push('hội thoại: máy nói trước, bạn nói đúng 2 câu, câu chưa đạt được làm lại');
+    return err;
+  },
+];
+
+console.log('Thứ tự học của 3 sao (25 bài, mỗi sao ' + RUNS + ' lần):');
+C.lessons.forEach((les) => {
+  [false, true].forEach((replay) => {
+    S.parts[les.id] = [replay, replay, replay];
+    [0, 1, 2].forEach((k) => {
+      const err = new Set();
+      for (let i = 0; i < RUNS; i++) {
+        const items = Flow.lessonItems(les, k);
+        const got = items.map((e) => (e ? typeOf(e) : 'trống'));
+        if (!same(got, ORDER[k])) { err.add('sai thứ tự: ' + got.join(', ')); break; }
+        CHECKS[k](les, items, replay).forEach((e) => err.add(e));
+      }
+      check('Bài ' + les.no + ' · sao ' + (k + 1) + (replay ? ' (học lại)' : ''), !err.size, [...err].join('; '));
+    });
+  });
+  S.parts[les.id] = [false, false, false];
+});
+
+console.log('Phần ngẫu nhiên của sao 1:');
+{
+  const les = C.lessons[2], W = lessonWords(les.no).map((w) => w.id), wrong = new Map(W.map((id) => [id, new Set()])), say = new Set(), place = new Set();
+  for (let i = 0; i < 400; i++) {
+    const items = Flow.lessonItems(les, 0);
+    of(items, 'hình + 2 nghĩa').forEach((e) => { wrong.get(e.wordId).add(e.options.find((o) => o.id !== e.wordId).id); place.add(e.options[0].id === e.wordId); });
+    of(items, 'nghe rồi nói').forEach((e) => say.add(e.wordId));
+  }
+  check('nghĩa sai lần lượt là cả 9 từ còn lại của bài', [...wrong].every(([id, s]) => s.size === 9 && !s.has(id)), [...wrong].map(([, s]) => s.size).join(','));
+  check('đáp án đúng lúc ở trên, lúc ở dưới', place.size === 2);
+  check('từ nào cũng có lúc vào phần nói', say.size === 10);
+}
+
+console.log('Câu ngữ pháp soạn sẵn:');
+C.grammar.forEach((g) => {
+  const D = Gen.drills(g), err = [], known = new Set(Core.Voice.vocab());
+  D.easy.concat(D.mix).forEach((x) => {
+    const ok = new Set(x.accept.map(norm));
+    if (!ok.has(norm(x.en))) err.push('câu mẫu không được chấm đúng: ' + x.en);
+    x.wrong.forEach((w) => { if (ok.has(norm(x.before + w + x.after))) err.push('đáp án sai lại thành câu đúng: ' + x.before + w + x.after); });
+    const fill = Ex.make.gFillVi(g, x), build = Ex.make.gBuild(g, x), type = Ex.make.gType(g, x);
+    if (fill.options.length !== 4 || !uniq(fill.options.map((o) => norm(o.label))) || fill.big.replace('_____', fill.options.find((o) => o.id === fill.correctId).label) !== x.en) err.push('câu điền từ sai: ' + fill.big);
+    const bank = build.bank.map(norm).sort(), need = tokens(x.en).sort();
+    need.forEach((t) => { const i = bank.indexOf(t); if (i < 0) err.push('thiếu mảnh "' + t + '": ' + x.en); else bank.splice(i, 1); });
+    if (bank.length > 2 || bank.some((t) => need.includes(t))) err.push('mảnh thừa không hợp lệ (' + bank + '): ' + x.en);
+    if (build.accept !== x.accept || type.accept !== x.accept) err.push('thiếu các cách viết được chấm đúng: ' + x.en);
+  });
+  D.talk.forEach(([, en]) => tokens(en).forEach((t) => { if (!known.has(t)) err.push('máy nhận giọng nói chưa có từ "' + t + '"'); }));
+  check(g.id + ' ' + g.title, !err.length, err.slice(0, 3).join('; '));
+});
+
+// Chơi thử cả phiên, trả lời sai ngẫu nhiên: các màn hiện đúng thứ tự, câu sai được làm lại đúng một lần ở cuối, bài cột thì không
+await (async () => {
+  console.log('Làm lại câu sai ở cuối:');
+  const real = Ex.render;
+  for (const k of [0, 1, 2]) {
+    const err = new Set();
+    let redone = 0;
+    for (let i = 0; i < 200; i++) {
+      const items = Flow.lessonItems(C.lessons[i % 25], k), first = [], again = [], wrong = [];
+      Ex.render = async (ex, c) => {
+        if (c.retry) { again.push(ex); return { ok: Math.random() < 0.5, words: [] }; }
+        if (again.length) err.add('làm lại trước khi học hết bài');
+        first.push(ex);
+        if (ex.kind === 'info') return { ok: true, info: true };
+        const ok = Math.random() < 0.6;
+        if (ex.kind === 'match') return { ok, words: [], noRetry: true };
+        if (ex.kind === 'talk') { const more = ok ? [] : [Ex.make.speakLine(ex.lines.find((l) => l.who === 'B'))]; wrong.push(...more); return { ok, words: [], noRetry: true, again: more }; }
+        if (ex.kind === 'speak' && Math.random() < 0.2) return { ok: false, skip: true, words: [] };
+        if (!ok) wrong.push(ex);
+        return { ok, words: [] };
+      };
+      const r = await Flow.runSession(items, {});
+      if (!same(first, items)) err.add('các màn không hiện đúng thứ tự');
+      if (!same(again, wrong)) err.add('phần làm lại không đúng các câu sai');
+      if (again.some((e) => e.kind === 'match')) err.add('bài cột 5–5 bị làm lại');
+      if (r.exited) err.add('phiên bị dừng giữa chừng');
+      redone += again.length;
+    }
+    check('sao ' + (k + 1), !err.size && redone > 100, [...err].join('; ') || 'chỉ làm lại ' + redone + ' câu');
+  }
+  Ex.render = real;
+})();
+
+if (failed) { console.error(failed + ' kiểm thử KHÔNG đạt (' + passed + ' đạt).'); process.exit(1); }
+console.log('Tất cả ' + passed + ' kiểm thử đều đạt.');

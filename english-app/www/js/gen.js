@@ -5,7 +5,7 @@
  */
 (function () {
   'use strict';
-  const { C, shuffle, pick, uniqBy, getWord, learnedWords, learnedLessons, lessonByNo, lessonWords, pickReview, tokens } = window.Core;
+  const { C, shuffle, pick, uniqBy, norm, getWord, learnedWords, learnedLessons, lessonByNo, lessonWords, pickReview, tokens } = window.Core;
   // (bài đọc mạch lạc nằm ở les.reading – xem content/readings.js)
 
   // Từ để luyện: đến hạn trước, mức thấp trước
@@ -146,46 +146,8 @@
     return shuffle(linesOf(words)).slice(0, n || 5);
   }
 
-  // ---------- Hỏi – đáp từ các đoạn hội thoại (bài Nghe – khó) ----------
-  const sentencesOf = (t) => (t.match(/[^.!?]+[.!?]+/g) || [t]).map((x) => x.trim().replace(/^"|"$/g, ''));
-  const QWORD = /^(what|where|who|when|why|which|how|is|are|am|was|were|do|does|can)\b/i;
   // Hội thoại nhập vai đã mở: đủ số bài đã học
   const openTalks = () => { const n = learnedLessons().length; return (C.talks || []).filter((t) => t.requiresLesson <= n); };
-  // Cặp hỏi – đáp trong một đoạn hội thoại: câu hỏi (câu cuối có dấu ?) → câu trả lời ngay sau đó của người kia
-  function qaPairsOf(lines, src, words) {
-    const out = [];
-    for (let i = 0; i < lines.length - 1; i++) {
-      const [w1, en1] = lines[i], [w2, en2, vi2] = lines[i + 1];
-      if (w1 === w2) continue;
-      // Bỏ lời gọi tên phía trước ("Mai, what…" → "What…"); bỏ câu hỏi cụt không có ngữ cảnh ("And you?")
-      let q = sentencesOf(en1).filter((x) => x.endsWith('?')).pop();
-      if (!q) continue;
-      q = q.replace(/^(?:[A-Z][a-z]+|Sorry),\s+/, '');
-      q = q.charAt(0).toUpperCase() + q.slice(1);
-      if (!QWORD.test(q) || q.split(' ').length < 3) continue;
-      const a = sentencesOf(en2).find((x) => !x.endsWith('?'));
-      if (!a || a.split(' ').length < 2) continue;
-      out.push({ q, a, vi: vi2, src, no: Number(String(src).replace(/\D/g, '')) || 0, key: q.split(' ')[0].toLowerCase(), wordIds: words ? wordIdsIn(q + ' ' + a, words) : [] });
-    }
-    return out;
-  }
-  // Mọi cặp hỏi – đáp của các bài đã học và hội thoại nhập vai đã mở
-  function qaPairs(words) {
-    const src = learnedLessons().map((l) => ({ id: 'L' + l.no, lines: l.dialog })).concat(openTalks().map((t) => ({ id: t.id, lines: t.lines })));
-    return uniqBy(src.flatMap((d) => qaPairsOf(d.lines, d.id, words)), (x) => x.q);
-  }
-  let allPairsCache = null;
-  const allPairs = () => allPairsCache || (allPairsCache = uniqBy(C.lessons.flatMap((l) => qaPairsOf(l.dialog, 'L' + l.no))
-    .concat((C.talks || []).flatMap((t) => qaPairsOf(t.lines, t.id))), (x) => x.q));
-  // Câu trả lời sai cho một câu hỏi: lấy từ câu hỏi kiểu khác (what/where/is/can…) ở đoạn hội thoại khác,
-  // ưu tiên các bài đã học (xáo ngẫu nhiên); thiếu thì lấy thêm từ các bài đầu khóa học
-  function qaDistractors(pair, pool) {
-    const fits = (o) => o.key !== pair.key && o.src !== pair.src && o.a !== pair.a;
-    const first = shuffle((pool || []).filter(fits));
-    const seen = new Set(first.map((o) => o.a));
-    const more = allPairs().filter((o) => fits(o) && !seen.has(o.a)).sort((x, y) => x.no - y.no);
-    return first.concat(more);
-  }
   // Hội thoại để luyện nói theo cấp độ: hội thoại nhập vai dài nhất đã mở, chưa có thì dùng hội thoại của bài đã học
   function talkFor(words) {
     const open = openTalks();
@@ -232,6 +194,8 @@
   }
   // Chỗ trống cho câu x của cấu trúc g → { before, target, after, options (4 lựa chọn, có đáp án) }
   function grammarBlank(g, x, pool) {
+    // Câu của sao 2: chỗ khuyết và 3 đáp án sai đã soạn sẵn
+    if (x.wrong) return { before: x.before, target: x.target, after: x.after, options: shuffle([x.target].concat(x.wrong)) };
     const focus = FOCUS[g.id] || [];
     const m = focus.length ? x.en.match(new RegExp("(^|[^A-Za-z'])(" + focus.map(esc).join('|') + ")(?![A-Za-z'])", 'i')) : null;
     if (m) {
@@ -250,5 +214,56 @@
     return { before: p.before, target: p.target, after: p.after, options: shuffle([p.target].concat(others)) };
   }
 
-  window.Gen = { lowWords, linesOf, allLines, split, forms, cloze, wordIdsIn, listenSegments, comprehension, askFor, passage, readingsFor, passageCloze, qaPairs, qaPairsOf, qaDistractors, talkFor, FOCUS, FILLERS, grammarSentences, grammarBlank, variants };
+  // ================= Câu luyện của sao 2 và sao 3 (content/drills.js) =================
+  // Từ chỉ thời gian đứng đầu hay cuối câu đều đúng
+  const TIME = new RegExp('^(?:' + ['yesterday|today|tomorrow|at night', 'in the (?:morning|afternoon|evening)', 'in (?:the )?(?:summer|winter)',
+    'on [a-z]+day(?: and (?:on )?[a-z]+day)?', 'last [a-z]+', "at (?:one|two|three|four|five|six|seven|eight|nine|ten)(?: o'clock)?", '[a-z]+ [a-z]+ ago'].join('|') + ')$', 'i');
+  const BE = /^(?:am|is|are|was|were)$/i;
+  // "I was busy last week" → "last week I was busy" · "On Sunday, we eat fish" → "we eat fish On Sunday" · "Two eggs, please" → "please Two eggs"
+  function moved(en) {
+    const t = en.replace(/[.!?]+$/, '').split(' ');
+    for (let i = 1; i < t.length; i++) {
+      const head = t.slice(0, i), tail = t.slice(i);
+      const timeLast = TIME.test(tail.join(' ')) || (tail.join(' ') === 'please' && head[i - 1].endsWith(','));
+      if (!timeLast && !TIME.test(head.join(' ').replace(/,$/, ''))) continue;
+      // Phần còn lại phải là một câu trọn vẹn, một vế ("Today is Friday" hay câu có hai vế thì không đổi chỗ được)
+      const rest = timeLast ? head : tail;
+      if (tail[0] !== 'please' && (BE.test(rest[0]) || BE.test(rest[rest.length - 1]) || rest.includes('and') || rest.slice(0, -1).some((w) => /[,.]$/.test(w)))) continue;
+      return tail.concat(head).join(' ');
+    }
+    return null;
+  }
+  // the → a/an và a/an → one: nghĩa tiếng Việt thường không cho biết phải dùng từ nào, nên đều được chấm đúng
+  const NO_AN = /^(?:morning|afternoon|evening|summer|winter|water|milk|bread|rice|juice|week|day)$/; // không đổi được (a milk, seven days one week…)
+  function articles(en, one) {
+    const t = en.split(' ');
+    let out = [''];
+    t.forEach((w, i) => {
+      const low = w.toLowerCase(), next = (t[i + 1] || '').toLowerCase().replace(/[^a-z']/g, '');
+      const alt = [w], plural = /[^su]s$/.test(next);
+      if (low === 'the' && next && !plural && !NO_AN.test(next)) alt.push(/^[aeiou]/.test(next) ? 'an' : 'a');
+      if ((low === 'a' || low === 'an') && one && !NO_AN.test(next)) alt.push('one');
+      out = out.flatMap((s) => alt.map((x) => (s ? s + ' ' + x : x)));
+    });
+    return out;
+  }
+  // Câu của cấu trúc g: { easy: [câu], mix: [câu], talk }. Câu: { en, vi, before, target, after (chỗ khuyết), wrong: [3 đáp án sai],
+  // accept: [mọi cách viết được chấm đúng], wordIds: từ của bài có trong câu }
+  function drills(g) {
+    const D = C.drills[g.id];
+    const W = lessonWords(g.lessonNo);
+    const aboutArticle = g.id === 'g03' || g.id === 'g13'; // đang học chính a / an: phải viết đúng
+    const parse = ([src, vi, wrong, alt]) => {
+      const m = src.match(/^([^[]*)\[([^\]]+)\](.*)$/);
+      const en = m[1] + m[2] + m[3];
+      let accept = [en].concat(alt || []);
+      accept = accept.concat(accept.map(moved).filter(Boolean));
+      accept = accept.concat(accept.filter((a) => / o'clock/.test(a)).map((a) => a.replace(/ o'clock/, '')));
+      if (!aboutArticle) accept = accept.flatMap((a) => articles(a, /một/i.test(vi)));
+      return { en, vi, before: m[1], target: m[2], after: m[3], wrong: wrong.split('/'), accept: uniqBy(accept, norm), wordIds: wordIdsIn(en, W) };
+    };
+    return { easy: D.easy.map(parse), mix: D.mix.map(parse), talk: D.talk };
+  }
+
+  window.Gen = { lowWords, linesOf, allLines, split, forms, cloze, wordIdsIn, listenSegments, comprehension, askFor, passage, readingsFor, passageCloze, talkFor, FOCUS, FILLERS, grammarSentences, grammarBlank, variants, drills };
 })();

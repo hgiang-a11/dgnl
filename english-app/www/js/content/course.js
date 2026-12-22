@@ -17,6 +17,7 @@
     cases: D.cases || [], // vụ án của tab Truyện (cases-a0.js … cases-c2.js)
     caseWords: D.caseWords || {}, // nghĩa các từ hay gặp trong vụ án từ A2 trở lên (cases-gloss.js)
     talks: D.talks || [],
+    drills: D.drills || {}, // câu luyện ngữ pháp của sao 2 và sao 3 (drills.js)
     pos: D.pos || {},
     posNames: D.posNames || {},
     names: ['lan', 'nam', 'mai', 'minh', 'tom', 'lucky', 'mimi'],

@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  const { C, S, el, pic, shuffle, pick, uniqBy, save, fold, getWord, INDEX, lessonWords, levelOf, LEVELS, introduceLesson, completeLesson,
+  const { C, S, el, pic, shuffle, pick, save, fold, getWord, INDEX, lessonWords, levelOf, LEVELS, introduceLesson, completeLesson,
     countAnswer, creditSkill, skillsOf, SKILLS, CAP, nextLevel, today, pickReview, learnedWords, learnedGrammar, learnedLessons, grammarOf, lessonState, starsOf,
     PART_NAMES, partsOf, nextPart, completePart, Sfx, buzz, Fx, Voice, Native, markActive } = window.Core;
   const { make, sayBtn, emojiCard, ICON } = window.Ex;
@@ -31,7 +31,6 @@
     const credits = []; // { id, skill, diff, ok }: lần làm đầu của câu có gắn kỹ năng (dùng để lên cấp từ)
     const gstat = {}; // gid → { ok, total, diff }: câu ôn ngữ pháp, lần làm đầu
     let done = 0, gem = 0, correct = 0, answers = 0, combo = 0, bestCombo = 0, skipped = 0;
-    const shared = { tips: new Set() }; // nhớ trong phiên: hộp ngữ pháp đã xem
     session.active = true;
     let instant = false;
     try {
@@ -39,7 +38,7 @@
         const it = queue.shift();
         it.attempt++;
         const total = done + queue.length + 1;
-        const res = await window.Ex.render(it.ex, { progress: done / total, gem, combo, onExit, exit: exitP, retry: it.attempt > 1, shared, instant });
+        const res = await window.Ex.render(it.ex, { progress: done / total, gem, combo, onExit, exit: exitP, retry: it.attempt > 1, instant });
         instant = false;
         if (res.exit) return { exited: true, answers, correct, results, credits, gstat, bestCombo, skipped };
         // Vừa bấm "Không nghe được" / "Nghe được rồi": vẽ lại câu này ngay tại chỗ, không có hiệu ứng chuyển cảnh
@@ -64,6 +63,8 @@
         if (opts.onAnswer) opts.onAnswer(it.ex, res, it.attempt === 1);
         if (!res.ok && it.attempt === 1 && opts.retry !== false && !res.noRetry) queue.push(it);
         else done++;
+        // Hội thoại của sao 3: chỉ hỏi lại những câu chưa đạt, cũng ở cuối phiên
+        if (it.attempt === 1 && res.again) queue.push(...res.again.map((ex) => ({ ex, attempt: 1 })));
       }
     } finally {
       session.active = false;
@@ -140,56 +141,60 @@
   }
   const STAR = '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.7-5 4.6 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6-5-4.6 6.6-.7z" fill="currentColor"/></svg>';
 
-  // ================= Bài học: 3 phần = 3 sao (Từ vựng · Ngữ pháp · Luyện tập) =================
-  // Phần 1 – Từ vựng: từ mới (chọn bản dịch) → xáo từ (ghép cặp) → nghe → nói
+  // ================= Bài học: 3 phần = 3 sao (Từ vựng · Ngữ pháp · Thực hành) =================
+  // Thứ tự các câu trong mỗi sao là cố định. Câu làm sai được làm lại ở cuối (runSession), trừ các bài cột 5–5.
+  // Sao 1 – Từ vựng: 10 từ chia 2 đợt, mỗi đợt 5 từ: hình + 2 nghĩa → cột 5–5 → nghe, chọn 1 trong 4 từ.
+  // Sau đó xáo cả 10 từ: 5 từ để nghe rồi nói theo, 5 từ còn lại để nghe rồi viết lên gạch
   function vocabItems(les) {
-    const W = lessonWords(les.no);
-    const pool = uniqBy(W.concat(learnedWords()), (w) => w.id);
-    const mix = shuffle(W);
+    const W = lessonWords(les.no), mix = shuffle(W);
+    const round = (five, met) => [
+      ...five.map((w) => make.newWord(w, W)), // nghĩa sai: ngẫu nhiên trong 9 từ còn lại của bài
+      make.study(five),
+      ...shuffle(five).map((w) => make.listenPick(w, met)), // từ sai: chỉ những từ đã gặp trong bài
+    ];
     return [
-      ...W.map((w) => make.newWord(w, pool)),
-      make.study(W.slice(0, 5)), make.study(W.slice(5, 10)),
-      make.match(mix.slice(0, 5), 'audio', 'en'),
-      make.listenPick(mix[5], pool), make.listenMeaning(mix[6], pool), make.listenPick(mix[7], pool),
-      make.dictation(mix[8]), make.dictation(mix[9]),
-      ...shuffle(W).slice(0, 5).map((w) => make.speakWord(w, 'easy')),
+      ...round(W.slice(0, 5), W.slice(0, 5)),
+      ...round(W.slice(5), W),
+      ...mix.slice(0, 5).map((w) => make.speakWord(w, 'easy')),
+      ...mix.slice(5).map((w) => make.dictation(w)),
     ];
   }
-  // Phần 2 – Ngữ pháp: giới thiệu cấu trúc + 10 câu ghép (Việt → Anh và Anh → Việt xen kẽ)
+  // 2 câu để tự gõ: ngẫu nhiên trong 4 câu ngắn nhất
+  const twoToWrite = (list) => shuffle(shuffle(list).sort((a, b) => a.en.length - b.en.length).slice(0, 4)).slice(0, 2);
+  // Sao 2 – Ngữ pháp: một cấu trúc, câu có từ đơn giản trước. Thẻ giới thiệu → 5 câu điền từ → 5 câu xếp từ → 2 câu tự viết
   function grammarItems(les) {
-    const W = shuffle(lessonWords(les.no));
-    return [make.gIntro(grammarOf(les.grammarId))].concat(W.map((w, i) => Object.assign(make.build(w, i % 2 ? 'en2vi' : 'vi2en', W), { gid: les.grammarId })));
-  }
-  // Phần 3 – Luyện tập: đoạn văn của bài, hội thoại, nghe câu, nói câu, trả lời bằng giọng nói, viết câu
-  function practiceItems(les) {
-    const W = lessonWords(les.no);
-    const rd = les.reading;
-    const dlg = les.dialog.map((d) => ({ en: d[1], vi: d[2], who: d[0], wordIds: Gen.wordIdsIn(d[1], W) }));
-    const own = rd.lines.map((l) => ({ en: l.en, vi: l.vi })).concat(dlg);
-    const others = uniqBy(Gen.allLines().concat(own), (x) => x.en);
-    // Nghe hội thoại: câu hỏi → chọn câu trả lời tiếng Anh; câu kể → chọn nghĩa
-    const qas = shuffle(Gen.qaPairsOf(les.dialog, 'L' + les.no, W)).slice(0, 2);
-    const pool = Gen.qaPairs(learnedWords());
-    const statements = dlg.filter((x) => !/\?\s*$/.test(x.en));
+    const g = grammarOf(les.grammarId);
+    const all = Gen.drills(g).easy; // đã xếp từ dễ tới khó
+    const S = partsOf(les)[1] ? shuffle(all) : all; // học lại: xáo để không lặp y như lần trước
+    const fill = S.slice(0, 5), fresh = S.slice(5, 10);
+    const seen = shuffle(fill), k = 5 - fresh.length; // thiếu câu mới thì xếp lại k câu vừa điền
     return [
-      ...rd.questions.map((q) => make.question({ q: q.q, options: shuffle(q.options), answer: q.options[q.answer], wordIds: [] }, { title: 'Đọc hiểu · ' + rd.title })),
-      ...qas.map((p) => make.listenQA(p, Gen.qaDistractors(p, pool))),
-      ...shuffle(statements).slice(0, Math.max(1, 3 - qas.length)).map((x) => make.listenLine(x, others)),
-      ...shuffle(W).slice(0, 2).map((w) => make.listenBuild(w, W)),
-      make.talk(les.title, les.dialog, W),
-      make.speakSentence(pick(W)),
-      make.openSpeak(les.ask),
-      Object.assign(make.gTranslate(grammarOf(les.grammarId), pick(W)), { title: 'Dịch sang tiếng Anh' }),
+      make.gIntro(g),
+      ...fill.map((x) => make.gFillVi(g, x)),
+      ...seen.slice(0, k).concat(fresh).map((x) => make.gBuild(g, x)),
+      ...twoToWrite(seen.slice(k).concat(fresh)).map((x) => make.gType(g, x)), // câu mới gặp một lần
     ];
   }
+  // Sao 3 – Thực hành: đưa từ của bài vào cấu trúc của bài. Cột nghe 5–5 → 5 câu xếp từ → hội thoại ngắn (nói 2 câu) → 2 câu tự viết
+  function practiceItems(les) {
+    const g = grammarOf(les.grammarId), W = lessonWords(les.no), D = Gen.drills(g);
+    const write = twoToWrite(D.mix);
+    const build = shuffle(D.mix.filter((x) => !write.includes(x))).slice(0, 5);
+    // Cột nghe: ưu tiên những từ sẽ gặp trong các câu ngay sau đó
+    const soon = new Set(build.concat(write).flatMap((x) => x.wordIds));
+    const five = shuffle(W).sort((a, b) => soon.has(b.id) - soon.has(a.id)).slice(0, 5);
+    return [
+      make.match(five, 'audio', 'en'),
+      ...build.map((x) => make.gBuild(g, x)),
+      Object.assign(make.talk(les.title, D.talk, W), { redo: true }),
+      ...write.map((x) => make.gType(g, x)),
+    ];
+  }
+  const lessonItems = (les, k) => [vocabItems, grammarItems, practiceItems][k](les);
 
   // Chạy một phần của bài; trả về null nếu thoát giữa chừng
   async function runPart(les, k) {
-    if (k === 2 && !(await readScreen({ title: '📖 ' + les.reading.title, hint: 'Phần 3 · Luyện tập. Đọc đoạn văn, chạm vào câu để xem nghĩa, chạm vào từ để tra nghĩa.', lines: les.reading.lines, button: 'Trả lời câu hỏi' }))) return null;
-    const items = k === 0 ? vocabItems(les) : k === 1 ? grammarItems(les) : practiceItems(les);
-    const r = await runSession(items, {
-      onAnswer: (ex, res, first) => { if (k === 1 && first && ex.gid) window.Core.today().grammar++; },
-    });
+    const r = await runSession(lessonItems(les, k), { onAnswer: (ex, res, first) => { if (first && ex.gid) today().grammar++; } });
     if (r.exited) return null;
     const again = partsOf(les)[k];
     completePart(les, k);
@@ -230,7 +235,7 @@
       { onClose: () => setTimeout(() => resolve(picked), 0) });
     });
   }
-  const PART_DESC = ['Từ mới, xáo từ, nghe, nói', 'Cấu trúc ngữ pháp + 10 câu ghép Anh ↔ Việt', 'Đọc đoạn văn, hội thoại, nghe và nói câu'];
+  const PART_DESC = ['Mỗi đợt 5 từ: xem hình, ghép cột, nghe. Sau đó nói và nghe viết', 'Một cấu trúc: điền từ, xếp câu, tự viết câu', 'Ghép cột nghe, xếp câu, hội thoại ngắn, tự viết câu'];
 
   // ================= Ôn từ vựng theo kỹ năng và độ khó =================
   // Từ và nghĩa: Dễ ghép 5 cặp Anh – Việt · Trung bình gõ từ tiếng Anh có gợi ý (Việt → Anh) · Khó gõ vào ô chữ
@@ -466,5 +471,5 @@
     closeFlow();
   }
 
-  window.Flow = { runSession, applyResults, summary, lesson, review, grammar, reading, readScreen, paragraphNode, lineNode, wordNodes, glossOf, useGloss, MODE_NAMES, LEVEL_NAMES, session };
+  window.Flow = { runSession, applyResults, summary, lesson, lessonItems, review, grammar, reading, readScreen, paragraphNode, lineNode, wordNodes, glossOf, useGloss, MODE_NAMES, LEVEL_NAMES, session };
 })();

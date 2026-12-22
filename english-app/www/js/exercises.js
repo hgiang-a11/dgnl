@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  const { C, el, pic, shuffle, pick, uniqBy, norm, fold, tokens, SPEECH, scoreHeard, speechPass, speechUnits, getWord, grammarOf, lessonWords, Voice, Sfx, buzz } = window.Core;
+  const { C, el, pic, shuffle, pick, uniqBy, norm, fold, SPEECH, scoreHeard, speechPass, speechUnits, getWord, lessonWords, Voice, Sfx, buzz } = window.Core;
 
   const ICON = {
     close: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>',
@@ -147,7 +147,7 @@
       el('button', { class: 'icon-btn', 'aria-label': 'Thoát', onclick: () => ctx.onExit() }, el('span', { html: ICON.close })),
       el('div', { class: 'progress' }, bar), corner);
     const sameSay = (t) => o.say && norm(o.say) === norm(t);
-    const promptText = o.chunks ? chunkText(o.chunks, o.say) : el('span', { class: 'prompt-text' }, sameSay(o.prompt) ? karText(o.prompt) : o.prompt);
+    const promptText = el('span', { class: 'prompt-text' }, sameSay(o.prompt) ? karText(o.prompt) : o.prompt);
     const prompt = o.prompt ? el('div', { class: 'ex-prompt' }, o.say ? sayBtn(o.say, 'mini') : el('span', { class: 'bubble' }), promptText) : null;
     const stage = el('div', { class: 'ex-stage' + (o.stage ? ' ' + o.stage : '') }, o.before || null, prompt);
     const body = el('div', { class: 'ex-body' }, stage);
@@ -218,7 +218,7 @@
         if (streak >= 5 && streak % 5 === 0) { root.append(comboFx(streak)); setTimeout(() => Sfx.play('star'), 120); }
       } else root.classList.add('shake-once');
       await feedback(ok, f);
-      resolve({ ok, words: words || [], noRetry: !!f.noRetry, score: f.score });
+      resolve({ ok, words: words || [], noRetry: !!f.noRetry, score: f.score, again: f.again });
     }
     return { root, body, stage, main, foot, finish, fb };
   }
@@ -242,25 +242,6 @@
     setTimeout(() => node.remove(), 1700);
     return node;
   }
-  // Câu có gạch chấm dưới từng cụm: chạm để xem nghĩa cụm đó
-  function chunkText(chunks, say) {
-    const full = chunks.map((c) => c[0]).join(' ');
-    const kar = say && norm(say) === norm(full);
-    const wrap = el('span', { class: 'prompt-text chunks' + (kar ? ' kar' : '') });
-    if (kar) wrap.dataset.kar = norm(full);
-    chunks.forEach(([text, hint], i) => {
-      const c = kar ? karWords(el('span', { class: 'chunk' + (hint ? ' has-hint' : '') }), text) : el('span', { class: 'chunk' + (hint ? ' has-hint' : '') }, text);
-      if (hint) c.onclick = (e) => {
-        e.stopPropagation();
-        const open = c.querySelector('.chunk-tip');
-        wrap.querySelectorAll('.chunk-tip').forEach((t) => t.remove());
-        if (!open) { c.append(el('span', { class: 'chunk-tip' }, hint)); Sfx.play('tap'); }
-      };
-      wrap.append(c, i < chunks.length - 1 ? ' ' : '');
-    });
-    return wrap;
-  }
-
   // ---------- Bàn phím riêng của app ----------
   // Luôn nằm gọn dưới màn hình, không đẩy giao diện như bàn phím điện thoại. Có phím cách; gõ bằng bàn phím máy tính cũng được.
   const KB_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
@@ -589,7 +570,9 @@
         const v = norm(box.value());
         const ok = accept.includes(v) || accept.some((a) => a.replace(/ /g, '') === v.replace(/ /g, '')) || (ex.loose && accept.some((a) => expand(a) === expand(v)));
         box.lock(ok);
-        sh.finish(ok, wordsOf(ex, ok), { detail: ok ? null : 'Đáp án: ' + ex.answer, sub: ex.answerVi || null, say: ex.answer });
+        // Đúng nhưng viết khác câu mẫu (ex.accept): cho xem thêm câu mẫu
+        const other = ok && ex.accept && expand(v) !== expand(ex.answer);
+        sh.finish(ok, wordsOf(ex, ok), { detail: ok ? (other ? 'Cũng có thể viết: ' + ex.answer : null) : 'Đáp án: ' + ex.answer, sub: ex.answerVi || null, say: ex.answer });
       };
       mount(sh.root);
     });
@@ -654,20 +637,7 @@
   // 6) Ghép câu bằng các mảnh
   function renderBuild(ex, ctx) {
     return new Promise((resolve) => {
-      const shared = ctx.shared || { tips: new Set() };
-      const tipBox = ex.tip ? el('div', { class: 'tip' }, el('div', { class: 'tip-t' }, '📘 ' + ex.tip.title), el('div', { class: 'tip-b' }, ex.tip.text)) : null;
-      const firstTip = !!ex.tip && !shared.tips.has(ex.tip.title);
-      // Câu đầu: hộp ngữ pháp nằm trên câu hỏi. Các câu sau: ẩn đi, nút "Xem lại ngữ pháp" vẫn nằm trên câu hỏi
-      let before = ex.tipG ? gramTip(ex.tipG) : null;
-      if (ex.tipG) { /* bài ngữ pháp: nút "Xem cấu trúc" */ } else if (ex.tip && firstTip) before = tipBox;
-      else if (ex.tip) {
-        tipBox.hidden = true;
-        before = el('div', { class: 'tip-wrap' }, el('button', { class: 'chip-btn tip-toggle', onclick: () => { tipBox.hidden = !tipBox.hidden; } }, '📘 Xem lại ngữ pháp'), tipBox);
-      }
-      const off = ex.audio && muted();
-      const sh = shell(ex, ctx, resolve, { prompt: off ? ex.answerVi : ex.prompt, chunks: off ? null : ex.chunks, say: ex.say, mainLabel: 'Kiểm tra', before, listen: !!ex.audio });
-      if (off) sh.root.querySelector('.ex-title').textContent = 'Dịch sang tiếng Anh';
-      if (ex.audio && !off) sh.stage.append(audioHero(ex.audio));
+      const sh = shell(ex, ctx, resolve, { prompt: ex.prompt, mainLabel: 'Kiểm tra', cls: 'build-ex', before: gramTip(ex.tipG) });
       const answer = el('div', { class: 'answer-row' });
       const bank = el('div', { class: 'bank' });
       sh.stage.append(answer);
@@ -690,10 +660,10 @@
       draw();
       sh.main.onclick = () => {
         locked = true;
-        const ok = norm(chosen.map((i) => ex.bank[i]).join(' ')) === norm(ex.answer);
-        if (ex.tip) shared.tips.add(ex.tip.title);
+        const mine = norm(chosen.map((i) => ex.bank[i]).join(' '));
+        const ok = (ex.accept || [ex.answer]).some((a) => norm(a) === mine);
         answer.classList.add(ok ? 'right' : 'wrong');
-        sh.finish(ok, wordsOf(ex, ok), { detail: ok ? null : 'Đáp án: ' + ex.answer, sub: ex.answerVi || null, say: ex.sayAnswer });
+        sh.finish(ok, wordsOf(ex, ok), { detail: ok ? null : 'Đáp án: ' + ex.answer, say: ex.answer });
       };
       mount(sh.root);
     });
@@ -870,7 +840,7 @@
       const skip = el('button', { class: 'btn-ghost', onclick: () => {
         if (!cur || g.busy || over) return;
         cur.node.classList.add('skipped');
-        results.push({ res: null, ids: cur.line.wordIds });
+        results.push({ res: null, line: cur.line });
         cur = null;
         next();
       } }, 'Bỏ qua');
@@ -946,7 +916,7 @@
       }
       sh.main.onclick = () => {
         if (over || !cur) return;
-        results.push({ res: cur.best, ids: cur.line.wordIds });
+        results.push({ res: cur.best, line: cur.line });
         cur = null;
         next();
       };
@@ -958,56 +928,17 @@
         const passed = scored.filter((x) => x.res.pass).length;
         const ok = speechPass(passed, scored.length);
         const words = [];
-        scored.forEach((x) => (x.ids || []).forEach((id) => words.push({ id, ok: x.res.pass })));
-        sh.finish(ok, words, { title: ok ? 'Hội thoại tốt lắm!' : 'Cần luyện thêm', detail: 'Đạt ' + passed + '/' + scored.length + ' câu', silent: true, noRetry: true });
+        scored.forEach((x) => (x.line.wordIds || []).forEach((id) => words.push({ id, ok: x.res.pass })));
+        // ex.redo (sao 3 của bài học): các câu chưa đạt được đọc lại ở cuối phiên
+        const again = ex.redo ? scored.filter((x) => !x.res.pass).map((x) => make.speakLine(x.line)) : [];
+        sh.finish(ok, words, { title: ok ? 'Hội thoại tốt lắm!' : 'Cần luyện thêm', detail: 'Đạt ' + passed + '/' + scored.length + ' câu', silent: true, noRetry: true, again });
       }
       mount(sh.root);
       setTimeout(next, 300);
     });
   }
 
-  // 8) Trả lời câu hỏi bằng giọng nói (Tổng hợp – khó)
-  function renderOpenSpeak(ex, ctx) {
-    return new Promise((resolve) => {
-      const skip = el('button', { class: 'btn-ghost', onclick: () => sh.finish(false, [], { skip: true, title: 'Đã bỏ qua', detail: 'Câu này được tính là bỏ qua, không tính đúng' }) }, 'Bỏ qua');
-      const sh = shell(ex, ctx, resolve, { mainLabel: 'Tiếp tục', left: skip });
-      const sample = el('div', { class: 'sample', hidden: true }, el('b', {}, 'Trả lời mẫu: '), ex.sample, sayBtn(ex.sample, 'mini'));
-      sh.stage.append(el('div', { class: 'question-card' },
-        el('div', { class: 'q-en' }, ex.question, sayBtn(ex.question, 'mini')),
-        el('div', { class: 'q-vi' }, ex.vi),
-        el('div', { class: 'q-note' }, 'Trả lời khoảng 3 câu bằng tiếng Anh'),
-        el('button', { class: 'chip-btn', onclick: () => { sample.hidden = !sample.hidden; } }, el('span', { class: 'ico', html: ICON.bulb }), 'Xem gợi ý'), sample));
-      const status = el('div', { class: 'status' }, 'Bấm micro rồi trả lời');
-      const heard = el('div', { class: 'heard big' });
-      const self = el('div', { class: 'self', hidden: true },
-        el('button', { class: 'opt right-soft', onclick: () => done(true) }, '👍 Tôi đã trả lời'),
-        el('button', { class: 'opt wrong-soft', onclick: () => done(false) }, '👎 Chưa trả lời được'));
-      let ok = false, busy = false;
-      const mic = micButton(async () => {
-        if (busy) { Voice.stopListen(); return; }
-        busy = true;
-        mic.classList.add('rec');
-        status.textContent = 'Đang nghe… nói xong máy tự dừng (hoặc bấm micro lần nữa)';
-        const r = await Voice.listen({ maxMs: 20000, onLevel: mic.level, free: true });
-        busy = false;
-        mic.classList.remove('rec'); mic.level(0);
-        if (!r || r.error) { status.textContent = explainFail(r); self.hidden = false; return; }
-        const n = tokens(r.text).length;
-        ok = n >= 6;
-        heard.textContent = r.text ? '"' + r.text + '"' : '';
-        status.textContent = ok ? 'Tuyệt! Bạn đã nói ' + n + ' từ.' : 'Mới nghe được ' + n + ' từ. Hãy nói dài hơn (khoảng 3 câu).';
-        sh.main.disabled = false;
-        Sfx.play(ok ? 'ok' : 'tap');
-      });
-      function done(v) { ok = v; self.hidden = true; sh.main.disabled = false; sh.main.click(); }
-      sh.stage.append(el('div', { class: 'mic-zone' }, mic), status, heard, self);
-      sh.main.onclick = () => sh.finish(ok, [], { title: ok ? 'Câu trả lời tốt!' : 'Cố gắng nói dài hơn nhé', detail: 'Trả lời mẫu: ' + ex.sample, say: ex.sample, silent: true });
-      setTimeout(() => { if (sh.root.isConnected) speak(ex.question); }, 450);
-      mount(sh.root);
-    });
-  }
-
-  // 9) Thẻ giới thiệu (ngữ pháp, đoạn văn) – không tính điểm
+  // 8) Thẻ giới thiệu cấu trúc ngữ pháp – không tính điểm
   function renderInfo(ex, ctx) {
     return new Promise((resolve) => {
       const sh = shell(ex, ctx, resolve, { mainLabel: ex.button || 'Bắt đầu' });
@@ -1018,7 +949,7 @@
     });
   }
 
-  // 10) Viết câu (Bài kiểm tra – Viết): cho 1 từ đã học (kèm nghĩa), 1 từ phụ và một tình huống ngắn;
+  // 9) Viết câu (Bài kiểm tra – Viết): cho 1 từ đã học (kèm nghĩa), 1 từ phụ và một tình huống ngắn;
   //     người học gõ 1 câu có cả 2 từ (đổi dạng từ, đổi thứ tự đều được). ex.grade(câu) do exam.js chấm
   //     (cách dùng từ và hình thức câu, không chấm ngữ pháp). Nộp xong hiện câu mẫu của AI.
   function renderWrite(ex, ctx) {
@@ -1051,26 +982,26 @@
 
   function render(ex, ctx) {
     const fn = { choice: renderChoice, match: renderMatch, suggest: renderSuggest, type: renderType, cloze: renderCloze,
-      build: renderBuild, speak: renderSpeak, talk: renderTalk, openSpeak: renderOpenSpeak, info: renderInfo, write: renderWrite }[ex.kind];
+      build: renderBuild, speak: renderSpeak, talk: renderTalk, info: renderInfo, write: renderWrite }[ex.kind];
     return Promise.race([fn(ex, ctx), ctx.exit]);
   }
 
   // ================= Hàm tạo bài =================
   const allCourse = () => C.lessons.flatMap((l) => lessonWords(l.no));
+  // n đáp án sai cho một từ: lấy trong pool, pool không đủ mới lấy thêm từ cả khóa học
   function distract(target, n, pool, key) {
-    const src = pool.length > n + 2 ? pool : pool.concat(allCourse());
     const seen = new Set([norm(target[key])]);
     const out = [];
-    for (const w of shuffle(src)) {
-      if (w.id === target.id || seen.has(norm(w[key]))) continue;
+    const take = (src) => shuffle(src).forEach((w) => {
+      if (out.length === n || w.id === target.id || seen.has(norm(w[key]))) return;
       seen.add(norm(w[key])); out.push(w);
-      if (out.length === n) break;
-    }
+    });
+    take(pool);
+    if (out.length < n) take(allCourse());
     return out;
   }
   const opts = (w, others, key) => shuffle([w, ...others]).map((x) => ({ id: x.id, label: x[key] }));
-  const tipOf = (w) => { const g = grammarOf(w.grammarId); return g ? { title: g.title, text: g.tip } : null; };
-  // Nút "Xem cấu trúc" (ẩn sẵn) phía trên câu hỏi của bài ôn ngữ pháp
+  // Nút "Xem cấu trúc" (ẩn sẵn) phía trên câu hỏi của bài ngữ pháp
   function gramTip(g) {
     const box = el('div', { class: 'tip', hidden: true }, el('div', { class: 'tip-t' }, '📘 ' + g.title), el('div', { class: 'tip-b' }, g.pattern + '\n' + g.tip));
     return el('div', { class: 'tip-wrap' }, el('button', { class: 'chip-btn tip-toggle', onclick: () => { box.hidden = !box.hidden; Sfx.play('tap'); } }, '📘 Xem cấu trúc'), box);
@@ -1083,20 +1014,9 @@
     // Kiểm tra xong hiện khung từ (từ, loại từ, phiên âm, nghĩa, câu ví dụ) che kín phần đáp án
     listenPick: (w, pool) => ({ kind: 'choice', title: 'Nghe và chọn từ', audio: w.en, options: opts(w, distract(w, 3, pool, 'en'), 'en'), correctId: w.id, wordId: w.id,
       mute: { title: 'Chọn từ tiếng Anh', text: w.vi }, card: w, skill: 'l', diff: 2 }),
-    listenMeaning: (w, pool) => ({ kind: 'choice', title: 'Nghe và chọn nghĩa', audio: w.en, options: opts(w, distract(w, 3, pool, 'vi'), 'vi'), correctId: w.id, wordId: w.id,
-      mute: { title: 'Chọn nghĩa đúng', text: w.en }, card: w, skill: 'l', diff: 2 }),
     // Từ mới: từ + hình lớn + 2 lựa chọn nghĩa
     newWord: (w, pool) => ({ kind: 'choice', title: 'Chọn bản dịch', prompt: w.en, say: w.en, art: w.emoji, oneCol: true,
       options: opts(w, distract(w, 1, pool, 'vi'), 'vi'), correctId: w.id, wordId: w.id, card: w, skill: 'm', diff: 1 }),
-    // Nghe câu hỏi tiếng Anh, chọn câu trả lời tiếng Anh phù hợp
-    listenQA: (pair, others) => {
-      // others: các câu trả lời sai đã xếp theo thứ tự ưu tiên (Gen.qaDistractors)
-      const wrong = uniqBy(others.filter((o) => norm(o.a) !== norm(pair.a)), (o) => norm(o.a)).slice(0, 3).map((o) => o.a);
-      const all = shuffle([pair.a, ...wrong]);
-      return { kind: 'choice', title: 'Nghe câu hỏi, chọn câu trả lời', audio: pair.q, options: all.map((v, i) => ({ id: 'o' + i, label: v })),
-        correctId: 'o' + all.indexOf(pair.a), wordIds: pair.wordIds || [], explain: 'Câu hỏi: ' + pair.q, oneCol: true,
-        mute: { title: 'Đọc câu hỏi, chọn câu trả lời', text: pair.q } };
-    },
     // Hội thoại nhập vai: A máy nói, B người học đọc
     talk: (title, lines, pool) => ({ kind: 'talk', title: 'Hội thoại · ' + title, skill: 's', diff: 3,
       lines: lines.map(([who, en, vi]) => ({ who, en, vi, wordIds: who === 'B' && pool ? window.Gen.wordIdsIn(en, pool) : [] })) }),
@@ -1109,22 +1029,6 @@
       suggestions: uniqBy(pool.concat([w]), (x) => (dir === 'en2vi' ? x.vi : x.en)).map((x) => (dir === 'en2vi' ? x.vi : x.en)) }),
     typeWord: (w) => ({ kind: 'type', title: 'Viết từ tiếng Anh', bigWord: w.vi, answer: w.en, answerVi: null, wordId: w.id, skill: 'm', diff: 3 }),
     dictation: (w) => ({ kind: 'type', title: 'Nghe và viết lại', audio: w.en, answer: w.en, answerVi: w.vi, wordId: w.id, skill: 'l', diff: 3 }),
-    build: (w, dir, pool) => {
-      const toEn = dir === 'vi2en';
-      const right = toEn ? w.ex.enChunks : w.ex.viChunks;
-      const others = shuffle(pool.filter((x) => x.id !== w.id && x.ex).flatMap((x) => (toEn ? x.ex.enChunks : x.ex.viChunks)))
-        .filter((c) => !right.includes(c));
-      // Câu hỏi có gạch chấm dưới từng cụm, chạm để xem nghĩa cụm (cụm tiếng Anh và tiếng Việt tương ứng theo thứ tự)
-      const src = toEn ? w.ex.viChunks : w.ex.enChunks;
-      const hint = toEn ? w.ex.enChunks : w.ex.viChunks;
-      const chunks = src.length === hint.length ? src.map((c, i) => [c, hint[i]]) : null;
-      return { kind: 'build', title: toEn ? 'Dịch sang tiếng Anh' : 'Dịch sang tiếng Việt', prompt: toEn ? w.ex.vi : w.ex.en, say: toEn ? null : w.ex.en, chunks,
-        answer: right.join(' '), answerVi: toEn ? null : w.ex.en, sayAnswer: w.ex.en, bank: shuffle(right.concat([...new Set(others)].slice(0, 2))), tip: tipOf(w), wordId: w.id };
-    },
-    listenBuild: (w, pool) => {
-      const others = shuffle(pool.filter((x) => x.id !== w.id && x.ex).flatMap((x) => x.ex.enChunks)).filter((c) => !w.ex.enChunks.includes(c));
-      return { kind: 'build', title: 'Bạn nghe thấy gì?', audio: w.ex.en, answer: w.ex.en, answerVi: w.ex.vi, bank: shuffle(w.ex.enChunks.concat([...new Set(others)].slice(0, 2))), wordId: w.id };
-    },
     typeSentence: (w) => ({ kind: 'type', title: 'Dịch sang tiếng Anh', prompt: w.ex.vi, answer: w.ex.en, wordId: w.id }),
     speakWord: (w, mode) => ({ kind: 'speak', title: mode === 'mid' ? 'Tự đọc từ này' : 'Nghe rồi đọc theo', text: w.en, ipa: w.ipa, vi: w.vi,
       allowListen: mode !== 'mid', autoplay: mode !== 'mid', wordId: w.id, skill: 's', diff: mode === 'mid' ? 2 : 1 }),
@@ -1132,18 +1036,10 @@
     speakMeaning: (w) => ({ kind: 'speak', title: 'Nói từ tiếng Anh có nghĩa này', text: w.en, vi: w.vi, hideText: true, allowListen: false, autoplay: false, wordId: w.id, skill: 's', diff: 3 }),
     speakLine: (l, words) => ({ kind: 'speak', title: 'Đọc to câu này', text: l.en, vi: l.vi, sentence: true, allowListen: true, autoplay: false,
       wordIds: words ? window.Gen.wordIdsIn(l.en, words) : [] }),
-    speakSentence: (w) => ({ kind: 'speak', title: 'Đọc to câu này', text: w.ex.en, vi: w.ex.vi, sentence: true, allowListen: true, autoplay: false, wordId: w.id }),
     cloze: (items) => ({ kind: 'cloze', title: 'Điền từ vào đoạn văn', items, skill: 'm', diff: 3 }),
-    listenLine: (seg, others) => {
-      const wrong = shuffle(others.filter((o) => o.vi !== seg.vi)).slice(0, 3).map((o) => o.vi);
-      const all = shuffle([seg.vi, ...wrong]);
-      return { kind: 'choice', title: 'Nghe và chọn nghĩa của câu', audio: seg.en, options: all.map((v, i) => ({ id: 'o' + i, label: v })),
-        correctId: 'o' + all.indexOf(seg.vi), wordIds: seg.wordIds || [], explain: seg.en, mute: { title: 'Chọn nghĩa của câu', text: seg.en } };
-    },
     question: (q, extra) => Object.assign({ kind: 'choice', title: 'Câu hỏi', prompt: q.q,
       options: q.options.map((o, i) => ({ id: 'o' + i, label: o })), correctId: 'o' + q.options.indexOf(q.answer), wordIds: q.wordIds || [] },
       extra || {}, extra && extra.audio ? { mute: { title: 'Đọc rồi trả lời', text: extra.audio } } : {}),
-    openSpeak: (ask) => ({ kind: 'openSpeak', title: 'Trả lời câu hỏi', question: ask.q, vi: ask.vi, sample: ask.sample }),
     // Ngữ pháp
     gFill: (g, w, pool) => {
       const parts = window.Gen.split(w.ex.en, w);
@@ -1155,33 +1051,36 @@
       return { kind: 'choice', title: 'Chọn nghĩa đúng của câu', prompt: g.pattern, big: w.ex.en, say: w.ex.en, autosay: false,
         options: shuffle([w, ...others]).map((x) => ({ id: x.id, label: x.ex.vi })), correctId: w.id, wordId: w.id, gid: g.id };
     },
-    gTranslate: (g, w) => ({ kind: 'type', title: 'Viết câu tiếng Anh theo cấu trúc', prompt: w.ex.vi, answer: w.ex.en, wordId: w.id, gid: g.id }),
-    // Ôn ngữ pháp (x = câu luyện { en, vi } của Gen.grammarSentences). gdiff: 1 Dễ · 2 Trung bình · 3 Khó
+    // Bài ngữ pháp. gdiff: 1 Dễ · 2 Trung bình · 3 Khó. x là một câu luyện:
+    // - ôn tập: { en, vi } của Gen.grammarSentences
+    // - sao 2 và sao 3 của bài học: câu soạn sẵn của Gen.drills, có thêm chỗ khuyết, đáp án sai, các cách viết đúng (accept), wordIds
     // Dễ: câu tiếng Việt + câu tiếng Anh có chỗ trống + 4 từ tiếng Anh để chọn
     gFillVi: (g, x, pool) => {
       const b = window.Gen.grammarBlank(g, x, pool);
       if (!b) return null;
       return { kind: 'choice', title: 'Chọn từ điền vào chỗ trống', prompt: x.vi, big: b.before + '_____' + b.after,
         options: b.options.map((o, i) => ({ id: 'o' + i, label: o })), correctId: 'o' + b.options.indexOf(b.target),
-        gid: g.id, gdiff: 1, explain: x.en, sayAfter: x.en, tipG: g };
+        gid: g.id, gdiff: 1, explain: x.en, sayAfter: x.en, tipG: g, wordIds: x.wordIds };
     },
     // Trung bình: câu tiếng Việt + các mảnh từ tiếng Anh để xếp thành câu (thêm tối đa 2 từ nhiễu cùng cấu trúc)
     gBuild: (g, x) => {
       const words = x.en.replace(/[.!?]+\s*$/, '').replace(/[,;:!?.]/g, ' ').split(/\s+/).filter(Boolean);
       if (words.length < 2) return null;
       const low = new Set(words.map((t) => t.toLowerCase()));
-      const extra = shuffle((window.Gen.FOCUS[g.id] || []).filter((f) => !low.has(f))).slice(0, 2);
-      return { kind: 'build', title: 'Sắp xếp thành câu tiếng Anh', prompt: x.vi, answer: x.en, sayAnswer: x.en,
-        bank: shuffle(words.concat(extra)), gid: g.id, gdiff: 2, tipG: g };
+      // Câu soạn sẵn: từ nhiễu lấy từ các đáp án sai (dễ nhầm nhất đứng trước)
+      const wrong = x.wrong ? x.wrong.flatMap((t) => t.split(' ')) : shuffle(window.Gen.FOCUS[g.id] || []);
+      const extra = uniqBy(wrong.filter((t) => !low.has(t.toLowerCase())), (t) => t.toLowerCase()).slice(0, 2);
+      return { kind: 'build', title: 'Sắp xếp thành câu tiếng Anh', prompt: x.vi, answer: x.en, accept: x.accept,
+        bank: shuffle(words.concat(extra)), gid: g.id, gdiff: 2, tipG: g, wordIds: x.wordIds };
     },
     // Khó: câu tiếng Việt, tự gõ cả câu tiếng Anh (chấp nhận viết tắt / viết đủ: I'm = I am)
-    gType: (g, x) => ({ kind: 'type', title: 'Viết câu tiếng Anh', prompt: x.vi, answer: x.en, loose: true, free: true, gid: g.id, gdiff: 3, tipG: g }),
-    gIntro: (g) => ({ kind: 'info', title: 'Cấu trúc: ' + g.title, button: 'Bắt đầu 10 câu', node: () => el('div', { class: 'gram-card' },
+    gType: (g, x) => ({ kind: 'type', title: 'Viết câu tiếng Anh', prompt: x.vi, answer: x.en, accept: x.accept, loose: true, free: true, gid: g.id, gdiff: 3, tipG: g, wordIds: x.wordIds }),
+    gIntro: (g) => ({ kind: 'info', title: 'Cấu trúc: ' + g.title, button: 'Bắt đầu', node: () => el('div', { class: 'gram-card' },
       el('div', { class: 'gram-pattern' }, g.pattern),
       el('p', { class: 'gram-explain' }, g.explain),
       el('div', { class: 'tip' }, el('div', { class: 'tip-b' }, g.tip)),
       el('div', { class: 'gram-ex' }, g.examples.map((e) => el('div', { class: 'gram-ex-row' }, sayBtn(e.en, 'mini'), el('div', {}, el('b', {}, e.en), el('small', {}, e.vi)))))) }),
   };
 
-  window.Ex = { render, make, ICON, sayBtn, emojiCard, wave, mount, explainFail, micButton, isMuted: muted, examMode, chunkText, fillVi };
+  window.Ex = { render, make, ICON, sayBtn, emojiCard, wave, mount, explainFail, micButton, isMuted: muted, examMode, fillVi };
 })();

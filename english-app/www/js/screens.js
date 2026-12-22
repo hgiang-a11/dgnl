@@ -112,7 +112,7 @@
       ? lessonWords(les.no).slice(0, 6).map((w, k) => el('span', { class: 'float f' + k, style: { '--d': (k * 0.6) + 's' } }, pic(w.emoji)))
       : [el('span', { class: 'mystery' }, '?'), el('span', { class: 'mystery m2' }, '?')];
     const label = nk < 0 ? 'Ôn lại' : (nk === 0 && st !== 'next' ? 'Học bài này' : (nk + 1) + ' · ' + PART_NAMES[nk]);
-    // 3 sao = 3 phần: Từ vựng · Ngữ pháp · Luyện tập. Chạm vào sao để học phần đó
+    // 3 sao = 3 phần: Từ vựng · Ngữ pháp · Thực hành. Chạm vào sao để học phần đó
     const stars = el('div', { class: 'pstars' }, [0, 1, 2].map((k) => el('button', { class: 'pstar' + (parts[k] ? ' on' : '') + (k === nk ? ' next' : ''),
       'aria-label': 'Phần ' + (k + 1) + ': ' + PART_NAMES[k], onclick: (e) => { e.stopPropagation(); Sfx.play('tap'); Flow.lesson(les, k); } }, el('span', { html: STAR }))));
     return el('div', { class: 'lcard ' + st },
@@ -143,7 +143,7 @@
     });
     const pp = phaseProgress();
     const sh = sheet('Lộ trình học A0 → C2', el('div', {},
-      el('p', { class: 'muted' }, 'Chương đang học: ' + pp.phase.name + ' · ' + pp.got + '/' + pp.total + ' sao (' + Math.round(pp.pct * 100) + '%). Mỗi bài có 3 sao = 3 phần: Từ vựng, Ngữ pháp, Luyện tập. Học bài nào, phần nào cũng được.'), body), { bottom: true });
+      el('p', { class: 'muted' }, 'Chương đang học: ' + pp.phase.name + ' · ' + pp.got + '/' + pp.total + ' sao (' + Math.round(pp.pct * 100) + '%). Mỗi bài có 3 sao = 3 phần: Từ vựng, Ngữ pháp, Thực hành. Học bài nào, phần nào cũng được.'), body), { bottom: true });
   }
 
   // ================= TAB ÔN TẬP =================

@@ -526,7 +526,7 @@
       if (X.over) return;
       X.slot = { k, i };
       X.partial = null;
-      const res = await Ex.render(items[i], { progress: X.done / X.total, gem: 0, combo: 0, onExit: X.onExit, exit: X.stopP, retry: false, shared: { tips: new Set() }, instant: false, exam: X });
+      const res = await Ex.render(items[i], { progress: X.done / X.total, gem: 0, combo: 0, onExit: X.onExit, exit: X.stopP, retry: false, instant: false, exam: X });
       if (X.over) return;
       record(X, k, i, res);
       X.slot = null;

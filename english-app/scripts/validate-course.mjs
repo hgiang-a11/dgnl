@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 
 const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'www', 'js', 'content');
 const win = {};
-for (const f of ['a0.js', 'a1.js', 'readings.js', 'talks.js', 'pos.js', 'course.js']) new Function('window', readFileSync(join(dir, f), 'utf8'))(win);
+for (const f of ['a0.js', 'a1.js', 'readings.js', 'talks.js', 'pos.js', 'drills.js', 'course.js']) new Function('window', readFileSync(join(dir, f), 'utf8'))(win);
 const C = win.COURSE;
 
 const errors = [];
@@ -45,8 +45,9 @@ function allowedUpTo(n) {
   C.grammar.filter((g) => g.lessonNo <= n).forEach((g) => g.allow.forEach((t) => set.add(t.toLowerCase())));
   return set;
 }
-function checkScope(text, n, where) {
+function checkScope(text, n, where, more) {
   const set = allowedUpTo(n);
+  (more || []).forEach((t) => set.add(t));
   const bad = [...new Set(tokens(text).filter((t) => !known(t, set)))];
   if (bad.length) err(`${where}: dùng từ chưa học (tính đến bài ${n}): ${bad.join(', ')} — "${text}"`);
 }
@@ -73,7 +74,7 @@ C.lessons.forEach((les, i) => {
     if (!/^[AB]$/.test(who) || !en || !vi) err(`${les.id}: dòng hội thoại sai định dạng.`);
     checkScope(en, les.no, `${les.id} hội thoại`);
   });
-  // Bài đọc mạch lạc của bài (phần Luyện tập)
+  // Bài đọc mạch lạc của bài (Bài đọc hôm nay)
   const rd = les.reading;
   if (!rd || !rd.title || !rd.lines || rd.lines.length < 5) err(`${les.id}: cần bài đọc ít nhất 5 câu (readings.js).`);
   else {
@@ -93,6 +94,64 @@ const last = C.lessons.length;
 C.grammar.forEach((g) => {
   if (!g.examples || g.examples.length < 2) err(`${g.id}: cần ít nhất 2 ví dụ.`);
   g.examples.forEach((e) => checkScope(e.en, last, `${g.id} ví dụ`));
+});
+
+// 2b. Câu luyện của sao 2 (easy) và sao 3 (mix, talk) – drills.js
+// Cấu trúc gắn liền với từ của chính bài (It is + màu, on + thứ, a/an + nghề…): câu dễ được dùng luôn từ của bài.
+// Các cấu trúc khác: 5 câu đầu của sao 2 chỉ dùng từ của các bài trước ("học ngữ pháp mới với từ đơn giản trước").
+const OWN_WORDS = new Set([1, 4, 6, 7, 11, 12, 13, 14, 16, 18, 19]);
+Object.keys(C.drills).filter((id) => !C.grammar.some((g) => g.id === id)).forEach((id) => err(`drills.js: không có cấu trúc ${id}.`));
+let drillCount = 0;
+C.grammar.forEach((g) => {
+  const D = C.drills[g.id], n = g.lessonNo;
+  if (!D || !D.easy || !D.mix || !D.talk) { err(`${g.id}: thiếu câu luyện easy, mix hoặc talk (drills.js).`); return; }
+  const les = C.lessons.find((l) => l.no === n);
+  const seenEn = new Set(), seenVi = new Set(), used = new Set();
+  const lessonSet = new Map(les.words.map((w) => [w.en, new Set(tokens(w.en))]));
+  const one = (raw, where) => {
+    const [src, vi, wrong, alt] = raw;
+    drillCount++;
+    const m = /^([^[\]]*)\[([^[\]]+)\]([^[\]]*)$/.exec(src || '');
+    if (!m) { err(`${where}: cần đúng một chỗ khuyết trong [ngoặc vuông] — "${src}"`); return ''; }
+    const en = m[1] + m[2] + m[3];
+    if (!/^[A-Z]/.test(en) || !/[.?!]$/.test(en) || !vi || !/[.?!]$/.test(vi) || en.endsWith('?') !== vi.endsWith('?')) err(`${where}: sai chữ hoa đầu câu hoặc dấu cuối câu — "${en}" / "${vi}"`);
+    const bad = String(wrong || '').split('/');
+    if (bad.length !== 3 || new Set(bad.concat(m[2]).map((x) => x.trim().toLowerCase())).size !== 4) err(`${where}: cần 3 đáp án sai khác nhau và khác đáp án đúng — "${src}"`);
+    const upper = (x) => /^[A-Z]/.test(x) && !/^(I\b|[A-Z][a-z]+day\b)/.test(x);
+    if (bad.some((x) => upper(x) !== upper(m[2]) && x !== 'I')) err(`${where}: chữ hoa của đáp án sai không giống đáp án đúng — "${src}"`);
+    if (alt !== undefined && (!Array.isArray(alt) || !alt.length)) err(`${where}: cách viết khác phải là danh sách — "${src}"`);
+    if (seenEn.has(en.toLowerCase())) err(`${where}: câu bị lặp — "${en}"`);
+    if (seenVi.has(vi.toLowerCase())) err(`${where}: hai câu có cùng nghĩa tiếng Việt — "${vi}"`);
+    seenEn.add(en.toLowerCase()); seenVi.add(vi.toLowerCase());
+    checkScope(en, n, where, D.more);
+    if (tokens(en).length > 11) err(`${where}: câu dài quá 11 từ — "${en}"`);
+    return en;
+  };
+  if (D.easy.length < 8 || D.mix.length < 8) err(`${g.id}: cần ít nhất 8 câu easy và 8 câu mix (đang có ${D.easy.length} và ${D.mix.length}).`);
+  D.easy.forEach((raw, i) => {
+    const en = one(raw, `${g.id} easy ${i + 1}`);
+    if (i >= 5 || !en || OWN_WORDS.has(n)) return;
+    const early = allowedUpTo(n - 1);
+    g.allow.concat(les.extra || [], D.more || []).forEach((t) => early.add(t.toLowerCase()));
+    const own = tokens(en).filter((t) => !known(t, early));
+    if (own.length) err(`${g.id} easy ${i + 1}: 5 câu đầu chỉ dùng từ của các bài trước, câu này có: ${own.join(', ')} — "${en}"`);
+  });
+  D.mix.forEach((raw, i) => {
+    const en = one(raw, `${g.id} mix ${i + 1}`);
+    const has = les.words.filter((w) => [...lessonSet.get(w.en)].every((t) => tokens(en).some((x) => known(x, new Set([t])))));
+    if (!has.length) err(`${g.id} mix ${i + 1}: câu phải có ít nhất một từ của bài — "${en}"`);
+    has.forEach((w) => used.add(w.en));
+  });
+  if (used.size < 7) err(`${g.id}: các câu mix mới dùng ${used.size}/10 từ của bài, cần ít nhất 7.`);
+  // Hội thoại của sao 3: máy nói trước, hai người nói xen kẽ, người học nói đúng 2 lượt
+  const who = D.talk.map((x) => x[0]).join('');
+  if (!/^(AB){2}A?$/.test(who)) err(`${g.id} talk: cần dạng A-B-A-B hoặc A-B-A-B-A, đang là ${who}.`);
+  D.talk.forEach(([w, en, vi]) => {
+    if (!en || !vi || !/[.?!]$/.test(en) || !/[.?!]$/.test(vi)) err(`${g.id} talk: câu thiếu nghĩa hoặc dấu cuối câu — "${en}"`);
+    checkScope(en, n, `${g.id} talk`);
+    if (w === 'B' && tokens(en).length > 10) err(`${g.id} talk: câu người học nói dài quá 10 từ — "${en}"`);
+  });
+  if (!D.talk.some((x) => x[0] === 'B' && les.words.some((w) => [...lessonSet.get(w.en)].every((t) => tokens(x[1]).some((y) => known(y, new Set([t]))))))) err(`${g.id} talk: câu người học nói phải có từ của bài.`);
 });
 
 // 3. Hội thoại nhập vai (phần Nói – Khó)
@@ -124,4 +183,4 @@ const picKey = (e) => [...String(e)].map((c) => c.codePointAt(0).toString(16)).f
 const pics = C.lessons.flatMap((l) => l.words.map((w) => w.emoji)).filter(Boolean);
 const noPic = [...new Set(pics.filter((e) => !win.PICS.has(picKey(e))))];
 if (noPic.length) console.warn('Chú ý: các emoji chưa có ảnh 3D (chạy lại scripts/make-pics.mjs): ' + noPic.join(' '));
-console.log(`Nội dung hợp lệ: ${C.lessons.length} bài (${byPhase}), ${words} từ, ${C.grammar.length} ngữ pháp, ${C.lessons.filter((l) => l.reading).length} bài đọc, ${C.talks.length} hội thoại nhập vai.`);
+console.log(`Nội dung hợp lệ: ${C.lessons.length} bài (${byPhase}), ${words} từ, ${C.grammar.length} ngữ pháp, ${C.lessons.filter((l) => l.reading).length} bài đọc, ${C.talks.length} hội thoại nhập vai, ${drillCount} câu luyện ngữ pháp.`);
