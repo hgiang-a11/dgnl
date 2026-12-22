@@ -54,6 +54,7 @@
   const PITCH = { F: 1.25, M: 0.8 };  // giọng nữ cao hơn, giọng nam trầm hơn; lời kể đọc giọng thường
   const PACE = { A0: 520, A1: 470, A2: 420, B1: 360, B2: 330, C1: 300, C2: 290 };  // thời gian chờ cho mỗi từ (mili giây)
   const LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.6" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  const LENS = '<svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8" fill="rgba(170,215,255,.3)" stroke="currentColor" stroke-width="2.7"/><path d="M15.2 15.2l5.6 5.6" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>';
   const BOOK = '<svg viewBox="0 0 24 24"><path d="M6.5 3.5H18a1.5 1.5 0 0 1 1.5 1.5v14a1.5 1.5 0 0 1-1.5 1.5H6.5A1.5 1.5 0 0 1 5 19V5a1.5 1.5 0 0 1 1.5-1.5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 8h3M3.5 12h3M3.5 16h3M10.5 8.5h5M10.5 12h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   const easy = (c) => /^A[01]$/.test(c.level);
   const state = (c) => S.cases[c.id];
@@ -66,6 +67,8 @@
   const hold = (ms) => { holdUntil = Math.max(holdUntil, Date.now() + ms); };
   const holding = () => Date.now() < holdUntil || !!document.querySelector('.case-page .playing, .sheet-back, .modal');
 
+  const lens = () => el('span', { class: 'ico', html: LENS });
+  const tally = (p, st) => el('span', { class: 'cs-count', 'aria-label': 'Manh mối' }, lens(), got(p, st) + '/' + cluesOfPerson(p).length);
   function ico(svg, label, fn, cls) {
     const b = el('button', { class: 'sp-ico' + (cls ? ' ' + cls : ''), 'aria-label': label, title: label, onclick: (e) => { e.stopPropagation(); fn(b); } }, el('span', { class: 'ico', html: svg }));
     return b;
@@ -93,7 +96,7 @@
   }
   const bubble = (line, o) => el('div', { class: 'bb ' + (o.right ? 'right' : 'left') + (o.cls ? ' ' + o.cls : '') }, o.tag ? el('div', { class: 'cs-tag' }, o.tag) : null, talkBits(line, o.pitch));
   const tell = (line) => bubble(line, { cls: 'tell' });
-  const clueCard = (k) => el('div', { class: 'cs-clue' }, el('div', { class: 'cs-tag' }, '🔎 Manh mối mới'), talkBits(k));
+  const clueCard = (k) => el('div', { class: 'cs-clue' }, el('div', { class: 'cs-tag' }, lens(), 'Manh mối mới'), talkBits(k));
 
   // Kể lần lượt từng tin: "đang gõ…" rồi tới tin nhắn, chờ theo độ dài câu. Chạm khung chat để hiện ngay tin kế tiếp.
   // items: [{ make: () => Node, words, right, now (hiện luôn, không gõ), then (chạy khi đã hiện) }]
@@ -230,7 +233,7 @@
       return el('button', { class: 'cs-person' + (n === t ? ' full' : ''), style: { '--i': i }, onclick: () => { Sfx.play('tap'); talk(c, p); } },
         el('span', { class: 'cs-face' }, pic(p.icon)),
         el('span', { class: 'cs-who' }, el('b', {}, p.name), el('span', {}, p.role.en), easy(c) ? el('small', {}, p.role.vi) : null),
-        el('span', { class: 'cs-n' }, newAsks(p, st) ? el('em', {}, 'Câu hỏi mới') : null, el('span', { class: 'cs-count' }, '🔎 ' + n + '/' + t), left ? null : el('small', {}, 'Đã hỏi hết')));
+        el('span', { class: 'cs-n' }, newAsks(p, st) ? el('em', {}, 'Câu hỏi mới') : null, tally(p, st), left ? null : el('small', {}, 'Đã hỏi hết')));
     });
     const go = el('button', { class: 'btn-main cs-solve' + (miss ? '' : ' glow'), disabled: miss > 0, onclick: () => { Sfx.play('open'); solve(c); } },
       miss ? el('span', { class: 'ico', html: LOCK }) : null, el('span', {}, 'Giải mã'), miss ? el('small', {}, 'Còn thiếu ' + miss + ' manh mối') : null);
@@ -278,7 +281,7 @@
       const locked = p.asks.filter((q) => !isOpen(st, q));
       const done = p.asks.filter((q) => isAsked(st, p, q));
       panel.replaceChildren(
-        el('div', { class: 'cs-asks-head' }, el('b', {}, open.length ? 'Chọn một câu để hỏi' : locked.length ? 'Tạm thời hết câu để hỏi' : 'Bạn đã hỏi hết các câu'), el('span', { class: 'cs-count' }, '🔎 ' + got(p, st) + '/' + cluesOfPerson(p).length)),
+        el('div', { class: 'cs-asks-head' }, el('b', {}, open.length ? 'Chọn một câu để hỏi' : locked.length ? 'Tạm thời hết câu để hỏi' : 'Bạn đã hỏi hết các câu'), tally(p, st)),
         el('div', { class: 'cs-asks-list' }, open.map(askBtn), locked.map(lockBtn), done.map(doneBtn)));
       if (!open.length) panel.append(el('button', { class: 'btn-main', onclick: back }, canSolve(c, st) ? 'Về danh sách để giải mã' : 'Hỏi người khác'));
     }

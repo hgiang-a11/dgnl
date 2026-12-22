@@ -1397,7 +1397,7 @@ button.tp-score:active { transform: scale(.95); }
 .case-tile.solved .st-bar i { background: var(--green); }
 
 /* ================= Vụ án: khung trang ================= */
-.case-page .page-body { gap: 10px; }
+.case-page .page-body { gap: 10px; overflow: visible; }
 .case-page .page-head h1 { min-width: 0; }
 .cs-h { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .cs-h > span:last-child { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
@@ -1419,6 +1419,7 @@ button.tp-score:active { transform: scale(.95); }
 .cs-face.huge { width: 132px; height: 132px; border-radius: 38px; }
 .cs-count { font-size: 14px; font-weight: 900; color: #ffe08a; white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; }
 .cs-tag { font-size: 11.5px; font-weight: 900; letter-spacing: .4px; color: var(--yellow); }
+.cs-count .ico, .cs-tag .ico { width: 16px; height: 16px; flex: none; } .cs-tag .ico { width: 18px; height: 18px; }
 .cs-tip { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
 body.in-flow:has(.case-page) .toast { bottom: auto; top: calc(72px + var(--sat)); }
 
