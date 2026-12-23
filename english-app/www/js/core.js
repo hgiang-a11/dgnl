@@ -488,9 +488,21 @@
     poolIds().forEach((id) => { c[levelOf(id)]++; });
     return c;
   }
+  // Chữ người học đã tự nạp (mã X) từ trước khi app có bài này: chuyển cấp độ đang có sang từ của bài
+  // rồi bỏ bản tự nạp, để từ điển không có hai dòng giống nhau
+  function adoptExtra(w) {
+    const own = S.extra.filter((x) => x.en.toLowerCase() === w.en.toLowerCase());
+    own.forEach((x) => {
+      const st = S.words[x.id];
+      if (st && !(levelOf(w.id) >= st.level && S.words[w.id])) S.words[w.id] = st;
+      delete S.words[x.id];
+    });
+    if (own.length) { S.extra = S.extra.filter((x) => !own.includes(x)); syncExtra(); }
+  }
   function introduceLesson(no) {
     let n = 0;
     lessonWords(no).forEach((w) => {
+      adoptExtra(w);
       const st = S.words[w.id];
       if (!st) { S.words[w.id] = { level: 2, due: Date.now(), ok: 0, bad: 0 }; n++; } else if (st.level < 2) st.level = 2; // từ đã tự nạp trước khi học bài
     });

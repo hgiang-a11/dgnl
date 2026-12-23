@@ -101,6 +101,19 @@ console.log('Rương thưởng:');
   check('đang mở dở mà tự nạp một từ trong rương: thay từ đó, giữ 9 từ còn lại', W2.length === 10 && !W2.some((w) => w.id === id) && W.filter((w) => w.id !== id).every((w) => W2.includes(w)));
 }
 {
+  // Ở bản cũ người học tự nạp "kitchen", "knife" (mã X). Nay học bài 28 có hai từ đó: giữ cấp độ, từ điển không có hai dòng giống nhau
+  const x = (id, en, vi) => ({ id, en, vi, ipa: '', emoji: '📝', ex: null });
+  const old = { v: 3, words: { Xa0: { level: 4, due: 1, ok: 9, bad: 2, sk: { m: 2, l: 1, s: 1 } }, Xa1: { level: 1, due: 1, ok: 0, bad: 0 }, Xa2: { level: 3, due: 1, ok: 4, bad: 0 } },
+    extra: [x('Xa0', 'Kitchen', 'nhà bếp'), x('Xa1', 'knife', 'dao'), x('Xa2', 'zorblax', 'từ lạ')], lessonsDone: [], lessonDays: {}, days: {}, parts: {}, streak: { count: 0, last: '' }, gram: {}, cases: {}, recent: [], set: {} };
+  const A = boot(memory(old)), ids = A.lessonWords(28).filter((w) => /^(kitchen|knife)$/.test(w.en)).map((w) => w.id);
+  check('mở bản mới, chưa học bài 28: từ tự nạp còn nguyên', A.poolIds().length === 3 && A.S.words.Xa0.level === 4 && A.S.extra.length === 3);
+  A.introduceLesson(28);
+  const names = A.learnedWords().map((w) => w.en.toLowerCase());
+  check('học bài 28: từ tự nạp thành từ của bài, giữ cấp 4 và số lần đúng', ids.length === 2 && A.S.words[ids[0]].level === 4 && A.S.words[ids[0]].ok === 9 && A.S.words[ids[1]].level === 2);
+  check('từ điển không trùng, từ lạ vẫn còn', names.length === 11 && new Set(names).size === 11 && A.S.words.Xa2.level === 3 && A.S.extra.length === 1 && !A.getWord('Xa0'));
+  check('chỉ 8 từ tính là từ mới hôm nay', A.today().newWords === 8, String(A.today().newWords));
+}
+{
   // Hết dần các trình độ
   const A = boot(), own = (ids) => ids.forEach((id) => { A.S.words[id] = { level: 2, due: 0, ok: 0, bad: 0 }; });
   const of = (lv) => A.BANK.filter((id) => A.getWord(id).level === lv);

@@ -62,9 +62,19 @@
     const cards = lessons.map((_, i) => el('div', { class: 'lcard ' + states[i] }));
     const filled = new Set();
     const fill = (i) => { if (i < 0 || i >= lessons.length || filled.has(i)) return; filled.add(i); cards[i].replaceChildren(...lessonCard(lessons[i], i, states[i], fresh.delete(lessons[i]))); };
+    // Thẻ thấy được trên màn hình thì vẽ ngay. Thẻ xa hơn vẽ dần, mỗi khung hình một thẻ, để vuốt nhanh không bị khựng
+    let later = 0;
     function fillAround(idx) {
-      for (let k = 0; k <= NEAR; k++) { fill(idx - k); fill(idx + k); } // thẻ gần nhất trước
-      filled.forEach((i) => { if (Math.abs(i - idx) > NEAR + 2) { filled.delete(i); cards[i].replaceChildren(); } });
+      fill(idx); fill(idx + 1); fill(idx - 1);
+      if (!later) later = requestAnimationFrame(fillNext);
+    }
+    function fillNext() {
+      later = 0;
+      const next = Array.from({ length: NEAR - 1 }, (_, j) => j + 2).flatMap((k) => [active + k, active - k]).find((i) => i >= 0 && i < lessons.length && !filled.has(i));
+      const far = next === undefined ? [...filled].find((i) => Math.abs(i - active) > NEAR + 2) : undefined;
+      if (next === undefined && far === undefined) return;
+      if (next !== undefined) fill(next); else { filled.delete(far); cards[far].replaceChildren(); }
+      later = requestAnimationFrame(fillNext);
     }
     // Thẻ cuối: các trình độ chưa có bài
     const soon = C.phases.filter((p) => p.soon).map((p) => p.id);

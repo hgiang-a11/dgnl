@@ -113,6 +113,16 @@
     document.body.classList.add('in-flow');
     overlay.scrollTop = 0;
   }
+  // Máy màn hình thấp mà nội dung dài hơn khung giữa: thu gọn dần (snug rồi snug2 trong app.css).
+  // Vẫn dài thì mép dưới mờ dần để biết còn kéo xuống được. Nội dung vừa khung thì không đổi gì.
+  function fit(sh) {
+    const st = sh.stage, over = () => st.scrollHeight > st.clientHeight + 1;
+    ['snug', 'snug2'].forEach((c) => { if (over()) sh.root.classList.add(c); });
+    if (!over()) return;
+    const mark = () => st.classList.toggle('more', st.scrollTop + st.clientHeight < st.scrollHeight - 6);
+    st.addEventListener('scroll', mark, { passive: true });
+    mark();
+  }
   // Tắt bài nghe tạm thời (người học bấm "Không nghe được"), giữ trong 15 phút.
   // Trong Bài tập kiểm tra (exam.js) luôn tính là nghe được: không có nút này, góc phải là đồng hồ đếm ngược.
   let muteUntil = 0;
@@ -411,7 +421,7 @@
       const sh = shell(ex, ctx, resolve, { prompt: ex.study ? null : ex.prompt, mainLabel: ex.study ? 'Xáo trộn' : 'Tiếp tục', cls: 'match-ex', listen: ex.left === 'audio' });
       if (ex.left === 'audio' && !audio && !ex.keepTitle) sh.root.querySelector('.ex-title').textContent = 'Ghép từ tương ứng'; // keepTitle: rương thưởng giữ tên phần
       const colL = el('div', { class: 'col' }), colR = el('div', { class: 'col' });
-      const grid = el('div', { class: 'match' + (ex.study ? ' study' : '') }, colL, colR);
+      const grid = el('div', { class: 'match' + (ex.study ? ' study' : ''), style: { '--n': ex.pairs.length } }, colL, colR);
       sh.stage.append(grid);
       const matched = { l: new Set(), r: new Set() }, wrong = new Set();
       // Đúng cặp, hoặc hai từ giống hệt nghĩa (mother – mom), đọc giống hệt (sun – son), hoặc chỉ còn một cặp cuối
@@ -468,8 +478,7 @@
         sh.main.classList.add('shuffle-btn');
         sh.main.onclick = () => {
           Sfx.play('open');
-          shuffleInto(colL, L);
-          shuffleInto(colR, R);
+          shuffleInto([[colL, L], [colR, R]]);
           grid.classList.remove('study');
           playing = true;
           if (!ex.keepTitle) sh.root.querySelector('.ex-title').textContent = 'Ghép từ với nghĩa';
@@ -483,25 +492,30 @@
         shuffle(R).forEach((b) => colR.append(b));
       }
       mount(sh.root);
+      fit(sh);
     });
   }
   // Xáo thứ tự các ô có hiệu ứng trượt (FLIP: ghi vị trí cũ → đổi chỗ → trượt từ vị trí cũ về chỗ mới)
-  function shuffleInto(col, nodes) {
-    const first = new Map(nodes.map((n) => [n, n.getBoundingClientRect().top]));
-    let order = shuffle(nodes);
-    if (nodes.length > 1) while (order.every((n, i) => n === nodes[i])) order = shuffle(nodes);
-    order.forEach((n) => col.append(n));
+  // Hai cột đổi chỗ xong cả rồi mới đo vị trí mới, vì chiều cao mỗi hàng tính theo ô cao nhất của cả hai cột.
+  function shuffleInto(cols) {
+    const first = new Map(cols.flatMap(([, nodes]) => nodes.map((n) => [n, n.getBoundingClientRect().top])));
+    const orders = cols.map(([col, nodes]) => {
+      let order = shuffle(nodes);
+      if (nodes.length > 1) while (order.every((n, i) => n === nodes[i])) order = shuffle(nodes);
+      order.forEach((n) => col.append(n));
+      return order;
+    });
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
-    order.forEach((n) => {
-      const dy = first.get(n) - n.getBoundingClientRect().top;
+    const tops = new Map(orders.flat().map((n) => [n, n.getBoundingClientRect().top]));
+    orders.flat().forEach((n) => {
       n.style.transition = 'none';
-      n.style.transform = 'translateY(' + dy + 'px)';
+      n.style.transform = 'translateY(' + (first.get(n) - tops.get(n)) + 'px)';
     });
-    requestAnimationFrame(() => requestAnimationFrame(() => order.forEach((n, i) => {
+    requestAnimationFrame(() => requestAnimationFrame(() => orders.forEach((order) => order.forEach((n, i) => {
       n.style.transition = 'transform .45s cubic-bezier(.2,.8,.2,1) ' + i * 30 + 'ms';
       n.style.transform = '';
-    })));
+    }))));
   }
 
   // 3) Gõ có gợi ý (Từ & nghĩa – dễ): từ to đậm ở giữa, gõ bằng bàn phím của app (không dấu cũng được),
@@ -950,6 +964,7 @@
       sh.stage.append(ex.node());
       sh.main.onclick = () => resolve({ ok: true, words: [], info: true });
       mount(sh.root);
+      fit(sh);
     });
   }
 
