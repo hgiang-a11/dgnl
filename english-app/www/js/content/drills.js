@@ -4237,6 +4237,166 @@
         ['B', 'It was me! I had lost my key!', 'Là mình! Mình đã làm mất chìa khóa!'],
       ],
     },
+    // 150. Cảnh sắc (ôn g100)
+    'C2-150': {
+      mix: [
+        ['[All] of the birds leave the meadow at dusk.', 'Tất cả đàn chim đều rời đồng cỏ lúc chạng vạng.', 'Every/Each/Much', ['All the birds leave the meadow at dusk']],
+        ['[Most] of the foliage is red now.', 'Hầu hết tán lá giờ đã đỏ.', 'Many/Each/Every'],
+        ['[None] of us slept during the blizzard.', 'Không ai trong chúng tôi ngủ trong trận bão tuyết.', 'No/Every/Not'],
+        ['[Each] of the brooks has a name.', 'Mỗi con suối nhỏ đều có một cái tên.', 'Every/All/Most', ['Every brook has a name', 'Each brook has a name']],
+        ['There is a bird in [every] thicket.', 'Có một con chim trong mỗi bụi cây rậm.', 'all/most/none', ['There is a bird in each thicket']],
+        ['Most [of] my photos are of the horizon.', 'Hầu hết ảnh của tôi là chụp đường chân trời.', 'in/from/with'],
+        ["I haven't taken [any] of these photos at dawn.", 'Tôi không chụp tấm nào trong số những ảnh này lúc bình minh.', 'none/no/every'],
+        ["It isn't true that [all] of us get up at dawn.", 'Không đúng là tất cả chúng tôi đều dậy lúc bình minh.', 'every/each/much'],
+        ["We didn't swim in the brook because [most] of us were cold.", 'Chúng tôi không bơi ở con suối nhỏ vì hầu hết chúng tôi đều lạnh.', 'much/each/every'],
+      ],
+      talk: [
+        ['A', 'Did you like the camp?', 'Bạn có thích chuyến cắm trại không?'],
+        ['B', 'Yes! All of us watched the stars in the twilight.', 'Có! Tất cả bọn mình ngắm sao trong ánh hoàng hôn.'],
+        ['A', 'Was it cold?', 'Trời có lạnh không?'],
+        ['B', 'No, there was a warm breeze, but none of us slept!', 'Không, có làn gió nhẹ ấm áp, nhưng chẳng ai ngủ cả!'],
+      ],
+    },
+    // 151. Thời trung cổ (ôn g101)
+    'C2-151': {
+      mix: [
+        ['The knight is used to [wearing] heavy armor.', 'Chàng hiệp sĩ đã quen mặc áo giáp nặng.', 'wear/wore/wears'],
+        ["She isn't used [to] sitting on a throne.", 'Cô ấy chưa quen ngồi trên ngai vàng.', 'for/with/at'],
+        ['He is getting used to [sleeping] in the dungeon.', 'Ông ấy đang dần quen với việc ngủ trong ngục tối.', 'sleep/slept/sleeps'],
+        ['The peasants are used to [working] in the rain.', 'Những người nông dân đã quen làm việc dưới mưa.', 'work/worked/works'],
+        ["The young king wasn't used to [carrying] a sword.", 'Vị vua trẻ chưa quen mang kiếm.', 'carry/carried/carries'],
+        ['You will [get] used to this chariot.', 'Bạn sẽ dần quen với cỗ xe ngựa này.', 'getting/got/gets'],
+        ['The queen [is] used to her heavy crown.', 'Nữ hoàng đã quen với chiếc vương miện nặng.', 'does/has/did'],
+        ['I am not used to [swimming] in a moat.', 'Tôi không quen bơi trong hào nước.', 'swim/swam/swims'],
+        ['How did they get used to [using] a catapult?', 'Làm sao họ quen được với việc dùng máy bắn đá?', 'use/used/uses'],
+      ],
+      talk: [
+        ['A', 'How is your new job at the castle?', 'Công việc mới của bạn ở lâu đài thế nào?'],
+        ['B', 'I am getting used to wearing this armor.', 'Mình đang dần quen mặc bộ áo giáp này.'],
+        ['A', 'And are you used to the crocodiles in the moat?', 'Thế bạn đã quen với đàn cá sấu trong hào nước chưa?'],
+        ['B', 'Yes, and they are used to eating my lunch!', 'Rồi, và chúng cũng quen ăn bữa trưa của mình rồi!'],
+      ],
+    },
+    // 152. Ẩm thực tinh tế (ôn g102)
+    'C2-152': {
+      mix: [
+        ['My mother made me [marinate] the beef.', 'Mẹ bắt tôi ướp thịt bò.', 'marinated/to marinate/marinating'],
+        ["The chef doesn't let us [eat] the delicacy.", 'Bếp trưởng không cho chúng tôi ăn món đặc sản.', 'to eat/eating/ate'],
+        ['She helped him [ferment] the vegetables.', 'Cô ấy đã giúp anh ấy ủ lên men rau củ.', 'fermented/fermenting/ferments', ['She helped him to ferment the vegetables']],
+        ['They let the tourists [walk] in the vineyard.', 'Họ cho du khách đi dạo trong vườn nho.', 'to walk/walking/walked'],
+        ['He had the waiter [bring] another garnish.', 'Ông ấy bảo người phục vụ mang thêm đồ trang trí món ăn.', 'to bring/brought/bringing'],
+        ["I can't get the gourmet [to eat] my soup.", 'Tôi không thể làm cho người sành ăn chịu ăn món súp của tôi.', 'eat/eating/ate'],
+        ['The connoisseur made the chef [cook] the fish again.', 'Người sành sỏi bắt bếp trưởng nấu lại món cá.', 'to cook/cooking/cooked'],
+        ["Don't let the children [eat] all the savory cakes.", 'Đừng để bọn trẻ ăn hết bánh mặn.', 'to eat/ate/eats'],
+        ['This book will help you [understand] our cuisine.', 'Quyển sách này sẽ giúp bạn hiểu ẩm thực của chúng tôi.', 'understood/understanding/understands', ['This book will help you to understand our cuisine']],
+      ],
+      talk: [
+        ['A', 'Did your father let you cook?', 'Bố có cho bạn nấu ăn không?'],
+        ['B', 'Yes, and he made me marinate the fish.', 'Có, và bố bắt mình ướp cá.'],
+        ['A', 'Was it savory?', 'Món đó có đậm đà không?'],
+        ['B', 'No. I had marinated it in sugar!', 'Không. Mình đã ướp nó bằng đường!'],
+      ],
+    },
+    // 153. Y khoa chuyên sâu (ôn g103)
+    'C2-153': {
+      mix: [
+        ['[Both] the scalpel and the gloves are clean.', 'Cả dao mổ lẫn găng tay đều sạch.', 'Either/Neither/Each'],
+        ['The pill is [either] a medicine or a placebo.', 'Viên thuốc đó hoặc là thuốc thật hoặc là giả dược.', 'both/neither/not'],
+        ['Neither the doctor [nor] the nurse found the pathogen.', 'Cả bác sĩ lẫn y tá đều không tìm ra mầm bệnh.', 'or/and/but'],
+        ['He has not [only] an inflammation but also a fever.', 'Anh ấy không chỉ bị chứng viêm mà còn bị sốt.', 'also/both/either'],
+        ['It is [neither] a hemorrhage nor a stroke.', 'Đó không phải là xuất huyết, cũng không phải là đột quỵ.', 'either/both/not'],
+        ["We don't need an autopsy. We have [both] evidence and a witness.", 'Chúng tôi không cần khám nghiệm tử thi. Chúng tôi có cả bằng chứng lẫn nhân chứng.', 'either/neither/each'],
+        ['Both his leg and his arm [are] prosthetics.', 'Cả chân lẫn tay của ông ấy đều là bộ phận giả.', 'is/was/has'],
+        ['You can either jog [or] swim for your cardiovascular system.', 'Bạn có thể chạy bộ hoặc bơi để tốt cho hệ tim mạch.', 'nor/and/but'],
+        ["Don't cry. The prognosis is not only good [but] also surprising.", 'Đừng khóc. Tiên lượng bệnh không chỉ tốt mà còn đáng ngạc nhiên.', 'and/or/nor'],
+      ],
+      talk: [
+        ['A', 'Did the medicine work?', 'Thuốc có hiệu quả không?'],
+        ['B', 'No, and neither did the placebo!', 'Không, và giả dược cũng không!'],
+        ['A', 'So what helped you?', 'Thế cái gì đã giúp bạn khỏi?'],
+        ['B', "Both my mother's soup and ten hours of sleep.", 'Cả món súp của mẹ lẫn mười tiếng ngủ.'],
+      ],
+    },
+    // 154. Thiên văn (ôn g104)
+    'C2-154': {
+      mix: [
+        ['Remember [to look] at the constellation tonight.', 'Tối nay nhớ ngắm chòm sao nhé.', 'looking/look/looked'],
+        ['I remember [visiting] the observatory when I was six.', 'Tôi nhớ đã đi thăm đài thiên văn khi tôi sáu tuổi.', 'to visit/visit/visited'],
+        ['He stopped [reading] because the lunar eclipse had started.', 'Anh ấy ngừng đọc sách vì nguyệt thực đã bắt đầu.', 'to read/read/reads'],
+        ["Don't forget [to bring] the celestial map.", 'Đừng quên mang bản đồ bầu trời.', 'bringing/bring/brought'],
+        ['We stopped [to take] a photo of the meteorite.', 'Chúng tôi dừng lại để chụp ảnh thiên thạch.', 'taking/take/took'],
+        ["The scientists won't stop [studying] black holes.", 'Các nhà khoa học sẽ không ngừng nghiên cứu hố đen.', 'to study/study/studied'],
+        ['I will never forget [watching] that supernova.', 'Tôi sẽ không bao giờ quên lần ngắm siêu tân tinh đó.', 'to watch/watch/watched'],
+        ["She forgot [to write] the asteroid's name.", 'Cô ấy đã quên ghi tên của tiểu hành tinh.', 'writing/write/wrote'],
+        ["He doesn't remember [taking] this photo of the nebula.", 'Anh ấy không nhớ đã chụp bức ảnh tinh vân này.', 'to take/take/took'],
+      ],
+      talk: [
+        ['A', 'Why did you stop walking?', 'Sao bạn lại dừng bước?'],
+        ['B', 'I stopped to look at that constellation.', 'Mình dừng lại để ngắm chòm sao kia.'],
+        ['A', 'Did you remember to bring the map?', 'Bạn có nhớ mang bản đồ không?'],
+        ['B', 'No, but I remember crossing a small bridge!', 'Không, nhưng mình nhớ là đã đi qua một cây cầu nhỏ!'],
+      ],
+    },
+    // 155. Nghệ thuật (ôn g105)
+    'C2-155': {
+      mix: [
+        ['The fresco [found] in the church is ancient.', 'Bức tranh tường được tìm thấy trong nhà thờ là tranh cổ.', 'finding/finds/find', ['The fresco which was found in the church is ancient', 'The fresco that was found in the church is ancient']],
+        ['The woman [teaching] us calligraphy is my aunt.', 'Người phụ nữ dạy chúng tôi thư pháp là cô của tôi.', 'taught/teaches/teach', ['The woman who teaches us calligraphy is my aunt', 'The woman who is teaching us calligraphy is my aunt']],
+        ["The tapestry [made] by the queen isn't for sale.", 'Tấm thảm thêu do nữ hoàng làm không phải để bán.', 'making/makes/make'],
+        ['The man [standing] next to the curator is a thief.', 'Người đàn ông đứng cạnh người quản lý bảo tàng là một tên trộm.', 'stood/stands/stand', ['The man who is standing next to the curator is a thief']],
+        ["I don't like the colors [used] on this palette.", 'Tôi không thích những màu được dùng trên bảng pha màu này.', 'using/uses/use'],
+        ["People [working] in avant-garde theaters don't sleep much.", 'Những người làm việc ở các nhà hát tiên phong không ngủ nhiều.', 'worked/works/work', ["People who work in avant-garde theaters don't sleep much"]],
+        ['The engraving [stolen] last year has been found.', 'Bản khắc bị đánh cắp năm ngoái đã được tìm thấy.', 'stealing/stole/steals'],
+        ['The abstract portrait [sold] yesterday was very cheap.', 'Bức chân dung trừu tượng được bán hôm qua rất rẻ.', 'selling/sells/sell'],
+        ['The students [studying] symmetry are in this room.', 'Những sinh viên nghiên cứu sự đối xứng ở trong phòng này.', 'studied/studies/study', ['The students who are studying symmetry are in this room', 'The students who study symmetry are in this room']],
+      ],
+      talk: [
+        ['A', 'Who is the man talking to the curator?', 'Người đàn ông đang nói chuyện với người quản lý bảo tàng là ai?'],
+        ['B', 'He is the artist selling that abstract sculpture.', 'Ông ấy là nghệ sĩ bán tác phẩm điêu khắc trừu tượng kia.'],
+        ['A', 'The one made of spoons?', 'Cái làm bằng thìa ấy à?'],
+        ['B', 'Yes! It was made with the spoons stolen from my kitchen!', 'Ừ! Nó được làm từ những cái thìa bị lấy trộm trong bếp nhà mình!'],
+      ],
+    },
+    // 156. Âm nhạc cổ điển (ôn g106)
+    'C2-156': {
+      mix: [
+        ["The symphony was very long. [However], it wasn't boring.", 'Bản giao hưởng rất dài. Tuy nhiên, nó không nhàm chán.', 'Therefore/Moreover/Otherwise'],
+        ['The soprano was sick. [Therefore], the concert was postponed.', 'Cô ca sĩ giọng nữ cao bị ốm. Vì vậy, buổi hòa nhạc bị hoãn.', 'However/Moreover/Otherwise'],
+        ["Keep the tempo. [Otherwise], the quartet can't play.", 'Hãy giữ nhịp độ. Nếu không, nhóm tứ tấu không chơi được.', 'However/Therefore/Moreover'],
+        ['She is a virtuoso. [Moreover], she is very modest.', 'Cô ấy là một nghệ sĩ bậc thầy. Hơn nữa, cô ấy rất khiêm tốn.', 'However/Therefore/Otherwise', ['She is a virtuoso. In addition, she is very modest']],
+        ["I can't read music. [However], I can improvise.", 'Tôi không đọc được bản nhạc. Tuy nhiên, tôi có thể ứng biến.', 'Therefore/Moreover/Otherwise'],
+        ['The harmony is beautiful. [In addition], the lyrics are funny.', 'Hòa âm rất đẹp. Thêm vào đó, lời bài hát rất vui.', 'Otherwise/However/Therefore', ['The harmony is beautiful. Moreover, the lyrics are funny']],
+        ['The audience loved the overture. [Therefore], she wrote a longer one.', 'Khán giả mê khúc dạo đầu. Vì vậy, cô ấy viết một khúc dài hơn.', 'However/Otherwise/Moreover'],
+        ["My guitar is acoustic. [Therefore], it doesn't need electricity.", 'Đàn ghi-ta của tôi là đàn mộc. Vì vậy, nó không cần điện.', 'However/Otherwise/Moreover'],
+        ['There was no encore. [However], everyone was happy.', 'Không có tiết mục diễn thêm nào. Tuy nhiên, mọi người đều vui.', 'Therefore/Otherwise/Moreover'],
+      ],
+      talk: [
+        ['A', 'Can you play a symphony on this guitar?', 'Bạn chơi được bản giao hưởng bằng cây đàn này không?'],
+        ['B', 'No. However, I can improvise.', 'Không. Tuy nhiên, mình có thể ứng biến.'],
+        ['A', 'Good. Moreover, the audience is just my cat.', 'Tốt. Hơn nữa, khán giả chỉ là con mèo của mình.'],
+        ['B', "Therefore, there won't be an encore!", 'Vì vậy, sẽ chẳng có tiết mục diễn thêm đâu!'],
+      ],
+    },
+    // 157. Phá hủy (ôn g107)
+    'C2-157': {
+      mix: [
+        ['The window has shattered. It [must] be the wind.', 'Cửa sổ vỡ tan rồi. Chắc hẳn là do gió.', "can't/has/does"],
+        ["He was at work. He [can't] be the man who smashed the lamp.", 'Lúc đó anh ấy đang đi làm. Anh ấy không thể là người đã đập vỡ cái đèn.', "must/doesn't/isn't"],
+        ['The salt must have [corroded] the bridge.', 'Muối chắc hẳn đã ăn mòn cây cầu.', 'corrode/corroding/corrodes'],
+        ['An elephant must [have] crushed this car.', 'Chắc hẳn một con voi đã nghiền nát chiếc xe này.', 'be/has/had'],
+        ['The wall is crumbling. It must [be] very old.', 'Bức tường đang sụp dần. Chắc hẳn nó rất cũ.', 'is/been/being'],
+        ["They can't have [demolished] the museum. It is ancient!", 'Họ không thể nào đã phá dỡ bảo tàng. Nó là công trình cổ mà!', 'demolish/demolishing/demolishes'],
+        ["It isn't working. He must have [dismantled] it.", 'Nó không chạy nữa. Chắc hẳn anh ấy đã tháo dỡ nó.', 'dismantle/dismantling/dismantles'],
+        ['The tsunami must have [obliterated] the harbor.', 'Trận sóng thần chắc hẳn đã xóa sạch bến cảng.', 'obliterate/obliterating/obliterates'],
+        ['The fuel tank has ruptured. The driver [must] be nervous.', 'Thùng nhiên liệu bị vỡ rồi. Người tài xế chắc hẳn rất lo lắng.', "can't/has/is"],
+      ],
+      talk: [
+        ['A', 'Look! My favorite cup has shattered!', 'Nhìn kìa! Cái cốc yêu thích của mình vỡ tan rồi!'],
+        ['B', 'The cat must have smashed it.', 'Chắc hẳn con mèo đã đập vỡ nó.'],
+        ['A', "It can't be the cat. We don't have one!", 'Không thể là mèo được. Nhà mình làm gì có mèo!'],
+        ['B', 'So it must have been the wind!', 'Vậy chắc hẳn là do gió rồi!'],
+      ],
+    },
   });
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();

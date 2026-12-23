@@ -2893,5 +2893,149 @@
       ['Mai đã quên điều gì?', 'Sinh nhật của mình', 'Chìa khóa nhà', 'Bài tập', 'Tắt nến'],
     ],
   });
+  R(150, {
+    title: 'Ngắm bình minh',
+    text: [
+      ['The four friends want to watch the dawn, so all of them put their tents in a meadow.', 'Bốn người bạn muốn ngắm bình minh, nên cả nhóm dựng lều trên một đồng cỏ.'],
+      ['At dusk there is a warm breeze, and a brook murmurs behind a thicket.', 'Lúc chạng vạng có làn gió nhẹ ấm áp, và một con suối nhỏ rì rầm sau bụi cây rậm.'],
+      ['"Each of us has an alarm," says Minh. "None of us will be late!"', '"Mỗi người đều có chuông báo thức," Minh nói. "Sẽ không ai dậy muộn đâu!"'],
+      ['But they talk until midnight, and most of them forget to turn on their alarms.', 'Nhưng cả nhóm nói chuyện đến nửa đêm, và hầu hết quên bật chuông báo thức.'],
+      ['When Lan wakes up, the sky is red and beautiful. "Get up! It is dawn!" she shouts.', 'Khi Lan thức dậy, bầu trời đỏ rực tuyệt đẹp. "Dậy đi! Bình minh rồi!" cô bé hét lên.'],
+      ['All of them sit on the grass and look at the horizon in awe.', 'Cả nhóm ngồi trên cỏ và ngắm đường chân trời đầy thán phục.'],
+      ['Ten minutes later the stars start to glimmer. "Why is it getting dim?" asks Nam.', 'Mười phút sau, những vì sao bắt đầu le lói. "Sao trời lại tối dần thế?" Nam hỏi.'],
+      ["\"This isn't dawn,\" laughs Mai. \"It is dusk! We have slept all day!\"", '"Đây đâu phải bình minh," Mai bật cười. "Là chạng vạng! Chúng ta đã ngủ cả ngày rồi!"'],
+    ],
+    qs: [
+      ['Các bạn muốn ngắm gì?', 'Bình minh', 'Nhật thực', 'Đàn chim', 'Thác nước'],
+      ['Vì sao cả nhóm dậy muộn?', 'Vì quên bật chuông báo thức', 'Vì trời mưa', 'Vì bị lạc', 'Vì lều bị bay'],
+      ['Lúc Lan gọi các bạn dậy thật ra là lúc nào?', 'Chạng vạng', 'Bình minh', 'Giữa trưa', 'Nửa đêm'],
+    ],
+  });
+  R(151, {
+    title: 'Hiệp sĩ áo giáp chảo',
+    text: [
+      ["Lan's school has a costume party, and Nam is a knight.", 'Trường của Lan có tiệc hóa trang, và Nam là hiệp sĩ.'],
+      ['His armor is made of old pans, and his sword is an umbrella.', 'Áo giáp của cậu làm từ mấy cái chảo cũ, còn thanh kiếm là một chiếc ô.'],
+      ["He isn't used to walking in it, and he clatters like a kitchen.", 'Cậu chưa quen mặc nó đi lại, và cậu kêu loảng xoảng như cả một căn bếp.'],
+      ['Lan, the queen, has a crown and a throne with four wheels.', 'Lan, nữ hoàng, có vương miện và một chiếc ngai vàng gắn bốn bánh xe.'],
+      ['"Knight! Pull my chariot!" she shouts. "I am not used to walking!"', '"Hiệp sĩ! Kéo cỗ xe của ta!" cô bé hét lên. "Ta không quen đi bộ!"'],
+      ['Nam pulls her across the football field, and they both stumble into a small moat made by the rain.', 'Nam kéo cô bé ngang sân bóng, và cả hai ngã nhào xuống một cái hào nước nhỏ do mưa tạo thành.'],
+      ['Minh and Mai, two hungry peasants, stop eating and laugh until they cry.', 'Minh và Mai, hai người nông dân đói bụng, ngừng ăn và cười chảy nước mắt.'],
+      ['The queen stands up, wet and dirty. "A good queen gets used to everything," she says.', 'Nữ hoàng đứng dậy, ướt sũng và lấm lem. "Một nữ hoàng giỏi thì cái gì cũng quen được," cô bé nói.'],
+    ],
+    qs: [
+      ['Áo giáp của Nam làm từ gì?', 'Mấy cái chảo cũ', 'Giấy', 'Gỗ', 'Nhựa'],
+      ['Nữ hoàng Lan bảo Nam làm gì?', 'Kéo cỗ xe', 'Hát một bài', 'Nấu ăn', 'Bắt tên trộm'],
+      ['"Hào nước" ở đâu mà có?', 'Do trời mưa', 'Do Minh đào', 'Do vòi nước vỡ', 'Do lính cứu hỏa'],
+    ],
+  });
+  R(152, {
+    title: 'Món đặc sản giòn tan',
+    text: [
+      ["A famous connoisseur is coming to dinner, and Mai's mother is extremely nervous.", 'Một người sành ăn nổi tiếng sắp đến ăn tối, và mẹ của Mai vô cùng lo lắng.'],
+      ['She has marinated the duck for two days, and she makes Mai wash every plate three times.', 'Mẹ đã ướp thịt vịt suốt hai ngày, và bắt Mai rửa mỗi cái đĩa ba lần.'],
+      ["\"Let me help you with the garnish,\" says Mai's father, and he puts a flower on the duck.", '"Để anh trang trí món ăn giúp em," bố của Mai nói rồi đặt một bông hoa lên món vịt.'],
+      ['The connoisseur looks at everything, eats very slowly and says nothing.', 'Vị khách sành ăn ngắm nghía mọi món, ăn rất chậm và chẳng nói gì.'],
+      ['When he looks at a small bowl on the floor, he smiles. "And what is this crunchy delicacy?" he asks.', 'Khi nhìn thấy một cái bát nhỏ trên sàn, ông mỉm cười. "Còn món đặc sản giòn tan này là gì vậy?" ông hỏi.'],
+      ['Before anyone can stop him, he eats all of it. "Delicious! Could you have your chef write the recipe for me?"', 'Chưa ai kịp ngăn, ông đã ăn sạch. "Ngon tuyệt! Nhờ đầu bếp viết công thức cho tôi được không?"'],
+      ['No one knows what to say. Mimi looks at her empty bowl.', 'Chẳng ai biết nói gì. Mimi nhìn cái bát trống không của mình.'],
+      ['"The chef is my rabbit," whispers Mai. "And that was her dinner."', '"Đầu bếp là con thỏ của cháu ạ," Mai thì thầm. "Và đó là bữa tối của nó."'],
+    ],
+    qs: [
+      ['Ai sắp đến ăn tối?', 'Một người sành ăn nổi tiếng', 'Bà ngoại', 'Cô giáo', 'Bác sĩ'],
+      ['Mẹ của Mai đã ướp món gì?', 'Thịt vịt', 'Cá', 'Đậu', 'Thịt lợn'],
+      ['"Món đặc sản giòn tan" thật ra là gì?', 'Bữa tối của thỏ Mimi', 'Cánh gà', 'Hành phi', 'Bánh quy'],
+    ],
+  });
+  R(153, {
+    title: 'Viên thuốc của bà',
+    text: [
+      ['Both Nam and his little sister say that they are sick this morning.', 'Sáng nay cả Nam lẫn em gái đều bảo mình bị ốm.'],
+      ['"I have not only a headache but also a cardiovascular disease," says Nam.', '"Cháu không chỉ đau đầu mà còn bị bệnh tim mạch nữa," Nam nói.'],
+      ['"And I have an inflammation in my school bag," says his sister.', '"Còn cháu bị viêm cặp sách," em gái cậu nói.'],
+      ['Their grandmother, an old nurse, looks at both of them very carefully.', 'Bà, vốn là một y tá lâu năm, nhìn thật kỹ cả hai cháu.'],
+      ["\"The prognosis isn't good,\" she says. \"You need either an operation or these pills.\"", '"Tiên lượng không tốt lắm," bà nói. "Các cháu cần hoặc là phẫu thuật, hoặc là uống mấy viên thuốc này."'],
+      ['Neither Nam nor his sister likes scalpels, so they take the pills. They are brown and very sweet.', 'Cả Nam lẫn em gái đều không thích dao mổ, nên hai anh em uống thuốc. Thuốc màu nâu và rất ngọt.'],
+      ['Ten minutes later both children are in remission, and they run to school.', 'Mười phút sau, bệnh của cả hai đều thuyên giảm, và chúng chạy đến trường.'],
+      ['Their grandmother eats the last chocolate. "This placebo is not only cheap but also delicious!" she says.', 'Bà ăn nốt viên sô-cô-la cuối cùng. "Loại giả dược này không chỉ rẻ mà còn ngon nữa!" bà nói.'],
+    ],
+    qs: [
+      ['Sáng nay hai anh em nói gì?', 'Cả hai bị ốm', 'Trường nghỉ học', 'Cả hai muốn đi bơi', 'Mất cặp sách'],
+      ['Vì sao hai anh em chịu uống thuốc?', 'Vì sợ dao mổ', 'Vì đói', 'Vì mẹ bắt', 'Vì thuốc đẹp'],
+      ['"Viên thuốc" thật ra là gì?', 'Sô-cô-la', 'Vitamin', 'Kẹo bạc hà', 'Hạt đậu'],
+    ],
+  });
+  R(154, {
+    title: 'Thiên thạch trên mái nhà',
+    text: [
+      ["At midnight there was a big thud on Minh's roof.", 'Nửa đêm, có tiếng uỵch lớn trên mái nhà Minh.'],
+      ['Minh stopped reading and ran to the garden. There was a hole in the roof!', 'Minh ngừng đọc sách và chạy ra vườn. Trên mái nhà có một cái lỗ!'],
+      ['"It must be a meteorite!" he shouted. "Remember to wear gloves. There may be cosmic radiation!"', '"Chắc chắn là thiên thạch!" cậu hét lên. "Nhớ đeo găng tay. Có thể có bức xạ vũ trụ đấy!"'],
+      ['He sent a photo to the observatory, but he forgot to write his address.', 'Cậu gửi một tấm ảnh cho đài thiên văn, nhưng quên ghi địa chỉ.'],
+      ['At dawn his father climbed the ladder and found something black and heavy.', 'Lúc bình minh, bố cậu trèo thang lên và tìm thấy một vật đen sì, nặng trịch.'],
+      ['"It is my pan!" he said. "I remember lending it to your uncle last week."', '"Là cái chảo của bố!" bố nói. "Bố nhớ là tuần trước đã cho chú con mượn."'],
+      ["Behind the fence, Minh's uncle was repairing his new catapult. \"Sorry!\" he shouted. \"I forgot to tell you!\"", 'Sau hàng rào, chú của Minh đang sửa chiếc máy bắn đá mới. "Xin lỗi nhé!" chú hét lên. "Chú quên báo trước!"'],
+      ['Minh kept the pan. Its label says: "Kitchen meteorite. Please stop laughing."', 'Minh giữ lại cái chảo. Trên nhãn ghi: "Thiên thạch nhà bếp. Xin đừng cười nữa."'],
+    ],
+    qs: [
+      ['Minh nghĩ cái gì đã rơi xuống mái nhà?', 'Thiên thạch', 'Con mèo', 'Quả bóng', 'Cành cây'],
+      ['Minh quên làm gì khi gửi ảnh cho đài thiên văn?', 'Ghi địa chỉ', 'Ký tên', 'Đeo găng tay', 'Chụp cái lỗ'],
+      ['Vật trên mái nhà thật ra là gì?', 'Cái chảo', 'Hòn đá', 'Cái ấm', 'Cái đèn'],
+    ],
+  });
+  R(155, {
+    title: 'Kiệt tác ở phòng cuối',
+    text: [
+      ['Lan is visiting an avant-garde exhibition with her father, who prefers old paintings.', 'Lan đi xem một triển lãm tiên phong cùng bố, người vốn thích tranh xưa hơn.'],
+      ['They walk past an abstract portrait made of noodles and a tapestry made of socks.', 'Hai bố con đi qua một bức chân dung trừu tượng làm bằng mì và một tấm thảm thêu làm từ những chiếc tất.'],
+      ["\"I don't understand anything,\" mumbles her father.", '"Bố chẳng hiểu gì cả," bố lầm bầm.'],
+      ['In the last room there is a mop standing in a bowl of water.', 'Ở phòng cuối cùng có một cây lau nhà dựng trong chậu nước.'],
+      ['"Now this is art!" he says in awe. "Look at the symmetry! What an aesthetic silhouette!"', '"Đây mới là nghệ thuật!" bố thán phục nói. "Nhìn sự đối xứng kìa! Dáng hình thật thẩm mỹ!"'],
+      ['The people standing next to him nod and take photos.', 'Những người đứng cạnh bố gật gù và chụp ảnh.'],
+      ['A woman wearing an old uniform walks in, picks up the mop and cleans the floor.', 'Một người phụ nữ mặc đồng phục cũ bước vào, cầm cây lau nhà lên và lau sàn.'],
+      ['"That masterpiece," whispers the curator, "works every day from six to nine."', '"Kiệt tác đó," người quản lý bảo tàng thì thầm, "ngày nào cũng làm việc từ sáu giờ đến chín giờ."'],
+    ],
+    qs: [
+      ['Tấm thảm thêu trong triển lãm làm từ gì?', 'Những chiếc tất', 'Mì', 'Giấy', 'Lông cừu'],
+      ['Bố của Lan khen ngợi cái gì?', 'Một cây lau nhà', 'Bức chân dung', 'Một cái ghế', 'Bức tượng'],
+      ['Người phụ nữ mặc đồng phục làm gì?', 'Cầm cây lau nhà lên lau sàn', 'Chụp ảnh', 'Bán vé', 'Vẽ tranh'],
+    ],
+  });
+  R(156, {
+    title: 'Buổi hòa nhạc mất điện',
+    text: [
+      ['Mai plays the violin in a quartet, and their first concert is tonight.', 'Mai chơi vĩ cầm trong một nhóm tứ tấu, và tối nay là buổi hòa nhạc đầu tiên của nhóm.'],
+      ['They play the overture very well. However, after two minutes all the lights go out.', 'Cả nhóm chơi khúc dạo đầu rất hay. Tuy nhiên, sau hai phút, đèn tắt hết.'],
+      ["They can't read their music. Moreover, the audience is starting to leave.", 'Các bạn không đọc được bản nhạc. Hơn nữa, khán giả bắt đầu bỏ về.'],
+      ['"We must improvise," whispers Mai. "Otherwise, the concert is finished."', '"Chúng ta phải ứng biến," Mai thì thầm. "Nếu không, buổi hòa nhạc coi như xong."'],
+      ['She plays very slowly, like rain on a roof, and the others follow her tempo.', 'Cô bé chơi thật chậm, như tiếng mưa trên mái nhà, và các bạn chơi theo nhịp độ của cô.'],
+      ['The harmony is so beautiful that people sit again and turn on their phones. The theater glows like a sky full of stars.', 'Hòa âm hay đến mức mọi người ngồi lại và bật điện thoại lên. Nhà hát sáng dịu như bầu trời đầy sao.'],
+      ['After three encores, a famous virtuoso comes to the stage. "Who wrote that music?" he asks.', 'Sau ba tiết mục diễn thêm, một nghệ sĩ bậc thầy nổi tiếng bước lên sân khấu. "Ai viết bản nhạc đó vậy?" ông hỏi.'],
+      ['"The electrician," says Mai. "Without him, we would have played an old symphony!"', '"Chú thợ điện ạ," Mai nói. "Không có chú ấy thì bọn cháu đã chơi một bản giao hưởng cũ rồi!"'],
+    ],
+    qs: [
+      ['Chuyện gì xảy ra sau khúc dạo đầu?', 'Đèn tắt hết', 'Đàn bị đứt dây', 'Trời mưa', 'Mai bị ốm'],
+      ['Nhóm của Mai đã làm gì?', 'Ứng biến', 'Bỏ về', 'Đợi đèn sáng', 'Kể chuyện cười'],
+      ['Theo Mai, bản nhạc đó là nhờ ai?', 'Chú thợ điện', 'Nhạc trưởng', 'Cô giáo', 'Khán giả'],
+    ],
+  });
+  R(157, {
+    title: 'Ai phá tòa lâu đài?',
+    text: [
+      ["For her mother's birthday, Lan has built a castle out of chocolate.", 'Mừng sinh nhật mẹ, Lan đã xây một tòa lâu đài bằng sô-cô-la.'],
+      ['When she comes home from school, the tower has crumbled, and the walls have disintegrated.', 'Khi cô bé đi học về, tòa tháp đã sụp, còn các bức tường thì tan rã.'],
+      ['"Someone must have smashed it!" she cries. "It must be Nam. He was hungry this morning!"', '"Chắc hẳn ai đó đã đập vỡ nó!" cô bé khóc. "Chắc là Nam. Sáng nay cậu ấy đói bụng mà!"'],
+      ["\"It can't have been me,\" says Nam. \"I was at school with you!\"", '"Không thể là mình được," Nam nói. "Mình ở trường với cậu mà!"'],
+      ["\"It must have been Lucky,\" says Tom. \"But his mouth is clean, so it can't be him.\"", '"Chắc là Lucky rồi," Tom nói. "Nhưng miệng nó sạch bong, nên không thể là nó."'],
+      ['Minh touches the table. It is very hot. He looks at the sun in the window and at the brown lake on the floor.', 'Minh chạm vào cái bàn. Nó rất nóng. Cậu nhìn mặt trời ngoài cửa sổ, rồi nhìn cái hồ màu nâu trên sàn.'],
+      ['"No one demolished your castle," he says. "It must have melted!"', '"Chẳng ai phá lâu đài của cậu cả," cậu nói. "Chắc chắn là nó tan chảy rồi!"'],
+      ["They put everything in cups, and Lan's mother drinks the best hot castle of her life.", 'Cả nhóm múc hết vào cốc, và mẹ của Lan được uống "tòa lâu đài nóng" ngon nhất đời mình.'],
+    ],
+    qs: [
+      ['Lâu đài của Lan làm bằng gì?', 'Sô-cô-la', 'Cát', 'Giấy', 'Gỗ'],
+      ['Vì sao không thể là Lucky?', 'Vì miệng nó sạch bong', 'Vì nó đang ngủ', 'Vì nó bị nhốt', 'Vì nó sợ sô-cô-la'],
+      ['Thật ra tòa lâu đài bị làm sao?', 'Bị nắng làm tan chảy', 'Bị Nam ăn', 'Bị gió thổi bay', 'Bị mèo làm đổ'],
+    ],
+  });
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();

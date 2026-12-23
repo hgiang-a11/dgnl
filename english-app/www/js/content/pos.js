@@ -75,12 +75,16 @@
   add('n', 'canyon, plateau, peninsula, livestock, dairy, orchard, irrigation, fertilizer, pesticide, famine, plow, glimpse, crisis, explosion, siren, alarm, shelter, wreckage, casualty, hostage');
   add('n', 'thesis, hypothesis, methodology, correlation, paradigm, discourse, citation, synthesis, ethics, morality, logic, virtue, dilemma, paradox, dogma, skepticism, enlightenment, monopoly, conglomerate, subsidy');
   add('n', 'tariff, austerity, commodity, collateral, surplus, deficit, bureaucracy, coalition, autocracy, referendum, constituency, lobbyist, ideology, rhetoric, coup, plaintiff, defendant, jurisdiction, statute, subpoena');
-  add('n', 'perjury, infringement, clemency, euphoria, melancholy, nostalgia, remorse, despair, contempt, resentment, anguish, awe, serenity, thud, silhouette, eclipse');
+  add('n', 'perjury, infringement, clemency, euphoria, melancholy, nostalgia, remorse, despair, contempt, resentment, anguish, awe, serenity, thud, silhouette, eclipse, meadow, brook, thicket, foliage');
+  add('n', 'breeze, blizzard, dawn, dusk, twilight, horizon, knight, peasant, armor, sword, crown, throne, dungeon, moat, catapult, chariot, cuisine, gourmet, connoisseur, delicacy');
+  add('n', 'vineyard, garnish, pathogen, inflammation, hemorrhage, prognosis, remission, placebo, scalpel, prosthetic, autopsy, constellation, nebula, supernova, black hole, asteroid, meteorite, observatory, curator, palette');
+  add('n', 'fresco, engraving, tapestry, calligraphy, symmetry, symphony, overture, quartet, soprano, virtuoso, tempo, harmony, encore');
   add('adj', 'big, small, new, heavy, light, full, empty, dirty, dry, wet, healthy, honest, lazy, shy, brave, polite, rude, patient, friendly, selfish');
   add('adj', 'generous, excited, worried, nervous, proud, surprised, disappointed, jealous, lonely, embarrassed, confused, spicy, sour, sweet, delicious, broken, swollen, fragile, suspicious, nuclear');
   add('adj', 'renewable, endangered, extinct, organic, academic, ancient, guilty, innocent, raw, ripe, bitter, rotten, accountable, credible, homeless, immune, chronic, contagious, sacred, tectonic');
   add('adj', 'fertile, ambitious, arrogant, stubborn, modest, optimistic, cynical, charismatic, cautious, impulsive, meticulous, enormous, tiny, transparent, shiny, rough, smooth, sharp, hollow, steep');
-  add('adj', 'narrow, empirical, existential, insolvent, eloquent, shrewd, gullible, benevolent, ruthless, pompous, frugal, diligent, eccentric, stoic, dim, radiant, luminous');
+  add('adj', 'narrow, empirical, existential, insolvent, eloquent, shrewd, gullible, benevolent, ruthless, pompous, frugal, diligent, eccentric, stoic, dim, radiant, luminous, savory, crunchy, cardiovascular');
+  add('adj', 'celestial, cosmic, lunar, aesthetic, abstract, avant-garde, acoustic');
   add('v', 'cough, rest, turn, come, leave, arrive, drive, ride, fly, climb, follow, carry, stop, take, give, put, push, pull, throw, catch');
   add('v', 'hold, cut, touch, say, tell, talk, shout, laugh, cry, smile, whisper, invite, agree, camp, hire, apply, send, receive, reply, attach');
   add('v', 'search, download, upload, borrow, lend, withdraw, exchange, boil, fry, bake, mix, slice, stir, order, sweep, mop, fold, repair, burn, bleed');
@@ -89,7 +93,7 @@
   add('v', 'roast, steam, chop, peel, frown, yawn, sneeze, blink, nod, shrug, wave, bow, kneel, whistle, delegate, collaborate, restructure, persuade, contradict, refute');
   add('v', 'bribe, smuggle, worship, cultivate, stumble, crawl, leap, stroll, sprint, limp, wander, glide, tiptoe, gallop, glance, stare, gaze, mumble, stutter, scream');
   add('v', 'giggle, gossip, scold, evacuate, collapse, scrutinize, impeach, indict, acquit, rustle, murmur, roar, sizzle, clatter, creak, chirp, hum, shriek, glow, glimmer');
-  add('v', 'flicker, shimmer, dazzle');
+  add('v', 'flicker, shimmer, dazzle, marinate, ferment, improvise, demolish, shatter, crumble, crush, corrode, dismantle, disintegrate, obliterate, rupture, smash');
   add('adv', 'straight');
   add('prep', 'near');
   add('pv', 'check in, check out');
