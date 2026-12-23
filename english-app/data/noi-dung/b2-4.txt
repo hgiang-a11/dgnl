@@ -1,0 +1,382 @@
+// B2, bài 109–115
+# 109
+vehicle 🚐 Heavy vehicles | can't go across | this bridge. = Xe nặng | không được đi qua | cây cầu này.
+engine 🔧 The engine | must be checked | every year. = Động cơ | phải được kiểm tra | mỗi năm.
+brake 🛑 My old bike | doesn't have | any brakes! = Chiếc xe đạp cũ của tôi | không có | phanh!
+steering wheel 🛞 Hold | the steering wheel | with both hands. = Hãy giữ | vô lăng | bằng cả hai tay.
+tire 🚲 I had | my tires checked | before the trip. = Tôi đã nhờ người | kiểm tra lốp xe | trước chuyến đi.
+windshield 🚗 A stone | broke | the windshield. = Một hòn đá | đã làm vỡ | kính chắn gió.
+license 🪪 You can't drive | without | a license. = Bạn không được lái xe | nếu không có | bằng lái.
+lane 🛣️ This lane | is just | for buses. = Làn đường này | chỉ dành | cho xe buýt.
+pedestrian 🚶 The car | stopped | for the pedestrians. = Chiếc ô tô | dừng lại | cho người đi bộ.
+traffic jam 🚦 We were late | because of | a traffic jam. = Chúng tôi đến muộn | vì | kẹt xe.
+>
+Your car looks new! = Xe bạn trông như mới ấy!
+I had it washed, and I had the tires changed. = Mình đem đi rửa và thay lốp rồi đấy.
+Did you have the brakes checked too? = Bạn có nhờ kiểm tra cả phanh không?
+Not yet. Is that traffic light red? = Chưa. Ơ, đèn kia đỏ rồi à?
+? Where do you have your hair cut? = Bạn thường cắt tóc ở đâu?
+I have my hair cut at a small shop near my school every month. My father doesn't have his hair cut because my mother cuts it at home.
+@ Chiếc xe của ông
+Nam's grandfather has a very old car, and he never has it repaired. = Ông của Nam có một chiếc ô tô rất cũ, và ông chẳng bao giờ đem đi sửa.
+"You should have the brakes checked, the tires changed and the windshield cleaned!" says Nam's father. = "Bố nên cho kiểm tra phanh, thay lốp và lau kính chắn gió đi!" bố Nam nói.
+So on Monday his grandfather has the engine repaired. On Tuesday he has new tires put on. = Thế là thứ Hai ông cho sửa động cơ. Thứ Ba ông cho lắp lốp mới.
+On Wednesday he gets the old steering wheel changed. The car is like new! = Thứ Tư ông cho thay cái vô lăng cũ. Chiếc xe như mới!
+On Thursday the family goes on a trip, but there is a very long traffic jam. = Thứ Năm cả nhà đi chơi, nhưng đường kẹt xe rất dài.
+They wait in one lane for two hours. An old pedestrian walks past them with her dog. = Họ chờ trên một làn đường suốt hai tiếng. Một bà cụ dắt chó đi bộ ngang qua.
+Ten minutes later she comes back with an ice cream and waits next to their window. = Mười phút sau, bà quay lại với một cây kem và đứng cạnh cửa xe của họ.
+"Next time," laughs his grandfather, "I will have my shoes repaired, not my car!" = "Lần sau," ông cười, "ông sẽ đem giày đi sửa chứ không sửa xe nữa!"
+- Thứ Hai ông cho sửa gì? | Động cơ | Lốp xe | Vô lăng | Kính chắn gió
+- Vì sao chuyến đi bị chậm? | Vì kẹt xe | Vì xe hỏng | Vì trời mưa | Vì ông quên đường
+- Vì sao ông muốn đem giày đi sửa? | Vì đi bộ còn nhanh hơn đi xe | Vì giày bị rách khi leo núi | Vì xe đã bị bán | Vì ông sắp đi nhảy
+easy
+I had my hair [cut] yesterday. = Hôm qua tôi đi cắt tóc. | cutting/to cut/cuts | I got my hair cut yesterday
+She has her car [washed] every week. = Cô ấy đem xe đi rửa mỗi tuần. | wash/washing/washes | She gets her car washed every week
+We are having our roof [repaired]. = Chúng tôi đang thuê người sửa mái nhà. | repair/repairing/repairs | We are getting our roof repaired
+He got his phone [repaired]. = Anh ấy đã đem điện thoại đi sửa. | repair/repairing/repairs | He had his phone repaired
+You should [have] your eyes checked. = Bạn nên đi khám mắt. | has/had/having | You should get your eyes checked
+I don't have my clothes [washed]. I wash them myself. = Tôi không thuê giặt quần áo. Tôi tự giặt. | wash/washing/washes | I don't get my clothes washed. I wash them myself
+They [had] the windows cleaned last month. = Tháng trước họ đã thuê người lau cửa sổ. | have/has/having | They got the windows cleaned last month
+She isn't having her hair [cut] today. = Hôm nay cô ấy không đi cắt tóc. | cutting/to cut/cuts | She isn't getting her hair cut today
+mix
+I had the brakes [checked] last week. = Tuần trước tôi đem xe đi kiểm tra phanh. | check/checking/checks | I got the brakes checked last week
+He is getting his tires [changed]. = Anh ấy đang nhờ người thay lốp xe. | change/changing/changes | He is having his tires changed
+We had the engine [repaired] before the trip. = Chúng tôi đã cho sửa động cơ trước chuyến đi. | repair/repairing/repairs | We got the engine repaired before the trip
+She didn't have the windshield [cleaned]. = Cô ấy đã không nhờ ai lau kính chắn gió. | clean/cleaning/cleans | She didn't get the windshield cleaned
+You must [have] your vehicle inspected every year. = Bạn phải đem xe đi kiểm tra kỹ mỗi năm. | has/had/having | You must get your vehicle inspected every year
+They had a new steering wheel [put] in. = Họ đã cho lắp vô lăng mới. | putting/to put/puts | They got a new steering wheel put in
+I am having my license photo [taken]. = Tôi đang đi chụp ảnh làm bằng lái. | take/taking/took | I am getting my license photo taken
+The city had one lane [closed] last night. = Tối qua thành phố đã cho đóng một làn đường. | close/closing/closes
+Pedestrians don't have their shoes [checked]! = Người đi bộ có phải đem giày đi kiểm tra đâu! | check/checking/checks
+talk
+Is your car at home today? = Hôm nay xe bạn ở nhà à?
+No, I am having the engine repaired. = Không, mình đang đem đi sửa động cơ.
+So how did you get to work? = Thế bạn đi làm bằng gì?
+I ran past the traffic jam, and I was the first! = Mình chạy bộ qua đám kẹt xe, và mình đến đầu tiên!
+
+# 110
+population 👨‍👩‍👧‍👦 The population | of this city | is getting bigger. = Dân số | của thành phố này | đang tăng lên.
+resident 🏘️ Every resident | has a key | to the garden. = Mỗi cư dân | đều có chìa khóa | vào vườn.
+suburb 🏡 My uncle | has a home | in a quiet suburb. = Chú tôi | có nhà | ở một vùng ngoại ô yên tĩnh.
+slum 🏚️ The children | from the slum | go to this school. = Bọn trẻ | từ khu ổ chuột | học ở trường này.
+infrastructure 🌉 The city needs | better infrastructure, | not more cars. = Thành phố cần | cơ sở hạ tầng tốt hơn, | chứ không cần thêm ô tô.
+sidewalk 🛴 Don't ride | your motorbike | on the sidewalk. = Đừng đi | xe máy | trên vỉa hè.
+highway 🛣️ Despite the rain, | he drove fast | on the highway. = Bất chấp trời mưa, | anh ấy vẫn lái nhanh | trên đường cao tốc.
+tunnel 🚇 The train | goes through | a long tunnel. = Đoàn tàu | đi qua | một đường hầm dài.
+fountain ⛲ The children | are playing | near the fountain. = Bọn trẻ | đang chơi | gần đài phun nước.
+public transport 🚌 I go to work | by public transport | every day. = Tôi đi làm | bằng phương tiện công cộng | mỗi ngày.
+>
+Despite the noise, I love this city. = Dù ồn ào, mình vẫn yêu thành phố này.
+But your apartment is next to the highway! = Nhưng căn hộ của bạn ở ngay cạnh đường cao tốc!
+I always sleep well in spite of the cars. = Mình lúc nào cũng ngủ ngon, bất chấp xe cộ.
+I know. You sleep well in the library too! = Mình biết. Ở thư viện bạn cũng ngủ ngon mà!
+? Would you like a home in the city or in the suburbs? = Bạn muốn có nhà ở thành phố hay ngoại ô?
+I would like a home in the suburbs because it is quiet. Despite the long trip to school, I could use public transport.
+@ Chú vịt ở đài phun nước
+There is an old fountain in the city, very near the highway. = Trong thành phố có một đài phun nước cũ, rất gần đường cao tốc.
+In spite of the noise, a white duck comes to it every morning. = Bất chấp tiếng ồn, sáng nào một con vịt trắng cũng đến đó.
+The residents love her. They have lunch on the sidewalk and give her some bread. = Cư dân ở đó rất quý nó. Họ ăn trưa trên vỉa hè và cho nó vài mẩu bánh mì.
+Last summer the duck had six babies. One day she decided to take them to the lake. = Mùa hè năm ngoái, con vịt có sáu con con. Một hôm, nó quyết định đưa đàn con ra hồ.
+Despite the traffic, she walked straight across the highway! = Bất chấp xe cộ, nó đi thẳng qua đường cao tốc!
+All the cars stopped. Although everyone was late for work, they smiled and took photos. = Tất cả xe cộ dừng lại. Dù ai cũng trễ giờ làm, họ vẫn mỉm cười và chụp ảnh.
+A police officer walked in front of the ducks and said "please" and "thank you" to every driver. = Một anh cảnh sát đi trước đàn vịt, nói "làm ơn" và "cảm ơn" với từng tài xế.
+Now there is a small tunnel under the highway. The label on it says: "Ducks First!" = Giờ dưới đường cao tốc có một đường hầm nhỏ. Tấm biển trên đó ghi: "Ưu tiên vịt!"
+- Sáng nào con vịt cũng đến đâu? | Đài phun nước gần đường cao tốc | Cái ao trong làng | Vỉa hè trước chợ | Bờ sông
+- Con vịt đưa đàn con đi đâu? | Ra hồ | Đến trường | Về nông trại | Ra chợ
+- Giờ dưới đường cao tốc có gì? | Một đường hầm nhỏ cho vịt | Một cây cầu | Một cái hồ | Một cửa hàng
+easy
+[Despite] the rain, we played football. = Bất chấp cơn mưa, chúng tôi vẫn đá bóng. | Although/Because/But | In spite of the rain, we played football ; Although it rained, we played football
+[Although] he was tired, he finished his homework. = Mặc dù mệt, cậu ấy vẫn làm xong bài tập. | Despite/In spite of/Because | In spite of being tired, he finished his homework ; Despite being tired, he finished his homework
+She went to school [in spite of] her headache. = Cô ấy vẫn đi học bất chấp cơn đau đầu. | although/because/but | She went to school despite her headache
+[Despite] being small, the dog isn't scared. = Dù nhỏ, con chó không hề sợ. | Although/Because/But | In spite of being small, the dog isn't scared ; Although it is small, the dog isn't scared
+[In spite of] the noise, the baby is sleeping. = Bất chấp tiếng ồn, em bé vẫn đang ngủ. | Although/Because/But | Despite the noise, the baby is sleeping
+They lost the game despite [playing] well. = Họ thua trận dù chơi hay. | played/play/plays | They lost the game in spite of playing well ; They lost the game although they played well
+We didn't buy it [although] it was cheap. = Chúng tôi đã không mua nó mặc dù nó rẻ. | despite/in spite of/because | We didn't buy it though it was cheap
+[Although] it isn't new, the phone works well. = Mặc dù không mới, chiếc điện thoại vẫn chạy tốt. | Despite/In spite of/Because
+mix
+[Despite] the noise of the highway, the residents sleep well. = Dù đường cao tốc ồn, cư dân vẫn ngủ ngon. | Although/Because/But | In spite of the noise of the highway, the residents sleep well
+[Although] the suburb is quiet, I don't like it. = Mặc dù vùng ngoại ô yên tĩnh, tôi không thích nó. | Despite/In spite of/Because
+She walked through the tunnel [although] she was scared. = Cô ấy đi bộ qua đường hầm mặc dù sợ. | despite/in spite of/because | She walked through the tunnel though she was scared ; She walked through the tunnel in spite of being scared
+[In spite of] its small population, the city has ten hospitals. = Dù dân số ít, thành phố vẫn có mười bệnh viện. | Although/Because/But | Despite its small population, the city has ten hospitals
+He doesn't use public transport [although] it is cheap. = Anh ấy không dùng phương tiện công cộng mặc dù nó rẻ. | despite/in spite of/because | He doesn't use public transport though it is cheap
+[Despite] the rain, the children played near the fountain. = Bất chấp cơn mưa, bọn trẻ vẫn chơi gần đài phun nước. | Although/Because/But | In spite of the rain, the children played near the fountain ; Although it rained, the children played near the fountain
+The slum isn't safe [in spite of] the new lamps. = Khu ổ chuột vẫn không an toàn dù có đèn mới. | although/because/but | The slum isn't safe despite the new lamps
+[Although] the infrastructure is new, the sidewalks are dirty. = Mặc dù cơ sở hạ tầng còn mới, vỉa hè lại bẩn. | Despite/In spite of/Because
+talk
+Do you like your new suburb? = Bạn có thích vùng ngoại ô mới không?
+Yes, I like the suburb in spite of the long trip. = Có, mình thích vùng ngoại ô này, dù đường đi xa.
+How do you go to work? = Bạn đi làm bằng gì?
+I use public transport despite the noise. = Mình dùng phương tiện công cộng, dù hơi ồn.
+
+# 111
+landlord 🧔 Our landlord | is generous | and patient. = Chủ nhà của chúng tôi | hào phóng | và kiên nhẫn.
+tenant 🥁 The new tenant | plays the drum | every night! = Người thuê nhà mới | chơi trống | mỗi đêm!
+rent 💵 The rent | is affordable | for students. = Tiền thuê | vừa túi tiền | của sinh viên.
+lease 📄 Please | read the lease | carefully. = Vui lòng | đọc hợp đồng thuê nhà | thật cẩn thận.
+mortgage 🏦 They have to pay | the mortgage | for nine more years. = Họ phải trả | khoản vay mua nhà | thêm chín năm nữa.
+property 🏘️ This building | is | my uncle's property. = Tòa nhà này | là | tài sản của chú tôi.
+furniture 🛋️ The apartment | has no furniture, | so we sit on the floor. = Căn hộ | không có đồ nội thất | nên chúng tôi ngồi dưới sàn.
+plumber 🪠 The plumber | repaired our toilet | in five minutes. = Thợ sửa ống nước | đã sửa bồn cầu nhà tôi | trong năm phút.
+electrician 👷 Call an electrician. | It is too dangerous | for you. = Hãy gọi thợ điện. | Việc này quá nguy hiểm | với bạn.
+renovate 🔨 They are renovating | the kitchen | this week. = Họ đang cải tạo | nhà bếp | trong tuần này.
+>
+Is your new apartment comfortable? = Căn hộ mới của bạn có thoải mái không?
+Yes, and the rent is affordable. = Có, mà tiền thuê cũng vừa phải.
+Are the neighbors quiet? = Hàng xóm có yên tĩnh không?
+Extremely quiet! There is an old tomb behind the building. = Cực kỳ yên tĩnh! Sau tòa nhà là một ngôi mộ cổ.
+? What is your bedroom like? = Phòng ngủ của bạn thế nào?
+My bedroom is small but comfortable. The desk is very old, but it isn't useless because I do my homework on it every day.
+@ Căn phòng của bà cụ
+Mai's cousin is looking for a comfortable and affordable room. = Anh họ của Mai đang tìm một căn phòng thoải mái và giá vừa phải.
+The first room is cheap, but the stairs are dangerous, and the furniture is useless. = Phòng đầu tiên thì rẻ, nhưng cầu thang nguy hiểm, còn đồ đạc thì vô dụng.
+The next room is beautiful, but the rent is too expensive for a student. = Phòng tiếp theo thì đẹp, nhưng tiền thuê quá đắt với một sinh viên.
+The last landlord is a friendly old woman. "The rent is cheap," she says, "but please read the lease carefully." = Chủ nhà cuối cùng là một bà cụ thân thiện. "Tiền thuê rẻ lắm," bà nói, "nhưng cháu đọc kỹ hợp đồng nhé."
+He reads: "The tenant must have dinner with the landlord every evening." = Anh đọc: "Người thuê phải ăn tối cùng chủ nhà mỗi tối."
+That evening the table is full, and the soup is delicious. "Are you a professional chef?" he asks. = Tối hôm đó, bàn ăn đầy ắp, và món súp ngon tuyệt. "Bà là đầu bếp chuyên nghiệp ạ?" anh hỏi.
+"No," she smiles. "My children are in the city, and a big table is useless for one old woman." = "Không," bà mỉm cười. "Con cái bà ở thành phố cả, mà bàn to thế này thì một bà già dùng làm gì."
+A year later he is heavier and happier, and he never forgets to pay the rent! = Một năm sau, anh nặng cân hơn, vui vẻ hơn và chẳng bao giờ quên trả tiền thuê!
+- Vì sao anh không thuê phòng đầu tiên? | Vì cầu thang nguy hiểm và đồ đạc vô dụng | Vì giá quá đắt | Vì xa trường | Vì hàng xóm ồn ào
+- Hợp đồng có điều kiện gì? | Ăn tối cùng chủ nhà mỗi tối | Dọn nhà mỗi ngày | Không được nuôi chó | Trả tiền trước một năm
+- Vì sao bà cụ muốn có người ăn cùng? | Vì con cái bà ở xa | Vì bà mở nhà hàng | Vì bà nấu quá mặn | Vì bà sợ trộm
+easy
+This chair is very [comfortable]. = Cái ghế này rất thoải mái. | comfort/comfortably/comforts
+Be [careful]! The plate is hot. = Cẩn thận! Cái đĩa nóng đấy. | care/carefully/cares
+That broken phone is [useless]. = Chiếc điện thoại hỏng đó vô dụng. | use/useful/uselessly
+The road isn't [dangerous]. = Con đường này không nguy hiểm. | danger/dangerously/dangers
+We need an [affordable] hotel. = Chúng tôi cần một khách sạn giá vừa phải. | afford/affordably/affords
+She is a [professional] singer. = Cô ấy là ca sĩ chuyên nghiệp. | profession/professionally/professions
+Your hands are [dirty]. = Tay bạn bẩn. | dirt/dirtily/dirts
+It is an [expensive] car. = Đó là một chiếc xe đắt tiền. | expense/expensively/expenses
+The ocean is [beautiful] at night. = Đại dương rất đẹp vào ban đêm. | beauty/beautifully/beauties
+mix
+The tenant wants a [comfortable] room. = Người thuê muốn một căn phòng thoải mái. | comfort/comfortably/comforts
+The rent isn't [affordable]. = Tiền thuê không hề vừa túi tiền. | afford/affordably/affords
+This old furniture is [useless]. = Đồ nội thất cũ này vô dụng. | use/useful/uselessly
+We need a [professional] plumber. = Chúng tôi cần một thợ sửa ống nước chuyên nghiệp. | profession/professionally/professions
+An electrician must always be [careful]. = Thợ điện lúc nào cũng phải cẩn thận. | care/carefully/cares
+It is [dangerous] to renovate the roof yourself. = Tự cải tạo mái nhà thì nguy hiểm. | danger/dangerously/dangers
+Our landlord has a very [expensive] property. = Chủ nhà của chúng tôi có một bất động sản rất đắt tiền. | expense/expensively/expenses
+They aren't [happy] with the mortgage. = Họ không vui với khoản vay mua nhà. | happiness/happily/happiest
+talk
+How is your new apartment? = Căn hộ mới thế nào rồi?
+It is comfortable, and the rent is affordable. = Thoải mái, mà tiền thuê cũng vừa phải.
+Is the furniture new? = Đồ nội thất có mới không?
+No, the furniture is old and dangerous. I can't sit on it! = Không, đồ nội thất cũ và nguy hiểm lắm. Mình không dám ngồi!
+
+# 112
+fashion 👗 My sister | always reads | fashion magazines. = Chị tôi | lúc nào cũng đọc | tạp chí thời trang.
+designer ✂️ The designer | works with | just three colors. = Nhà thiết kế | làm việc | chỉ với ba màu.
+tailor 🧵 The tailor | made | my father's suit. = Người thợ may | đã may | bộ vest của bố tôi.
+fabric 🧶 This fabric | is warm | and cheap. = Loại vải này | ấm | và rẻ.
+leather 👜 I prefer | leather shoes | to plastic shoes. = Tôi thích | giày da | hơn giày nhựa.
+pattern 🌼 The scarf | has | a flower pattern. = Chiếc khăn | có | hoa văn hình bông hoa.
+jewelry 💍 She keeps | her jewelry | in a small drawer. = Cô ấy cất | trang sức | trong một ngăn kéo nhỏ.
+cosmetics 💄 These cosmetics | aren't good | for your skin. = Những mỹ phẩm này | không tốt | cho da của bạn.
+perfume 🌸 Her perfume | gives me | a headache. = Nước hoa của cô ấy | làm tôi | đau đầu.
+sew 🪡 My grandmother | taught me | to sew. = Bà tôi | đã dạy tôi | may vá.
+>
+Which hat do you prefer? = Bạn thích cái mũ nào hơn?
+I would rather have this one than that one. = Mình thích cái này hơn cái kia.
+Why? That one has a beautiful pattern. = Sao vậy? Cái kia có hoa văn đẹp mà.
+You had better look again. It is a sleeping cat! = Bạn nên nhìn lại đi. Đó là con mèo đang ngủ đấy!
+? Would you rather be a designer or a tailor? = Bạn thích làm nhà thiết kế hay thợ may hơn?
+I would rather be a designer than a tailor because I love colors and patterns. But I had better learn to sew first!
+@ Chiếc váy quả chanh
+There is a fashion party at Mai's school. Everyone has to wear something new. = Trường Mai có một bữa tiệc thời trang. Ai cũng phải mặc đồ mới.
+"I would rather buy a dress," says Mai, "but I have no money." = "Cháu thích mua váy hơn," Mai nói, "nhưng cháu không có tiền."
+"You had better sew one!" says her grandmother, and she takes the old kitchen curtains. = "Thế thì cháu nên tự may đi!" bà nói rồi lấy mấy tấm rèm bếp cũ.
+The curtains have a lemon pattern. "I prefer flowers to lemons," whispers Mai. = Rèm có hoa văn hình quả chanh. "Cháu thích hoa hơn chanh," Mai thì thầm.
+They sew all night, and her grandmother makes some jewelry from red beans. = Hai bà cháu may suốt đêm, và bà làm trang sức từ hạt đậu đỏ.
+At the party a famous designer looks at all the expensive dresses and leather jackets. = Ở bữa tiệc, một nhà thiết kế nổi tiếng ngắm hết những chiếc váy đắt tiền và áo khoác da.
+He stops in front of Mai. "I would rather have this dress than ten others!" he says. = Ông dừng lại trước mặt Mai. "Tôi thà có chiếc váy này còn hơn mười chiếc khác!" ông nói.
+The next week every shop is selling lemon dresses, and Mai's kitchen still has no curtains! = Tuần sau, cửa hàng nào cũng bán váy hình quả chanh, còn bếp nhà Mai thì vẫn chưa có rèm!
+- Chiếc váy của Mai được may từ gì? | Rèm bếp cũ | Vải mới mua | Khăn của bà | Áo khoác da
+- Hoa văn trên váy là gì? | Quả chanh | Bông hoa | Con thỏ | Ngôi sao
+- Tuần sau có chuyện gì? | Cửa hàng nào cũng bán váy hình quả chanh | Mai trở thành thợ may | Bà mua rèm mới | Bữa tiệc bị hoãn
+easy
+I would rather [walk] than take a taxi. = Tôi thích đi bộ hơn đi taxi. | walking/to walk/walked | I prefer walking to taking a taxi
+She prefers tea [to] coffee. = Cô ấy thích trà hơn cà phê. | than/from/of
+You had better [go] now. = Tốt hơn hết bạn nên đi ngay. | going/to go/went
+He would rather read [than] watch a movie. = Anh ấy thích đọc sách hơn xem phim. | to/from/of
+We prefer [to eat] at home. = Chúng tôi thích ăn ở nhà hơn. | eat/eats/ate | We prefer eating at home
+You had better [not] be late. = Tốt nhất bạn đừng đến muộn. | don't/no/aren't
+I [would] rather not talk now. = Bây giờ tôi không muốn nói chuyện. | am/will/do
+They don't like beef. They [prefer] fish. = Họ không thích thịt bò. Họ thích cá hơn. | would rather/had better/rather
+I don't like the bus. I would rather [take] the train. = Tôi không thích xe buýt. Tôi thích đi tàu hơn. | taking/to take/took
+mix
+I would rather [sew] a dress than buy one. = Tôi thích tự may váy hơn là mua. | sewing/to sew/sewed
+She prefers leather [to] plastic. = Cô ấy thích da hơn nhựa. | than/from/of
+You had better [not] buy that perfume. = Tốt nhất bạn đừng mua lọ nước hoa đó. | don't/no/aren't
+The designer would rather use this pattern [than] that one. = Nhà thiết kế thích dùng hoa văn này hơn hoa văn kia. | to/from/of | The designer prefers this pattern to that one
+My sister [prefers] jewelry to cosmetics. = Chị tôi thích trang sức hơn mỹ phẩm. | would rather/had better/likes
+I don't like fashion. I would rather [play] football. = Tôi không thích thời trang. Tôi thích đá bóng hơn. | playing/to play/played
+The tailor isn't at the shop. You had better [wait]. = Thợ may không có ở tiệm. Tốt hơn hết bạn nên chờ. | waiting/to wait/waited
+This fabric isn't warm. I [would] rather have that one. = Vải này không ấm. Tôi thích loại kia hơn. | am/will/do
+talk
+Would you rather buy a dress or sew one? = Bạn thích mua váy hay tự may hơn?
+I would rather sew one. This fabric is beautiful. = Mình thích tự may hơn. Vải này đẹp quá.
+Can you sew? = Bạn biết may không?
+No. I had better find a tailor! = Không. Tốt nhất mình nên đi tìm thợ may!
+
+# 113
+grill 🍖 We grilled | six fish | on the beach. = Chúng tôi đã nướng | sáu con cá | trên bãi biển.
+roast 🍗 Roast | the chicken | for one hour. = Hãy quay | con gà | trong một tiếng.
+steam 🥟 My mother | steams vegetables | every evening. = Mẹ tôi | hấp rau | mỗi tối.
+chop 🔪 Chop the onions | and put them | in the pan. = Hãy băm hành | rồi cho | vào chảo.
+peel 🥔 Can you | peel the potatoes | for me? = Bạn có thể | gọt vỏ khoai tây | giúp tôi không?
+raw 🥩 This meat | is still | raw. = Thịt này | vẫn còn | sống.
+ripe 🥭 The mangoes | aren't | ripe yet. = Mấy quả xoài | vẫn chưa | chín.
+bitter ☕ This coffee | is too bitter | for me. = Cà phê này | quá đắng | với tôi.
+rotten 🍎 Don't eat | that apple. | It is rotten. = Đừng ăn | quả táo đó. | Nó hỏng rồi.
+leftover 🍱 We had | leftovers | for lunch. = Chúng tôi ăn | đồ ăn thừa | cho bữa trưa.
+>
+This chicken is still raw! = Con gà này vẫn còn sống!
+Sorry, I should have roasted it for an hour. = Xin lỗi, đáng lẽ mình nên quay nó một tiếng.
+How long did you roast it? = Thế bạn quay bao lâu?
+One minute. I was too hungry! = Một phút. Mình đói quá mà!
+? What should you have done yesterday? = Hôm qua đáng lẽ bạn nên làm gì?
+I should have done my homework, but I played games all evening. I shouldn't have eaten so much chocolate before bed.
+@ Bữa tối của Nam và Minh
+Yesterday Nam and Minh cooked dinner for Nam's family. = Hôm qua Nam và Minh nấu bữa tối cho cả nhà Nam.
+They peeled the potatoes, but they should have washed them first. = Hai bạn gọt khoai tây, nhưng đáng lẽ phải rửa khoai trước.
+They chopped ten onions and cried like babies. "We could have chopped just one!" said Minh. = Hai bạn băm mười củ hành và khóc như em bé. "Đáng lẽ mình chỉ cần băm một củ thôi!" Minh nói.
+They grilled the fish and watched a football game. They should have watched the fish! = Hai bạn vừa nướng cá vừa xem bóng đá. Đáng lẽ phải canh con cá mới đúng!
+After an hour the fish was black, and the kitchen was full of smoke. = Một tiếng sau, con cá đen thui, và căn bếp đầy khói.
+Nam's mother opened the fridge. "You shouldn't have worked so hard," she smiled. "We have leftovers!" = Mẹ Nam mở tủ lạnh. "Các con đâu cần vất vả thế," mẹ cười. "Nhà mình còn đồ ăn thừa mà!"
+So they all ate cold leftovers, raw carrots and some ripe mangoes. = Thế là cả nhà ăn đồ thừa nguội, cà rốt sống và mấy quả xoài chín.
+"It could have been worse," said his father. "You could have invited guests!" = "Vẫn còn may chán," bố nói. "Các con mà mời cả khách nữa thì sao!"
+- Đáng lẽ hai bạn nên làm gì trước khi gọt khoai? | Rửa khoai | Luộc khoai | Ăn cơm | Bật quạt
+- Vì sao cá bị cháy đen? | Vì hai bạn mải xem bóng đá | Vì con cá quá to | Vì quên rửa cá | Vì ngủ quên
+- Cuối cùng cả nhà ăn gì? | Đồ ăn thừa, cà rốt sống và xoài chín | Cá nướng | Pizza | Cơm gà
+easy
+You should have [told] me. = Đáng lẽ bạn nên nói với tôi. | tell/telling/tells
+I shouldn't have [eaten] so much. = Đáng lẽ tôi không nên ăn nhiều như vậy. | eat/eating/ate
+We could have [won] the game. = Đáng lẽ chúng tôi đã có thể thắng trận đấu. | win/winning/wins
+She should [have] come earlier. = Đáng lẽ cô ấy nên đến sớm hơn. | has/had/be
+It could have [been] worse. = Chuyện đã có thể tệ hơn. | be/being/was
+You shouldn't [have] left the door open. = Đáng lẽ bạn không nên để cửa mở. | has/had/be
+They could have [called] us. = Đáng lẽ họ đã có thể gọi cho chúng tôi. | call/calling/calls
+I should have [studied] more. = Đáng lẽ tôi nên học nhiều hơn. | study/studying/studies
+mix
+You should have [peeled] the mango first. = Đáng lẽ bạn nên gọt vỏ xoài trước. | peel/peeling/peels
+I shouldn't have [eaten] that rotten egg. = Đáng lẽ tôi không nên ăn quả trứng thối đó. | eat/eating/ate
+We could have [grilled] the chicken. = Đáng lẽ chúng ta đã có thể nướng con gà. | grill/grilling/grills
+It is still raw. He should have [roasted] it longer. = Nó vẫn còn sống. Đáng lẽ anh ấy nên quay nó lâu hơn. | roast/roasting/roasts
+You shouldn't [have] bought them. They aren't ripe. = Đáng lẽ bạn không nên mua chúng. Chúng chưa chín. | has/had/be
+The tea is bitter. You should have [put] sugar in it. = Trà đắng quá. Đáng lẽ bạn nên cho đường vào. | putting/to put/puts
+She could have [steamed] the fish. = Đáng lẽ cô ấy đã có thể hấp con cá. | steam/steaming/steams
+We should have [kept] the leftovers. = Đáng lẽ chúng ta nên giữ lại đồ ăn thừa. | keep/keeping/keeps
+I shouldn't have [chopped] so many onions. = Đáng lẽ tôi không nên băm nhiều hành như vậy. | chop/chopping/chops
+talk
+How was the fish? = Cá thế nào?
+It was still raw! We should have grilled it longer. = Vẫn còn sống! Đáng lẽ mình nên nướng lâu hơn.
+And the fruit? = Còn trái cây?
+The mango wasn't ripe. I shouldn't have eaten it! = Xoài chưa chín. Đáng lẽ mình không nên ăn!
+
+# 114
+frown 😠 Why | are you | frowning? = Sao | bạn lại | cau mày thế?
+yawn 🥱 The students | yawned | during the long lecture. = Sinh viên | ngáp | trong suốt bài giảng dài.
+sneeze 🤧 I always sneeze | when there is pepper | in my soup. = Tôi luôn hắt hơi | khi có hạt tiêu | trong súp.
+blink 👀 Don't blink! | I am taking | a photo. = Đừng chớp mắt! | Tôi đang chụp | ảnh.
+nod 🙂 She nodded | and smiled | at me. = Cô ấy gật đầu | và mỉm cười | với tôi.
+shrug 🤷 He shrugged | because he didn't know | the answer. = Anh ấy nhún vai | vì không biết | câu trả lời.
+wave 👋 The baby | is waving | to you! = Em bé | đang vẫy tay | với bạn kìa!
+bow 🙇 The actors | bowed | to the audience. = Các diễn viên | cúi chào | khán giả.
+kneel 🧎 The old man | is kneeling | in front of the tomb. = Ông cụ | đang quỳ | trước ngôi mộ.
+whistle 😗 My uncle | can whistle | this melody. = Chú tôi | biết huýt sáo | giai điệu này.
+>
+I wish I could whistle. = Ước gì mình biết huýt sáo.
+It isn't hard. Listen! = Có khó gì đâu. Nghe này!
+Stop! Now there are ten dogs behind us! = Dừng lại! Giờ có mười con chó sau lưng mình kìa!
+I wish I had learned to run faster! = Ước gì mình đã tập chạy nhanh hơn!
+? What do you wish you could do? = Bạn ước mình biết làm gì?
+I wish I could play the violin like my cousin. I wish I were taller too because all my friends play basketball.
+@ Bức ảnh cả lớp
+A man with a big camera has come to Mai's school today. = Hôm nay một chú mang máy ảnh to đến trường của Mai.
+"Smile, and don't blink!" he says. One, two, three! Minh blinks. "I wish I hadn't done that," he says. = "Cười lên, và đừng chớp mắt!" chú nói. Một, hai, ba! Minh chớp mắt. "Ước gì mình đừng làm thế," cậu nói.
+The next time Tom sneezes, and Nam yawns. The man frowns. = Lần sau thì Tom hắt hơi, còn Nam ngáp. Chú cau mày.
+"If only you could stop for one minute!" he shouts. The students nod. = "Giá mà các cháu dừng lại được một phút!" chú hét lên. Cả lớp gật đầu.
+Now everyone is smiling, but the teacher is waving to a friend. = Giờ thì ai cũng cười, nhưng cô giáo lại đang vẫy tay với một người bạn.
+After ten photos the man kneels on the grass. "I wish I had learned to cook," he whispers. = Chụp đến lần thứ mười, chú quỳ xuống bãi cỏ. "Ước gì ngày xưa mình học nấu ăn," chú thì thầm.
+On Friday the photos arrive. In the funniest one, Minh is blinking, Tom is sneezing, and Nam is yawning. = Thứ Sáu, ảnh được gửi đến. Trong bức buồn cười nhất, Minh đang chớp mắt, Tom đang hắt hơi, còn Nam đang ngáp.
+"I wish every photo were like this!" laughs Mai, and she puts it on her wall. = "Ước gì bức ảnh nào cũng thế này!" Mai cười rồi treo nó lên tường.
+- Lần chụp đầu tiên, ai chớp mắt? | Minh | Tom | Nam | Mai
+- Lần chụp sau đó, Tom làm gì? | Hắt hơi | Ngáp | Vẫy tay | Huýt sáo
+- Mai treo bức ảnh nào lên tường? | Bức buồn cười nhất | Bức ai cũng nhìn thẳng | Bức chỉ có cô giáo | Bức chụp chú thợ ảnh
+easy
+I wish I [had] a dog. = Ước gì tôi có một con chó. | have/has/having
+She wishes she [were] taller. = Cô ấy ước mình cao hơn. | is/be/being | She wishes she was taller
+I wish I [could] fly. = Ước gì tôi biết bay. | can/will/am
+We wish it [weren't] raining. = Chúng tôi ước gì trời đừng mưa. | isn't/doesn't/didn't | We wish it wasn't raining
+He wishes he [had] studied more. = Anh ấy ước gì mình đã học nhiều hơn. | has/have/was
+I wish I [knew] the answer. = Ước gì tôi biết câu trả lời. | know/knows/known
+If only I [had] more time! = Giá mà tôi có thêm thời gian! | have/has/having
+I wish I [hadn't] said that. = Ước gì tôi đã không nói điều đó. | haven't/don't/wasn't
+mix
+She wishes she [could] whistle. = Cô ấy ước mình biết huýt sáo. | can/will/is
+I wish I [didn't] sneeze so much. = Ước gì tôi đừng hắt hơi nhiều như vậy. | don't/doesn't/am not
+He wishes he [had] waved to her. = Anh ấy ước gì mình đã vẫy tay chào cô ấy. | has/have/was
+I wish my father [weren't] frowning. = Ước gì bố tôi đừng cau mày. | isn't/doesn't/didn't | I wish my father wasn't frowning
+If only I [hadn't] blinked! = Giá mà tôi đã không chớp mắt! | haven't/don't/wasn't
+We wish the actors [had] bowed to us. = Chúng tôi ước gì các diễn viên đã cúi chào mình. | have/has/were
+I wish he had [nodded], not shrugged. = Ước gì anh ấy đã gật đầu chứ không nhún vai. | nod/nodding/nods
+She wishes her students [didn't] yawn all day. = Cô ấy ước gì học sinh đừng ngáp cả ngày. | don't/doesn't/aren't
+talk
+Why are you yawning? = Sao bạn ngáp thế?
+I wish I had slept more. And you are frowning! = Ước gì mình đã ngủ nhiều hơn. Còn bạn thì đang cau mày kìa!
+I wish this meeting were shorter. = Mình ước gì cuộc họp này ngắn hơn.
+If only we could whistle and dance! = Giá mà mình được huýt sáo và nhảy múa!
+
+# 115
+adventure 🗺️ Every trip | with my uncle | is an adventure. = Chuyến đi nào | với chú tôi | cũng là một cuộc phiêu lưu.
+explorer 🤠 The explorer | found a cave | behind the waterfall. = Nhà thám hiểm | đã tìm thấy một hang động | phía sau thác nước.
+backpacker 🎒 The backpackers | slept | at the station. = Những khách du lịch ba lô | đã ngủ | ở nhà ga.
+compass 🧭 A compass | always finds | north. = La bàn | luôn tìm ra | hướng bắc.
+trail 🥾 Follow | this trail | to the lake. = Hãy đi theo | đường mòn này | ra hồ.
+summit 🏔️ There is | a small flag | on the summit. = Có | một lá cờ nhỏ | trên đỉnh núi.
+wilderness 🌲 There are | bears and wolves | in the wilderness. = Có | gấu và sói | trong vùng hoang dã.
+paddle 🛶 I lost | my paddle | in the river. = Tôi đã làm mất | mái chèo | dưới sông.
+parachute 🪂 Don't jump | without | a parachute! = Đừng nhảy | nếu không có | dù!
+scuba diving 🤿 My sister | goes scuba diving | every summer. = Chị tôi | đi lặn biển | mỗi mùa hè.
+>
+By noon tomorrow, we will have reached the summit! = Đến trưa mai, chúng mình sẽ lên tới đỉnh núi rồi!
+And by one o'clock, I will have eaten all our sandwiches. = Và đến một giờ thì mình đã ăn hết bánh mì của cả bọn rồi.
+Did you bring the compass? = Bạn có mang la bàn không?
+No, but I brought ten sandwiches! = Không, nhưng mình mang mười cái bánh mì!
+? What will you have done by ten o'clock tonight? = Đến mười giờ tối nay bạn sẽ làm xong những gì?
+By ten o'clock tonight, I will have finished my homework and washed the plates. I will have read ten pages of my new book too.
+@ Cuộc phiêu lưu trong vườn
+Nam and Tom are planning a big adventure in the garden. = Nam và Tom đang lên kế hoạch cho một cuộc phiêu lưu lớn trong vườn.
+"By nine o'clock we will have crossed the wilderness," says Nam. The wilderness is his mother's flowers. = "Đến chín giờ chúng ta sẽ vượt qua vùng hoang dã," Nam nói. Vùng hoang dã chính là luống hoa của mẹ.
+"By ten we will have reached the summit!" says Tom. The summit is an old lemon tree. = "Đến mười giờ chúng ta sẽ lên tới đỉnh núi!" Tom nói. Đỉnh núi là một cây chanh già.
+They have a compass, an umbrella for a parachute and two big spoons for paddles. = Hai bạn có la bàn, một cái ô làm dù và hai cái thìa to làm mái chèo.
+Nam's mother opens the window. "By the time you come back, your sister will have eaten the chocolate cake!" = Mẹ Nam mở cửa sổ. "Lúc các con quay về thì em con đã ăn hết bánh sô-cô-la rồi đấy!"
+The two explorers look at the summit. They look at the kitchen. = Hai nhà thám hiểm nhìn lên đỉnh núi. Rồi nhìn vào bếp.
+In one minute they have crossed the wilderness again, and they are sitting at the table. = Chỉ một phút sau, họ đã băng ngược qua vùng hoang dã và ngồi vào bàn.
+"The best adventures," says Tom with a full mouth, "always finish in the kitchen." = "Những cuộc phiêu lưu hay nhất," Tom nói với cái miệng đầy bánh, "luôn kết thúc trong bếp."
+- "Vùng hoang dã" thật ra là gì? | Luống hoa của mẹ | Khu rừng | Sa mạc | Công viên
+- Hai bạn dùng gì làm dù? | Cái ô | Cái chăn | Tấm rèm | Cái mũ
+- Vì sao hai nhà thám hiểm quay về? | Vì sợ em ăn hết bánh | Vì trời mưa | Vì bị lạc | Vì mất la bàn
+easy
+By noon, we will have [finished]. = Đến trưa, chúng tôi sẽ xong. | finish/finishing/finishes
+She will [have] left by ten o'clock. = Đến mười giờ thì cô ấy đã đi rồi. | has/had/be | By ten o'clock, she will have left
+By the time you wake up, I will have [gone]. = Khi bạn thức dậy thì tôi đã đi rồi. | go/going/went | By the time you wake up, I will have left
+They won't have [eaten] by six. = Đến sáu giờ họ vẫn chưa ăn đâu. | eat/eating/ate
+He [will] have read the book by Friday. = Đến thứ Sáu anh ấy sẽ đọc xong quyển sách. | is/has/does | By Friday, he will have read the book
+[By] next month, we will have sold the car. = Đến tháng sau, chúng tôi sẽ bán xong chiếc xe. | In/At/Until
+I will have [slept] for ten hours by nine. = Đến chín giờ thì tôi đã ngủ được mười tiếng. | sleep/sleeping/sleeps
+Will you have [done] it by tomorrow? = Đến ngày mai bạn sẽ làm xong việc đó chưa? | do/doing/did
+mix
+By noon, the explorers will have [reached] the summit. = Đến trưa, các nhà thám hiểm sẽ lên tới đỉnh núi. | reach/reaching/reaches
+By Sunday, they will [have] crossed the wilderness. = Đến Chủ nhật, họ sẽ vượt qua vùng hoang dã. | has/had/be
+The backpackers will have [left] the trail by ten. = Đến mười giờ, những khách ba lô sẽ rời khỏi đường mòn. | leave/leaving/leaves
+We won't have [found] the compass by tonight. = Đến tối nay chúng tôi vẫn chưa tìm thấy la bàn đâu. | find/finding/finds
+She will have [been] scuba diving ten times by next year. = Đến năm sau, cô ấy sẽ đi lặn biển được mười lần. | be/being/was
+[By] the time we wake up, the adventure will have started. = Khi chúng ta thức dậy thì cuộc phiêu lưu đã bắt đầu rồi. | In/At/Until
+In one minute, he will have [opened] his parachute. = Một phút nữa là anh ấy sẽ mở dù xong. | open/opening/opens
+They will have [lost] both paddles by noon! = Đến trưa thể nào họ cũng làm mất cả hai mái chèo! | lose/losing/loses
+talk
+When will you reach the summit? = Khi nào bạn lên tới đỉnh núi?
+By noon, we will have reached the summit. = Đến trưa chúng mình sẽ lên tới đỉnh.
+And when will you cross the wilderness? = Thế khi nào các bạn vượt qua vùng hoang dã?
+We will have crossed it by the time you wake up! = Lúc bạn thức dậy thì chúng mình đã vượt qua nó rồi!

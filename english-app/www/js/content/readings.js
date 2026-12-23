@@ -2012,5 +2012,275 @@
       ['Cuối cùng ai bước vào quán pizza?', 'Mẹ', 'Ông nội', 'Cô giáo', 'Bác sĩ'],
     ],
   });
+  R(101, {
+    title: 'Bà lên thành phố',
+    text: [
+      ["Lan's grandmother is used to village life. Last week she came to the city for the first time.", 'Bà của Lan đã quen với cuộc sống ở làng. Tuần trước, lần đầu tiên bà lên thành phố.'],
+      ['"I am not used to elevators!" she said, and she climbed ten floors with her suitcase.', '"Bà không quen đi thang máy!" bà nói rồi xách va li leo bộ mười tầng lầu.'],
+      ["She isn't used to getting up late, so she cooks fish soup at four o'clock every morning.", 'Bà không quen dậy muộn, nên bốn giờ sáng nào bà cũng nấu súp cá.'],
+      ["At first the neighbors were angry. They weren't used to fish soup at four in the morning!", 'Lúc đầu hàng xóm tức lắm. Họ đâu quen với súp cá lúc bốn giờ sáng!'],
+      ['But she has a friendly personality, and she carried a bowl of soup to every door.', 'Nhưng bà có tính tình thân thiện, và bà mang đến từng nhà một bát súp.'],
+      ['Now the neighbors are getting used to it. They get up early, eat with her and laugh a lot.', 'Giờ thì hàng xóm đang quen dần. Họ dậy sớm, ăn cùng bà và cười rất nhiều.'],
+      ['Yesterday she went back to her village.', 'Hôm qua bà về lại làng.'],
+      ["At four o'clock this morning, ten hungry people were standing outside Lan's door!", 'Bốn giờ sáng nay, mười người đói bụng đứng chờ trước cửa nhà Lan!'],
+    ],
+    qs: [
+      ['Vì sao bà leo bộ mười tầng lầu?', 'Vì bà không quen đi thang máy', 'Vì thang máy hỏng', 'Vì bà muốn tập thể dục', 'Vì Lan bảo thế'],
+      ['Lúc đầu hàng xóm thấy thế nào?', 'Tức giận', 'Rất vui', 'Buồn', 'Sợ hãi'],
+      ['Bà mang gì đến từng nhà?', 'Một bát súp', 'Một bó hoa', 'Bánh ngọt', 'Một con cá'],
+    ],
+  });
+  R(102, {
+    title: 'Hiệu trưởng một ngày',
+    text: [
+      ['Today the principal is sick, and he lets Minh be the principal for one day.', 'Hôm nay thầy hiệu trưởng bị ốm, và thầy cho Minh làm hiệu trưởng một ngày.'],
+      ['Minh sits at the big desk. "I will let everyone play football all morning!" he says.', 'Minh ngồi vào chiếc bàn lớn. "Em sẽ cho mọi người đá bóng cả buổi sáng!" cậu nói.'],
+      ['He gets the cook to put ten different ice creams on the lunch menu.', 'Cậu nhờ đầu bếp đưa mười loại kem khác nhau vào thực đơn bữa trưa.'],
+      ['After lunch he makes the teachers do homework.', 'Sau bữa trưa, cậu bắt các thầy cô làm bài tập về nhà.'],
+      ["But at two o'clock, a lot of students come to his office. \"The ice cream made us sick!\" they say.", 'Nhưng đến hai giờ, rất nhiều học sinh kéo đến văn phòng. "Tại kem mà chúng em ốm!" các bạn nói.'],
+      ['The teachers come too. "We have finished our homework. Now you have to read every page!"', 'Các thầy cô cũng đến. "Thầy cô làm bài xong rồi. Giờ em phải đọc từng trang nhé!"'],
+      ["Minh reads until six o'clock, and he calls the principal.", 'Minh đọc đến tận sáu giờ rồi gọi cho thầy hiệu trưởng.'],
+      ['"Please come back tomorrow," he says. "Let me be a student again!"', '"Ngày mai thầy đi làm lại đi ạ," cậu nói. "Cho em làm học sinh lại đi!"'],
+    ],
+    qs: [
+      ['Vì sao Minh được làm hiệu trưởng?', 'Vì thầy hiệu trưởng bị ốm', 'Vì Minh học giỏi nhất', 'Vì Minh thắng cuộc thi', 'Vì hôm đó là sinh nhật Minh'],
+      ['Sau bữa trưa Minh bắt các thầy cô làm gì?', 'Làm bài tập về nhà', 'Đá bóng', 'Dọn vệ sinh', 'Nấu ăn'],
+      ['Cuối cùng Minh muốn gì?', 'Được làm học sinh trở lại', 'Làm hiệu trưởng thêm một ngày', 'Ăn thêm kem', 'Nghỉ học'],
+    ],
+  });
+  R(103, {
+    title: 'Kiệt tác của Mimi',
+    text: [
+      ['Mai has a white canvas, and she wants to do a portrait of Mimi, her rabbit.', 'Mai có một tấm vải vẽ trắng và muốn vẽ chân dung Mimi, con thỏ của mình.'],
+      ['But Mimi neither sits nor stands. She just runs.', 'Nhưng Mimi chẳng chịu ngồi cũng chẳng chịu đứng. Nó cứ chạy.'],
+      ['She jumps into both the red bowl and the blue bowl, and she runs across the canvas!', 'Nó nhảy vào cả bát màu đỏ lẫn bát màu xanh rồi chạy ngang tấm vải!'],
+      ['"Now it is neither a portrait nor a painting!" shouts Mai.', '"Giờ nó chẳng ra chân dung mà cũng chẳng ra bức tranh!" Mai hét lên.'],
+      ['Her uncle, who is an architect, looks at it for a long time.', 'Chú của Mai, một kiến trúc sư, ngắm nó rất lâu.'],
+      ['"It is not only beautiful but also exciting! Who is the artist?" he asks.', '"Nó không chỉ đẹp mà còn thú vị nữa! Họa sĩ là ai thế?" chú hỏi.'],
+      ['On Sunday both Mai and Mimi are at a big exhibition in the city gallery.', 'Chủ nhật, cả Mai lẫn Mimi đều có mặt ở cuộc triển lãm lớn tại phòng trưng bày thành phố.'],
+      ['Everyone wants to buy the masterpiece, but the artist just wants a carrot.', 'Ai cũng muốn mua kiệt tác, còn "họa sĩ" chỉ muốn một củ cà rốt.'],
+    ],
+    qs: [
+      ['Mai định vẽ gì?', 'Chân dung con thỏ Mimi', 'Chân dung chú', 'Một tòa nhà', 'Một bó hoa'],
+      ['Mimi đã làm gì với tấm vải?', 'Chạy ngang qua với chân đầy màu', 'Ngồi yên bên cạnh', 'Ăn mất một góc', 'Làm đổ nước lên'],
+      ['Chú của Mai làm nghề gì?', 'Kiến trúc sư', 'Họa sĩ', 'Giáo viên', 'Bác sĩ'],
+    ],
+  });
+  R(104, {
+    title: 'Buổi hòa nhạc của Tom',
+    text: [
+      ['Tom plays the drum in the school orchestra. Tonight the concert starts at seven.', 'Tom chơi trống trong dàn nhạc của trường. Tối nay buổi hòa nhạc bắt đầu lúc bảy giờ.'],
+      ["At six o'clock he stops to buy a sandwich, and he forgets to look at the time.", 'Sáu giờ, cậu dừng lại mua bánh mì và quên xem giờ.'],
+      ['When he arrives, the orchestra is playing, and the conductor is looking at him angrily.', 'Khi cậu đến nơi, dàn nhạc đang chơi, còn nhạc trưởng nhìn cậu đầy tức giận.'],
+      ['Tom runs to the stage, but where is his drum? He remembers putting it on the bus!', 'Tom chạy lên sân khấu, nhưng cái trống đâu rồi? Cậu nhớ là đã để nó trên xe buýt!'],
+      ['So he starts playing on a chair with two spoons.', 'Thế là cậu bắt đầu gõ lên ghế bằng hai cái thìa.'],
+      ['The rhythm is so good that the audience stops talking and starts to dance!', 'Nhịp điệu hay đến nỗi khán giả ngừng nói chuyện và bắt đầu nhảy múa!'],
+      ["The applause doesn't stop for ten minutes.", 'Tiếng vỗ tay không ngớt suốt mười phút.'],
+      ['"Next time," whispers the conductor, "remember to forget your drum again!"', '"Lần sau," nhạc trưởng thì thầm, "nhớ quên trống nữa nhé!"'],
+    ],
+    qs: [
+      ['Vì sao Tom đến muộn?', 'Vì dừng lại mua bánh mì và quên xem giờ', 'Vì kẹt xe', 'Vì ngủ quên', 'Vì trời mưa'],
+      ['Tom để quên trống ở đâu?', 'Trên xe buýt', 'Ở nhà', 'Ở tiệm bánh', 'Trong lớp'],
+      ['Cuối cùng Tom chơi bằng gì?', 'Cái ghế và hai cái thìa', 'Đàn guitar', 'Cái nồi', 'Quả bóng'],
+    ],
+  });
+  R(105, {
+    title: 'Kho báu trong vườn',
+    text: [
+      ["Minh has an ancient map found in his grandfather's desk.", 'Minh có một tấm bản đồ cổ tìm thấy trong bàn của ông.'],
+      ["\"Look at the red circle next to the lemon tree! It is a king's treasure!\" he shouts.", '"Nhìn vòng tròn đỏ cạnh cây chanh này! Kho báu của một vị vua!" cậu hét lên.'],
+      ['He calls his friends playing in the street, and they bring spoons and forks.', 'Cậu gọi đám bạn đang chơi ngoài phố, và cả bọn mang theo thìa với nĩa.'],
+      ['After two hours they find an old suitcase under the tree.', 'Sau hai tiếng, cả bọn tìm thấy một chiếc va li cũ dưới gốc cây.'],
+      ['There is no money in it. There is just a small car, a ball and a card written by a child.', 'Trong đó không có tiền. Chỉ có một chiếc ô tô nhỏ, một quả bóng và một tấm thiệp do một đứa trẻ viết.'],
+      ['"I am the king of this garden, and this is my treasure. I am eight years old."', '"Ta là vua của khu vườn này, và đây là kho báu của ta. Ta tám tuổi."'],
+      ["\"You found it!\" laughs the old man standing behind them. It is Minh's grandfather!", '"Các cháu tìm ra rồi!" ông cụ đứng sau lưng cả bọn cười. Là ông của Minh!'],
+      ['That evening the king of the garden plays with his little car until dinner.', 'Chiều hôm đó, "vua khu vườn" chơi với chiếc ô tô nhỏ đến tận bữa tối.'],
+    ],
+    qs: [
+      ['Minh tìm thấy bản đồ ở đâu?', 'Trong bàn của ông', 'Trong viện bảo tàng', 'Dưới gốc cây', 'Trong thư viện'],
+      ['Trong va li có gì?', 'Ô tô nhỏ, quả bóng và tấm thiệp', 'Rất nhiều tiền', 'Quần áo cũ', 'Vương miện'],
+      ['"Vua khu vườn" là ai?', 'Ông của Minh', 'Minh', 'Bác hàng xóm', 'Một vị vua cổ đại'],
+    ],
+  });
+  R(106, {
+    title: 'Bầu lớp trưởng',
+    text: [
+      ["There is an election in Nam's classroom today. Both Nam and Mai want to be the president.", 'Hôm nay lớp Nam có một cuộc bầu cử. Cả Nam lẫn Mai đều muốn làm lớp trưởng.'],
+      ['"Vote for me!" says Nam. "My policy is very short: no homework!"', '"Hãy bầu cho mình!" Nam nói. "Chính sách của mình rất ngắn gọn: không bài tập về nhà!"'],
+      ["The students love it. However, the teacher doesn't smile.", 'Các bạn mê lắm. Tuy nhiên, cô giáo thì không cười.'],
+      ['"I will plant ten trees," says Mai. "Moreover, I will help everyone with math."', '"Mình sẽ trồng mười cái cây," Mai nói. "Hơn nữa, mình sẽ giúp mọi người học toán."'],
+      ['All the young citizens vote. Nam gets nine votes, and Mai gets ten.', 'Tất cả các "công dân" nhỏ tuổi bỏ phiếu. Nam được chín phiếu, Mai được mười phiếu.'],
+      ['"Who voted for Mai?" asks Nam. "I did," whispers Minh, his best friend.', '"Ai bầu cho Mai thế?" Nam hỏi. "Mình đấy," Minh, bạn thân nhất của cậu, thì thầm.'],
+      ["\"I need help with math. Otherwise, my mother won't let me play football with you!\"", '"Mình cần người giúp môn toán. Nếu không, mẹ không cho mình đá bóng với cậu đâu!"'],
+      ['Nam laughs. "I need help too. Therefore, next year I will vote for Mai!"', 'Nam cười. "Mình cũng cần giúp. Vì vậy, năm sau mình sẽ bầu cho Mai!"'],
+    ],
+    qs: [
+      ['Chính sách của Nam là gì?', 'Không có bài tập về nhà', 'Trồng cây', 'Ăn kem mỗi ngày', 'Nghỉ học thứ Sáu'],
+      ['Ai thắng cuộc bầu cử?', 'Mai', 'Nam', 'Minh', 'Cô giáo'],
+      ['Vì sao Minh bầu cho Mai?', 'Vì cần Mai giúp môn toán', 'Vì giận Nam', 'Vì thích trồng cây', 'Vì được cho kem'],
+    ],
+  });
+  R(107, {
+    title: 'Phiên tòa trong bếp',
+    text: [
+      ["There is a trial in the kitchen. Nam's father is the judge. Someone has eaten the fish!", 'Trong bếp có một phiên tòa. Bố Nam làm thẩm phán. Ai đó đã ăn mất con cá!'],
+      ['"The cat must be guilty," says Nam. "She loves fish."', '"Chắc hẳn con mèo có tội," Nam nói. "Nó mê cá lắm."'],
+      ["\"It can't be her,\" says his sister. \"She has been sleeping on my bed all afternoon. She is innocent!\"", '"Không thể là nó được," em gái cậu nói. "Cả chiều nay nó ngủ trên giường em. Nó vô tội!"'],
+      ["The judge looks at the next suspect, Nam's grandfather, who is reading a newspaper.", 'Thẩm phán nhìn sang nghi phạm tiếp theo, ông của Nam, đang đọc báo.'],
+      ["\"It can't be me,\" he says. \"I don't have any teeth!\"", '"Không thể là ông," ông nói. "Ông làm gì còn răng!"'],
+      ["Nam's sister finds some evidence under the table: a fish bone and a red sock.", 'Em gái Nam tìm thấy bằng chứng dưới bàn: một khúc xương cá và một chiếc tất đỏ.'],
+      ["Everyone looks at the judge's feet. He is wearing just one red sock!", 'Mọi người nhìn xuống chân thẩm phán. Ông chỉ đi có một chiếc tất đỏ!'],
+      ['"I confess!" laughs his father. The penalty? He must wash the plates for a week.', '"Bố thú nhận!" bố cậu cười. Hình phạt ư? Bố phải rửa bát một tuần.'],
+    ],
+    qs: [
+      ['Vì sao con mèo vô tội?', 'Vì nó ngủ suốt buổi chiều', 'Vì nó không thích cá', 'Vì nó bị ốm', 'Vì nó ở ngoài vườn'],
+      ['Bằng chứng dưới bàn là gì?', 'Khúc xương cá và chiếc tất đỏ', 'Một cái nĩa', 'Chiếc kính của ông', 'Một sợi lông mèo'],
+      ['Ai đã ăn con cá?', 'Bố của Nam', 'Con mèo', 'Ông của Nam', 'Em gái của Nam'],
+    ],
+  });
+  R(108, {
+    title: 'Trận chiến gối',
+    text: [
+      ["Last night there was a big battle in Nam's bedroom. Nam and Tom were one army, and Nam's two sisters were the enemy.", 'Tối qua có một trận chiến lớn trong phòng ngủ của Nam. Nam và Tom là một đội quân, còn hai em gái của Nam là kẻ địch.'],
+      ['The weapons were pillows, and the shields were two old suitcases.', 'Vũ khí là gối, còn khiên là hai chiếc va li cũ.'],
+      ['The girls attacked first. Nam defended his bed, but Tom was eating a cake.', 'Phe con gái tấn công trước. Nam giữ giường của mình, còn Tom thì mải ăn bánh.'],
+      ['In two minutes the enemy had taken the bed!', 'Chỉ hai phút sau, kẻ địch đã chiếm được cái giường!'],
+      ['"If you had defended the door, we would have won!" shouted Nam.', '"Nếu cậu giữ cửa thì bọn mình đã thắng rồi!" Nam hét.'],
+      ["\"If I hadn't finished the cake, they would have taken it too!\" said Tom.", '"Nếu mình không ăn hết bánh thì chúng nó cũng đã lấy mất rồi!" Tom nói.'],
+      ["The door opened, and Nam's mother looked at the lamp. There was a pillow on it!", 'Cửa mở ra, và mẹ Nam nhìn lên cái đèn. Có một cái gối nằm trên đó!'],
+      ["\"If you had gone to bed early, you wouldn't have had to clean this room now!\" So both armies lost the battle.", '"Nếu các con đi ngủ sớm thì giờ đã không phải dọn phòng!" Thế là cả hai đội quân đều thua trận.'],
+    ],
+    qs: [
+      ['Vũ khí trong trận chiến là gì?', 'Gối', 'Bóng', 'Va li', 'Chăn'],
+      ['Vì sao Tom không giữ cửa?', 'Vì mải ăn bánh', 'Vì ngủ quên', 'Vì sợ', 'Vì bị thương'],
+      ['Cuối cùng cả bọn phải làm gì?', 'Dọn phòng', 'Rửa bát', 'Xin lỗi hàng xóm', 'Học bài'],
+    ],
+  });
+  R(109, {
+    title: 'Chiếc xe của ông',
+    text: [
+      ["Nam's grandfather has a very old car, and he never has it repaired.", 'Ông của Nam có một chiếc ô tô rất cũ, và ông chẳng bao giờ đem đi sửa.'],
+      ["\"You should have the brakes checked, the tires changed and the windshield cleaned!\" says Nam's father.", '"Bố nên cho kiểm tra phanh, thay lốp và lau kính chắn gió đi!" bố Nam nói.'],
+      ['So on Monday his grandfather has the engine repaired. On Tuesday he has new tires put on.', 'Thế là thứ Hai ông cho sửa động cơ. Thứ Ba ông cho lắp lốp mới.'],
+      ['On Wednesday he gets the old steering wheel changed. The car is like new!', 'Thứ Tư ông cho thay cái vô lăng cũ. Chiếc xe như mới!'],
+      ['On Thursday the family goes on a trip, but there is a very long traffic jam.', 'Thứ Năm cả nhà đi chơi, nhưng đường kẹt xe rất dài.'],
+      ['They wait in one lane for two hours. An old pedestrian walks past them with her dog.', 'Họ chờ trên một làn đường suốt hai tiếng. Một bà cụ dắt chó đi bộ ngang qua.'],
+      ['Ten minutes later she comes back with an ice cream and waits next to their window.', 'Mười phút sau, bà quay lại với một cây kem và đứng cạnh cửa xe của họ.'],
+      ['"Next time," laughs his grandfather, "I will have my shoes repaired, not my car!"', '"Lần sau," ông cười, "ông sẽ đem giày đi sửa chứ không sửa xe nữa!"'],
+    ],
+    qs: [
+      ['Thứ Hai ông cho sửa gì?', 'Động cơ', 'Lốp xe', 'Vô lăng', 'Kính chắn gió'],
+      ['Vì sao chuyến đi bị chậm?', 'Vì kẹt xe', 'Vì xe hỏng', 'Vì trời mưa', 'Vì ông quên đường'],
+      ['Vì sao ông muốn đem giày đi sửa?', 'Vì đi bộ còn nhanh hơn đi xe', 'Vì giày bị rách khi leo núi', 'Vì xe đã bị bán', 'Vì ông sắp đi nhảy'],
+    ],
+  });
+  R(110, {
+    title: 'Chú vịt ở đài phun nước',
+    text: [
+      ['There is an old fountain in the city, very near the highway.', 'Trong thành phố có một đài phun nước cũ, rất gần đường cao tốc.'],
+      ['In spite of the noise, a white duck comes to it every morning.', 'Bất chấp tiếng ồn, sáng nào một con vịt trắng cũng đến đó.'],
+      ['The residents love her. They have lunch on the sidewalk and give her some bread.', 'Cư dân ở đó rất quý nó. Họ ăn trưa trên vỉa hè và cho nó vài mẩu bánh mì.'],
+      ['Last summer the duck had six babies. One day she decided to take them to the lake.', 'Mùa hè năm ngoái, con vịt có sáu con con. Một hôm, nó quyết định đưa đàn con ra hồ.'],
+      ['Despite the traffic, she walked straight across the highway!', 'Bất chấp xe cộ, nó đi thẳng qua đường cao tốc!'],
+      ['All the cars stopped. Although everyone was late for work, they smiled and took photos.', 'Tất cả xe cộ dừng lại. Dù ai cũng trễ giờ làm, họ vẫn mỉm cười và chụp ảnh.'],
+      ['A police officer walked in front of the ducks and said "please" and "thank you" to every driver.', 'Một anh cảnh sát đi trước đàn vịt, nói "làm ơn" và "cảm ơn" với từng tài xế.'],
+      ['Now there is a small tunnel under the highway. The label on it says: "Ducks First!"', 'Giờ dưới đường cao tốc có một đường hầm nhỏ. Tấm biển trên đó ghi: "Ưu tiên vịt!"'],
+    ],
+    qs: [
+      ['Sáng nào con vịt cũng đến đâu?', 'Đài phun nước gần đường cao tốc', 'Cái ao trong làng', 'Vỉa hè trước chợ', 'Bờ sông'],
+      ['Con vịt đưa đàn con đi đâu?', 'Ra hồ', 'Đến trường', 'Về nông trại', 'Ra chợ'],
+      ['Giờ dưới đường cao tốc có gì?', 'Một đường hầm nhỏ cho vịt', 'Một cây cầu', 'Một cái hồ', 'Một cửa hàng'],
+    ],
+  });
+  R(111, {
+    title: 'Căn phòng của bà cụ',
+    text: [
+      ["Mai's cousin is looking for a comfortable and affordable room.", 'Anh họ của Mai đang tìm một căn phòng thoải mái và giá vừa phải.'],
+      ['The first room is cheap, but the stairs are dangerous, and the furniture is useless.', 'Phòng đầu tiên thì rẻ, nhưng cầu thang nguy hiểm, còn đồ đạc thì vô dụng.'],
+      ['The next room is beautiful, but the rent is too expensive for a student.', 'Phòng tiếp theo thì đẹp, nhưng tiền thuê quá đắt với một sinh viên.'],
+      ['The last landlord is a friendly old woman. "The rent is cheap," she says, "but please read the lease carefully."', 'Chủ nhà cuối cùng là một bà cụ thân thiện. "Tiền thuê rẻ lắm," bà nói, "nhưng cháu đọc kỹ hợp đồng nhé."'],
+      ['He reads: "The tenant must have dinner with the landlord every evening."', 'Anh đọc: "Người thuê phải ăn tối cùng chủ nhà mỗi tối."'],
+      ['That evening the table is full, and the soup is delicious. "Are you a professional chef?" he asks.', 'Tối hôm đó, bàn ăn đầy ắp, và món súp ngon tuyệt. "Bà là đầu bếp chuyên nghiệp ạ?" anh hỏi.'],
+      ['"No," she smiles. "My children are in the city, and a big table is useless for one old woman."', '"Không," bà mỉm cười. "Con cái bà ở thành phố cả, mà bàn to thế này thì một bà già dùng làm gì."'],
+      ['A year later he is heavier and happier, and he never forgets to pay the rent!', 'Một năm sau, anh nặng cân hơn, vui vẻ hơn và chẳng bao giờ quên trả tiền thuê!'],
+    ],
+    qs: [
+      ['Vì sao anh không thuê phòng đầu tiên?', 'Vì cầu thang nguy hiểm và đồ đạc vô dụng', 'Vì giá quá đắt', 'Vì xa trường', 'Vì hàng xóm ồn ào'],
+      ['Hợp đồng có điều kiện gì?', 'Ăn tối cùng chủ nhà mỗi tối', 'Dọn nhà mỗi ngày', 'Không được nuôi chó', 'Trả tiền trước một năm'],
+      ['Vì sao bà cụ muốn có người ăn cùng?', 'Vì con cái bà ở xa', 'Vì bà mở nhà hàng', 'Vì bà nấu quá mặn', 'Vì bà sợ trộm'],
+    ],
+  });
+  R(112, {
+    title: 'Chiếc váy quả chanh',
+    text: [
+      ["There is a fashion party at Mai's school. Everyone has to wear something new.", 'Trường Mai có một bữa tiệc thời trang. Ai cũng phải mặc đồ mới.'],
+      ['"I would rather buy a dress," says Mai, "but I have no money."', '"Cháu thích mua váy hơn," Mai nói, "nhưng cháu không có tiền."'],
+      ['"You had better sew one!" says her grandmother, and she takes the old kitchen curtains.', '"Thế thì cháu nên tự may đi!" bà nói rồi lấy mấy tấm rèm bếp cũ.'],
+      ['The curtains have a lemon pattern. "I prefer flowers to lemons," whispers Mai.', 'Rèm có hoa văn hình quả chanh. "Cháu thích hoa hơn chanh," Mai thì thầm.'],
+      ['They sew all night, and her grandmother makes some jewelry from red beans.', 'Hai bà cháu may suốt đêm, và bà làm trang sức từ hạt đậu đỏ.'],
+      ['At the party a famous designer looks at all the expensive dresses and leather jackets.', 'Ở bữa tiệc, một nhà thiết kế nổi tiếng ngắm hết những chiếc váy đắt tiền và áo khoác da.'],
+      ['He stops in front of Mai. "I would rather have this dress than ten others!" he says.', 'Ông dừng lại trước mặt Mai. "Tôi thà có chiếc váy này còn hơn mười chiếc khác!" ông nói.'],
+      ["The next week every shop is selling lemon dresses, and Mai's kitchen still has no curtains!", 'Tuần sau, cửa hàng nào cũng bán váy hình quả chanh, còn bếp nhà Mai thì vẫn chưa có rèm!'],
+    ],
+    qs: [
+      ['Chiếc váy của Mai được may từ gì?', 'Rèm bếp cũ', 'Vải mới mua', 'Khăn của bà', 'Áo khoác da'],
+      ['Hoa văn trên váy là gì?', 'Quả chanh', 'Bông hoa', 'Con thỏ', 'Ngôi sao'],
+      ['Tuần sau có chuyện gì?', 'Cửa hàng nào cũng bán váy hình quả chanh', 'Mai trở thành thợ may', 'Bà mua rèm mới', 'Bữa tiệc bị hoãn'],
+    ],
+  });
+  R(113, {
+    title: 'Bữa tối của Nam và Minh',
+    text: [
+      ["Yesterday Nam and Minh cooked dinner for Nam's family.", 'Hôm qua Nam và Minh nấu bữa tối cho cả nhà Nam.'],
+      ['They peeled the potatoes, but they should have washed them first.', 'Hai bạn gọt khoai tây, nhưng đáng lẽ phải rửa khoai trước.'],
+      ['They chopped ten onions and cried like babies. "We could have chopped just one!" said Minh.', 'Hai bạn băm mười củ hành và khóc như em bé. "Đáng lẽ mình chỉ cần băm một củ thôi!" Minh nói.'],
+      ['They grilled the fish and watched a football game. They should have watched the fish!', 'Hai bạn vừa nướng cá vừa xem bóng đá. Đáng lẽ phải canh con cá mới đúng!'],
+      ['After an hour the fish was black, and the kitchen was full of smoke.', 'Một tiếng sau, con cá đen thui, và căn bếp đầy khói.'],
+      ["Nam's mother opened the fridge. \"You shouldn't have worked so hard,\" she smiled. \"We have leftovers!\"", 'Mẹ Nam mở tủ lạnh. "Các con đâu cần vất vả thế," mẹ cười. "Nhà mình còn đồ ăn thừa mà!"'],
+      ['So they all ate cold leftovers, raw carrots and some ripe mangoes.', 'Thế là cả nhà ăn đồ thừa nguội, cà rốt sống và mấy quả xoài chín.'],
+      ['"It could have been worse," said his father. "You could have invited guests!"', '"Vẫn còn may chán," bố nói. "Các con mà mời cả khách nữa thì sao!"'],
+    ],
+    qs: [
+      ['Đáng lẽ hai bạn nên làm gì trước khi gọt khoai?', 'Rửa khoai', 'Luộc khoai', 'Ăn cơm', 'Bật quạt'],
+      ['Vì sao cá bị cháy đen?', 'Vì hai bạn mải xem bóng đá', 'Vì con cá quá to', 'Vì quên rửa cá', 'Vì ngủ quên'],
+      ['Cuối cùng cả nhà ăn gì?', 'Đồ ăn thừa, cà rốt sống và xoài chín', 'Cá nướng', 'Pizza', 'Cơm gà'],
+    ],
+  });
+  R(114, {
+    title: 'Bức ảnh cả lớp',
+    text: [
+      ["A man with a big camera has come to Mai's school today.", 'Hôm nay một chú mang máy ảnh to đến trường của Mai.'],
+      ["\"Smile, and don't blink!\" he says. One, two, three! Minh blinks. \"I wish I hadn't done that,\" he says.", '"Cười lên, và đừng chớp mắt!" chú nói. Một, hai, ba! Minh chớp mắt. "Ước gì mình đừng làm thế," cậu nói.'],
+      ['The next time Tom sneezes, and Nam yawns. The man frowns.', 'Lần sau thì Tom hắt hơi, còn Nam ngáp. Chú cau mày.'],
+      ['"If only you could stop for one minute!" he shouts. The students nod.', '"Giá mà các cháu dừng lại được một phút!" chú hét lên. Cả lớp gật đầu.'],
+      ['Now everyone is smiling, but the teacher is waving to a friend.', 'Giờ thì ai cũng cười, nhưng cô giáo lại đang vẫy tay với một người bạn.'],
+      ['After ten photos the man kneels on the grass. "I wish I had learned to cook," he whispers.', 'Chụp đến lần thứ mười, chú quỳ xuống bãi cỏ. "Ước gì ngày xưa mình học nấu ăn," chú thì thầm.'],
+      ['On Friday the photos arrive. In the funniest one, Minh is blinking, Tom is sneezing, and Nam is yawning.', 'Thứ Sáu, ảnh được gửi đến. Trong bức buồn cười nhất, Minh đang chớp mắt, Tom đang hắt hơi, còn Nam đang ngáp.'],
+      ['"I wish every photo were like this!" laughs Mai, and she puts it on her wall.', '"Ước gì bức ảnh nào cũng thế này!" Mai cười rồi treo nó lên tường.'],
+    ],
+    qs: [
+      ['Lần chụp đầu tiên, ai chớp mắt?', 'Minh', 'Tom', 'Nam', 'Mai'],
+      ['Lần chụp sau đó, Tom làm gì?', 'Hắt hơi', 'Ngáp', 'Vẫy tay', 'Huýt sáo'],
+      ['Mai treo bức ảnh nào lên tường?', 'Bức buồn cười nhất', 'Bức ai cũng nhìn thẳng', 'Bức chỉ có cô giáo', 'Bức chụp chú thợ ảnh'],
+    ],
+  });
+  R(115, {
+    title: 'Cuộc phiêu lưu trong vườn',
+    text: [
+      ['Nam and Tom are planning a big adventure in the garden.', 'Nam và Tom đang lên kế hoạch cho một cuộc phiêu lưu lớn trong vườn.'],
+      ["\"By nine o'clock we will have crossed the wilderness,\" says Nam. The wilderness is his mother's flowers.", '"Đến chín giờ chúng ta sẽ vượt qua vùng hoang dã," Nam nói. Vùng hoang dã chính là luống hoa của mẹ.'],
+      ['"By ten we will have reached the summit!" says Tom. The summit is an old lemon tree.', '"Đến mười giờ chúng ta sẽ lên tới đỉnh núi!" Tom nói. Đỉnh núi là một cây chanh già.'],
+      ['They have a compass, an umbrella for a parachute and two big spoons for paddles.', 'Hai bạn có la bàn, một cái ô làm dù và hai cái thìa to làm mái chèo.'],
+      ["Nam's mother opens the window. \"By the time you come back, your sister will have eaten the chocolate cake!\"", 'Mẹ Nam mở cửa sổ. "Lúc các con quay về thì em con đã ăn hết bánh sô-cô-la rồi đấy!"'],
+      ['The two explorers look at the summit. They look at the kitchen.', 'Hai nhà thám hiểm nhìn lên đỉnh núi. Rồi nhìn vào bếp.'],
+      ['In one minute they have crossed the wilderness again, and they are sitting at the table.', 'Chỉ một phút sau, họ đã băng ngược qua vùng hoang dã và ngồi vào bàn.'],
+      ['"The best adventures," says Tom with a full mouth, "always finish in the kitchen."', '"Những cuộc phiêu lưu hay nhất," Tom nói với cái miệng đầy bánh, "luôn kết thúc trong bếp."'],
+    ],
+    qs: [
+      ['"Vùng hoang dã" thật ra là gì?', 'Luống hoa của mẹ', 'Khu rừng', 'Sa mạc', 'Công viên'],
+      ['Hai bạn dùng gì làm dù?', 'Cái ô', 'Cái chăn', 'Tấm rèm', 'Cái mũ'],
+      ['Vì sao hai nhà thám hiểm quay về?', 'Vì sợ em ăn hết bánh', 'Vì trời mưa', 'Vì bị lạc', 'Vì mất la bàn'],
+    ],
+  });
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();
