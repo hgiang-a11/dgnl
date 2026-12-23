@@ -3,14 +3,14 @@ import { P, C, E, R, Pth, L, Ln, T, at, g, svg, ground, person, head, star, hear
 import * as O from './objs.mjs';
 import { thermo } from './s06.mjs';
 
-const note = (x, y, s = 1, c = P.purple) => at(x, y, s, Ln('M0 0v-24l14 -4v24', c, 3.6) + E(-4, 0, 6, 4.6, c) + E(10, -4, 6, 4.6, c));
-const thumb = (x, y, s = 1, skin = P.skin, skin2 = P.skin2) => at(x, y, s, R(-14, -6, 26, 30, 9, skin) + R(-4, -30, 11, 30, 5.5, skin) + Ln('M-14 4h20M-14 13h20', skin2, 2) + R(10, -2, 6, 22, 3, skin2, ' opacity=".5"'));
-const bulb = (x, y, s = 1) => at(x, y, s, C(0, 0, 40, '#fff2b0', ' opacity=".55"') + C(0, -2, 20, P.yellow) + R(-9, 14, 18, 12, 3, P.grey2) + Ln('M-9 19h18', P.white, 2) + Ln('M-6 -2l6 6l6 -6', P.orange2, 2.4) + C(-7, -9, 4, 'rgba(255,255,255,.6)') + Ln('M0 -32v-8M24 -24l6 -6M-24 -24l-6 -6M32 -2h8M-32 -2h-8', P.yellow2, 3));
-const tag = (x, y, s = 1, text = '', c = P.yellow, tc = P.ink, rot = -12) => at(x, y, s, Pth('M-40 -20H24L44 0L24 20H-40Q-46 20 -46 14V-14Q-46 -20 -40 -20Z', c) + C(28, 0, 5, P.white) + T(-10, 8, text, 22, tc), rot);
-const note$ = (x, y, s = 1, r = 0) => at(x, y, s, R(-34, -18, 68, 36, 5, '#7fcf8f') + R(-30, -14, 60, 28, 3, 'none', ' stroke="#4fa865" stroke-width="2"') + C(0, 0, 9, '#4fa865') + T(0, 5, 'đ', 13, P.white), r);
-const coin = (x, y, s = 1) => at(x, y, s, E(0, 4, 14, 5, P.yellow2) + E(0, 0, 14, 5, P.yellow) + R(-14, 0, 28, 4, 0, P.yellow2));
-const wheel = (x, y, r) => C(x, y, r, P.ink) + C(x, y, r * .45, P.grey);
-const vehicleBody = (c, c2) => R(-70, -34, 140, 34, 14, c) + Pth('M-44 -34L-30 -64H30L46 -34Z', c) + Pth('M-36 -36L-26 -58H-4V-36Z', '#bfe6ff') + Pth('M4 -36V-58H26L38 -36Z', '#bfe6ff') + R(-70, -14, 140, 8, 4, c2, ' opacity=".6"') + R(58, -28, 12, 8, 3, P.yellow) + R(-70, -28, 8, 8, 3, P.red);
+export const note = (x, y, s = 1, c = P.purple) => at(x, y, s, Ln('M0 0v-24l14 -4v24', c, 3.6) + E(-4, 0, 6, 4.6, c) + E(10, -4, 6, 4.6, c));
+export const thumb = (x, y, s = 1, skin = P.skin, skin2 = P.skin2) => at(x, y, s, R(-14, -6, 26, 30, 9, skin) + R(-4, -30, 11, 30, 5.5, skin) + Ln('M-14 4h20M-14 13h20', skin2, 2) + R(10, -2, 6, 22, 3, skin2, ' opacity=".5"'));
+export const bulb = (x, y, s = 1) => at(x, y, s, C(0, 0, 40, '#fff2b0', ' opacity=".55"') + C(0, -2, 20, P.yellow) + R(-9, 14, 18, 12, 3, P.grey2) + Ln('M-9 19h18', P.white, 2) + Ln('M-6 -2l6 6l6 -6', P.orange2, 2.4) + C(-7, -9, 4, 'rgba(255,255,255,.6)') + Ln('M0 -32v-8M24 -24l6 -6M-24 -24l-6 -6M32 -2h8M-32 -2h-8', P.yellow2, 3));
+export const tag = (x, y, s = 1, text = '', c = P.yellow, tc = P.ink, rot = -12) => at(x, y, s, Pth('M-40 -20H24L44 0L24 20H-40Q-46 20 -46 14V-14Q-46 -20 -40 -20Z', c) + C(28, 0, 5, P.white) + T(-10, 8, text, 22, tc), rot);
+export const note$ = (x, y, s = 1, r = 0) => at(x, y, s, R(-34, -18, 68, 36, 5, '#7fcf8f') + R(-30, -14, 60, 28, 3, 'none', ' stroke="#4fa865" stroke-width="2"') + C(0, 0, 9, '#4fa865') + T(0, 5, 'đ', 13, P.white), r);
+export const coin = (x, y, s = 1) => at(x, y, s, E(0, 4, 14, 5, P.yellow2) + E(0, 0, 14, 5, P.yellow) + R(-14, 0, 28, 4, 0, P.yellow2));
+export const wheel = (x, y, r) => C(x, y, r, P.ink) + C(x, y, r * .45, P.grey);
+export const vehicleBody = (c, c2) => R(-70, -34, 140, 34, 14, c) + Pth('M-44 -34L-30 -64H30L46 -34Z', c) + Pth('M-36 -36L-26 -58H-4V-36Z', '#bfe6ff') + Pth('M4 -36V-58H26L38 -36Z', '#bfe6ff') + R(-70, -14, 140, 8, 4, c2, ' opacity=".6"') + R(58, -28, 12, 8, 3, P.yellow) + R(-70, -28, 8, 8, 3, P.red);
 
 export default function () {
   const s = {};

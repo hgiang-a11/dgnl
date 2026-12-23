@@ -3,13 +3,13 @@ import { P, C, E, R, Pth, L, Ln, T, at, g, svg, ground, person, head, baby, star
 import * as O from './objs.mjs';
 import { table, chair, couch } from './s06.mjs';
 
-const board = (x, y, s = 1, inner = '') => at(x, y, s, R(-50, -36, 100, 66, 8, '#8a5530') + R(-44, -30, 88, 54, 4, '#2f6b4f') + inner + R(-30, 28, 60, 5, 2, '#a76a35'));
-const desk = (x, y, s = 1) => at(x, y, s, R(-26, -30, 52, 8, 3, '#c98a4f') + R(-22, -22, 6, 22, 2, '#a76a35') + R(16, -22, 6, 22, 2, '#a76a35'));
-const paper = (x, y, s = 1, inner = '', r = 0) => at(x, y, s, R(-30, -38, 60, 76, 6, 'rgba(0,0,0,.1)', ' transform="translate(3 4)"') + R(-30, -38, 60, 76, 6, P.white) + inner, r);
-const ruler = (x1, x2, y, c = P.orange) => Ln(`M${x1} ${y}H${x2}`, c, 4) + Ln(`M${x1} ${y - 8}v16M${x2} ${y - 8}v16`, c, 4);
-const hourglass = (x, y, s = 1) => at(x, y, s, R(-26, -40, 52, 8, 4, '#a76a35') + R(-26, 32, 52, 8, 4, '#a76a35') + Pth('M-20 -32H20Q20 -8 4 0Q20 8 20 32H-20Q-20 8 -4 0Q-20 -8 -20 -32Z', 'rgba(210,236,255,.85)') + Pth('M-12 -18H12Q8 -6 0 0Q-8 -6 -12 -18Z', P.yellow) + Pth('M-16 32Q-12 16 0 14Q12 16 16 32Z', P.yellow) + Ln('M0 0v14', P.yellow2, 2));
-const balloon = (x, y, s = 1, c = P.red, c2 = P.red2) => at(x, y, s, Ln('M0 20q-6 12 2 28', P.grey2, 1.8) + E(0, 0, 16, 20, c) + Pth('M-3 19h6l-3 4z', c2) + E(-6, -7, 3.4, 6, 'rgba(255,255,255,.5)'));
-const cakeBig = (x, y, s = 1, candles = 3) => at(x, y, s, E(0, 30, 52, 9, '#e6ebf3') + R(-44, -4, 88, 34, 10, '#ffb3c6') + R(-44, -4, 88, 10, 6, P.white) + Pth('M-44 6q8 10 16 0t16 0t16 0t16 0t16 0t8 0', 'none', ` stroke="${P.white}" stroke-width="5"`) + R(-34, -40, 68, 36, 9, P.pink) + R(-34, -40, 68, 9, 6, P.white) + Array.from({ length: candles }, (_, i) => { const cx = (i - (candles - 1) / 2) * 16; return R(cx - 3, -60, 6, 22, 2, [P.blue, P.yellow, P.green, P.purple][i % 4]) + E(cx, -66, 4, 6, P.orange) + E(cx, -65, 2, 3, P.yellow); }).join('') + C(-20, -22, 3, P.red) + C(0, -20, 3, P.red) + C(20, -22, 3, P.red));
+export const board = (x, y, s = 1, inner = '') => at(x, y, s, R(-50, -36, 100, 66, 8, '#8a5530') + R(-44, -30, 88, 54, 4, '#2f6b4f') + inner + R(-30, 28, 60, 5, 2, '#a76a35'));
+export const desk = (x, y, s = 1) => at(x, y, s, R(-26, -30, 52, 8, 3, '#c98a4f') + R(-22, -22, 6, 22, 2, '#a76a35') + R(16, -22, 6, 22, 2, '#a76a35'));
+export const paper = (x, y, s = 1, inner = '', r = 0) => at(x, y, s, R(-30, -38, 60, 76, 6, 'rgba(0,0,0,.1)', ' transform="translate(3 4)"') + R(-30, -38, 60, 76, 6, P.white) + inner, r);
+export const ruler = (x1, x2, y, c = P.orange) => Ln(`M${x1} ${y}H${x2}`, c, 4) + Ln(`M${x1} ${y - 8}v16M${x2} ${y - 8}v16`, c, 4);
+export const hourglass = (x, y, s = 1) => at(x, y, s, R(-26, -40, 52, 8, 4, '#a76a35') + R(-26, 32, 52, 8, 4, '#a76a35') + Pth('M-20 -32H20Q20 -8 4 0Q20 8 20 32H-20Q-20 8 -4 0Q-20 -8 -20 -32Z', 'rgba(210,236,255,.85)') + Pth('M-12 -18H12Q8 -6 0 0Q-8 -6 -12 -18Z', P.yellow) + Pth('M-16 32Q-12 16 0 14Q12 16 16 32Z', P.yellow) + Ln('M0 0v14', P.yellow2, 2));
+export const balloon = (x, y, s = 1, c = P.red, c2 = P.red2) => at(x, y, s, Ln('M0 20q-6 12 2 28', P.grey2, 1.8) + E(0, 0, 16, 20, c) + Pth('M-3 19h6l-3 4z', c2) + E(-6, -7, 3.4, 6, 'rgba(255,255,255,.5)'));
+export const cakeBig = (x, y, s = 1, candles = 3) => at(x, y, s, E(0, 30, 52, 9, '#e6ebf3') + R(-44, -4, 88, 34, 10, '#ffb3c6') + R(-44, -4, 88, 10, 6, P.white) + Pth('M-44 6q8 10 16 0t16 0t16 0t16 0t16 0t8 0', 'none', ` stroke="${P.white}" stroke-width="5"`) + R(-34, -40, 68, 36, 9, P.pink) + R(-34, -40, 68, 9, 6, P.white) + Array.from({ length: candles }, (_, i) => { const cx = (i - (candles - 1) / 2) * 16; return R(cx - 3, -60, 6, 22, 2, [P.blue, P.yellow, P.green, P.purple][i % 4]) + E(cx, -66, 4, 6, P.orange) + E(cx, -65, 2, 3, P.yellow); }).join('') + C(-20, -22, 3, P.red) + C(0, -20, 3, P.red) + C(20, -22, 3, P.red));
 const weekStrip = (hl, y = 150) => ['2', '3', '4', '5', '6', '7', 'CN'].map((d, k) => { const x = 28 + k * 24, on = hl.includes(k); return R(x - 10, y, 20, 26, 6, on ? P.orange : 'rgba(255,255,255,.75)') + T(x, y + 18, d, d === 'CN' ? 9 : 12, on ? P.white : P.grey2); }).join('');
 
 export default function () {

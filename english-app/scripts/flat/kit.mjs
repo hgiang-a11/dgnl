@@ -142,6 +142,22 @@ const POSES = {
   sad: { al: [6, 2], ar: [6, 2], ll: [2, 1], lr: [2, 1] },
   phone: { al: [16, 8], ar: [30, -170], ll: [4, 2], lr: [4, 2] },
   dance: { al: [125, 165], ar: [60, -15], ll: [30, -5], lr: [6, 3] },
+  // hip: độ cao của hông so với chân (2 = đứng thẳng) · lean: thân nghiêng (dương = sang phải người xem)
+  push: { al: [-78, -86], ar: [78, 86], ll: [34, 10], lr: [-14, 14], hip: 1.86, lean: 14 },
+  pull: { al: [-70, -80], ar: [70, 80], ll: [-14, -30], lr: [34, 30], hip: 1.84, lean: -14 },
+  salute: { al: [16, 8], ar: [100, 215], ll: [2, 1], lr: [2, 1] },
+  fold: { al: [34, -82], ar: [34, -82], ll: [6, 3], lr: [6, 3] },
+  bow: { al: [-30, -40], ar: [30, 40], ll: [2, 1], lr: [2, 1], lean: 52 },
+  kneel: { al: [16, 8], ar: [16, 8], ll: [40, 60], lr: [70, 0], hip: 1.16 },
+  beg: { al: [-60, -140], ar: [60, 140], ll: [40, 70], lr: [20, 80], hip: 1.0 },
+  squat: { al: [30, 60], ar: [30, 60], ll: [78, -30], lr: [78, -30], hip: 1.12 },
+  sprint: { al: [70, 160], ar: [40, -60], ll: [70, 60], lr: [58, -30], hip: 1.72, lean: 22 },
+  tiptoe: { al: [70, 40], ar: [70, 40], ll: [10, 0], lr: [44, -50] },
+  climb: { al: [140, 178], ar: [165, 175], ll: [70, -30], lr: [16, 4] },
+  reach: { al: [16, 8], ar: [150, 172], ll: [4, 2], lr: [4, 2] },
+  heavy: { al: [-4, -8], ar: [4, 8], ll: [30, -12], lr: [30, -12], hip: 1.72 },
+  faint: { al: [120, 80], ar: [120, 80], ll: [10, 4], lr: [10, 4] },
+  ears: { al: [112, 214], ar: [112, 214], ll: [4, 2], lr: [4, 2] },
 };
 
 // Vẽ người: x,y = điểm giữa hai bàn chân; s = tỉ lệ. o: pose, face (eyes, mouth, brows, look), item (vẽ ở tay phải người xem), itemL
@@ -150,7 +166,8 @@ export function person(who, x, y, s = 1, o = {}) {
   const p = { ...POSES[o.pose || 'stand'], ...(o.limbs || {}) };
   const k = (c.tall || 1);
   const legLen = 18 * k, torsoH = 34 * k, armLen = 15 * k;
-  const hip = p.sit ? -legLen - 6 : -legLen * 2;
+  const hip = p.sit ? -legLen - 6 : -legLen * (p.hip || 2);
+  const lean = o.lean === undefined ? p.lean || 0 : o.lean; // nghiêng phần thân trên quanh hông
   const sh = hip - torsoH + 6;
   const parts = [];
   const leg = (side, a) => {
@@ -166,10 +183,11 @@ export function person(who, x, y, s = 1, o = {}) {
     const s0 = [side * 14, sh + 4];
     const el = seg(s0, armLen, ang[0]);
     const hand = seg(el, armLen, ang[1]);
-    return { svg: L([s0, el], c.top, 9.5) + L([el, hand], c.skin, 8.5) + C(hand[0], hand[1], 5.2, c.skin), hand };
+    return { svg: L([s0, el], c.top, 9.5) + L([el, hand], c.long ? c.top : c.skin, 8.5) + C(hand[0], hand[1], 5.2, c.skin), hand }; // long: áo dài tay
   };
   // chân
-  parts.push(leg(-1, p.ll), leg(1, p.lr));
+  const legs = leg(-1, p.ll) + leg(1, p.lr);
+  if (!lean) parts.push(legs);
   // thân
   const bw = 17;
   let torso = '';
@@ -182,14 +200,17 @@ export function person(who, x, y, s = 1, o = {}) {
   if (c.old && c.lowType !== 'dress') torso += C(0, sh + 12, 1.8, 'rgba(255,255,255,.7)') + C(0, sh + 20, 1.8, 'rgba(255,255,255,.7)');
   const aL = arm(-1, p.al), aR = arm(1, p.ar);
   const behind = o.armsBehind ? aL.svg + aR.svg : '';
+  if (o.back) parts.push(at(0, sh, 1, o.back)); // vật đeo sau lưng (vẽ quanh điểm giữa hai vai)
   parts.push(behind, torso);
+  if (o.front) parts.push(at(0, sh, 1, o.front)); // chi tiết trên áo
   // đầu
-  parts.push(at(0, sh - 22 * k, 1, head(c, o)));
+  parts.push(at(0, sh - 22 * k, 1, o.tilt ? g(head(c, o), `rotate(${o.tilt})`) : head(c, o)));
   // tay
   if (!o.armsBehind) parts.push(aL.svg, aR.svg);
   if (o.itemL) parts.push(at(aL.hand[0], aL.hand[1], 1, o.itemL));
   if (o.item) parts.push(at(aR.hand[0], aR.hand[1], 1, o.item));
-  return at(x, y, s, parts.join(''), o.rot || 0);
+  const body = lean ? legs + g(parts.join(''), `rotate(${lean} 0 ${f(hip)})`) : parts.join('');
+  return at(x, y, s, body, o.rot || 0);
 }
 
 // Em bé

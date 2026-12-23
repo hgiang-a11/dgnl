@@ -33,10 +33,10 @@ function threeDays(which) {
   return svg(s);
 }
 // Khung bầu trời theo giờ trong ngày
-const skyPanel = (top, bottom, inner, groundC = '#7cc66a') => `<defs><linearGradient id="sk${top.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs>` + R(18, 22, 164, 150, 28, `url(#sk${top.slice(1)})`) + inner + Pth('M18 140Q70 124 120 136Q160 128 182 136V144Q182 172 154 172H46Q18 172 18 144Z', groundC);
-const meal = (x, y, s, food) => at(x, y, s, O.plate(0, 0, 1, 40) + food);
+export const skyPanel = (top, bottom, inner, groundC = '#7cc66a') => `<defs><linearGradient id="sk${top.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs>` + R(18, 22, 164, 150, 28, `url(#sk${top.slice(1)})`) + inner + Pth('M18 140Q70 124 120 136Q160 128 182 136V144Q182 172 154 172H46Q18 172 18 144Z', groundC);
+export const meal = (x, y, s, food) => at(x, y, s, O.plate(0, 0, 1, 40) + food);
 // Mũ/khăn cho nghề nghiệp (vẽ theo tọa độ của đầu)
-const HATS = {
+export const HATS = {
   chef: Pth('M-18 -22H18V-34H-18Z', P.white) + C(-12, -40, 10, P.white) + C(0, -46, 12, P.white) + C(12, -40, 10, P.white) + R(-18, -26, 36, 6, 2, '#e6ebf3'),
   nurse: Pth('M-16 -26H16L12 -38H-12Z', P.white) + R(-3, -36, 6, 10, 1, P.red) + R(-6, -33, 12, 4, 1, P.red),
   hard: Pth('M-27 -10C-27 -36 27 -36 27 -10Z', P.yellow) + R(-31, -12, 62, 7, 3, P.yellow2) + R(-4, -36, 8, 26, 3, P.yellow2),
