@@ -87,6 +87,10 @@ console.log('Bớt token: khuôn trả lời, mức trần, lời nhắc:');
     check(m + ': vẫn kèm nghĩa tiếng Việt của từ trong danh sách', p.includes('apple (' + W[0].vi + ')'));
     check(m + ': từ khác không vượt trình độ', /at or below level A1/.test(p));
   });
+  // Trình độ càng cao càng nhiều từ viết tắt: mỗi trình độ một lời dặn, có trong lời nhắc của cả 3 dạng bài
+  const abbr = AI.CEFR_LIST.map((l) => AI.CEFR[l].abbr);
+  check('mỗi trình độ có lời dặn riêng về từ viết tắt', abbr.every(Boolean) && new Set(abbr).size === 7 && /full forms/.test(abbr[0]) && /full range/.test(abbr[6]), abbr.join(' | '));
+  AI.CEFR_LIST.forEach((l) => ['reading', 'talk', 'listen'].forEach((m) => check(m + ' ' + l + ': có lời dặn về từ viết tắt', AI.MODES[m].prompt(W, l).includes('Contractions: ' + AI.CEFR[l].abbr))));
   check('bài đọc: ví dụ [[apple]], không đổi dạng số nhiều/thì', pr.reading.includes('e.g. [[apple]]') && pr.reading.includes('(do not change the form: no plural, no tense change)'));
   check('hội thoại: từ mục tiêu CHỈ ở lời người học', pr.talk.includes("ONLY in A lines (the learner's lines), never in Q lines") && !/mostly in A lines/.test(pr.talk));
   check('bài nghe: 5 câu hỏi, đáp án 0-3', pr.listen.includes('exactly 5 multiple-choice') && pr.listen.includes("'answer' is the index (0-3)"));

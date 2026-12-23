@@ -132,7 +132,7 @@ body.in-flow .nav { transform: translate(-50%, 110%); transition: transform .3s 
     radial-gradient(70px 50px at 66% 55%, #1c1c2c 98%, transparent), radial-gradient(70px 44px at 86% 78%, #1c1c2c 98%, transparent), linear-gradient(transparent 70%, #1c1c2c 70%); }
 .car-track { --cs: 260px; position: relative; flex: 1; min-width: 0; display: flex; align-items: center; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .car-track::-webkit-scrollbar { display: none; }
-.lcard { flex: 0 0 var(--cs); height: var(--cs); scroll-snap-align: center; display: flex; justify-content: center; padding: 6px; transform: scale(.84); opacity: .58; }
+.lcard { position: relative; flex: 0 0 var(--cs); height: var(--cs); scroll-snap-align: center; display: flex; justify-content: center; padding: 6px; transform: scale(.84); opacity: .58; }
 .lcard.near { will-change: transform, opacity; }
 .portal { --h1: 262; --h2: 230; position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 13% 9% 9%;
   background: radial-gradient(circle at 50% 30%, hsl(var(--h1) 85% 62%) 0%, hsl(var(--h2) 75% 38%) 65%, hsl(var(--h2) 70% 22%) 100%);
@@ -170,7 +170,11 @@ body.in-flow .nav { transform: translate(-50%, 110%); transition: transform .3s 
 .portal-btn.done { color: #16a35a; }
 .portal-btn.open { color: #4b3bc4; }
 @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-.done-tag { position: absolute; top: 7%; right: 21%; width: calc(var(--cs) * .12); height: calc(var(--cs) * .12); border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff; font-weight: 900; font-size: calc(var(--cs) * .065); box-shadow: 0 3px 0 rgba(0, 0, 0, .2); }
+/* Bài đã đủ 3 sao: vòng xanh ở viền ngoài. Vừa học xong (.fresh): vòng chạy một lượt từ trên đỉnh */
+.done-ring { position: absolute; left: -3px; top: -3px; width: calc(100% + 6px); height: calc(100% + 6px); transform: rotate(-90deg); pointer-events: none; }
+.done-ring circle { fill: none; stroke: var(--green); stroke-width: 2; }
+.done-ring.fresh circle { stroke-dasharray: 100; animation: ringRun 1.3s .35s var(--ease) both; }
+@keyframes ringRun { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 .portal.soon { background: radial-gradient(circle, #2b2b44, #15151f); justify-content: center; gap: 10px; }
 .soon-ico { font-size: calc(var(--cs) * .2); }
 .car-fab { position: absolute; z-index: 2; right: 14px; bottom: 8px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #2a2a3e; color: var(--blue); box-shadow: 0 6px 16px rgba(0, 0, 0, .4); animation: pop .35s var(--spring); }
@@ -717,7 +721,6 @@ body.in-flow .toast { bottom: calc(100px + var(--sab)); }
 .para-vi { min-height: 64px; background: #15152a; border: 1px solid #2c2c4a; border-radius: 18px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.5; }
 .para-vi b { color: #fff; } .para-vi .say { align-self: flex-start; margin-top: 2px; }
 .para-all { color: #d7d9ee; }
-.done-tag { top: 3%; right: 20%; }
 .reader .para-wrap { flex: 1; }
 
 /* ===== Màn làm bài cố định một màn hình (không trượt lên xuống) ===== */

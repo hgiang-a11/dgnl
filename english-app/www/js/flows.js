@@ -6,7 +6,7 @@
   'use strict';
   const { C, S, el, pic, shuffle, pick, save, fold, getWord, INDEX, lessonWords, levelOf, LEVELS, introduceLesson, completeLesson,
     countAnswer, creditSkill, skillsOf, SKILLS, CAP, nextLevel, today, pickReview, learnedWords, learnedGrammar, learnedLessons, grammarOf, lessonState, starsOf,
-    PART_NAMES, partsOf, nextPart, completePart, Sfx, buzz, Fx, Voice, Native, markActive } = window.Core;
+    PART_NAMES, partsOf, nextPart, completePart, Sfx, buzz, Fx, Voice, Native, markActive, CONTRACTIONS, fullText } = window.Core;
   const { make, sayBtn, emojiCard, ICON } = window.Ex;
   const { toast, confirm, openFlow, closeFlow, countUp } = window.UI;
   const Gen = window.Gen;
@@ -161,6 +161,7 @@
   }
   // 2 câu để tự gõ: ngẫu nhiên trong 4 câu ngắn nhất
   const twoToWrite = (list) => shuffle(shuffle(list).sort((a, b) => a.en.length - b.en.length).slice(0, 4)).slice(0, 2);
+  // Sao 2 và sao 3: bài càng về sau càng nhiều câu viết tắt (I'm, it's, isn't…), xem Gen.shortShare
   // Sao 2 – Ngữ pháp: một cấu trúc, câu có từ đơn giản trước. Thẻ giới thiệu → 5 câu điền từ → 5 câu xếp từ → 2 câu tự viết
   function grammarItems(les) {
     const g = grammarOf(les.grammarId);
@@ -168,26 +169,32 @@
     const S = partsOf(les)[1] ? shuffle(all) : all; // học lại: xáo để không lặp y như lần trước
     const fill = S.slice(0, 5), fresh = S.slice(5, 10);
     const seen = shuffle(fill), k = 5 - fresh.length; // thiếu câu mới thì xếp lại k câu vừa điền
+    const next = Gen.shortSome([...seen.slice(0, k), ...fresh, ...twoToWrite(seen.slice(k).concat(fresh))], les.no, Gen.short); // 2 câu tự viết: câu mới gặp một lần
     return [
       make.gIntro(g),
-      ...fill.map((x) => make.gFillVi(g, x)),
-      ...seen.slice(0, k).concat(fresh).map((x) => make.gBuild(g, x)),
-      ...twoToWrite(seen.slice(k).concat(fresh)).map((x) => make.gType(g, x)), // câu mới gặp một lần
+      ...Gen.shortSome(fill, les.no, Gen.shortAround).map((x) => make.gFillVi(g, x)),
+      ...next.slice(0, 5).map((x) => make.gBuild(g, x)),
+      ...next.slice(5).map((x) => make.gType(g, x)),
     ];
   }
   // Sao 3 – Thực hành: đưa từ của bài vào cấu trúc của bài. Cột nghe 5–5 → 5 câu xếp từ → hội thoại ngắn (nói 2 câu) → 2 câu tự viết
   function practiceItems(les) {
     const g = grammarOf(les.grammarId), W = lessonWords(les.no), D = Gen.drills(g);
     const write = twoToWrite(D.mix);
-    const build = shuffle(D.mix.filter((x) => !write.includes(x))).slice(0, 5);
+    // Trong 7 câu có ít nhất: bài 10 một câu viết tắt được, bài 15 hai câu, bài 20 ba câu, bài 25 bốn câu
+    const rest = shuffle(D.mix.filter((x) => !write.includes(x)));
+    const need = Math.max(0, Math.round(4 * Gen.shortShare(les.no)) - write.filter(Gen.hasShort).length);
+    const first = rest.filter(Gen.hasShort).slice(0, need);
+    const build = shuffle(first.concat(rest.filter((x) => !first.includes(x))).slice(0, 5));
+    const sents = Gen.shortSome(build.concat(write), les.no, Gen.short);
     // Cột nghe: ưu tiên những từ sẽ gặp trong các câu ngay sau đó
-    const soon = new Set(build.concat(write).flatMap((x) => x.wordIds));
+    const soon = new Set(sents.flatMap((x) => x.wordIds));
     const five = shuffle(W).sort((a, b) => soon.has(b.id) - soon.has(a.id)).slice(0, 5);
     return [
       make.match(five, 'audio', 'en'),
-      ...build.map((x) => make.gBuild(g, x)),
-      Object.assign(make.talk(les.title, D.talk, W), { redo: true }),
-      ...write.map((x) => make.gType(g, x)),
+      ...sents.slice(0, 5).map((x) => make.gBuild(g, x)),
+      Object.assign(make.talk(les.title, Gen.shortSome(D.talk, les.no, Gen.shortLine), W), { redo: true }),
+      ...sents.slice(5).map((x) => make.gType(g, x)),
     ];
   }
   const lessonItems = (les, k) => [vocabItems, grammarItems, practiceItems][k](les);
@@ -303,16 +310,17 @@
 
   // ================= Ôn ngữ pháp: 1–2 cấu trúc, Dễ / Trung bình / Khó / Tổng hợp =================
   // Dễ: câu tiếng Việt + câu tiếng Anh có chỗ trống, chọn 1 trong 4 từ · Trung bình: xếp các mảnh từ thành câu
-  // Khó: tự gõ câu tiếng Anh · Tổng hợp: trộn ngẫu nhiên 3 dạng
+  // Khó: tự gõ câu tiếng Anh · Tổng hợp: trộn ngẫu nhiên 3 dạng. Học càng nhiều bài, câu viết tắt càng nhiều (Gen.shortShare)
   function grammarSet(g, n, diff, pool) {
     const ss = Gen.grammarSentences(g);
     // Câu có từ "chốt" của cấu trúc (am/is/are, in/on/at…) lên trước
     const order = shuffle(ss.filter((x) => x.focus)).concat(shuffle(ss.filter((x) => !x.focus)));
-    const out = [];
+    const out = [], share = Gen.shortShare(learnedLessons().length);
     for (let i = 0; out.length < n && i < order.length * 2; i++) {
-      const x = order[i % order.length];
+      const x = order[i % order.length], abbr = Math.random() < share;
       const d = diff === 'mix' ? 1 + (Math.random() * 3 | 0) : DIFF[diff] || 1;
-      const ex = d === 1 ? make.gFillVi(g, x, pool) : d === 2 ? make.gBuild(g, x) : make.gType(g, x);
+      const y = d === 1 || !abbr ? x : Gen.short(x);
+      const ex = d === 1 ? make.gFillVi(g, x, pool, abbr) : d === 2 ? make.gBuild(g, y) : make.gType(g, y);
       if (ex) out.push(ex);
     }
     return out;
@@ -380,14 +388,16 @@
   }
   function glossOf(token) {
     const low = token.toLowerCase().replace(/^'+/, '');
+    const G = C.gloss || {};
+    const short = CONTRACTIONS[low] && fullText(token); // they're = they are
     if (caseGloss) {
       // Tên nhân vật viết hoa (Bell, Grey…) là tên riêng, dù trùng với một từ thường
       if (caseGloss.names.has(token.replace(/^'+|'s?$/g, ''))) return 'tên riêng';
-      const own = lookIn(caseGloss.map, low);
+      const own = short ? caseGloss.map[low] : lookIn(caseGloss.map, low);
       if (own) return own;
     }
-    const G = C.gloss || {};
     if (G[low]) return G[low];
+    if (short) return short;
     const t = low.replace(/'s$/, '');
     if (GLOSS.has(t)) return GLOSS.get(t);
     if (G[t]) return G[t];
@@ -471,5 +481,5 @@
     closeFlow();
   }
 
-  window.Flow = { runSession, applyResults, summary, lesson, lessonItems, review, grammar, reading, readScreen, paragraphNode, lineNode, wordNodes, glossOf, useGloss, MODE_NAMES, LEVEL_NAMES, session };
+  window.Flow = { runSession, applyResults, summary, lesson, lessonItems, review, grammar, grammarSet, reading, readScreen, paragraphNode, lineNode, wordNodes, glossOf, useGloss, MODE_NAMES, LEVEL_NAMES, session };
 })();

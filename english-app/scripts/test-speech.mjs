@@ -41,6 +41,15 @@ expectPass('I am Lan', "I'm Lan", true);
 // Bổ sung: chuẩn hóa số, viết tắt, từ đồng âm
 expectPass("I'm fine", 'I am fine', true);
 expectPass("I can't swim", 'I cannot swim', true);
+// Bộ nhận giọng có khi viết thiếu dấu ' (dont, its, theyre); chữ trùng với từ khác thì giữ nguyên (well, were)
+expectPass("I don't like tea", 'I dont like tea', true);
+expectPass('It is cold', 'its cold', true);
+expectPass("They're my friends", 'theyre my friends', true);
+expectPass("What's your name", 'whats your name', true);
+expectPass('We were late', 'we were late', true);
+expectPass('We are late', 'were late', false);
+expectPass('I will go home', "I'll go home", true);
+expectPass("You should've called me", 'you should have called me', true);
 expectPass("It is ten o'clock", "It's 10 o'clock", true);
 expectPass("seven o'clock", '7:00', true);
 expectPass('I am twenty five', 'I am 25', true);

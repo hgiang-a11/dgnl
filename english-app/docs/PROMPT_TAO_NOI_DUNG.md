@@ -69,6 +69,8 @@ g26: {
 },
 ```
 
+Viết câu ở dạng đầy đủ (I am, it is, is not, I will…), không tự viết tắt: app tự viết tắt một phần các câu, bài càng về sau càng nhiều, và khi chấm thì viết tắt hay viết đủ, có hay không có dấu ' đều đúng. Mỗi bài nên có ít nhất 5–6 câu viết tắt được.
+
 ## `npm run check` sẽ báo lỗi khi
 
 - câu nào dùng từ chưa học tính đến bài đó,

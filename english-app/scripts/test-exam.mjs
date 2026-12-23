@@ -157,6 +157,11 @@ console.log('Chấm phần Viết (app chấm, không chấm ngữ pháp):');
   check('quá ngắn (dưới 5 từ): mất 15', g('Mother because.').score === 85);
   check('quá dài (trên 25 từ): mất 15', g('I ' + 'really '.repeat(24) + 'love my mother because she is kind.').score === 85);
   check('câu trống = 0', g('').score === 0 && g('   ').score === 0);
+  // Từ phụ nằm trong từ viết tắt vẫn được tính, có hay không có dấu '
+  const h = (t, helper) => Exam.gradeWrite(t, mother, helper);
+  check('"I\'ll" / "she\'ll" có từ phụ "will"', h("I'll visit my mother every day.", 'will').usedHelper && h("My mother said she'll come here.", 'will').usedHelper);
+  check('"dont" / "isn\'t" có từ phụ "not"', h('I dont see my mother every day.', 'not').usedHelper && h("My mother isn't at home today.", 'not').usedHelper);
+  check('không có từ phụ thì vẫn không được tính', !h('I visit my mother every day.', 'will').usedHelper && !h('I ill see my mother every day.', 'will').usedHelper);
   check('dấu chấm hỏi / chấm than cũng được', g('Is your mother here because of me?').form && g('My mother came because I called!').form);
 }
 

@@ -112,7 +112,7 @@
     logUsage(msg, info);
     if (msg.stop_reason === 'refusal') throw new AIError('refusal', 'AI từ chối tạo bài với các từ này. Hãy thử chọn từ khác.');
     if (msg.stop_reason === 'max_tokens') throw new AIError('cut', 'Bài tạo ra quá dài nên bị cắt ngang. Hãy thử lại hoặc chọn trình độ thấp hơn.');
-    const text = (msg.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
+    const text = (msg.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('').replace(/[‘’]/g, "'"); // I’m → I'm: chạm vào là tra được cả từ
     try { return JSON.parse(text); } catch (e) { throw new AIError('parse', 'AI trả về dữ liệu không đọc được. Hãy thử lại.'); }
   }
   // Lỗi → câu tiếng Việt dễ hiểu (null = người học tự hủy)
@@ -136,14 +136,22 @@
 
   // ---------- Trình độ và yêu cầu cho AI ----------
   const CEFR_LIST = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+  // abbr: mức dùng từ viết tắt (I'm, don't…), trình độ càng cao càng nhiều
   const CEFR = {
-    A0: { len: '40-60 words', style: 'very short simple sentences (3-8 words), present simple only, only very common everyday words', talk: 6, say: '2-6 words', listen: 6 },
-    A1: { len: '60-90 words', style: 'short simple sentences, present simple and present continuous, common everyday words', talk: 6, say: '3-8 words', listen: 8 },
-    A2: { len: '90-130 words', style: 'simple and compound sentences (and, but, because), past simple and "going to", familiar topics', talk: 8, say: '4-10 words', listen: 8 },
-    B1: { len: '130-180 words', style: 'connected sentences with when / if / because, present perfect, everyday and work topics', talk: 8, say: '5-12 words', listen: 10 },
-    B2: { len: '180-240 words', style: 'varied complex sentences, passive voice, conditionals, relative clauses, some abstract ideas', talk: 10, say: '6-14 words', listen: 10 },
-    C1: { len: '240-300 words', style: 'sophisticated complex sentences, idiomatic language, precise vocabulary', talk: 10, say: '6-16 words', listen: 12 },
-    C2: { len: '280-350 words', style: 'near-native academic or literary style, rich idioms, subtle nuance', talk: 12, say: '6-16 words', listen: 12 },
+    A0: { len: '40-60 words', style: 'very short simple sentences (3-8 words), present simple only, only very common everyday words', talk: 6, say: '2-6 words', listen: 6,
+      abbr: 'use full forms (I am, it is, do not) with at most one or two contractions' },
+    A1: { len: '60-90 words', style: 'short simple sentences, present simple and present continuous, common everyday words', talk: 6, say: '3-8 words', listen: 8,
+      abbr: 'use some common contractions (I\'m, it\'s, don\'t)' },
+    A2: { len: '90-130 words', style: 'simple and compound sentences (and, but, because), past simple and "going to", familiar topics', talk: 8, say: '4-10 words', listen: 8,
+      abbr: 'use common contractions often (I\'m, she\'s, they\'re, didn\'t, I\'ll)' },
+    B1: { len: '130-180 words', style: 'connected sentences with when / if / because, present perfect, everyday and work topics', talk: 8, say: '5-12 words', listen: 10,
+      abbr: 'use contractions wherever people normally say them (I\'ve, we\'ll, can\'t, who\'s)' },
+    B2: { len: '180-240 words', style: 'varied complex sentences, passive voice, conditionals, relative clauses, some abstract ideas', talk: 10, say: '6-14 words', listen: 10,
+      abbr: 'use a wide range of contractions wherever natural (they\'ve, I\'d, wouldn\'t, it\'ll)' },
+    C1: { len: '240-300 words', style: 'sophisticated complex sentences, idiomatic language, precise vocabulary', talk: 10, say: '6-16 words', listen: 12,
+      abbr: 'use the full range of contractions a native speaker uses (she\'d, should\'ve, there\'ll)' },
+    C2: { len: '280-350 words', style: 'near-native academic or literary style, rich idioms, subtle nuance', talk: 12, say: '6-16 words', listen: 12,
+      abbr: 'use the full range of contractions a native speaker uses (she\'d, might\'ve, who\'d)' },
   };
   const TOPICS = ['school', 'family', 'travel', 'food', 'sport', 'weather', 'shopping', 'health', 'work', 'nature', 'a festival', 'animals', 'hobbies', 'city life', 'a birthday', 'the weekend'];
   const wordList = (W) => W.map((w) => w.en + ' (' + w.vi + ')').join('; ');
@@ -157,7 +165,7 @@
       prompt: (W, lv) => {
         const c = CEFR[lv];
         return 'Task: write an exam-style reading text (an article, email, notice or short story, like the reading part of an English exam). '
-          + 'CEFR level ' + lv + '. Length: ' + c.len + '. Language: ' + c.style + '.\n'
+          + 'CEFR level ' + lv + '. Length: ' + c.len + '. Language: ' + c.style + '. Contractions: ' + c.abbr + '.\n'
           + 'Use EVERY target word at least once, exactly as given (do not change the form: no plural, no tense change). '
           + 'Wrap each use of a target word in double square brackets, e.g. [[apple]]. Do not bracket any other word.\n'
           + 'All other words must be at or below level ' + lv + '.\n'
@@ -171,7 +179,7 @@
       schema: obj({ title: S_, lines: { type: 'array', items: obj({ role: { type: 'string', enum: ['Q', 'A'] }, en: S_ }) } }),
       prompt: (W, lv) => {
         const c = CEFR[lv];
-        return 'Task: write a role-play conversation for speaking practice. CEFR level ' + lv + ' (' + c.style + ').\n'
+        return 'Task: write a role-play conversation for speaking practice. CEFR level ' + lv + ' (' + c.style + '). Contractions: ' + c.abbr + '.\n'
           + 'Q is the app, A is the learner. Exactly ' + c.talk + ' lines, alternating Q, A, Q, A... and starting with Q. '
           + 'Q asks a question or says something; A answers naturally. Each A line has ' + c.say + ' and is easy to say aloud.\n'
           + 'Use EVERY target word at least once, exactly as given (do not change the form), ONLY in A lines (the learner\'s lines), never in Q lines. '
@@ -189,7 +197,7 @@
       }),
       prompt: (W, lv) => {
         const c = CEFR[lv];
-        return 'Task: write a listening test. CEFR level ' + lv + ' (' + c.style + ').\n'
+        return 'Task: write a listening test. CEFR level ' + lv + ' (' + c.style + '). Contractions: ' + c.abbr + '.\n'
           + 'First a natural conversation between a man (M) and a woman (F), exactly ' + c.listen + ' lines. '
           + 'Then exactly 5 multiple-choice comprehension questions in English about the conversation. Each question has 4 options and '
           + '\'answer\' is the index (0-3) of the only correct option. Questions must need careful listening; wrong options must be clearly wrong.\n'

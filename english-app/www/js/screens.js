@@ -20,7 +20,7 @@
   const remember = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('hta-ui-' + k)); localStorage.setItem('hta-ui-' + k, JSON.stringify(v)); } catch (e) { return null; } return v; };
 
   // ================= TRANG CHỦ =================
-  const carouselState = { idx: null };
+  const carouselState = { idx: null, done: null }; // done: các bài đã xong ở lần vẽ trước, để biết bài nào vừa học xong
   function home() {
     const goal = S.set.goal;
     const min = minutesToday();
@@ -53,6 +53,7 @@
     const curIdx = cur ? lessons.indexOf(cur) : lessons.length - 1;
     const track = el('div', { class: 'car-track' });
     const cards = lessons.map((les, i) => lessonCard(les, i));
+    carouselState.done = new Set(lessons.filter((les) => lessonState(les) === 'done'));
     cards.push(el('div', { class: 'lcard' }, el('div', { class: 'portal soon' }, el('div', { class: 'soon-ico' }, '🚀'), el('div', { class: 'portal-text' }, el('small', {}, 'Sắp ra mắt'), el('h3', {}, 'Cấp A2 → C2')))));
     cards.forEach((c) => track.append(c));
     const fab = el('button', { class: 'car-fab', 'aria-label': 'Về bài cần học', hidden: true }, el('span', { html: ARROW }));
@@ -102,6 +103,9 @@
     return wrap;
   }
 
+  // Bài đã xong (đủ 3 sao): một vòng xanh khép kín ở viền ngoài. fresh: vừa học xong, vòng chạy một lượt rồi đứng yên
+  const doneRing = (fresh) => el('svg:svg', { class: 'done-ring' + (fresh ? ' fresh' : ''), viewBox: '0 0 100 100', 'aria-hidden': 'true' },
+    el('svg:circle', { cx: 50, cy: 50, r: 49, pathLength: 100 }));
   function lessonCard(les, i) {
     const st = lessonState(les);
     const parts = partsOf(les);
@@ -120,8 +124,8 @@
         el('div', { class: 'portal-art' }, art, el('span', { class: 'portal-icon' }, pic(les.icon))),
         el('div', { class: 'portal-text' }, el('small', {}, 'Bài học ' + les.no + ' · ' + les.phase), el('h3', {}, les.title)),
         stars,
-        el('button', { class: 'portal-btn ' + st, onclick: (e) => { e.stopPropagation(); Sfx.play('tap'); Flow.lesson(les); } }, label),
-        st === 'done' ? el('span', { class: 'done-tag' }, '✓') : null));
+        el('button', { class: 'portal-btn ' + st, onclick: (e) => { e.stopPropagation(); Sfx.play('tap'); Flow.lesson(les); } }, label)),
+      st === 'done' ? doneRing(carouselState.done && !carouselState.done.has(les)) : null);
   }
 
   function pathSheet() {

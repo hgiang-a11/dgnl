@@ -7,8 +7,10 @@
  * Mỗi câu: [tiếng Anh, nghĩa tiếng Việt, 'sai/sai/sai', [cách viết khác cũng đúng]].
  *   - Phần trong [ngoặc vuông] là chỗ khuyết, luôn là đúng điểm ngữ pháp đang học.
  *   - Ba đáp án sai: đáp án dễ nhầm nhất đứng đầu (bài xếp câu dùng nó làm mảnh gây nhiễu).
- *   - Gen.drills (gen.js) tự chấp nhận thêm: đổi chỗ từ chỉ thời gian hoặc please, the ↔ a/an, a/an ↔ one, bỏ o'clock.
- *     Chỉ ghi vào phần thứ tư những cách viết khác nữa.
+ *   - Gen.drills (gen.js) tự chấp nhận thêm: đổi chỗ từ chỉ thời gian hoặc please, the ↔ a/an, a/an ↔ one, bỏ o'clock,
+ *     viết tắt ↔ viết đủ (I'm ↔ I am). Chỉ ghi vào phần thứ tư những cách viết khác nữa.
+ *   - Viết đủ (I am, it is, is not…): Gen.shortSome tự viết tắt một phần các câu, bài càng về sau càng nhiều.
+ *     Vì vậy mỗi bài từ bài 9 trở đi cần có sẵn những câu viết tắt được. Riêng can't, don't, doesn't, wasn't, weren't luôn viết tắt.
  * Kiểm tra: npm run check
  */
 (function () {
@@ -335,6 +337,8 @@
         ['He drinks coffee [on Monday].', 'Anh ấy uống cà phê vào thứ Hai.', 'at Monday/in Monday/on Sunday'],
         ['My father drinks tea [on] Wednesday.', 'Bố tôi uống trà vào thứ Tư.', 'in/at/to'],
         ['My mother walks [on] Thursday.', 'Mẹ tôi đi bộ vào thứ Năm.', 'at/in/to'],
+        ['It is cold [on] Monday.', 'Thứ Hai trời lạnh.', 'in/at/to'],
+        ["I can't run [on] Sunday.", 'Tôi không thể chạy bộ vào Chủ nhật.', 'in/at/to'],
       ],
       mix: [
         ['I read a book [on] Tuesday.', 'Tôi đọc một quyển sách vào thứ Ba.', 'in/at/to'],
@@ -345,6 +349,9 @@
         ['My sister runs [on Thursday].', 'Chị gái tôi chạy bộ vào thứ Năm.', 'in Thursday/at Thursday/on Tuesday'],
         ['My father walks [on] Monday and Friday.', 'Bố tôi đi bộ vào thứ Hai và thứ Sáu.', 'in/at/to', ['My father walks on Monday and on Friday']],
         ['It is hot today and there is rain [on] Sunday.', 'Hôm nay trời nóng và có mưa vào Chủ nhật.', 'in/at/to', ['Today it is hot and there is rain on Sunday']],
+        ['There is snow [on] Friday.', 'Có tuyết vào thứ Sáu.', 'in/at/to'],
+        ['It is warm [on] Monday and Tuesday.', 'Trời ấm vào thứ Hai và thứ Ba.', 'in/at/to', ['It is warm on Monday and on Tuesday']],
+        ["We can't eat fish [on] Thursday.", 'Chúng tôi không thể ăn cá vào thứ Năm.', 'in/at/to'],
       ],
       talk: [
         ['A', 'What day is it today?', 'Hôm nay là thứ mấy?'],
@@ -364,6 +371,8 @@
         ['It is cold [at] night.', 'Trời lạnh vào ban đêm.', 'in/on/to'],
         ['I drink milk [in] the morning.', 'Tôi uống sữa vào buổi sáng.', 'at/on/to'],
         ['They drink tea [in] the afternoon.', 'Họ uống trà vào buổi chiều.', 'at/on/to'],
+        ['It is hot [in] the afternoon.', 'Trời nóng vào buổi chiều.', 'at/on/to'],
+        ["I can't sleep [at] night.", 'Tôi không thể ngủ vào ban đêm.', 'in/on/to'],
       ],
       mix: [
         ["I get up [at] six o'clock.", 'Tôi thức dậy lúc sáu giờ.', 'in/on/to'],
@@ -374,6 +383,9 @@
         ['He drinks coffee [in] the afternoon.', 'Anh ấy uống cà phê vào buổi chiều.', 'at/on/to'],
         ['He eats dinner late [at] night.', 'Anh ấy ăn tối muộn vào ban đêm.', 'in/on/to'],
         ['My father gets up early [in] the morning.', 'Bố tôi thức dậy sớm vào buổi sáng.', 'at/on/to'],
+        ['It is cold [in] the evening.', 'Trời lạnh vào buổi tối.', 'at/on/to'],
+        ['There is rain [in] the afternoon.', 'Có mưa vào buổi chiều.', 'at/on/to'],
+        ["I can't get up [at] five o'clock.", 'Tôi không thể thức dậy lúc năm giờ.', 'in/on/to'],
       ],
       talk: [
         ['A', 'I get up early. And you?', 'Mình dậy sớm. Còn bạn?'],
@@ -423,6 +435,8 @@
         ["I [go home] at six o'clock.", 'Tôi về nhà lúc sáu giờ.', 'go to home/goes home/going home'],
         ['My mother [goes] to the shop.', 'Mẹ tôi đi đến cửa hàng.', 'go/going/is go'],
         ['She [goes home] at night.', 'Cô ấy về nhà vào ban đêm.', 'goes to home/go home/going home'],
+        ["I can't go [to] school.", 'Tôi không thể đi đến trường.', 'in/at/on'],
+        ['It is late. I [go home].', 'Muộn rồi. Tôi về nhà.', 'go to home/goes home/going home'],
       ],
       mix: [
         ['My mother goes [to] the market.', 'Mẹ tôi đi đến chợ.', 'in/at/on'],
@@ -433,6 +447,10 @@
         ['They [go] to the city on Saturday.', 'Họ đi đến thành phố vào thứ Bảy.', 'goes/going/are go'],
         ['He goes [to] the shop in the morning.', 'Anh ấy đi đến cửa hàng vào buổi sáng.', 'in/at/on'],
         ['We go [to] the restaurant in the evening.', 'Chúng tôi đi đến nhà hàng vào buổi tối.', 'in/at/on'],
+        ["She can't go [to] the market.", 'Cô ấy không thể đi đến chợ.', 'in/at/on'],
+        ['It is Sunday. We go [to] the park.', 'Hôm nay là Chủ nhật. Chúng tôi đi đến công viên.', 'in/at/on', ['Today is Sunday. We go to the park', 'It is Sunday today. We go to the park']],
+        ['He is a doctor. He [goes] to the hospital.', 'Anh ấy là bác sĩ. Anh ấy đi đến bệnh viện.', 'go/going/is go'],
+        ['They are students. They [go] to school.', 'Họ là học sinh. Họ đi đến trường.', 'goes/going/are go'],
       ],
       talk: [
         ['A', 'On Sunday, I go to the market. And you?', 'Chủ nhật mình đi chợ. Còn bạn?'],
@@ -452,6 +470,8 @@
         ['[Those] are birds.', 'Kia là những con chim.', 'That/These/This'],
         ['[These] are your eggs.', 'Đây là những quả trứng của bạn.', 'This/Those/That'],
         ['[Those] are my friends.', 'Kia là những người bạn của tôi.', 'That/These/This'],
+        ['[That] is my teacher.', 'Kia là giáo viên của tôi.', 'Those/This/These'],
+        ['[Those] are my dogs. They are old.', 'Kia là những con chó của tôi. Chúng già rồi.', 'That/These/This'],
       ],
       mix: [
         ['[These] are my shoes.', 'Đây là đôi giày của tôi.', 'This/Those/That'],
@@ -463,6 +483,10 @@
         ['[This] is my white shirt.', 'Đây là áo sơ mi trắng của tôi.', 'These/That/Those'],
         ['[Those] are their bags.', 'Kia là những cái túi của họ.', 'That/These/This'],
         ['[These] are her coats.', 'Đây là những cái áo khoác của cô ấy.', 'This/Those/That'],
+        ['[That] is his black bag.', 'Kia là cái túi đen của anh ấy.', 'Those/This/These'],
+        ['It is cold. [This] is your coat.', 'Trời lạnh. Đây là áo khoác của bạn.', 'These/That/Those'],
+        ['[These] are her shoes. They are old.', 'Đây là đôi giày của cô ấy. Chúng cũ rồi.', 'This/Those/That'],
+        ["I can't wear [this] dress.", 'Tôi không thể mặc cái váy này.', 'these/that/those'],
       ],
       talk: [
         ['A', 'Are these your shoes?', 'Đây có phải giày của bạn không?'],
@@ -482,6 +506,8 @@
         ['The cat [likes] fish.', 'Con mèo thích cá.', 'like/liking/is like'],
         ['He likes [sleeping].', 'Anh ấy thích ngủ.', 'sleep/sleeps/eating', ['He likes to sleep']],
         ['We like [eating] fish.', 'Chúng tôi thích ăn cá.', 'eat/eats/drinking', ['We like to eat fish']],
+        ['It is cold. I [like] tea.', 'Trời lạnh. Tôi thích trà.', 'likes/liking/am like'],
+        ['He is my friend. He [likes] milk.', 'Anh ấy là bạn của tôi. Anh ấy thích sữa.', 'like/liking/is like'],
       ],
       mix: [
         ['We [like] music.', 'Chúng tôi thích âm nhạc.', 'likes/liking/are like'],
@@ -493,6 +519,10 @@
         ['He likes [playing] games.', 'Anh ấy thích chơi trò chơi.', 'play/plays/dancing', ['He likes to play games']],
         ['My friend [likes] this song.', 'Bạn tôi thích bài hát này.', 'like/liking/is like'],
         ['My mother [likes] this movie.', 'Mẹ tôi thích bộ phim này.', 'like/liking/is like'],
+        ['She is a singer. She [likes] music.', 'Cô ấy là ca sĩ. Cô ấy thích âm nhạc.', 'like/liking/is like'],
+        ['It is hot. We like [swimming].', 'Trời nóng. Chúng tôi thích bơi.', 'swim/swims/dancing', ['It is hot. We like to swim']],
+        ['They are students. They [like] football.', 'Họ là học sinh. Họ thích bóng đá.', 'likes/liking/are like'],
+        ["I can't swim. I like [playing] football.", 'Tôi không biết bơi. Tôi thích chơi bóng đá.', 'play/plays/dancing', ["I can't swim. I like to play football"]],
       ],
       talk: [
         ['A', 'I like music. And you?', 'Mình thích âm nhạc. Còn bạn?'],
@@ -543,6 +573,8 @@
         ['I go home [by] car.', 'Tôi về nhà bằng ô tô.', 'in/on/at'],
         ['She goes to school [on] foot.', 'Cô ấy đi bộ đến trường.', 'by/in/at', ['She walks to school']],
         ['My mother goes to the market [by] bus.', 'Mẹ tôi đi đến chợ bằng xe buýt.', 'on/in/at'],
+        ['It is late. We go [by] car.', 'Muộn rồi. Chúng tôi đi bằng ô tô.', 'in/on/at'],
+        ['I am tired. I go home [by] taxi.', 'Tôi mệt. Tôi về nhà bằng taxi.', 'in/on/at'],
       ],
       mix: [
         ['We travel [by] train.', 'Chúng tôi đi du lịch bằng tàu hỏa.', 'on/in/at'],
@@ -554,6 +586,10 @@
         ['My brother goes to the shop [by] motorbike.', 'Anh trai tôi đi đến cửa hàng bằng xe máy.', 'on/in/at'],
         ['The doctor goes to the hospital [by] taxi.', 'Bác sĩ đi đến bệnh viện bằng taxi.', 'in/on/at'],
         ['I go by bus and he goes [on] foot.', 'Tôi đi bằng xe buýt và anh ấy đi bộ.', 'by/in/at', ['I go by bus and he walks']],
+        ["He can't travel [by] plane.", 'Anh ấy không thể đi du lịch bằng máy bay.', 'on/in/at'],
+        ['I am late. I go [by] motorbike.', 'Tôi bị muộn. Tôi đi bằng xe máy.', 'on/in/at'],
+        ['They are students. They go [by] bike.', 'Họ là học sinh. Họ đi bằng xe đạp.', 'on/in/at'],
+        ['It is cold. She goes to school [by] bus.', 'Trời lạnh. Cô ấy đi đến trường bằng xe buýt.', 'on/in/at'],
       ],
       talk: [
         ['A', 'I go to school by bus. And you?', 'Mình đi học bằng xe buýt. Còn bạn?'],
@@ -574,6 +610,8 @@
         ['How much [is] that hat?', 'Cái mũ kia bao nhiêu tiền?', 'are/am/be'],
         ['How much [are] those eggs?', 'Những quả trứng kia bao nhiêu tiền?', 'is/am/be'],
         ['[How much] are the socks?', 'Đôi tất bao nhiêu tiền?', 'What/How/How old'],
+        ['I am hungry. How much [is] the bread?', 'Tôi đói. Bánh mì bao nhiêu tiền?', 'are/am/be'],
+        ['It is a good phone. How much [is] it?', 'Nó là một cái điện thoại tốt. Nó bao nhiêu tiền?', 'are/am/be'],
       ],
       mix: [
         ['How much [is] this cheap hat?', 'Cái mũ rẻ này bao nhiêu tiền?', 'are/am/be'],
@@ -585,6 +623,10 @@
         ['I want this hat. How much [is] it?', 'Tôi muốn cái mũ này. Nó bao nhiêu tiền?', 'are/am/be'],
         ['I want two tickets. How much [are] they?', 'Tôi muốn hai vé. Chúng bao nhiêu tiền?', 'is/am/be'],
         ['I want to buy this bag. How much [is] it?', 'Tôi muốn mua cái túi này. Nó bao nhiêu tiền?', 'are/am/be'],
+        ['It is not cheap. How much [is] it?', 'Nó không rẻ. Nó bao nhiêu tiền?', 'are/am/be'],
+        ['They are not expensive. How much [are] they?', 'Chúng không đắt. Chúng bao nhiêu tiền?', 'is/am/be'],
+        ['It is cold. How much [is] that coat?', 'Trời lạnh. Cái áo khoác kia bao nhiêu tiền?', 'are/am/be'],
+        ["I can't pay in cash. How much [is] it?", 'Tôi không thể trả bằng tiền mặt. Nó bao nhiêu tiền?', 'are/am/be', ["I can't pay with cash. How much is it", "I can't pay cash. How much is it"]],
       ],
       talk: [
         ['A', 'Good morning! Look, this hat is nice!', 'Chào buổi sáng! Xem này, cái mũ này đẹp lắm!'],
@@ -605,6 +647,8 @@
         ['[Do] they play football?', 'Họ có chơi bóng đá không?', 'Does/Are/Is'],
         ['[Does] he go to school?', 'Anh ấy có đi đến trường không?', 'Do/Is/Are'],
         ['[Does] your father drink tea?', 'Bố bạn có uống trà không?', 'Do/Is/Are'],
+        ['I am hungry. [Do] you want bread?', 'Tôi đói. Bạn có muốn bánh mì không?', 'Does/Are/Is'],
+        ['It is cold. [Does] he want tea?', 'Trời lạnh. Anh ấy có muốn trà không?', 'Do/Is/Are'],
       ],
       mix: [
         ['Where [do] you go?', 'Bạn đi đâu?', 'does/are/is'],
@@ -616,6 +660,10 @@
         ['Which hat [do] you like?', 'Bạn thích cái mũ nào?', 'does/are/is'],
         ['[Does] he understand the question?', 'Anh ấy có hiểu câu hỏi không?', 'Do/Is/Are'],
         ['Where [does] your brother eat lunch?', 'Anh trai bạn ăn trưa ở đâu?', 'do/is/are'],
+        ['It is late. When [do] you go home?', 'Muộn rồi. Bạn về nhà khi nào?', 'does/are/is'],
+        ['He is not happy. [Do] you know why?', 'Anh ấy không vui. Bạn có biết tại sao không?', 'Does/Are/Is'],
+        ['You are not hungry. Why [do] you eat?', 'Bạn không đói. Tại sao bạn ăn?', 'does/are/is'],
+        ["I can't answer the question. [Do] you know?", 'Tôi không thể trả lời câu hỏi. Bạn có biết không?', 'Does/Are/Is', ["I can't answer this question. Do you know"]],
       ],
       talk: [
         ['A', 'I like football.', 'Mình thích bóng đá.'],
@@ -678,6 +726,7 @@
         ['There is [some] cake on the table.', 'Có một ít bánh ngọt trên bàn.', 'any/an/two'],
         ["There isn't [any] meat in the fridge.", 'Không có chút thịt nào trong tủ lạnh.', 'some/an/two'],
         ['There is [some] soup in the fridge.', 'Có một ít súp trong tủ lạnh.', 'any/an/two'],
+        ['I am hungry. Is there [any] cake?', 'Tôi đói. Có chút bánh ngọt nào không?', 'some/an/two'],
       ],
       talk: [
         ['A', 'I am hungry. Is there any soup?', 'Mình đói quá. Có chút súp nào không?'],
@@ -698,6 +747,8 @@
         ['The bird [has] two legs.', 'Con chim có hai chân.', 'have/is/are'],
         ['You [have] a good friend.', 'Bạn có một người bạn tốt.', 'has/are/is'],
         ['My father [has] a motorbike.', 'Bố tôi có một chiếc xe máy.', 'have/is/are'],
+        ["I don't [have] a bike.", 'Tôi không có xe đạp.', 'has/having/to have', ["I don't have any bikes"]],
+        ["He doesn't [have] a phone.", 'Anh ấy không có điện thoại.', 'has/having/to have', ["He doesn't have any phones"]],
       ],
       mix: [
         ['I [have] long hair.', 'Tôi có mái tóc dài.', 'has/am/is'],
@@ -710,6 +761,10 @@
         ['They [have] a young doctor.', 'Họ có một bác sĩ trẻ.', 'has/are/is'],
         ['My brother [has] a smart friend.', 'Anh trai tôi có một người bạn thông minh.', 'have/is/are'],
         ['The horse [has] long legs.', 'Con ngựa có những cái chân dài.', 'have/is/are'],
+        ['She is tall and she [has] long legs.', 'Cô ấy cao và cô ấy có đôi chân dài.', 'have/is/are', ['She is tall and has long legs']],
+        ['He is thin and he [has] short hair.', 'Anh ấy gầy và anh ấy có mái tóc ngắn.', 'have/is/are', ['He is thin and has short hair']],
+        ['It is a funny cat. It [has] short legs.', 'Nó là một con mèo hài hước. Nó có những cái chân ngắn.', 'have/is/are'],
+        ["My sister doesn't [have] long hair.", 'Chị gái tôi không có mái tóc dài.', 'has/having/to have'],
       ],
       talk: [
         ['A', 'Is that your sister?', 'Kia là chị gái bạn à?'],
@@ -760,6 +815,8 @@
         ['They [were] at home yesterday.', 'Hôm qua họ ở nhà.', 'was/are/is'],
         ['He [was] at school yesterday.', 'Hôm qua anh ấy ở trường.', 'were/is/are'],
         ['My friends [were] hungry yesterday.', 'Hôm qua các bạn của tôi đói.', 'was/are/is'],
+        ["I [wasn't] tired yesterday.", 'Hôm qua tôi không mệt.', "weren't/not/am not"],
+        ["They [weren't] at school yesterday.", 'Hôm qua họ không ở trường.', "wasn't/not/are not"],
       ],
       mix: [
         ['Yesterday [was] my birthday.', 'Hôm qua là sinh nhật của tôi.', 'were/is/are', ['My birthday was yesterday']],
@@ -771,12 +828,16 @@
         ['You [were] busy ten minutes ago.', 'Mười phút trước bạn bận.', 'was/are/is'],
         ['I [was] a student two years ago.', 'Hai năm trước tôi là học sinh.', 'were/am/is'],
         ['My father [was] at home an hour ago.', 'Một giờ trước bố tôi ở nhà.', 'were/is/are', ['My father was at home one hour ago']],
+        ["She [wasn't] at the party yesterday.", 'Hôm qua cô ấy không ở bữa tiệc.', "weren't/not/is not"],
+        ["We [weren't] busy last month.", 'Tháng trước chúng tôi không bận.', "wasn't/not/are not"],
+        ["It [wasn't] my birthday yesterday.", 'Hôm qua không phải là sinh nhật của tôi.', "weren't/not/is not", ["Yesterday wasn't my birthday"]],
+        ['I am busy now. I [was] on holiday last week.', 'Bây giờ tôi bận. Tuần trước tôi đi nghỉ.', 'were/am/is', ['I am busy now. Last week I was on holiday', 'Now I am busy. Last week I was on holiday', 'Now I am busy. I was on holiday last week']],
       ],
       talk: [
         ['A', 'Where were you last weekend?', 'Cuối tuần trước bạn ở đâu?'],
         ['B', 'I was at a birthday party.', 'Mình ở một bữa tiệc sinh nhật.'],
         ['A', 'Nice! Was it your birthday?', 'Vui nhỉ! Đó là sinh nhật bạn à?'],
-        ['B', "No, it was my sister's birthday.", 'Không, đó là sinh nhật em gái mình.'],
+        ['B', "No, it wasn't. It was my sister's birthday.", 'Không phải đâu. Đó là sinh nhật em gái mình.'],
       ],
     },
   };

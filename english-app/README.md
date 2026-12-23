@@ -38,7 +38,9 @@ Thanh dưới có 4 tab: Trang chủ, Ôn tập, Truyện, Cài đặt.
   2. **Ngữ pháp** (mỗi bài một cấu trúc, câu có từ đơn giản trước): thẻ giới thiệu → 5 câu chọn từ điền vào chỗ khuyết, luôn khuyết đúng điểm ngữ pháp đang học → 5 câu xếp từ → 2 câu tự viết từ tiếng Việt sang tiếng Anh.
   3. **Thực hành** (dùng từ của bài trong cấu trúc của bài): cột nghe 5–5 → 5 câu xếp từ → hội thoại ngắn, máy nói trước, bạn nói 2 câu → 2 câu tự viết.
 - Cả 3 phần đều kết thúc bằng việc làm lại các câu đã sai (mỗi câu một lần), trừ các bài cột 5–5. Câu nói đã bấm "Bỏ qua" không bị hỏi lại.
-- Câu xếp và câu tự viết chấp nhận nhiều cách viết đúng (đổi chỗ từ chỉ thời gian, viết tắt hay viết đủ…). Viết đúng nhưng khác câu mẫu thì app hiện thêm câu mẫu.
+- Câu xếp và câu tự viết chấp nhận nhiều cách viết đúng (đổi chỗ từ chỉ thời gian…). Viết đúng nhưng khác câu mẫu thì app hiện thêm câu mẫu.
+- **Từ viết tắt**: viết tắt hay viết đủ đều đúng (I'm = I am, what's = what is, I'll = I will, don't = do not…), có hay không có dấu ' cũng được ("im sorry" = "I'm sorry" = "I am sorry"). Câu nào có chữ viết tắt thì dưới kết quả có dòng nhắc dạng đầy đủ, ví dụ "I'm = I am". Bài càng về sau càng nhiều câu viết tắt: bài 1–5 viết đủ, sau đó tăng dần, từ bài 25 trở đi câu nào viết tắt được thì viết tắt. Ôn ngữ pháp tăng theo số bài đã học; bài do AI viết tăng theo trình độ A0–C2.
+- Bài đã đủ 3 sao có một vòng xanh khép kín ở viền ngoài của thẻ bài (vừa học xong thì vòng chạy một lượt).
 - Vòng % góc trái: tiến trình của chương đang học (số sao). Thanh mục tiêu ngày: bấm để xem phút học hôm nay/hôm qua, tuần này/tuần trước và đổi mục tiêu.
 - Chuỗi ngày và 7 ngày trong tuần. Bấm biểu tượng cú để xem thống kê.
 
@@ -117,8 +119,8 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `www/js/content/pos.js` | Loại từ của từng từ (danh từ, động từ, tính từ…) |
 | `www/js/content/cases-a0.js` … `cases-c2.js` | 14 vụ án, mỗi trình độ một file 2 vụ (tự viết). Mỗi vụ có phần `truth` ghi sự thật (thủ phạm, lý do, cách làm, ai ở đâu lúc mấy giờ, vì sao suy ra được), rồi tới lời kể, nhân vật, câu hỏi, manh mối, đoạn kết và bảng nghĩa `gloss` |
 | `www/js/content/cases-gloss.js` | Nghĩa của các từ hay gặp trong vụ án từ A2 trở lên (app chưa có từ điển cho các cấp này) |
-| `www/js/core.js` | Lưu tiến độ, 5 mức ghi nhớ, giọng đọc, nhận diện giọng nói (Android + Vosk), âm thanh, rung |
-| `www/js/gen.js` | Tạo bài đọc, đoạn điền từ, đoạn nghe, câu hỏi từ những gì đã học |
+| `www/js/core.js` | Lưu tiến độ, 5 mức ghi nhớ, từ viết tắt (`fullText` viết đủ, `shortText` viết tắt tự nhiên, `matchWritten` so câu người học gõ), giọng đọc, nhận diện giọng nói (Android + Vosk), âm thanh, rung |
+| `www/js/gen.js` | Tạo bài đọc, đoạn điền từ, đoạn nghe, câu hỏi từ những gì đã học; chọn câu nào viết tắt theo bài (`shortShare`, `shortSome`) |
 | `www/js/exercises.js` | Vẽ từng dạng bài và hàm tạo bài |
 | `www/js/flows.js` | Các luồng học: bài mới, ôn từ vựng, ôn ngữ pháp, bài đọc, màn kết quả |
 | `www/js/cases.js` | Vụ án: luật chơi (mở khóa câu hỏi, đủ manh mối, biến cố), kể tin nhắn, hỏi chuyện, Sổ manh mối, giải mã, lưu chỗ đang chơi |
@@ -138,7 +140,7 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `scripts/check-cases.mjs` | Kiểm tra 14 vụ án (chạy cùng `npm run check`): đủ số tin, nhân vật, câu hỏi và độ dài câu theo trình độ; đúng 1 thủ phạm; thử hết mọi thứ tự hỏi xem có câu nào bị khóa mãi không; mọi từ đều có nghĩa; đủ hình. `node scripts/check-cases.mjs --clues c-b1-1` in riêng các manh mối để đọc lại |
 | `scripts/test-speech.mjs` | Kiểm thử tự động bộ chấm đọc từ và câu và phần bật micro (chạy `npm test`) |
 | `scripts/test-levels.mjs` | Kiểm thử quy tắc lên cấp theo 3 kỹ năng, mốc chặn, nhảy cấp, chuyển dữ liệu cũ (chạy `npm test`) |
-| `scripts/test-lesson.mjs` | Kiểm thử quy trình 3 sao của cả 25 bài: đúng thứ tự, đúng số câu, đúng từ, câu sai được làm lại ở cuối, đáp án sai không thành câu đúng (chạy `npm test`) |
+| `scripts/test-lesson.mjs` | Kiểm thử quy trình 3 sao của cả 25 bài: đúng thứ tự, đúng số câu, đúng từ, câu sai được làm lại ở cuối, đáp án sai không thành câu đúng; từ viết tắt được chấm đúng (có hay không có dấu ') và tăng dần theo bài (chạy `npm test`) |
 | `scripts/test-ai.mjs` | Kiểm thử phần đọc bài AI trả về (ô trống, câu hỏi hỏng), khuôn trả lời, mức trần token, lời nhắc gửi AI, dịch khi chạm (lấy lại nghĩa đã lưu, báo khi mất mạng) và câu ôn ngữ pháp của cả 25 cấu trúc (chạy `npm test`, không cần mạng) |
 | `scripts/test-exam.mjs` | Kiểm thử Bài tập kiểm tra: chọn từ theo cấp, lời nhắc và khuôn trả lời gửi AI, kiểm tra đề AI trả về, tách câu phần Nói, chấm phần Viết, tính điểm, lịch sử, số lần gọi AI và mức trần token (dùng AI giả, chạy `npm test`, không cần mạng) |
 | `scripts/flat/`, `scripts/make-art.mjs` | Bộ vẽ tranh phẳng (`kit.mjs`: bảng màu, nhân vật, dáng người; `objs.mjs`: đồ vật dùng chung; `s01`…`s21.mjs`: cảnh của từng nhóm 5 bài) và chương trình xuất ảnh (chạy: `node scripts/make-art.mjs --sheet xem-truoc.png`, cần Playwright) |

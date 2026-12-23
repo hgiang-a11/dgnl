@@ -13,7 +13,7 @@
  */
 (function () {
   'use strict';
-  const { el, pic, shuffle, getWord, poolIds, levelOf, LEVELS, Sfx, Voice, Native, markActive } = window.Core;
+  const { el, pic, shuffle, getWord, poolIds, levelOf, LEVELS, Sfx, Voice, Native, markActive, fullText } = window.Core;
   const Ex = window.Ex;
   const { make, ICON } = Ex;
   const UI = window.UI;
@@ -111,7 +111,7 @@
         + '"scene" = one short English sentence describing a situation (at most 15 words); '
         + '"model" = one model sentence of 8-15 words for that scene, using the target word and the helper word.',
     };
-    return 'Task: write ' + (many ? 'an English test with ' + parts.length + ' parts' : 'one part of an English test') + '. CEFR level ' + lv + ' (' + c.style + ').\n'
+    return 'Task: write ' + (many ? 'an English test with ' + parts.length + ' parts' : 'one part of an English test') + '. CEFR level ' + lv + ' (' + c.style + '). Contractions: ' + c.abbr + '.\n'
       + 'Topics: TOEIC-style work and daily-life situations (meetings, emails, appointments, orders, notices, business travel).\n'
       + 'Rules:\n- Use each target word exactly as given (same spelling and form: no plural, no tense change).\n'
       + (many ? '- Each part uses ONLY its own target words; never use a target word of another part.\n' : '')
@@ -271,8 +271,9 @@
   // Viết: dùng từ đã học (dạng nào cũng được) 40 · dùng từ phụ 25 · viết hoa đầu câu VÀ có dấu chấm câu ở cuối 20 · dài 5–25 từ 15
   function gradeWrite(text, w, helper) {
     const t = String(text || '').trim();
-    const usedWord = has(t, w);
-    const usedHelper = has(t, helper);
+    const full = fullText(t, true); // từ viết tắt tính như viết đủ: "I'll" có will, "dont" có not
+    const usedWord = has(t, w) || has(full, w);
+    const usedHelper = has(t, helper) || has(full, fullText(helper));
     const form = /^[A-Z]/.test(t) && /[.!?]["')\]]*$/.test(t);
     const n = countWords(t);
     const len = n >= 5 && n <= 25;
@@ -668,6 +669,7 @@
       try {
         const prompt = 'For each numbered English sentence written by a Vietnamese learner, write ONE short comment in Vietnamese about its grammar. '
           + 'If there is a mistake, explain it briefly and give the corrected sentence. If it is correct, say so briefly. '
+          + 'Contractions are fine and a missing apostrophe (im, dont) is not a mistake. '
           + 'Return exactly ' + items.length + ' comments in the same order.\n' + items.map((x, i) => (i + 1) + '. ' + x.r.text.trim()).join('\n');
         const r = await AI.ask(prompt, AI.obj({ comments: { type: 'array', items: AI.S_ } }), 800, undefined, { mode: 'exam-fb', level: X.level, system: FB_SYSTEM, noThink: true });
         const list = (r && Array.isArray(r.comments) ? r.comments : []).map((c) => String(c || '').trim());

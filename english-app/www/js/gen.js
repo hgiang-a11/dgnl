@@ -5,7 +5,7 @@
  */
 (function () {
   'use strict';
-  const { C, shuffle, pick, uniqBy, norm, getWord, learnedWords, learnedLessons, lessonByNo, lessonWords, pickReview, tokens } = window.Core;
+  const { C, shuffle, pick, uniqBy, norm, getWord, learnedWords, learnedLessons, lessonByNo, lessonWords, pickReview, tokens, shortText, shortNotes } = window.Core;
   // (bài đọc mạch lạc nằm ở les.reading – xem content/readings.js)
 
   // Từ để luyện: đến hạn trước, mức thấp trước
@@ -265,5 +265,37 @@
     return { easy: D.easy.map(parse), mix: D.mix.map(parse), talk: D.talk };
   }
 
-  window.Gen = { lowWords, linesOf, allLines, split, forms, cloze, wordIdsIn, listenSegments, comprehension, askFor, passage, readingsFor, passageCloze, talkFor, FOCUS, FILLERS, grammarSentences, grammarBlank, variants, drills };
+  // ================= Viết tắt theo trình độ: I am → I'm, it is → it's, is not → isn't… =================
+  // Trong các câu viết tắt được, bao nhiêu phần được viết tắt. no: số thứ tự của bài (khi ôn tập: số bài đã học)
+  // Bài 1–5 viết đủ để quen cấu trúc, sau đó tăng dần: bài 10 một phần tư, bài 15 một nửa, từ bài 25 trở đi là tất cả.
+  const shortShare = (no) => Math.min(1, Math.max(0, (no - 5) / 20));
+  const hasShort = (x) => !!shortNotes(shortText(x.en)); // câu có (hoặc viết được thành) từ viết tắt
+  // Câu luyện x viết tắt cả câu, cho bài xếp câu và tự viết. Không viết tắt được thì trả về chính x.
+  //   note: "It's = It is", hiện sau khi kiểm tra · bare: chữ dễ lấy nhầm khi quên viết tắt (It's → It, isn't → not), làm mảnh gây nhiễu
+  function short(x) {
+    const en = shortText(x.en);
+    if (en === x.en) return x;
+    const had = x.en.split(' ');
+    const bare = en.split(' ').filter((w) => w.includes("'") && !had.includes(w)).map((w) => (/n't\b/.test(w) ? 'not' : w.split("'")[0]));
+    return Object.assign({}, x, { en, bare, note: shortNotes(en) });
+  }
+  // Bài điền từ: chỉ viết tắt ngoài chỗ trống. "She is _____ teacher." → "She's _____ teacher."
+  const GAP = '_____';
+  function shortAround(x) {
+    const s = shortText(x.before + GAP + x.after);
+    if (s === x.before + GAP + x.after) return x;
+    const [before, after] = s.split(GAP);
+    return Object.assign({}, x, { before, after, en: before + x.target + after, note: shortNotes(s) });
+  }
+  // Hội thoại: mỗi dòng [ai nói, tiếng Anh, tiếng Việt]
+  const shortLine = (l) => { const en = shortText(l[1]); return en === l[1] ? l : [l[0], en, l[2]]; };
+  // Viết tắt đúng tỉ lệ của bài no trong các câu viết tắt được (chọn ngẫu nhiên), các câu khác giữ nguyên. how: short, shortAround hoặc shortLine
+  function shortSome(list, no, how) {
+    const out = list.map(how);
+    const can = shuffle(list.map((_, i) => i).filter((i) => out[i] !== list[i]));
+    can.slice(Math.ceil(can.length * shortShare(no))).forEach((i) => { out[i] = list[i]; });
+    return out;
+  }
+
+  window.Gen = { shortShare, hasShort, short, shortAround, shortLine, shortSome, lowWords, linesOf, allLines, split, forms, cloze, wordIdsIn, listenSegments, comprehension, askFor, passage, readingsFor, passageCloze, talkFor, FOCUS, FILLERS, grammarSentences, grammarBlank, variants, drills };
 })();
