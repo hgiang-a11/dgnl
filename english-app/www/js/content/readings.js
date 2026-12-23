@@ -2588,5 +2588,149 @@
       ['Theo nhà sư, vì sao chú mèo đi tìm người du khách?', 'Vì trong túi anh ta có cá', 'Vì nó linh thiêng', 'Vì nó sợ bão', 'Vì nó bị lạc'],
     ],
   });
+  R(133, {
+    title: 'Đêm ở ngọn hải đăng',
+    text: [
+      ["Lan's uncle works in a lighthouse on a small island, and this summer Lan is his guest.", 'Chú của Lan làm việc ở một ngọn hải đăng trên hòn đảo nhỏ, và hè này Lan là khách của chú.'],
+      ['One night the light bulb broke while a big storm was coming.', 'Một đêm nọ, bóng đèn bị hỏng đúng lúc một cơn bão lớn đang kéo đến.'],
+      ['"There might be a ship near the coral reef!" said her uncle. "It could be the next shipwreck!"', '"Có thể có một con tàu gần rạn san hô!" chú nói. "Nó có thể là xác tàu đắm tiếp theo mất!"'],
+      ['Lan took every candle, lamp and phone on the island and put them in front of a big mirror.', 'Lan gom hết nến, đèn và điện thoại trên đảo rồi đặt trước một tấm gương lớn.'],
+      ["The light wasn't strong, but it was enough. An hour later a small boat arrived at the harbor.", 'Ánh sáng không mạnh, nhưng thế là đủ. Một tiếng sau, một chiếc thuyền nhỏ cập bến cảng.'],
+      ['The current had carried it for three hours, and its engine was broken.', 'Dòng chảy đã cuốn nó đi suốt ba tiếng, và động cơ thì hỏng.'],
+      ['A wet man climbed out and smiled. "Sorry I am late," he said. "I am the electrician. I have your new light bulb!"', 'Một người đàn ông ướt sũng trèo ra và mỉm cười. "Xin lỗi tôi đến muộn," anh nói. "Tôi là thợ điện đây. Tôi mang bóng đèn mới cho mọi người!"'],
+      ['That night the lighthouse had a new light, and the electrician had a hot bowl of seaweed soup.', 'Đêm đó, ngọn hải đăng có ánh đèn mới, còn anh thợ điện có một bát canh rong biển nóng hổi.'],
+    ],
+    qs: [
+      ['Chú của Lan làm việc ở đâu?', 'Ngọn hải đăng', 'Bến cảng', 'Tàu ngầm', 'Nhà hàng'],
+      ['Lan dùng gì để tạo ánh sáng?', 'Nến, đèn, điện thoại và gương', 'Một đống củi', 'Pháo hoa', 'Đèn xe ô tô'],
+      ['Người trên thuyền là ai?', 'Thợ điện mang bóng đèn mới', 'Một tên trộm', 'Bố của Lan', 'Một nhà thám hiểm'],
+    ],
+  });
+  R(134, {
+    title: 'Viên pha lê biết tan',
+    text: [
+      ['Minh is interested in minerals, and his pockets are always full of stones.', 'Minh mê khoáng chất, và túi quần cậu lúc nào cũng đầy đá.'],
+      ['Last month his school visited a canyon that is famous for its crystals.', 'Tháng trước, trường cậu đi thăm một hẻm núi nổi tiếng về pha lê.'],
+      ['In the sediment near the river, Minh found a beautiful green one.', 'Trong lớp trầm tích gần con sông, Minh tìm thấy một viên màu xanh tuyệt đẹp.'],
+      ['"It is different from all my other stones," he told his friends. "It must come from an ancient eruption!"', '"Nó khác hẳn mọi viên đá khác của mình," cậu kể với các bạn. "Chắc chắn nó sinh ra từ một vụ phun trào thời cổ đại!"'],
+      ['He was so proud of it that he slept with the crystal under his pillow.', 'Cậu tự hào về nó đến mức để viên pha lê dưới gối khi ngủ.'],
+      ['On Sunday he washed it in warm water, and it got smaller and smaller. "Erosion!" he shouted.', 'Chủ nhật, cậu rửa nó trong nước ấm, và nó cứ nhỏ dần, nhỏ dần. "Xói mòn!" cậu hét lên.'],
+      ['"No," laughed his mother, "it is my soap! I lost it when we were camping near that canyon!"', '"Không phải," mẹ bật cười, "đó là xà phòng của mẹ! Mẹ đánh rơi nó hồi nhà mình cắm trại gần hẻm núi đó!"'],
+      ['Minh opened his notebook and wrote: "Soap crystal. Good for dirty hands."', 'Minh mở sổ ra và ghi: "Pha lê xà phòng. Rất tốt cho tay bẩn."'],
+    ],
+    qs: [
+      ['Minh tìm thấy "viên pha lê" ở đâu?', 'Trong hẻm núi', 'Trên bãi biển', 'Trong vườn', 'Ở cửa hàng'],
+      ['Minh để viên pha lê ở đâu khi ngủ?', 'Dưới gối', 'Trên bàn', 'Trong tủ lạnh', 'Trong cặp'],
+      ['"Viên pha lê" thật ra là gì?', 'Cục xà phòng của mẹ', 'Viên kẹo', 'Mảnh chai', 'Viên đá quý'],
+    ],
+  });
+  R(135, {
+    title: 'Bí quyết của vườn táo',
+    text: [
+      ["Nam's grandfather has an orchard, and his apples are the sweetest in the village.", 'Ông của Nam có một vườn cây ăn quả, và táo của ông ngọt nhất làng.'],
+      ["He doesn't use any pesticide, and he never buys fertilizer.", 'Ông không dùng chút thuốc trừ sâu nào, và cũng chẳng bao giờ mua phân bón.'],
+      ['"If the soil is fertile, the trees are happy," he says. "And if the trees are happy, the apples are sweet."', '"Đất màu mỡ thì cây vui," ông nói. "Mà cây vui thì táo ngọt."'],
+      ['"But how do you make them happy?" asks Nam. "I talk to them every morning," whispers his grandfather.', '"Nhưng làm sao để cây vui ạ?" Nam hỏi. "Sáng nào ông cũng trò chuyện với chúng," ông thì thầm.'],
+      ['The next day Nam gets up early and tells the trees everything: his exams, his football team and his mistakes in math.', 'Hôm sau, Nam dậy sớm và kể cho cây nghe mọi thứ: các bài thi, đội bóng và những lỗi sai môn toán của cậu.'],
+      ['An hour later there are ten apples on the grass. "Are they bored?" asks Nam.', 'Một tiếng sau, có mười quả táo rụng trên cỏ. "Chúng chán ạ?" Nam hỏi.'],
+      ['"No," laughs his grandfather. "If an apple is ripe, it comes off the tree."', '"Không," ông cười. "Táo chín thì nó rụng khỏi cây thôi."'],
+      ['"If I talk, the apples get ripe," Nam tells everyone at school. "I am an organic fertilizer!"', '"Cứ mình nói chuyện là táo chín," Nam khoe với cả trường. "Mình là phân bón hữu cơ đấy!"'],
+    ],
+    qs: [
+      ['Ông của Nam không dùng gì trong vườn?', 'Thuốc trừ sâu', 'Nước', 'Cái thang', 'Đôi găng'],
+      ['Theo ông, làm thế nào để cây vui?', 'Trò chuyện với cây mỗi sáng', 'Mở nhạc', 'Tưới sữa', 'Treo đèn'],
+      ['Vì sao táo rụng?', 'Vì đã chín', 'Vì chán', 'Vì gió to', 'Vì Nam rung cây'],
+    ],
+  });
+  R(136, {
+    title: 'Bốn người bạn leo núi',
+    text: [
+      ['Each of the four friends has a very different personality.', 'Mỗi người trong bốn người bạn có một tính cách rất khác nhau.'],
+      ['Lan is ambitious, Nam is optimistic, Mai is cautious, and Minh is extremely meticulous.', 'Lan tham vọng, Nam lạc quan, Mai thận trọng, còn Minh thì cực kỳ tỉ mỉ.'],
+      ['On Sunday they climbed a mountain. "We will reach the summit within an hour!" said Lan.', 'Chủ nhật, cả nhóm đi leo núi. "Trong vòng một tiếng chúng ta sẽ lên tới đỉnh!" Lan nói.'],
+      ["\"The sky is blue. We don't need any coats,\" said Nam. Behind him, a number of black clouds were waiting.", '"Trời xanh thế kia. Chúng ta không cần áo khoác đâu," Nam nói. Phía sau cậu, mấy đám mây đen đang chờ sẵn.'],
+      ['Mai had brought a rope, a tent and ten sandwiches. Minh had written a schedule for every minute.', 'Mai mang theo dây thừng, lều và mười chiếc bánh mì. Minh đã viết lịch trình cho từng phút một.'],
+      ["Ten minutes later it was raining, and everyone was sitting in Mai's tent.", 'Mười phút sau trời mưa, và cả nhóm phải ngồi trong lều của Mai.'],
+      ["\"Ten o'clock: get wet,\" Minh read from his schedule. \"I knew that Nam would forget the coats.\"", '"Mười giờ: bị ướt," Minh đọc lịch trình. "Mình biết trước là Nam sẽ quên áo khoác mà."'],
+      ['None of them reached the summit, but all of them laughed until evening.', 'Không ai lên tới đỉnh, nhưng cả nhóm cười đùa đến tận chiều tối.'],
+    ],
+    qs: [
+      ['Ai là người thận trọng?', 'Mai', 'Lan', 'Nam', 'Minh'],
+      ['Vì sao cả nhóm ngồi trong lều?', 'Vì trời mưa', 'Vì mệt', 'Vì trời tối', 'Vì lạc đường'],
+      ['Trong lịch trình, Minh viết gì cho lúc mười giờ?', 'Bị ướt', 'Ăn trưa', 'Lên tới đỉnh', 'Về nhà'],
+    ],
+  });
+  R(137, {
+    title: 'Chiếc bánh lúc nửa đêm',
+    text: [
+      ["Mai's father is on a diet. His doctor insisted that he stop eating cake.", 'Bố của Mai đang ăn kiêng. Bác sĩ nhất quyết yêu cầu bố ngừng ăn bánh ngọt.'],
+      ["At midnight he tiptoed to the kitchen. He didn't want to wake up his family.", 'Nửa đêm, bố nhón chân vào bếp. Bố không muốn đánh thức cả nhà.'],
+      ['Mimi, who was wandering through the kitchen, leaped across the floor.', 'Mimi, đang đi lang thang trong bếp, nhảy vọt ngang sàn nhà.'],
+      ['He stumbled on a carrot, and the cake glided through the air like a bird.', 'Bố vấp phải một củ cà rốt, và chiếc bánh lướt đi trong không khí như một chú chim.'],
+      ['When the light turned on, the cake was on his head, and Mai and her mother were looking at him.', 'Khi đèn bật sáng, chiếc bánh đang nằm trên đầu bố, còn Mai và mẹ thì đang nhìn bố.'],
+      ['"I suggest that you take a shower," said her mother.', '"Em đề nghị anh đi tắm đi," mẹ Mai nói.'],
+      ['"And I recommend that he crawl to the bathroom," laughed Mai. "There is chocolate on his shoes!"', '"Còn con khuyên bố nên bò vào phòng tắm," Mai cười. "Giày bố dính đầy sô-cô-la kìa!"'],
+      ['The next morning he limped into the kitchen and ate a carrot. Mimi was very angry.', 'Sáng hôm sau, bố đi khập khiễng vào bếp và ăn một củ cà rốt. Mimi giận lắm.'],
+    ],
+    qs: [
+      ['Vì sao bố của Mai đi nhón chân?', 'Vì không muốn cả nhà thức giấc', 'Vì bị đau chân', 'Vì sàn nhà ướt', 'Vì sợ chuột'],
+      ['Bố vấp phải cái gì?', 'Một củ cà rốt', 'Cái ghế', 'Đôi giày', 'Con mèo'],
+      ['Sáng hôm sau, vì sao Mimi giận?', 'Vì bố ăn mất cà rốt', 'Vì bị tắm', 'Vì hết bánh', 'Vì bị đánh thức'],
+    ],
+  });
+  R(138, {
+    title: 'Con nhện trong thư viện',
+    text: [
+      ['It was a quiet afternoon at the library, and Lan was doing her biology assignment.', 'Đó là một buổi chiều yên tĩnh ở thư viện, và Lan đang làm bài tập sinh học.'],
+      ['Behind a shelf, Nam and Minh were gossiping and giggling.', 'Sau một giá sách, Nam và Minh đang buôn chuyện và cười khúc khích.'],
+      ["An old man with a newspaper stared at them, but they didn't stop.", 'Một ông cụ cầm tờ báo nhìn chằm chằm hai cậu, nhưng hai cậu không dừng lại.'],
+      ['"You should scold them," mumbled Lan. The old man just shrugged.', '"Ông nên la mắng họ đi ạ," Lan lầm bầm. Ông cụ chỉ nhún vai.'],
+      ["A minute later Nam had a glimpse of a big black spider on Minh's shoulder.", 'Một phút sau, Nam thoáng thấy một con nhện đen to trên vai Minh.'],
+      ['Nam stuttered, Minh screamed, and everyone in the library stared at them.', 'Nam nói lắp bắp, Minh thì hét toáng lên, và cả thư viện nhìn chằm chằm vào hai cậu.'],
+      ['The old man walked slowly to Minh and picked up the spider. It was plastic.', 'Ông cụ chậm rãi bước tới chỗ Minh và nhặt con nhện lên. Nó bằng nhựa.'],
+      ['"It is mine," he said with a smile. "It is the best treatment for noise."', '"Của ông đấy," ông mỉm cười nói. "Đó là cách trị ồn ào hay nhất."'],
+    ],
+    qs: [
+      ['Nam và Minh đang làm gì sau giá sách?', 'Buôn chuyện và cười khúc khích', 'Đọc sách', 'Ngủ', 'Làm bài tập'],
+      ['Con nhện trên vai Minh làm bằng gì?', 'Nhựa', 'Giấy', 'Gỗ', 'Vải'],
+      ['Con nhện là của ai?', 'Ông cụ', 'Lan', 'Nam', 'Cô giáo'],
+    ],
+  });
+  R(139, {
+    title: 'Con tàu trong chai',
+    text: [
+      ["For years a tiny ship has been kept on the desk of Lan's grandfather.", 'Nhiều năm nay, một con tàu bé xíu được đặt trên bàn của ông Lan.'],
+      ['It is in a transparent bottle with a very narrow neck.', 'Nó nằm trong một cái chai trong suốt có cổ rất hẹp.'],
+      ["\"How was the ship put into the bottle?\" asks Lan. \"It can't be done!\"", '"Làm sao người ta cho được con tàu vào chai ạ?" Lan hỏi. "Không thể nào làm được!"'],
+      ['"That question has been asked by everyone in this family," he smiles.', '"Cả nhà này ai cũng từng hỏi câu đó," ông mỉm cười.'],
+      ['Lan looks at the bottle for an hour. The glass is smooth, and it has never been cut.', 'Lan ngắm cái chai suốt một tiếng. Lớp thủy tinh nhẵn mịn, chưa từng bị cắt.'],
+      ['"Was the ship put into the bottle when it was a baby?" asks her little brother.', '"Có phải con tàu được cho vào chai lúc nó còn là em bé không ạ?" em trai Lan hỏi.'],
+      ['Her grandfather laughs until he cries. "That is the best answer that has ever been given!"', 'Ông cười đến chảy nước mắt. "Đó là câu trả lời hay nhất từ trước đến giờ!"'],
+      ['That evening he takes an empty bottle, sharp scissors and some wood from the drawer. "Tonight," he whispers, "you will both be told everything."', 'Tối hôm đó, ông lấy từ ngăn kéo một cái chai rỗng, chiếc kéo sắc và ít gỗ. "Tối nay," ông thì thầm, "hai cháu sẽ được biết tất cả."'],
+    ],
+    qs: [
+      ['Con tàu nằm ở đâu?', 'Trong một cái chai trong suốt', 'Trong ngăn kéo', 'Trên mái nhà', 'Ngoài bến cảng'],
+      ['Theo em trai Lan, con tàu được cho vào chai lúc nào?', 'Lúc nó còn là em bé', 'Lúc nửa đêm', 'Lúc trời mưa', 'Lúc chai bị vỡ'],
+      ['Buổi tối ông lấy ra những gì?', 'Chai rỗng, kéo sắc và gỗ', 'Một con tàu khác', 'Kính hiển vi', 'Cái búa'],
+    ],
+  });
+  R(140, {
+    title: 'Con tin trong nhà bếp',
+    text: [
+      ["During lunch the siren started at Lan's school, and the teachers evacuated every classroom within four minutes.", 'Trong giờ ăn trưa, còi báo động ở trường Lan vang lên, và các thầy cô sơ tán hết các lớp học trong vòng bốn phút.'],
+      ['"Was there an explosion?" asked Mai. "Has the roof collapsed?" asked Tom.', '"Có vụ nổ à?" Mai hỏi. "Mái nhà sập rồi à?" Tom hỏi.'],
+      ['They waited in the garden until the firefighters arrived.', 'Mọi người chờ ngoài vườn cho đến khi lính cứu hỏa tới.'],
+      ['"All the students are safe," said the principal, "but the cook is still in the kitchen! He is a hostage!"', '"Tất cả học sinh đều an toàn," thầy hiệu trưởng nói, "nhưng bác đầu bếp vẫn còn trong bếp! Bác ấy là con tin!"'],
+      ['The firefighters opened the door. There was a lot of smoke, and a man was standing on a table.', 'Lính cứu hỏa mở cửa. Khói mù mịt, và một người đàn ông đang đứng trên bàn.'],
+      ["\"Don't come in!\" he shouted. \"It is under the oven!\"", '"Đừng vào!" bác hét lên. "Nó ở dưới lò nướng!"'],
+      ['It was a tiny mouse. The cook had been too scared to leave, and his fish had burned.', 'Đó là một con chuột bé xíu. Bác đầu bếp sợ quá không dám ra, và món cá của bác đã cháy khét.'],
+      ["By two o'clock everything was fine again. The only casualty was the fish.", 'Đến hai giờ, mọi thứ lại ổn cả. "Thương vong" duy nhất là món cá.'],
+    ],
+    qs: [
+      ['Chuyện xảy ra lúc nào?', 'Trong giờ ăn trưa', 'Buổi sáng sớm', 'Nửa đêm', 'Giờ tan học'],
+      ['Bác đầu bếp sợ cái gì?', 'Một con chuột', 'Khói', 'Con nhện', 'Vụ nổ'],
+      ['"Thương vong" duy nhất là gì?', 'Món cá', 'Con chuột', 'Cái bàn', 'Cái lò nướng'],
+    ],
+  });
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();

@@ -3897,6 +3897,166 @@
         ['B', 'Yes, it is my morning ritual!', 'Ừ, nghi lễ buổi sáng của mình đấy!'],
       ],
     },
+    // 133. Biển cả (ôn g83)
+    'C1-133': {
+      mix: [
+        ['The tide [may] be too strong tomorrow.', 'Ngày mai thủy triều có thể quá mạnh.', 'maybe/is/has', ['The tide might be too strong tomorrow', 'The tide could be too strong tomorrow']],
+        ['That [could] be a submarine, not a whale.', 'Đó có thể là tàu ngầm, không phải cá voi.', 'maybe/is/did', ['That may be a submarine, not a whale', 'That might be a submarine, not a whale']],
+        ['The pilot might [know] where the shipwreck is.', 'Phi công có thể biết xác tàu đắm ở đâu.', 'knows/knowing/to know', ['The pilot may know where the shipwreck is', 'The pilot could know where the shipwreck is']],
+        ['We might not [find] the lighthouse tonight.', 'Tối nay chúng ta có thể không tìm thấy ngọn hải đăng.', 'finds/found/to find', ['We may not find the lighthouse tonight']],
+        ['The boat may [leave] the harbor late.', 'Con thuyền có thể rời bến cảng muộn.', 'leaves/leaving/to leave', ['The boat might leave the harbor late', 'The boat could leave the harbor late']],
+        ['It is dangerous. The current [could] carry you out to sea.', 'Nguy hiểm lắm. Dòng chảy có thể cuốn bạn ra biển.', 'is/has/does', ['It is dangerous. The current may carry you out to sea', 'It is dangerous. The current might carry you out to sea']],
+        ["I don't know. It [might] be just seaweed.", 'Tôi không biết. Có thể đó chỉ là rong biển.', 'maybe/is/has', ["I don't know. It may be just seaweed", "I don't know. It could be just seaweed"]],
+        ['They may [not] have an anchor on that small boat.', 'Trên chiếc thuyền nhỏ đó, họ có thể không có mỏ neo.', "don't/doesn't/isn't", ['They might not have an anchor on that small boat']],
+        ["Don't touch the coral reef. It [may] cut your hand.", 'Đừng chạm vào rạn san hô. Nó có thể cứa đứt tay bạn.', 'is/does/has', ["Don't touch the coral reef. It might cut your hand", "Don't touch the coral reef. It could cut your hand"]],
+      ],
+      talk: [
+        ['A', 'What is that in the water?', 'Cái gì dưới nước thế kia?'],
+        ['B', 'It could be an old anchor.', 'Có thể là một cái mỏ neo cũ.'],
+        ['A', 'But it has eyes!', 'Nhưng nó có mắt!'],
+        ['B', 'So it might be a whale. Swim!', 'Vậy thì có thể là cá voi. Bơi mau!'],
+      ],
+    },
+    // 134. Địa chất (ôn g84)
+    'C1-134': {
+      mix: [
+        ['This peninsula is famous [for] its beaches.', 'Bán đảo này nổi tiếng về những bãi biển.', 'of/in/with'],
+        ["She isn't afraid [of] the lava.", 'Cô ấy không sợ dung nham.', 'with/for/at'],
+        ['He is interested [in] minerals.', 'Anh ấy quan tâm đến khoáng chất.', 'on/at/for'],
+        ['This crystal is different [from] that one.', 'Viên pha lê này khác với viên kia.', 'with/for/of'],
+        ['They are proud [of] their plateau.', 'Họ tự hào về cao nguyên của mình.', 'for/with/in'],
+        ['Our professor is good [at] teaching tectonic theory.', 'Giáo sư của chúng tôi dạy giỏi lý thuyết kiến tạo địa chất.', 'in/on/of'],
+        ['The village is famous [for] an ancient eruption.', 'Ngôi làng nổi tiếng vì một vụ phun trào thời cổ đại.', 'of/in/at'],
+        ["We aren't interested [in] the canyon's history.", 'Chúng tôi không quan tâm đến lịch sử của hẻm núi.', 'on/at/for'],
+        ['Are you afraid [of] erosion on this beach?', 'Bạn có sợ sự xói mòn ở bãi biển này không?', 'for/with/at'],
+      ],
+      talk: [
+        ['A', 'What is this canyon famous for?', 'Hẻm núi này nổi tiếng về cái gì?'],
+        ['B', 'It is famous for its beautiful crystals.', 'Nó nổi tiếng về những viên pha lê tuyệt đẹp.'],
+        ['A', 'Are you good at finding them?', 'Bạn có giỏi tìm chúng không?'],
+        ['B', 'No, but I am good at losing them!', 'Không, nhưng mình giỏi làm mất chúng!'],
+      ],
+    },
+    // 135. Nông nghiệp (ôn g85)
+    'C1-135': {
+      mix: [
+        ["If the soil [is] fertile, farmers don't need fertilizer.", 'Nếu đất màu mỡ, nông dân không cần phân bón.', 'was/will be/be'],
+        ['If I [eat] dairy, my stomach hurts.', 'Nếu tôi ăn sản phẩm từ sữa, bụng tôi đau.', 'ate/will eat/eats'],
+        ["If there isn't any rain, we [use] irrigation.", 'Nếu không có mưa, chúng tôi dùng cách tưới tiêu.', 'used/using/uses'],
+        ['The livestock [get] sick if the water is dirty.', 'Gia súc bị ốm nếu nước bẩn.', 'got/getting/to get'],
+        ["If they don't [cultivate] rice, they buy it.", 'Nếu không trồng lúa, họ mua gạo.', 'cultivated/cultivates/cultivating'],
+        ['If a famine [starts], children lose weight.', 'Nếu nạn đói bắt đầu, trẻ em sụt cân.', 'started/will start/start'],
+        ['The orchard is beautiful if you [visit] it in summer.', 'Vườn cây ăn quả rất đẹp nếu bạn đến thăm vào mùa hè.', 'visited/will visit/visits'],
+        ['If insects [eat] the crop, do you use pesticide?', 'Nếu côn trùng ăn mùa màng, bạn có dùng thuốc trừ sâu không?', 'ate/will eat/eating'],
+        ['If the plow is broken, he [repairs] it himself.', 'Nếu cái cày bị hỏng, ông ấy tự sửa nó.', 'repaired/repair/repairing'],
+      ],
+      talk: [
+        ['A', "What do you do if it doesn't rain?", 'Bạn làm gì nếu trời không mưa?'],
+        ['B', "If it doesn't rain, we use irrigation.", 'Nếu trời không mưa, bọn mình dùng cách tưới tiêu.'],
+        ['A', 'And if it rains too much?', 'Thế nếu mưa quá nhiều?'],
+        ['B', 'If it rains too much, we swim in the orchard!', 'Nếu mưa quá nhiều, bọn mình bơi trong vườn cây ăn quả!'],
+      ],
+    },
+    // 136. Tính cách con người (ôn g86)
+    'C1-136': {
+      mix: [
+        ['Each of my sisters [is] stubborn.', 'Mỗi người chị của tôi đều bướng bỉnh.', 'are/have/do'],
+        ['The director of these movies [is] arrogant.', 'Đạo diễn của những bộ phim này rất kiêu ngạo.', 'are/have/do'],
+        ['A number of employees [are] cynical.', 'Một số nhân viên hay hoài nghi.', 'is/was/has'],
+        ['The number of ambitious students [is] small.', 'Số lượng sinh viên có tham vọng khá ít.', 'are/were/have'],
+        ["One of the actors [isn't] modest.", 'Một trong các diễn viên không khiêm tốn.', "aren't/weren't/don't"],
+        ["The boys with the meticulous teacher [don't] make many mistakes.", 'Những cậu bé học thầy giáo tỉ mỉ không mắc nhiều lỗi.', "doesn't/isn't/hasn't"],
+        ['Everyone in my family [is] optimistic.', 'Mọi người trong gia đình tôi đều lạc quan.', 'are/were/be'],
+        ["The driver behind the two trucks [isn't] cautious.", 'Người tài xế phía sau hai chiếc xe tải không thận trọng.', "aren't/weren't/don't"],
+        ['Each impulsive customer [buys] something.', 'Mỗi khách hàng bốc đồng đều mua thứ gì đó.', 'buy/are buying/have bought'],
+      ],
+      talk: [
+        ['A', 'Do you like your new boss?', 'Bạn có thích sếp mới không?'],
+        ['B', 'Yes, but each of her emails has ten pages. She is meticulous!', 'Có, nhưng mỗi email của cô ấy dài mười trang. Cô ấy tỉ mỉ lắm!'],
+        ['A', 'Is she arrogant?', 'Cô ấy có kiêu ngạo không?'],
+        ['B', 'No. One of her habits is saying thank you.', 'Không. Một trong những thói quen của cô ấy là nói cảm ơn.'],
+      ],
+    },
+    // 137. Cách di chuyển (ôn g87)
+    'C1-137': {
+      mix: [
+        ['I suggest that we [stroll] in the park.', 'Tôi gợi ý chúng ta đi dạo trong công viên.', 'strolled/strolling/to stroll'],
+        ['The coach insisted that he [sprint] again.', 'Huấn luyện viên nhất quyết bắt cậu ấy chạy nước rút lại.', 'sprints/sprinted/sprinting'],
+        ['She recommended that I [not] wander at night.', 'Cô ấy khuyên tôi không nên đi lang thang vào ban đêm.', "don't/didn't/doesn't"],
+        ['He was limping, so I suggested that he [use] a crutch.', 'Anh ấy đi khập khiễng nên tôi đề nghị anh ấy dùng nạng.', 'uses/used/using'],
+        ['It is important that everyone [tiptoe].', 'Điều quan trọng là mọi người phải đi nhón chân.', 'tiptoes/tiptoed/to tiptoe'],
+        ["He didn't request that the horse [gallop].", 'Anh ấy đâu có yêu cầu con ngựa phi nước đại.', 'gallops/galloped/galloping'],
+        ["I don't recommend that you [leap] across that river.", 'Tôi không khuyên bạn nhảy vọt qua con sông đó.', 'leaped/leaping/to leap'],
+        ['The teacher insisted that the children [stop] crawling.', 'Cô giáo nhất quyết bắt bọn trẻ ngừng bò.', 'stops/stopped/stopping'],
+        ['They suggested that the plane [glide] to the runway.', 'Họ đề nghị chiếc máy bay lướt đi tới đường băng.', 'glides/glided/gliding'],
+      ],
+      talk: [
+        ['A', 'My legs hurt. What do you suggest?', 'Chân mình đau quá. Bạn có gợi ý gì không?'],
+        ['B', 'I suggest that you stop sprinting every day.', 'Mình đề nghị bạn ngừng chạy nước rút mỗi ngày.'],
+        ['A', 'So should I stroll in the park?', 'Vậy mình nên đi dạo trong công viên à?'],
+        ['B', 'Yes, and I recommend that you take me with you!', 'Ừ, và mình khuyên bạn nên rủ mình đi cùng!'],
+      ],
+    },
+    // 138. Cách nhìn và nói (ôn g88)
+    'C1-138': {
+      mix: [
+        ['He mumbled during his [presentation].', 'Anh ấy nói lầm bầm trong bài thuyết trình của mình.', 'present/presented/presents'],
+        ['She stuttered because she had no [confidence].', 'Cô ấy nói lắp vì không có sự tự tin.', 'confident/confidently/confide'],
+        ["Don't stare at the [advertisement] all day.", 'Đừng nhìn chằm chằm vào quảng cáo cả ngày.', 'advertise/advertised/advertises'],
+        ['The boss scolded an [employee].', 'Sếp đã la mắng một nhân viên.', 'employ/employed/employment'],
+        ["They gossip, but they don't have any [information].", 'Họ buôn chuyện, nhưng họ chẳng có thông tin gì.', 'inform/informed/informs'],
+        ['We gazed at the [conductor] of the orchestra.', 'Chúng tôi ngắm nhìn nhạc trưởng của dàn nhạc.', 'conduct/conducted/conducts'],
+        ['The audience screamed when the [singer] arrived.', 'Khán giả la hét khi ca sĩ đến.', 'sing/sang/sung'],
+        ['He glanced at the [prescription] and shrugged.', 'Ông ấy liếc nhìn đơn thuốc rồi nhún vai.', 'prescribe/prescribed/prescribes'],
+        ["They aren't giggling because of your [personality].", 'Họ không cười khúc khích vì tính cách của bạn đâu.', 'personal/personally/personalize'],
+      ],
+      talk: [
+        ['A', 'How was your presentation?', 'Bài thuyết trình của bạn thế nào?'],
+        ['B', 'I stuttered, and the director giggled.', 'Mình nói lắp, và giám đốc cười khúc khích.'],
+        ['A', 'Did he scold you?', 'Ông ấy có la mắng bạn không?'],
+        ['B', 'No, he gave me a promotion for my confidence!', 'Không, ông ấy thăng chức cho mình vì sự tự tin!'],
+      ],
+    },
+    // 139. Miêu tả đồ vật (ôn g89)
+    'C1-139': {
+      mix: [
+        ['The sharp knives must be [washed] carefully.', 'Những con dao sắc phải được rửa cẩn thận.', 'wash/washing/washes'],
+        ["This enormous tree can't be [cut].", 'Cái cây khổng lồ này không được chặt.', 'cutting/cuts/to cut'],
+        ['The narrow road has been [closed] since Monday.', 'Con đường hẹp đã bị đóng từ thứ Hai.', 'close/closing/closes'],
+        ['The rough floor is [being] repaired now.', 'Sàn nhà thô ráp hiện đang được sửa.', 'been/be/having'],
+        ['Transparent packaging should [be] used.', 'Nên dùng bao bì trong suốt.', 'been/being/is'],
+        ['The statue is hollow, so it can [be] carried by two people.', 'Bức tượng rỗng nên hai người có thể khiêng được.', 'been/being/is'],
+        ["These shiny cars haven't been [sold] yet.", 'Những chiếc xe sáng bóng này vẫn chưa được bán.', 'sell/selling/sells'],
+        ["The steep stairs shouldn't be [used] at night.", 'Không nên đi cầu thang dốc này vào ban đêm.', 'use/using/uses'],
+        ['The tiny parcel will [be] delivered tomorrow.', 'Gói hàng bé xíu sẽ được giao vào ngày mai.', 'been/being/is'],
+      ],
+      talk: [
+        ['A', 'Has the enormous cake been finished?', 'Cái bánh khổng lồ đã làm xong chưa?'],
+        ['B', "Yes, but it can't be carried through the narrow door!", 'Rồi, nhưng không mang qua cánh cửa hẹp được!'],
+        ['A', 'So what should be done?', 'Thế phải làm gì bây giờ?'],
+        ['B', 'It must be eaten in the kitchen!', 'Phải ăn hết nó trong bếp thôi!'],
+      ],
+    },
+    // 140. Khủng hoảng (ôn g90)
+    'C1-140': {
+      mix: [
+        ['Everyone must evacuate [within] ten minutes.', 'Mọi người phải sơ tán trong vòng mười phút.', 'until/by/while'],
+        ['The bridge collapsed [during] the earthquake.', 'Cây cầu đã sụp đổ trong trận động đất.', 'while/until/within'],
+        ['We waited in the shelter [until] morning.', 'Chúng tôi đã chờ ở nơi trú ẩn cho đến sáng.', 'by/within/while'],
+        ['The alarm must be repaired [by] Friday.', 'Chuông báo động phải được sửa chậm nhất vào thứ Sáu.', 'until/during/within'],
+        ["They didn't leave the wreckage [until] everyone was safe.", 'Họ không rời khỏi đống đổ nát cho đến khi mọi người an toàn.', 'by/during/within'],
+        ["The hostages didn't eat [during] the crisis.", 'Các con tin không ăn gì trong suốt cuộc khủng hoảng.', 'while/by/within'],
+        ["The siren won't stop [until] midnight.", 'Còi báo động sẽ không ngừng cho đến nửa đêm.', 'during/within/while'],
+        ['[By] noon, the explosion was on every channel.', 'Đến trưa, tin về vụ nổ đã có trên mọi kênh.', 'Within/While/Since'],
+        ['The company must find money [within] a month to survive the crisis.', 'Công ty phải tìm được tiền trong vòng một tháng để sống sót qua khủng hoảng.', 'by/until/while'],
+      ],
+      talk: [
+        ['A', 'How many casualties were there?', 'Có bao nhiêu người thương vong?'],
+        ['B', 'None. Everyone evacuated within five minutes.', 'Không ai cả. Mọi người đã sơ tán trong vòng năm phút.'],
+        ['A', 'Is the building safe now?', 'Giờ tòa nhà an toàn chưa?'],
+        ['B', 'No, we must wait in the shelter until tonight.', 'Chưa, chúng ta phải chờ ở nơi trú ẩn đến tối nay.'],
+      ],
+    },
   });
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();

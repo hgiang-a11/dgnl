@@ -299,4 +299,140 @@
     review: true,
   });
 
+  L(133, 'Biển cả', '🌊', 'g83', [
+    W('harbor', 'bến cảng', '/ˈhɑːrbər/', '🛥️', 'The boats leave the harbor at four in the morning.', 'Những chiếc thuyền rời bến cảng lúc bốn giờ sáng.', ['The boats', 'leave the harbor', 'at four in the morning.'], ['Những chiếc thuyền', 'rời bến cảng', 'lúc bốn giờ sáng.']),
+    W('lighthouse', 'ngọn hải đăng', '/ˈlaɪthaʊs/', '🔦', 'The lighthouse helps ships at night.', 'Ngọn hải đăng giúp đỡ tàu thuyền vào ban đêm.', ['The lighthouse', 'helps ships', 'at night.'], ['Ngọn hải đăng', 'giúp đỡ tàu thuyền', 'vào ban đêm.']),
+    W('anchor', 'mỏ neo', '/ˈæŋkər/', '⚓', "The anchor is so heavy that ten men can't carry it.", 'Mỏ neo nặng đến mức mười người đàn ông không khiêng nổi.', ['The anchor', 'is so heavy', "that ten men can't carry it."], ['Mỏ neo', 'nặng đến mức', 'mười người đàn ông không khiêng nổi.']),
+    W('submarine', 'tàu ngầm', '/ˌsʌbməˈriːn/', '🤿', 'The submarine has been under the ice for a month.', 'Chiếc tàu ngầm đã ở dưới lớp băng một tháng rồi.', ['The submarine', 'has been under the ice', 'for a month.'], ['Chiếc tàu ngầm', 'đã ở dưới lớp băng', 'một tháng rồi.']),
+    W('shipwreck', 'xác tàu đắm', '/ˈʃɪprek/', '🏴‍☠️', 'The explorers found ten bottles of perfume in the shipwreck.', 'Các nhà thám hiểm tìm thấy mười lọ nước hoa trong xác tàu đắm.', ['The explorers', 'found ten bottles of perfume', 'in the shipwreck.'], ['Các nhà thám hiểm', 'tìm thấy mười lọ nước hoa', 'trong xác tàu đắm.']),
+    W('coral reef', 'rạn san hô', '/ˈkɔːrəl riːf/', '🪸', "Don't touch the coral reef when you swim.", 'Đừng chạm vào rạn san hô khi bạn bơi.', ["Don't touch", 'the coral reef', 'when you swim.'], ['Đừng chạm vào', 'rạn san hô', 'khi bạn bơi.']),
+    W('seaweed', 'rong biển', '/ˈsiːwiːd/', '🌿', 'There is seaweed in this soup.', 'Có rong biển trong món súp này.', ['There is', 'seaweed', 'in this soup.'], ['Có', 'rong biển', 'trong món súp này.']),
+    W('whale', 'cá voi', '/weɪl/', '🐋', "A whale's heart is as big as a small car.", 'Trái tim của cá voi to bằng một chiếc ô tô nhỏ.', ["A whale's heart", 'is as big', 'as a small car.'], ['Trái tim của cá voi', 'to', 'bằng một chiếc ô tô nhỏ.']),
+    W('tide', 'thủy triều', '/taɪd/', '🏖️', 'The tide took our shoes.', 'Thủy triều đã cuốn mất đôi giày của chúng tôi.', ['The tide', 'took', 'our shoes.'], ['Thủy triều', 'đã cuốn mất', 'đôi giày của chúng tôi.']),
+    W('current', 'dòng chảy; dòng điện', '/ˈkɜːrənt/', '🌀', "The current is very strong, so don't swim today.", 'Dòng chảy rất mạnh, nên đừng bơi hôm nay.', ['The current is very strong,', "so don't", 'swim today.'], ['Dòng chảy rất mạnh,', 'nên đừng', 'bơi hôm nay.']),
+  ], {
+    dialog: [['A', 'Is that a whale?', 'Kia có phải là cá voi không?'], ['B', 'It might be a whale, or it could be a submarine.', 'Có thể là cá voi, mà cũng có thể là tàu ngầm.'], ['A', 'It is waving at us!', 'Nó đang vẫy tay với chúng ta kìa!'], ['B', 'So it may be my father. He went swimming an hour ago!', 'Vậy thì có thể là bố mình. Bố đi bơi từ một tiếng trước!']],
+    ask: { q: 'What might you do at the beach this summer?', vi: 'Hè này bạn có thể sẽ làm gì ở bãi biển?', sample: 'I might go scuba diving with my cousins and look at the coral reef. If the current is too strong, we may just sit on the beach and eat seafood.' },
+    review: true,
+  });
+
+  L(134, 'Địa chất', '🌋', 'g84', [
+    W('eruption', 'sự phun trào', '/iːˈrʌpʃn/', '🌋', 'The village was destroyed by the eruption.', 'Ngôi làng đã bị phá hủy bởi vụ phun trào.', ['The village', 'was destroyed', 'by the eruption.'], ['Ngôi làng', 'đã bị phá hủy', 'bởi vụ phun trào.']),
+    W('lava', 'dung nham', '/ˈlɑːvə/', '🔥', 'The lava was coming into the village.', 'Dung nham đang tràn vào ngôi làng.', ['The lava', 'was coming', 'into the village.'], ['Dung nham', 'đang tràn', 'vào ngôi làng.']),
+    W('mineral', 'khoáng chất', '/ˈmɪnərəl/', '🪨', 'This water has a lot of minerals.', 'Nước này có nhiều khoáng chất.', ['This water', 'has', 'a lot of minerals.'], ['Nước này', 'có', 'nhiều khoáng chất.']),
+    W('crystal', 'tinh thể, pha lê', '/ˈkrɪstl/', '🔮', 'They found a cave full of crystals.', 'Họ đã tìm thấy một hang động đầy tinh thể.', ['They found', 'a cave', 'full of crystals.'], ['Họ đã tìm thấy', 'một hang động', 'đầy tinh thể.']),
+    W('sediment', 'trầm tích', '/ˈsedəmənt/', '🏜️', 'The river carries sediment to the sea.', 'Con sông mang trầm tích ra biển.', ['The river', 'carries sediment', 'to the sea.'], ['Con sông', 'mang trầm tích', 'ra biển.']),
+    W('erosion', 'sự xói mòn', '/ɪˈroʊʒn/', '🏖️', 'Because of erosion, the beach is smaller every year.', 'Vì sự xói mòn, bãi biển mỗi năm một nhỏ lại.', ['Because of erosion,', 'the beach', 'is smaller every year.'], ['Vì sự xói mòn,', 'bãi biển', 'mỗi năm một nhỏ lại.']),
+    W('canyon', 'hẻm núi', '/ˈkænjən/', '🏞️', 'It took the river a very long time to make this canyon.', 'Dòng sông đã mất một thời gian rất dài để tạo nên hẻm núi này.', ['It took the river', 'a very long time', 'to make this canyon.'], ['Dòng sông đã mất', 'một thời gian rất dài', 'để tạo nên hẻm núi này.']),
+    W('plateau', 'cao nguyên', '/plæˈtoʊ/', '🐎', 'The best coffee comes from this plateau.', 'Cà phê ngon nhất đến từ cao nguyên này.', ['The best coffee', 'comes', 'from this plateau.'], ['Cà phê ngon nhất', 'đến', 'từ cao nguyên này.']),
+    W('peninsula', 'bán đảo', '/pəˈnɪnsələ/', '🗺️', 'We drove along the peninsula in two days.', 'Chúng tôi lái xe dọc bán đảo trong hai ngày.', ['We drove', 'along the peninsula', 'in two days.'], ['Chúng tôi lái xe', 'dọc bán đảo', 'trong hai ngày.']),
+    W('tectonic', '(thuộc) kiến tạo địa chất', '/tekˈtɑːnɪk/', '🧩', 'Tectonic plates carry the oceans and the mountains.', 'Các mảng kiến tạo địa chất mang theo đại dương và núi non.', ['Tectonic plates', 'carry', 'the oceans and the mountains.'], ['Các mảng kiến tạo địa chất', 'mang theo', 'đại dương và núi non.']),
+  ], {
+    dialog: [['A', 'Are you afraid of volcanoes?', 'Bạn có sợ núi lửa không?'], ['B', 'No, I am interested in them.', 'Không, mình thích tìm hiểu chúng.'], ['A', 'Good. This one is famous for its eruptions.', 'Tốt. Ngọn này nổi tiếng vì hay phun trào.'], ['B', 'Why are my shoes getting hot?', 'Sao giày mình cứ nóng lên thế này?']],
+    ask: { q: 'What is your city famous for?', vi: 'Thành phố của bạn nổi tiếng về cái gì?', sample: 'My city is famous for its beaches and its seafood. I am very proud of it because it is different from all the other cities I have visited.' },
+    review: true,
+  });
+
+  L(135, 'Nông nghiệp', '🌾', 'g85', [
+    W('livestock', 'gia súc', '/ˈlaɪvstɑːk/', '🐄', 'Three dogs protect the livestock at night.', 'Ba con chó bảo vệ đàn gia súc vào ban đêm.', ['Three dogs', 'protect the livestock', 'at night.'], ['Ba con chó', 'bảo vệ đàn gia súc', 'vào ban đêm.']),
+    W('dairy', 'sản phẩm từ sữa', '/ˈderi/', '🧀', "I can't eat dairy because of my allergy.", 'Tôi không ăn được sản phẩm từ sữa vì bị dị ứng.', ["I can't eat", 'dairy', 'because of my allergy.'], ['Tôi không ăn được', 'sản phẩm từ sữa', 'vì bị dị ứng.']),
+    W('orchard', 'vườn cây ăn quả', '/ˈɔːrtʃərd/', '🍎', 'My grandfather has an orchard with ten apple trees.', 'Ông tôi có một vườn cây ăn quả với mười cây táo.', ['My grandfather', 'has an orchard', 'with ten apple trees.'], ['Ông tôi', 'có một vườn cây ăn quả', 'với mười cây táo.']),
+    W('irrigation', 'sự tưới tiêu', '/ˌɪrəˈɡeɪʃn/', '💦', 'Without irrigation, this field is a desert.', 'Nếu không có sự tưới tiêu, cánh đồng này chỉ là sa mạc.', ['Without irrigation,', 'this field', 'is a desert.'], ['Nếu không có sự tưới tiêu,', 'cánh đồng này', 'chỉ là sa mạc.']),
+    W('fertilizer', 'phân bón', '/ˈfɜːrtəlaɪzər/', '🪣', 'This fertilizer is made of fish bones.', 'Loại phân bón này được làm từ xương cá.', ['This fertilizer', 'is made', 'of fish bones.'], ['Loại phân bón này', 'được làm', 'từ xương cá.']),
+    W('pesticide', 'thuốc trừ sâu', '/ˈpestəsaɪd/', '🐞', "Organic farmers don't use pesticides.", 'Nông dân trồng hữu cơ không dùng thuốc trừ sâu.', ['Organic farmers', "don't use", 'pesticides.'], ['Nông dân trồng hữu cơ', 'không dùng', 'thuốc trừ sâu.']),
+    W('famine', 'nạn đói', '/ˈfæmən/', '🥣', 'The drought was followed by a famine.', 'Đợt hạn hán kéo theo một nạn đói.', ['The drought', 'was followed', 'by a famine.'], ['Đợt hạn hán', 'kéo theo', 'một nạn đói.']),
+    W('plow', 'cái cày', '/plaʊ/', '🐂', 'The old plow is now in a museum.', 'Cái cày cũ giờ nằm trong bảo tàng.', ['The old plow', 'is now', 'in a museum.'], ['Cái cày cũ', 'giờ nằm', 'trong bảo tàng.']),
+    W('cultivate', 'trồng trọt; trau dồi', '/ˈkʌltəveɪt/', '🌱', 'They cultivate rice on the hills.', 'Họ trồng lúa trên những ngọn đồi.', ['They cultivate', 'rice', 'on the hills.'], ['Họ trồng', 'lúa', 'trên những ngọn đồi.']),
+    W('fertile', 'màu mỡ', '/ˈfɜːrtl/', '🌾', 'The soil near the river is very fertile.', 'Đất gần con sông rất màu mỡ.', ['The soil', 'near the river', 'is very fertile.'], ['Đất', 'gần con sông', 'rất màu mỡ.']),
+  ], {
+    dialog: [['A', 'What do you do if your chickens are sad?', 'Bạn làm gì nếu đàn gà của bạn buồn?'], ['B', 'If they are sad, I play the guitar for them.', 'Nếu chúng buồn, mình chơi đàn ghi-ta cho chúng nghe.'], ['A', 'Does it help?', 'Có hiệu quả không?'], ['B', 'Yes. If I stop, they give me an egg!', 'Có. Nếu mình ngừng chơi, chúng tặng mình một quả trứng!']],
+    ask: { q: 'What do you do if you are hungry at night?', vi: 'Bạn làm gì nếu đói bụng vào ban đêm?', sample: "If I am hungry at night, I drink a glass of warm milk. If there isn't any milk in the fridge, I eat an apple from my uncle's orchard." },
+    review: true,
+  });
+
+  L(136, 'Tính cách con người', '🎭', 'g86', [
+    W('ambitious', 'tham vọng', '/æmˈbɪʃəs/', '🚀', 'My little sister is ambitious: she wants to be a queen.', 'Em gái tôi rất tham vọng: nó muốn làm nữ hoàng.', ['My little sister', 'is ambitious:', 'she wants to be a queen.'], ['Em gái tôi', 'rất tham vọng:', 'nó muốn làm nữ hoàng.']),
+    W('arrogant', 'kiêu ngạo', '/ˈerəɡənt/', '😤', 'The arrogant actor never says thank you.', 'Nam diễn viên kiêu ngạo đó không bao giờ nói cảm ơn.', ['The arrogant actor', 'never says', 'thank you.'], ['Nam diễn viên kiêu ngạo đó', 'không bao giờ nói', 'cảm ơn.']),
+    W('stubborn', 'bướng bỉnh', '/ˈstʌbərn/', '🫏', 'My grandfather is too stubborn to use a map.', 'Ông tôi quá bướng bỉnh nên không chịu dùng bản đồ.', ['My grandfather', 'is too stubborn', 'to use a map.'], ['Ông tôi', 'quá bướng bỉnh', 'nên không chịu dùng bản đồ.']),
+    W('modest', 'khiêm tốn', '/ˈmɑːdəst/', '😊', 'She won the race, but she is very modest.', 'Cô ấy đã thắng cuộc đua, nhưng cô ấy rất khiêm tốn.', ['She won the race,', 'but she is', 'very modest.'], ['Cô ấy đã thắng cuộc đua,', 'nhưng cô ấy', 'rất khiêm tốn.']),
+    W('optimistic', 'lạc quan', '/ˌɑːptəˈmɪstɪk/', '🌞', 'He is so optimistic that he never carries an umbrella.', 'Anh ấy lạc quan đến mức không bao giờ mang ô.', ['He is so optimistic', 'that he never carries', 'an umbrella.'], ['Anh ấy lạc quan đến mức', 'không bao giờ mang', 'ô.']),
+    W('cynical', 'hoài nghi, bi quan về người khác', '/ˈsɪnɪkl/', '🙄', 'The cynical reporter never agrees with the government.', 'Phóng viên hoài nghi đó không bao giờ đồng ý với chính phủ.', ['The cynical reporter', 'never agrees', 'with the government.'], ['Phóng viên hoài nghi đó', 'không bao giờ đồng ý', 'với chính phủ.']),
+    W('charismatic', 'có sức hút', '/kerɪzˈmætɪk/', '🌟', 'When the charismatic professor speaks, everyone listens.', 'Khi vị giáo sư đầy sức hút ấy nói, mọi người đều lắng nghe.', ['When the charismatic professor speaks,', 'everyone', 'listens.'], ['Khi vị giáo sư đầy sức hút ấy nói,', 'mọi người', 'đều lắng nghe.']),
+    W('cautious', 'thận trọng', '/ˈkɔːʃəs/', '🐢', 'A cautious driver always looks in the mirror.', 'Một tài xế thận trọng luôn nhìn vào gương.', ['A cautious driver', 'always looks', 'in the mirror.'], ['Một tài xế thận trọng', 'luôn nhìn', 'vào gương.']),
+    W('impulsive', 'bốc đồng', '/ɪmˈpʌlsɪv/', '⚡', 'He is impulsive: yesterday he bought a horse.', 'Anh ấy rất bốc đồng: hôm qua anh ấy mua một con ngựa.', ['He is impulsive:', 'yesterday he bought', 'a horse.'], ['Anh ấy rất bốc đồng:', 'hôm qua anh ấy mua', 'một con ngựa.']),
+    W('meticulous', 'tỉ mỉ', '/məˈtɪkjələs/', '🔍', 'The meticulous secretary checks every page three times.', 'Cô thư ký tỉ mỉ kiểm tra từng trang ba lần.', ['The meticulous secretary', 'checks', 'every page three times.'], ['Cô thư ký tỉ mỉ', 'kiểm tra', 'từng trang ba lần.']),
+  ], {
+    dialog: [['A', 'One of my brothers is very ambitious.', 'Một trong hai anh trai của mình rất tham vọng.'], ['B', 'And the other one?', 'Thế còn người kia?'], ['A', "The other one is stubborn. He hasn't left his bed since Friday.", 'Người kia thì bướng bỉnh. Anh ấy chưa rời khỏi giường từ hôm thứ Sáu.'], ['B', "He isn't stubborn. He is lazy!", 'Anh ấy đâu có bướng. Anh ấy lười!']],
+    ask: { q: "What is your best friend's personality?", vi: 'Tính cách của bạn thân bạn thế nào?', sample: 'My best friend is optimistic and a little impulsive. Each of her plans is exciting, but most of them are dangerous. I am more cautious, so we are a good team.' },
+    review: true,
+  });
+
+  L(137, 'Cách di chuyển', '👣', 'g87', [
+    W('stumble', 'vấp ngã', '/ˈstʌmbl/', '🤕', 'He stumbled on the stairs with ten plates in his hands.', 'Anh ấy vấp ngã trên cầu thang khi đang bê mười cái đĩa.', ['He stumbled', 'on the stairs', 'with ten plates in his hands.'], ['Anh ấy vấp ngã', 'trên cầu thang', 'khi đang bê mười cái đĩa.']),
+    W('crawl', 'bò', '/krɔːl/', '👶', 'The baby crawled under the table.', 'Em bé bò xuống gầm bàn.', ['The baby', 'crawled', 'under the table.'], ['Em bé', 'bò', 'xuống gầm bàn.']),
+    W('leap', 'nhảy vọt', '/liːp/', '🦘', 'The frog leaped into my soup.', 'Con ếch nhảy vọt vào bát súp của tôi.', ['The frog', 'leaped', 'into my soup.'], ['Con ếch', 'nhảy vọt', 'vào bát súp của tôi.']),
+    W('stroll', 'đi dạo', '/stroʊl/', '🚶', 'They strolled along the beach after dinner.', 'Họ đi dạo dọc bãi biển sau bữa tối.', ['They strolled', 'along the beach', 'after dinner.'], ['Họ đi dạo', 'dọc bãi biển', 'sau bữa tối.']),
+    W('sprint', 'chạy nước rút', '/sprɪnt/', '🏃', 'I sprinted to the station, but the train had left.', 'Tôi chạy nước rút đến ga, nhưng tàu đã rời đi rồi.', ['I sprinted', 'to the station,', 'but the train had left.'], ['Tôi chạy nước rút', 'đến ga,', 'nhưng tàu đã rời đi rồi.']),
+    W('limp', 'đi khập khiễng', '/lɪmp/', '🩼', 'The player limped off the field.', 'Cầu thủ đi khập khiễng rời khỏi sân.', ['The player', 'limped', 'off the field.'], ['Cầu thủ', 'đi khập khiễng', 'rời khỏi sân.']),
+    W('wander', 'đi lang thang', '/ˈwɑːndər/', '🗺️', 'We wandered through the old streets for hours.', 'Chúng tôi đi lang thang qua những con phố cũ suốt nhiều giờ.', ['We wandered', 'through the old streets', 'for hours.'], ['Chúng tôi đi lang thang', 'qua những con phố cũ', 'suốt nhiều giờ.']),
+    W('glide', 'lướt đi', '/ɡlaɪd/', '⛸️', 'The ship glided past the lighthouse.', 'Con tàu lướt đi qua ngọn hải đăng.', ['The ship', 'glided', 'past the lighthouse.'], ['Con tàu', 'lướt đi', 'qua ngọn hải đăng.']),
+    W('tiptoe', 'đi nhón chân', '/ˈtɪptoʊ/', '🤫', 'She tiptoed past the sleeping dog.', 'Cô ấy nhón chân đi qua con chó đang ngủ.', ['She tiptoed', 'past', 'the sleeping dog.'], ['Cô ấy nhón chân', 'đi qua', 'con chó đang ngủ.']),
+    W('gallop', 'phi nước đại', '/ˈɡæləp/', '🐎', 'The horse galloped across the desert.', 'Con ngựa phi nước đại qua sa mạc.', ['The horse', 'galloped', 'across the desert.'], ['Con ngựa', 'phi nước đại', 'qua sa mạc.']),
+  ], {
+    dialog: [['A', 'Why are you limping?', 'Sao bạn đi khập khiễng thế?'], ['B', 'My coach suggested that I sprint up the stairs.', 'Huấn luyện viên đề nghị mình chạy nước rút lên cầu thang.'], ['A', 'And you stumbled?', 'Và bạn bị vấp à?'], ['B', 'Yes. I recommend that you take the elevator!', 'Ừ. Mình khuyên bạn nên đi thang máy!']],
+    ask: { q: 'What do you suggest that a tourist do in your city?', vi: 'Bạn gợi ý du khách nên làm gì ở thành phố của bạn?', sample: 'I suggest that a tourist stroll along the river in the evening and wander through the old market. I also recommend that everyone eat the noodles near the bridge.' },
+    review: true,
+  });
+
+  L(138, 'Cách nhìn và nói', '👀', 'g88', [
+    W('glance', 'liếc nhìn', '/ɡlæns/', '👀', 'He glanced at the last page and yawned.', 'Anh ấy liếc nhìn trang cuối cùng rồi ngáp.', ['He glanced', 'at the last page', 'and yawned.'], ['Anh ấy liếc nhìn', 'trang cuối cùng', 'rồi ngáp.']),
+    W('stare', 'nhìn chằm chằm', '/ster/', '😳', 'Why is that goat staring at me?', 'Sao con dê kia cứ nhìn chằm chằm tôi thế?', ['Why is', 'that goat', 'staring at me?'], ['Sao', 'con dê kia', 'cứ nhìn chằm chằm tôi thế?']),
+    W('gaze', 'ngắm nhìn', '/ɡeɪz/', '🌌', 'We gazed at the stars for an hour.', 'Chúng tôi ngắm nhìn những vì sao suốt một tiếng.', ['We gazed', 'at the stars', 'for an hour.'], ['Chúng tôi ngắm nhìn', 'những vì sao', 'suốt một tiếng.']),
+    W('glimpse', 'cái nhìn thoáng qua', '/ɡlɪmps/', '🪟', 'I had just a glimpse of the queen through the window.', 'Tôi chỉ có một cái nhìn thoáng qua về nữ hoàng qua cửa sổ.', ['I had just a glimpse', 'of the queen', 'through the window.'], ['Tôi chỉ có một cái nhìn thoáng qua', 'về nữ hoàng', 'qua cửa sổ.']),
+    W('mumble', 'nói lầm bầm', '/ˈmʌmbl/', '😶', 'He mumbled something in his sleep.', 'Anh ấy nói lầm bầm điều gì đó trong lúc ngủ.', ['He mumbled', 'something', 'in his sleep.'], ['Anh ấy nói lầm bầm', 'điều gì đó', 'trong lúc ngủ.']),
+    W('stutter', 'nói lắp', '/ˈstʌtər/', '🗣️', 'When I am nervous, I sometimes stutter.', 'Khi hồi hộp, đôi khi tôi nói lắp.', ['When I am nervous,', 'I sometimes', 'stutter.'], ['Khi hồi hộp,', 'đôi khi', 'tôi nói lắp.']),
+    W('scream', 'la hét', '/skriːm/', '😱', 'She screamed when a frog leaped on her bed.', 'Cô ấy la hét khi một con ếch nhảy vọt lên giường.', ['She screamed', 'when a frog', 'leaped on her bed.'], ['Cô ấy la hét', 'khi một con ếch', 'nhảy vọt lên giường.']),
+    W('giggle', 'cười khúc khích', '/ˈɡɪɡl/', '🤭', 'The girls giggled during the exam.', 'Mấy cô bé cười khúc khích trong giờ thi.', ['The girls', 'giggled', 'during the exam.'], ['Mấy cô bé', 'cười khúc khích', 'trong giờ thi.']),
+    W('gossip', 'buôn chuyện', '/ˈɡɑːsəp/', '🗨️', 'My neighbors gossip in front of the elevator.', 'Hàng xóm của tôi buôn chuyện trước thang máy.', ['My neighbors', 'gossip', 'in front of the elevator.'], ['Hàng xóm của tôi', 'buôn chuyện', 'trước thang máy.']),
+    W('scold', 'la mắng', '/skoʊld/', '😠', 'My mother scolded me because of my dirty shoes.', 'Mẹ la mắng tôi vì đôi giày bẩn.', ['My mother', 'scolded me', 'because of my dirty shoes.'], ['Mẹ', 'la mắng tôi', 'vì đôi giày bẩn.']),
+  ], {
+    dialog: [['A', 'Why is everyone staring at me?', 'Sao mọi người cứ nhìn chằm chằm mình thế?'], ['B', 'You gave a good presentation. They liked it!', 'Bài thuyết trình của bạn hay mà. Mọi người thích lắm!'], ['A', 'But why are they giggling?', 'Nhưng sao họ lại cười khúc khích?'], ['B', 'Glance in the mirror. You have a sock on your back!', 'Liếc vào gương đi. Trên lưng bạn có một chiếc tất kìa!']],
+    ask: { q: 'When did you give your last presentation?', vi: 'Lần gần nhất bạn thuyết trình là khi nào?', sample: 'I gave a presentation on pollution last week. I stuttered a little, and some students giggled, but after a few minutes I had more confidence.' },
+    review: true,
+  });
+
+  L(139, 'Miêu tả đồ vật', '🔍', 'g89', [
+    W('enormous', 'khổng lồ', '/ɪˈnɔːrməs/', '🐘', 'An enormous whale was sleeping near our boat.', 'Một con cá voi khổng lồ đang ngủ gần thuyền của chúng tôi.', ['An enormous whale', 'was sleeping', 'near our boat.'], ['Một con cá voi khổng lồ', 'đang ngủ', 'gần thuyền của chúng tôi.']),
+    W('tiny', 'bé xíu', '/ˈtaɪni/', '🐜', 'A tiny ant is carrying a big strawberry.', 'Một con kiến bé xíu đang tha một quả dâu tây to.', ['A tiny ant', 'is carrying', 'a big strawberry.'], ['Một con kiến bé xíu', 'đang tha', 'một quả dâu tây to.']),
+    W('transparent', 'trong suốt; minh bạch', '/trænˈsperənt/', '🪟', 'The skin of this frog is transparent.', 'Da của con ếch này trong suốt.', ['The skin', 'of this frog', 'is transparent.'], ['Da', 'của con ếch này', 'trong suốt.']),
+    W('shiny', 'sáng bóng', '/ˈʃaɪni/', '✨', 'His shoes are so shiny that I can use them as a mirror.', 'Đôi giày của anh ấy sáng bóng đến mức tôi có thể dùng làm gương.', ['His shoes', 'are so shiny', 'that I can use them as a mirror.'], ['Đôi giày của anh ấy', 'sáng bóng đến mức', 'tôi có thể dùng làm gương.']),
+    W('rough', 'thô ráp', '/rʌf/', '🐊', 'A crocodile has rough skin.', 'Cá sấu có làn da thô ráp.', ['A crocodile', 'has', 'rough skin.'], ['Cá sấu', 'có', 'làn da thô ráp.']),
+    W('smooth', 'mịn, trơn tru', '/smuːð/', '🥚', 'The sea made these stones smooth.', 'Biển đã làm những viên đá này mịn nhẵn.', ['The sea', 'made these stones', 'smooth.'], ['Biển', 'đã làm những viên đá này', 'mịn nhẵn.']),
+    W('sharp', 'sắc, nhọn', '/ʃɑːrp/', '🔪', 'Be careful! The knife is very sharp.', 'Cẩn thận! Con dao rất sắc.', ['Be careful!', 'The knife', 'is very sharp.'], ['Cẩn thận!', 'Con dao', 'rất sắc.']),
+    W('hollow', 'rỗng', '/ˈhɑːloʊ/', '🪵', 'Some bees made their home in the hollow tree.', 'Đàn ong đã làm tổ trong cái cây rỗng.', ['Some bees', 'made their home', 'in the hollow tree.'], ['Đàn ong', 'đã làm tổ', 'trong cái cây rỗng.']),
+    W('steep', 'dốc', '/stiːp/', '⛰️', 'The stairs in the lighthouse are very steep.', 'Cầu thang trong ngọn hải đăng rất dốc.', ['The stairs', 'in the lighthouse', 'are very steep.'], ['Cầu thang', 'trong ngọn hải đăng', 'rất dốc.']),
+    W('narrow', 'hẹp', '/ˈnæroʊ/', '🚪', 'The street is too narrow for a truck.', 'Con phố quá hẹp đối với xe tải.', ['The street', 'is too narrow', 'for a truck.'], ['Con phố', 'quá hẹp', 'đối với xe tải.']),
+  ], {
+    dialog: [['A', 'This enormous couch must be carried up the stairs.', 'Cái ghế sofa khổng lồ này phải được khiêng lên cầu thang.'], ['B', 'But the stairs are steep and narrow!', 'Nhưng cầu thang vừa dốc vừa hẹp!'], ['A', 'Everything can be done with a good plan.', 'Có kế hoạch tốt thì việc gì cũng làm được.'], ['B', 'Good. You plan, and I will sit on the couch!', 'Tốt. Bạn lên kế hoạch, còn mình sẽ ngồi trên ghế!']],
+    ask: { q: 'What should be done to make your street more beautiful?', vi: 'Cần làm gì để con phố của bạn đẹp hơn?', sample: 'The trash should be picked up every day, and more flowers should be planted. The sidewalk is rough and narrow, so it must be repaired soon.' },
+    review: true,
+  });
+
+  L(140, 'Khủng hoảng', '🚨', 'g90', [
+    W('crisis', 'cuộc khủng hoảng', '/ˈkraɪsəs/', '📉', 'The company survived the crisis.', 'Công ty đã sống sót qua cuộc khủng hoảng.', ['The company', 'survived', 'the crisis.'], ['Công ty', 'đã sống sót', 'qua cuộc khủng hoảng.']),
+    W('explosion', 'vụ nổ', '/ɪkˈsploʊʒn/', '💥', 'The explosion broke every window in the street.', 'Vụ nổ đã làm vỡ mọi cửa sổ trên phố.', ['The explosion', 'broke', 'every window in the street.'], ['Vụ nổ', 'đã làm vỡ', 'mọi cửa sổ trên phố.']),
+    W('siren', 'còi báo động', '/ˈsaɪrən/', '🚨', 'When the siren starts, go to the shelter.', 'Khi còi báo động vang lên, hãy đến nơi trú ẩn.', ['When the siren starts,', 'go', 'to the shelter.'], ['Khi còi báo động vang lên,', 'hãy đến', 'nơi trú ẩn.']),
+    W('alarm', 'chuông báo động; đồng hồ báo thức', '/əˈlɑːrm/', '⏰', "My alarm didn't work, so I was late.", 'Đồng hồ báo thức của tôi không kêu, nên tôi đến muộn.', ['My alarm', "didn't work,", 'so I was late.'], ['Đồng hồ báo thức của tôi', 'không kêu,', 'nên tôi đến muộn.']),
+    W('shelter', 'nơi trú ẩn', '/ˈʃeltər/', '⛺', 'The school was used as a shelter.', 'Ngôi trường đã được dùng làm nơi trú ẩn.', ['The school', 'was used', 'as a shelter.'], ['Ngôi trường', 'đã được dùng', 'làm nơi trú ẩn.']),
+    W('wreckage', 'đống đổ nát', '/ˈrekədʒ/', '🧱', 'The dog found a child in the wreckage.', 'Chú chó đã tìm thấy một đứa trẻ trong đống đổ nát.', ['The dog', 'found a child', 'in the wreckage.'], ['Chú chó', 'đã tìm thấy một đứa trẻ', 'trong đống đổ nát.']),
+    W('casualty', 'người thương vong', '/ˈkæʒəwəlti/', '🚑', "There weren't any casualties in the accident.", 'Không có người thương vong nào trong vụ tai nạn.', ["There weren't", 'any casualties', 'in the accident.'], ['Không có', 'người thương vong nào', 'trong vụ tai nạn.']),
+    W('hostage', 'con tin', '/ˈhɑːstɪdʒ/', '🤐', 'The police officer talked with the thief until the hostage was safe.', 'Viên cảnh sát nói chuyện với tên trộm cho đến khi con tin an toàn.', ['The police officer', 'talked with the thief', 'until the hostage was safe.'], ['Viên cảnh sát', 'nói chuyện với tên trộm', 'cho đến khi con tin an toàn.']),
+    W('evacuate', 'sơ tán', '/ɪˈvækjəeɪt/', '🏃', 'They evacuated the hotel within ten minutes.', 'Họ đã sơ tán cả khách sạn trong vòng mười phút.', ['They evacuated', 'the hotel', 'within ten minutes.'], ['Họ đã sơ tán', 'cả khách sạn', 'trong vòng mười phút.']),
+    W('collapse', 'sụp đổ', '/kəˈlæps/', '🏚️', 'The old bridge collapsed during the storm.', 'Cây cầu cũ đã sụp đổ trong cơn bão.', ['The old bridge', 'collapsed', 'during the storm.'], ['Cây cầu cũ', 'đã sụp đổ', 'trong cơn bão.']),
+  ], {
+    dialog: [['A', 'The alarm! Everyone must evacuate within three minutes!', 'Chuông báo động! Mọi người phải sơ tán trong vòng ba phút!'], ['B', 'Can I finish my noodles?', 'Mình ăn nốt bát mì được không?'], ['A', 'No! This is an emergency!', 'Không! Đây là tình huống khẩn cấp!'], ['B', "It isn't an emergency. That is the alarm for my eggs!", 'Có khẩn cấp gì đâu. Đó là chuông hẹn giờ luộc trứng của mình!']],
+    ask: { q: 'What should people do during an earthquake?', vi: 'Mọi người nên làm gì khi có động đất?', sample: 'During an earthquake, people should get under a strong table and wait until it stops. After that, they should leave the building and go to a shelter within a few minutes.' },
+    review: true,
+  });
+
 })();

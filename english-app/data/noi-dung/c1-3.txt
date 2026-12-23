@@ -1,0 +1,368 @@
+// C1, bài 133–140
+# 133
+harbor 🛥️ The boats | leave the harbor | at four in the morning. = Những chiếc thuyền | rời bến cảng | lúc bốn giờ sáng.
+lighthouse 🔦 The lighthouse | helps ships | at night. = Ngọn hải đăng | giúp đỡ tàu thuyền | vào ban đêm.
+anchor ⚓ The anchor | is so heavy | that ten men can't carry it. = Mỏ neo | nặng đến mức | mười người đàn ông không khiêng nổi.
+submarine 🤿 The submarine | has been under the ice | for a month. = Chiếc tàu ngầm | đã ở dưới lớp băng | một tháng rồi.
+shipwreck 🏴‍☠️ The explorers | found ten bottles of perfume | in the shipwreck. = Các nhà thám hiểm | tìm thấy mười lọ nước hoa | trong xác tàu đắm.
+coral reef 🪸 Don't touch | the coral reef | when you swim. = Đừng chạm vào | rạn san hô | khi bạn bơi.
+seaweed 🌿 There is | seaweed | in this soup. = Có | rong biển | trong món súp này.
+whale 🐋 A whale's heart | is as big | as a small car. = Trái tim của cá voi | to | bằng một chiếc ô tô nhỏ.
+tide 🏖️ The tide | took | our shoes. = Thủy triều | đã cuốn mất | đôi giày của chúng tôi.
+current 🌀 The current is very strong, | so don't | swim today. = Dòng chảy rất mạnh, | nên đừng | bơi hôm nay.
+>
+Is that a whale? = Kia có phải là cá voi không?
+It might be a whale, or it could be a submarine. = Có thể là cá voi, mà cũng có thể là tàu ngầm.
+It is waving at us! = Nó đang vẫy tay với chúng ta kìa!
+So it may be my father. He went swimming an hour ago! = Vậy thì có thể là bố mình. Bố đi bơi từ một tiếng trước!
+? What might you do at the beach this summer? = Hè này bạn có thể sẽ làm gì ở bãi biển?
+I might go scuba diving with my cousins and look at the coral reef. If the current is too strong, we may just sit on the beach and eat seafood.
+@ Đêm ở ngọn hải đăng
+Lan's uncle works in a lighthouse on a small island, and this summer Lan is his guest. = Chú của Lan làm việc ở một ngọn hải đăng trên hòn đảo nhỏ, và hè này Lan là khách của chú.
+One night the light bulb broke while a big storm was coming. = Một đêm nọ, bóng đèn bị hỏng đúng lúc một cơn bão lớn đang kéo đến.
+"There might be a ship near the coral reef!" said her uncle. "It could be the next shipwreck!" = "Có thể có một con tàu gần rạn san hô!" chú nói. "Nó có thể là xác tàu đắm tiếp theo mất!"
+Lan took every candle, lamp and phone on the island and put them in front of a big mirror. = Lan gom hết nến, đèn và điện thoại trên đảo rồi đặt trước một tấm gương lớn.
+The light wasn't strong, but it was enough. An hour later a small boat arrived at the harbor. = Ánh sáng không mạnh, nhưng thế là đủ. Một tiếng sau, một chiếc thuyền nhỏ cập bến cảng.
+The current had carried it for three hours, and its engine was broken. = Dòng chảy đã cuốn nó đi suốt ba tiếng, và động cơ thì hỏng.
+A wet man climbed out and smiled. "Sorry I am late," he said. "I am the electrician. I have your new light bulb!" = Một người đàn ông ướt sũng trèo ra và mỉm cười. "Xin lỗi tôi đến muộn," anh nói. "Tôi là thợ điện đây. Tôi mang bóng đèn mới cho mọi người!"
+That night the lighthouse had a new light, and the electrician had a hot bowl of seaweed soup. = Đêm đó, ngọn hải đăng có ánh đèn mới, còn anh thợ điện có một bát canh rong biển nóng hổi.
+- Chú của Lan làm việc ở đâu? | Ngọn hải đăng | Bến cảng | Tàu ngầm | Nhà hàng
+- Lan dùng gì để tạo ánh sáng? | Nến, đèn, điện thoại và gương | Một đống củi | Pháo hoa | Đèn xe ô tô
+- Người trên thuyền là ai? | Thợ điện mang bóng đèn mới | Một tên trộm | Bố của Lan | Một nhà thám hiểm
+mix
+The tide [may] be too strong tomorrow. = Ngày mai thủy triều có thể quá mạnh. | maybe/is/has | The tide might be too strong tomorrow ; The tide could be too strong tomorrow
+That [could] be a submarine, not a whale. = Đó có thể là tàu ngầm, không phải cá voi. | maybe/is/did | That may be a submarine, not a whale ; That might be a submarine, not a whale
+The pilot might [know] where the shipwreck is. = Phi công có thể biết xác tàu đắm ở đâu. | knows/knowing/to know | The pilot may know where the shipwreck is ; The pilot could know where the shipwreck is
+We might not [find] the lighthouse tonight. = Tối nay chúng ta có thể không tìm thấy ngọn hải đăng. | finds/found/to find | We may not find the lighthouse tonight
+The boat may [leave] the harbor late. = Con thuyền có thể rời bến cảng muộn. | leaves/leaving/to leave | The boat might leave the harbor late ; The boat could leave the harbor late
+It is dangerous. The current [could] carry you out to sea. = Nguy hiểm lắm. Dòng chảy có thể cuốn bạn ra biển. | is/has/does | It is dangerous. The current may carry you out to sea ; It is dangerous. The current might carry you out to sea
+I don't know. It [might] be just seaweed. = Tôi không biết. Có thể đó chỉ là rong biển. | maybe/is/has | I don't know. It may be just seaweed ; I don't know. It could be just seaweed
+They may [not] have an anchor on that small boat. = Trên chiếc thuyền nhỏ đó, họ có thể không có mỏ neo. | don't/doesn't/isn't | They might not have an anchor on that small boat
+Don't touch the coral reef. It [may] cut your hand. = Đừng chạm vào rạn san hô. Nó có thể cứa đứt tay bạn. | is/does/has | Don't touch the coral reef. It might cut your hand ; Don't touch the coral reef. It could cut your hand
+talk
+What is that in the water? = Cái gì dưới nước thế kia?
+It could be an old anchor. = Có thể là một cái mỏ neo cũ.
+But it has eyes! = Nhưng nó có mắt!
+So it might be a whale. Swim! = Vậy thì có thể là cá voi. Bơi mau!
+
+# 134
+eruption 🌋 The village | was destroyed | by the eruption. = Ngôi làng | đã bị phá hủy | bởi vụ phun trào.
+lava 🔥 The lava | was coming | into the village. = Dung nham | đang tràn | vào ngôi làng.
+mineral 🪨 This water | has | a lot of minerals. = Nước này | có | nhiều khoáng chất.
+crystal 🔮 They found | a cave | full of crystals. = Họ đã tìm thấy | một hang động | đầy tinh thể.
+sediment 🏜️ The river | carries sediment | to the sea. = Con sông | mang trầm tích | ra biển.
+erosion 🏖️ Because of erosion, | the beach | is smaller every year. = Vì sự xói mòn, | bãi biển | mỗi năm một nhỏ lại.
+canyon 🏞️ It took the river | a very long time | to make this canyon. = Dòng sông đã mất | một thời gian rất dài | để tạo nên hẻm núi này.
+plateau 🐎 The best coffee | comes | from this plateau. = Cà phê ngon nhất | đến | từ cao nguyên này.
+peninsula 🗺️ We drove | along the peninsula | in two days. = Chúng tôi lái xe | dọc bán đảo | trong hai ngày.
+tectonic 🧩 Tectonic plates | carry | the oceans and the mountains. = Các mảng kiến tạo địa chất | mang theo | đại dương và núi non.
+>
+Are you afraid of volcanoes? = Bạn có sợ núi lửa không?
+No, I am interested in them. = Không, mình thích tìm hiểu chúng.
+Good. This one is famous for its eruptions. = Tốt. Ngọn này nổi tiếng vì hay phun trào.
+Why are my shoes getting hot? = Sao giày mình cứ nóng lên thế này?
+? What is your city famous for? = Thành phố của bạn nổi tiếng về cái gì?
+My city is famous for its beaches and its seafood. I am very proud of it because it is different from all the other cities I have visited.
+@ Viên pha lê biết tan
+Minh is interested in minerals, and his pockets are always full of stones. = Minh mê khoáng chất, và túi quần cậu lúc nào cũng đầy đá.
+Last month his school visited a canyon that is famous for its crystals. = Tháng trước, trường cậu đi thăm một hẻm núi nổi tiếng về pha lê.
+In the sediment near the river, Minh found a beautiful green one. = Trong lớp trầm tích gần con sông, Minh tìm thấy một viên màu xanh tuyệt đẹp.
+"It is different from all my other stones," he told his friends. "It must come from an ancient eruption!" = "Nó khác hẳn mọi viên đá khác của mình," cậu kể với các bạn. "Chắc chắn nó sinh ra từ một vụ phun trào thời cổ đại!"
+He was so proud of it that he slept with the crystal under his pillow. = Cậu tự hào về nó đến mức để viên pha lê dưới gối khi ngủ.
+On Sunday he washed it in warm water, and it got smaller and smaller. "Erosion!" he shouted. = Chủ nhật, cậu rửa nó trong nước ấm, và nó cứ nhỏ dần, nhỏ dần. "Xói mòn!" cậu hét lên.
+"No," laughed his mother, "it is my soap! I lost it when we were camping near that canyon!" = "Không phải," mẹ bật cười, "đó là xà phòng của mẹ! Mẹ đánh rơi nó hồi nhà mình cắm trại gần hẻm núi đó!"
+Minh opened his notebook and wrote: "Soap crystal. Good for dirty hands." = Minh mở sổ ra và ghi: "Pha lê xà phòng. Rất tốt cho tay bẩn."
+- Minh tìm thấy "viên pha lê" ở đâu? | Trong hẻm núi | Trên bãi biển | Trong vườn | Ở cửa hàng
+- Minh để viên pha lê ở đâu khi ngủ? | Dưới gối | Trên bàn | Trong tủ lạnh | Trong cặp
+- "Viên pha lê" thật ra là gì? | Cục xà phòng của mẹ | Viên kẹo | Mảnh chai | Viên đá quý
+mix
+This peninsula is famous [for] its beaches. = Bán đảo này nổi tiếng về những bãi biển. | of/in/with
+She isn't afraid [of] the lava. = Cô ấy không sợ dung nham. | with/for/at
+He is interested [in] minerals. = Anh ấy quan tâm đến khoáng chất. | on/at/for
+This crystal is different [from] that one. = Viên pha lê này khác với viên kia. | with/for/of
+They are proud [of] their plateau. = Họ tự hào về cao nguyên của mình. | for/with/in
+Our professor is good [at] teaching tectonic theory. = Giáo sư của chúng tôi dạy giỏi lý thuyết kiến tạo địa chất. | in/on/of
+The village is famous [for] an ancient eruption. = Ngôi làng nổi tiếng vì một vụ phun trào thời cổ đại. | of/in/at
+We aren't interested [in] the canyon's history. = Chúng tôi không quan tâm đến lịch sử của hẻm núi. | on/at/for
+Are you afraid [of] erosion on this beach? = Bạn có sợ sự xói mòn ở bãi biển này không? | for/with/at
+talk
+What is this canyon famous for? = Hẻm núi này nổi tiếng về cái gì?
+It is famous for its beautiful crystals. = Nó nổi tiếng về những viên pha lê tuyệt đẹp.
+Are you good at finding them? = Bạn có giỏi tìm chúng không?
+No, but I am good at losing them! = Không, nhưng mình giỏi làm mất chúng!
+
+# 135
+livestock 🐄 Three dogs | protect the livestock | at night. = Ba con chó | bảo vệ đàn gia súc | vào ban đêm.
+dairy 🧀 I can't eat | dairy | because of my allergy. = Tôi không ăn được | sản phẩm từ sữa | vì bị dị ứng.
+orchard 🍎 My grandfather | has an orchard | with ten apple trees. = Ông tôi | có một vườn cây ăn quả | với mười cây táo.
+irrigation 💦 Without irrigation, | this field | is a desert. = Nếu không có sự tưới tiêu, | cánh đồng này | chỉ là sa mạc.
+fertilizer 🪣 This fertilizer | is made | of fish bones. = Loại phân bón này | được làm | từ xương cá.
+pesticide 🐞 Organic farmers | don't use | pesticides. = Nông dân trồng hữu cơ | không dùng | thuốc trừ sâu.
+famine 🥣 The drought | was followed | by a famine. = Đợt hạn hán | kéo theo | một nạn đói.
+plow 🐂 The old plow | is now | in a museum. = Cái cày cũ | giờ nằm | trong bảo tàng.
+cultivate 🌱 They cultivate | rice | on the hills. = Họ trồng | lúa | trên những ngọn đồi.
+fertile 🌾 The soil | near the river | is very fertile. = Đất | gần con sông | rất màu mỡ.
+>
+What do you do if your chickens are sad? = Bạn làm gì nếu đàn gà của bạn buồn?
+If they are sad, I play the guitar for them. = Nếu chúng buồn, mình chơi đàn ghi-ta cho chúng nghe.
+Does it help? = Có hiệu quả không?
+Yes. If I stop, they give me an egg! = Có. Nếu mình ngừng chơi, chúng tặng mình một quả trứng!
+? What do you do if you are hungry at night? = Bạn làm gì nếu đói bụng vào ban đêm?
+If I am hungry at night, I drink a glass of warm milk. If there isn't any milk in the fridge, I eat an apple from my uncle's orchard.
+@ Bí quyết của vườn táo
+Nam's grandfather has an orchard, and his apples are the sweetest in the village. = Ông của Nam có một vườn cây ăn quả, và táo của ông ngọt nhất làng.
+He doesn't use any pesticide, and he never buys fertilizer. = Ông không dùng chút thuốc trừ sâu nào, và cũng chẳng bao giờ mua phân bón.
+"If the soil is fertile, the trees are happy," he says. "And if the trees are happy, the apples are sweet." = "Đất màu mỡ thì cây vui," ông nói. "Mà cây vui thì táo ngọt."
+"But how do you make them happy?" asks Nam. "I talk to them every morning," whispers his grandfather. = "Nhưng làm sao để cây vui ạ?" Nam hỏi. "Sáng nào ông cũng trò chuyện với chúng," ông thì thầm.
+The next day Nam gets up early and tells the trees everything: his exams, his football team and his mistakes in math. = Hôm sau, Nam dậy sớm và kể cho cây nghe mọi thứ: các bài thi, đội bóng và những lỗi sai môn toán của cậu.
+An hour later there are ten apples on the grass. "Are they bored?" asks Nam. = Một tiếng sau, có mười quả táo rụng trên cỏ. "Chúng chán ạ?" Nam hỏi.
+"No," laughs his grandfather. "If an apple is ripe, it comes off the tree." = "Không," ông cười. "Táo chín thì nó rụng khỏi cây thôi."
+"If I talk, the apples get ripe," Nam tells everyone at school. "I am an organic fertilizer!" = "Cứ mình nói chuyện là táo chín," Nam khoe với cả trường. "Mình là phân bón hữu cơ đấy!"
+- Ông của Nam không dùng gì trong vườn? | Thuốc trừ sâu | Nước | Cái thang | Đôi găng
+- Theo ông, làm thế nào để cây vui? | Trò chuyện với cây mỗi sáng | Mở nhạc | Tưới sữa | Treo đèn
+- Vì sao táo rụng? | Vì đã chín | Vì chán | Vì gió to | Vì Nam rung cây
+mix
+If the soil [is] fertile, farmers don't need fertilizer. = Nếu đất màu mỡ, nông dân không cần phân bón. | was/will be/be
+If I [eat] dairy, my stomach hurts. = Nếu tôi ăn sản phẩm từ sữa, bụng tôi đau. | ate/will eat/eats
+If there isn't any rain, we [use] irrigation. = Nếu không có mưa, chúng tôi dùng cách tưới tiêu. | used/using/uses
+The livestock [get] sick if the water is dirty. = Gia súc bị ốm nếu nước bẩn. | got/getting/to get
+If they don't [cultivate] rice, they buy it. = Nếu không trồng lúa, họ mua gạo. | cultivated/cultivates/cultivating
+If a famine [starts], children lose weight. = Nếu nạn đói bắt đầu, trẻ em sụt cân. | started/will start/start
+The orchard is beautiful if you [visit] it in summer. = Vườn cây ăn quả rất đẹp nếu bạn đến thăm vào mùa hè. | visited/will visit/visits
+If insects [eat] the crop, do you use pesticide? = Nếu côn trùng ăn mùa màng, bạn có dùng thuốc trừ sâu không? | ate/will eat/eating
+If the plow is broken, he [repairs] it himself. = Nếu cái cày bị hỏng, ông ấy tự sửa nó. | repaired/repair/repairing
+talk
+What do you do if it doesn't rain? = Bạn làm gì nếu trời không mưa?
+If it doesn't rain, we use irrigation. = Nếu trời không mưa, bọn mình dùng cách tưới tiêu.
+And if it rains too much? = Thế nếu mưa quá nhiều?
+If it rains too much, we swim in the orchard! = Nếu mưa quá nhiều, bọn mình bơi trong vườn cây ăn quả!
+
+# 136
+ambitious 🚀 My little sister | is ambitious: | she wants to be a queen. = Em gái tôi | rất tham vọng: | nó muốn làm nữ hoàng.
+arrogant 😤 The arrogant actor | never says | thank you. = Nam diễn viên kiêu ngạo đó | không bao giờ nói | cảm ơn.
+stubborn 🫏 My grandfather | is too stubborn | to use a map. = Ông tôi | quá bướng bỉnh | nên không chịu dùng bản đồ.
+modest 😊 She won the race, | but she is | very modest. = Cô ấy đã thắng cuộc đua, | nhưng cô ấy | rất khiêm tốn.
+optimistic 🌞 He is so optimistic | that he never carries | an umbrella. = Anh ấy lạc quan đến mức | không bao giờ mang | ô.
+cynical 🙄 The cynical reporter | never agrees | with the government. = Phóng viên hoài nghi đó | không bao giờ đồng ý | với chính phủ.
+charismatic 🌟 When the charismatic professor speaks, | everyone | listens. = Khi vị giáo sư đầy sức hút ấy nói, | mọi người | đều lắng nghe.
+cautious 🐢 A cautious driver | always looks | in the mirror. = Một tài xế thận trọng | luôn nhìn | vào gương.
+impulsive ⚡ He is impulsive: | yesterday he bought | a horse. = Anh ấy rất bốc đồng: | hôm qua anh ấy mua | một con ngựa.
+meticulous 🔍 The meticulous secretary | checks | every page three times. = Cô thư ký tỉ mỉ | kiểm tra | từng trang ba lần.
+>
+One of my brothers is very ambitious. = Một trong hai anh trai của mình rất tham vọng.
+And the other one? = Thế còn người kia?
+The other one is stubborn. He hasn't left his bed since Friday. = Người kia thì bướng bỉnh. Anh ấy chưa rời khỏi giường từ hôm thứ Sáu.
+He isn't stubborn. He is lazy! = Anh ấy đâu có bướng. Anh ấy lười!
+? What is your best friend's personality? = Tính cách của bạn thân bạn thế nào?
+My best friend is optimistic and a little impulsive. Each of her plans is exciting, but most of them are dangerous. I am more cautious, so we are a good team.
+@ Bốn người bạn leo núi
+Each of the four friends has a very different personality. = Mỗi người trong bốn người bạn có một tính cách rất khác nhau.
+Lan is ambitious, Nam is optimistic, Mai is cautious, and Minh is extremely meticulous. = Lan tham vọng, Nam lạc quan, Mai thận trọng, còn Minh thì cực kỳ tỉ mỉ.
+On Sunday they climbed a mountain. "We will reach the summit within an hour!" said Lan. = Chủ nhật, cả nhóm đi leo núi. "Trong vòng một tiếng chúng ta sẽ lên tới đỉnh!" Lan nói.
+"The sky is blue. We don't need any coats," said Nam. Behind him, a number of black clouds were waiting. = "Trời xanh thế kia. Chúng ta không cần áo khoác đâu," Nam nói. Phía sau cậu, mấy đám mây đen đang chờ sẵn.
+Mai had brought a rope, a tent and ten sandwiches. Minh had written a schedule for every minute. = Mai mang theo dây thừng, lều và mười chiếc bánh mì. Minh đã viết lịch trình cho từng phút một.
+Ten minutes later it was raining, and everyone was sitting in Mai's tent. = Mười phút sau trời mưa, và cả nhóm phải ngồi trong lều của Mai.
+"Ten o'clock: get wet," Minh read from his schedule. "I knew that Nam would forget the coats." = "Mười giờ: bị ướt," Minh đọc lịch trình. "Mình biết trước là Nam sẽ quên áo khoác mà."
+None of them reached the summit, but all of them laughed until evening. = Không ai lên tới đỉnh, nhưng cả nhóm cười đùa đến tận chiều tối.
+- Ai là người thận trọng? | Mai | Lan | Nam | Minh
+- Vì sao cả nhóm ngồi trong lều? | Vì trời mưa | Vì mệt | Vì trời tối | Vì lạc đường
+- Trong lịch trình, Minh viết gì cho lúc mười giờ? | Bị ướt | Ăn trưa | Lên tới đỉnh | Về nhà
+mix
+Each of my sisters [is] stubborn. = Mỗi người chị của tôi đều bướng bỉnh. | are/have/do
+The director of these movies [is] arrogant. = Đạo diễn của những bộ phim này rất kiêu ngạo. | are/have/do
+A number of employees [are] cynical. = Một số nhân viên hay hoài nghi. | is/was/has
+The number of ambitious students [is] small. = Số lượng sinh viên có tham vọng khá ít. | are/were/have
+One of the actors [isn't] modest. = Một trong các diễn viên không khiêm tốn. | aren't/weren't/don't
+The boys with the meticulous teacher [don't] make many mistakes. = Những cậu bé học thầy giáo tỉ mỉ không mắc nhiều lỗi. | doesn't/isn't/hasn't
+Everyone in my family [is] optimistic. = Mọi người trong gia đình tôi đều lạc quan. | are/were/be
+The driver behind the two trucks [isn't] cautious. = Người tài xế phía sau hai chiếc xe tải không thận trọng. | aren't/weren't/don't
+Each impulsive customer [buys] something. = Mỗi khách hàng bốc đồng đều mua thứ gì đó. | buy/are buying/have bought
+talk
+Do you like your new boss? = Bạn có thích sếp mới không?
+Yes, but each of her emails has ten pages. She is meticulous! = Có, nhưng mỗi email của cô ấy dài mười trang. Cô ấy tỉ mỉ lắm!
+Is she arrogant? = Cô ấy có kiêu ngạo không?
+No. One of her habits is saying thank you. = Không. Một trong những thói quen của cô ấy là nói cảm ơn.
+
+# 137
+stumble 🤕 He stumbled | on the stairs | with ten plates in his hands. = Anh ấy vấp ngã | trên cầu thang | khi đang bê mười cái đĩa.
+crawl 👶 The baby | crawled | under the table. = Em bé | bò | xuống gầm bàn.
+leap 🦘 The frog | leaped | into my soup. = Con ếch | nhảy vọt | vào bát súp của tôi.
+stroll 🚶 They strolled | along the beach | after dinner. = Họ đi dạo | dọc bãi biển | sau bữa tối.
+sprint 🏃 I sprinted | to the station, | but the train had left. = Tôi chạy nước rút | đến ga, | nhưng tàu đã rời đi rồi.
+limp 🩼 The player | limped | off the field. = Cầu thủ | đi khập khiễng | rời khỏi sân.
+wander 🗺️ We wandered | through the old streets | for hours. = Chúng tôi đi lang thang | qua những con phố cũ | suốt nhiều giờ.
+glide ⛸️ The ship | glided | past the lighthouse. = Con tàu | lướt đi | qua ngọn hải đăng.
+tiptoe 🤫 She tiptoed | past | the sleeping dog. = Cô ấy nhón chân | đi qua | con chó đang ngủ.
+gallop 🐎 The horse | galloped | across the desert. = Con ngựa | phi nước đại | qua sa mạc.
+>
+Why are you limping? = Sao bạn đi khập khiễng thế?
+My coach suggested that I sprint up the stairs. = Huấn luyện viên đề nghị mình chạy nước rút lên cầu thang.
+And you stumbled? = Và bạn bị vấp à?
+Yes. I recommend that you take the elevator! = Ừ. Mình khuyên bạn nên đi thang máy!
+? What do you suggest that a tourist do in your city? = Bạn gợi ý du khách nên làm gì ở thành phố của bạn?
+I suggest that a tourist stroll along the river in the evening and wander through the old market. I also recommend that everyone eat the noodles near the bridge.
+@ Chiếc bánh lúc nửa đêm
+Mai's father is on a diet. His doctor insisted that he stop eating cake. = Bố của Mai đang ăn kiêng. Bác sĩ nhất quyết yêu cầu bố ngừng ăn bánh ngọt.
+At midnight he tiptoed to the kitchen. He didn't want to wake up his family. = Nửa đêm, bố nhón chân vào bếp. Bố không muốn đánh thức cả nhà.
+Mimi, who was wandering through the kitchen, leaped across the floor. = Mimi, đang đi lang thang trong bếp, nhảy vọt ngang sàn nhà.
+He stumbled on a carrot, and the cake glided through the air like a bird. = Bố vấp phải một củ cà rốt, và chiếc bánh lướt đi trong không khí như một chú chim.
+When the light turned on, the cake was on his head, and Mai and her mother were looking at him. = Khi đèn bật sáng, chiếc bánh đang nằm trên đầu bố, còn Mai và mẹ thì đang nhìn bố.
+"I suggest that you take a shower," said her mother. = "Em đề nghị anh đi tắm đi," mẹ Mai nói.
+"And I recommend that he crawl to the bathroom," laughed Mai. "There is chocolate on his shoes!" = "Còn con khuyên bố nên bò vào phòng tắm," Mai cười. "Giày bố dính đầy sô-cô-la kìa!"
+The next morning he limped into the kitchen and ate a carrot. Mimi was very angry. = Sáng hôm sau, bố đi khập khiễng vào bếp và ăn một củ cà rốt. Mimi giận lắm.
+- Vì sao bố của Mai đi nhón chân? | Vì không muốn cả nhà thức giấc | Vì bị đau chân | Vì sàn nhà ướt | Vì sợ chuột
+- Bố vấp phải cái gì? | Một củ cà rốt | Cái ghế | Đôi giày | Con mèo
+- Sáng hôm sau, vì sao Mimi giận? | Vì bố ăn mất cà rốt | Vì bị tắm | Vì hết bánh | Vì bị đánh thức
+mix
+I suggest that we [stroll] in the park. = Tôi gợi ý chúng ta đi dạo trong công viên. | strolled/strolling/to stroll
+The coach insisted that he [sprint] again. = Huấn luyện viên nhất quyết bắt cậu ấy chạy nước rút lại. | sprints/sprinted/sprinting
+She recommended that I [not] wander at night. = Cô ấy khuyên tôi không nên đi lang thang vào ban đêm. | don't/didn't/doesn't
+He was limping, so I suggested that he [use] a crutch. = Anh ấy đi khập khiễng nên tôi đề nghị anh ấy dùng nạng. | uses/used/using
+It is important that everyone [tiptoe]. = Điều quan trọng là mọi người phải đi nhón chân. | tiptoes/tiptoed/to tiptoe
+He didn't request that the horse [gallop]. = Anh ấy đâu có yêu cầu con ngựa phi nước đại. | gallops/galloped/galloping
+I don't recommend that you [leap] across that river. = Tôi không khuyên bạn nhảy vọt qua con sông đó. | leaped/leaping/to leap
+The teacher insisted that the children [stop] crawling. = Cô giáo nhất quyết bắt bọn trẻ ngừng bò. | stops/stopped/stopping
+They suggested that the plane [glide] to the runway. = Họ đề nghị chiếc máy bay lướt đi tới đường băng. | glides/glided/gliding
+talk
+My legs hurt. What do you suggest? = Chân mình đau quá. Bạn có gợi ý gì không?
+I suggest that you stop sprinting every day. = Mình đề nghị bạn ngừng chạy nước rút mỗi ngày.
+So should I stroll in the park? = Vậy mình nên đi dạo trong công viên à?
+Yes, and I recommend that you take me with you! = Ừ, và mình khuyên bạn nên rủ mình đi cùng!
+
+# 138
+glance 👀 He glanced | at the last page | and yawned. = Anh ấy liếc nhìn | trang cuối cùng | rồi ngáp.
+stare 😳 Why is | that goat | staring at me? = Sao | con dê kia | cứ nhìn chằm chằm tôi thế?
+gaze 🌌 We gazed | at the stars | for an hour. = Chúng tôi ngắm nhìn | những vì sao | suốt một tiếng.
+glimpse 🪟 I had just a glimpse | of the queen | through the window. = Tôi chỉ có một cái nhìn thoáng qua | về nữ hoàng | qua cửa sổ.
+mumble 😶 He mumbled | something | in his sleep. = Anh ấy nói lầm bầm | điều gì đó | trong lúc ngủ.
+stutter 🗣️ When I am nervous, | I sometimes | stutter. = Khi hồi hộp, | đôi khi | tôi nói lắp.
+scream 😱 She screamed | when a frog | leaped on her bed. = Cô ấy la hét | khi một con ếch | nhảy vọt lên giường.
+giggle 🤭 The girls | giggled | during the exam. = Mấy cô bé | cười khúc khích | trong giờ thi.
+gossip 🗨️ My neighbors | gossip | in front of the elevator. = Hàng xóm của tôi | buôn chuyện | trước thang máy.
+scold 😠 My mother | scolded me | because of my dirty shoes. = Mẹ | la mắng tôi | vì đôi giày bẩn.
+>
+Why is everyone staring at me? = Sao mọi người cứ nhìn chằm chằm mình thế?
+You gave a good presentation. They liked it! = Bài thuyết trình của bạn hay mà. Mọi người thích lắm!
+But why are they giggling? = Nhưng sao họ lại cười khúc khích?
+Glance in the mirror. You have a sock on your back! = Liếc vào gương đi. Trên lưng bạn có một chiếc tất kìa!
+? When did you give your last presentation? = Lần gần nhất bạn thuyết trình là khi nào?
+I gave a presentation on pollution last week. I stuttered a little, and some students giggled, but after a few minutes I had more confidence.
+@ Con nhện trong thư viện
+It was a quiet afternoon at the library, and Lan was doing her biology assignment. = Đó là một buổi chiều yên tĩnh ở thư viện, và Lan đang làm bài tập sinh học.
+Behind a shelf, Nam and Minh were gossiping and giggling. = Sau một giá sách, Nam và Minh đang buôn chuyện và cười khúc khích.
+An old man with a newspaper stared at them, but they didn't stop. = Một ông cụ cầm tờ báo nhìn chằm chằm hai cậu, nhưng hai cậu không dừng lại.
+"You should scold them," mumbled Lan. The old man just shrugged. = "Ông nên la mắng họ đi ạ," Lan lầm bầm. Ông cụ chỉ nhún vai.
+A minute later Nam had a glimpse of a big black spider on Minh's shoulder. = Một phút sau, Nam thoáng thấy một con nhện đen to trên vai Minh.
+Nam stuttered, Minh screamed, and everyone in the library stared at them. = Nam nói lắp bắp, Minh thì hét toáng lên, và cả thư viện nhìn chằm chằm vào hai cậu.
+The old man walked slowly to Minh and picked up the spider. It was plastic. = Ông cụ chậm rãi bước tới chỗ Minh và nhặt con nhện lên. Nó bằng nhựa.
+"It is mine," he said with a smile. "It is the best treatment for noise." = "Của ông đấy," ông mỉm cười nói. "Đó là cách trị ồn ào hay nhất."
+- Nam và Minh đang làm gì sau giá sách? | Buôn chuyện và cười khúc khích | Đọc sách | Ngủ | Làm bài tập
+- Con nhện trên vai Minh làm bằng gì? | Nhựa | Giấy | Gỗ | Vải
+- Con nhện là của ai? | Ông cụ | Lan | Nam | Cô giáo
+mix
+He mumbled during his [presentation]. = Anh ấy nói lầm bầm trong bài thuyết trình của mình. | present/presented/presents
+She stuttered because she had no [confidence]. = Cô ấy nói lắp vì không có sự tự tin. | confident/confidently/confide
+Don't stare at the [advertisement] all day. = Đừng nhìn chằm chằm vào quảng cáo cả ngày. | advertise/advertised/advertises
+The boss scolded an [employee]. = Sếp đã la mắng một nhân viên. | employ/employed/employment
+They gossip, but they don't have any [information]. = Họ buôn chuyện, nhưng họ chẳng có thông tin gì. | inform/informed/informs
+We gazed at the [conductor] of the orchestra. = Chúng tôi ngắm nhìn nhạc trưởng của dàn nhạc. | conduct/conducted/conducts
+The audience screamed when the [singer] arrived. = Khán giả la hét khi ca sĩ đến. | sing/sang/sung
+He glanced at the [prescription] and shrugged. = Ông ấy liếc nhìn đơn thuốc rồi nhún vai. | prescribe/prescribed/prescribes
+They aren't giggling because of your [personality]. = Họ không cười khúc khích vì tính cách của bạn đâu. | personal/personally/personalize
+talk
+How was your presentation? = Bài thuyết trình của bạn thế nào?
+I stuttered, and the director giggled. = Mình nói lắp, và giám đốc cười khúc khích.
+Did he scold you? = Ông ấy có la mắng bạn không?
+No, he gave me a promotion for my confidence! = Không, ông ấy thăng chức cho mình vì sự tự tin!
+
+# 139
+enormous 🐘 An enormous whale | was sleeping | near our boat. = Một con cá voi khổng lồ | đang ngủ | gần thuyền của chúng tôi.
+tiny 🐜 A tiny ant | is carrying | a big strawberry. = Một con kiến bé xíu | đang tha | một quả dâu tây to.
+transparent 🪟 The skin | of this frog | is transparent. = Da | của con ếch này | trong suốt.
+shiny ✨ His shoes | are so shiny | that I can use them as a mirror. = Đôi giày của anh ấy | sáng bóng đến mức | tôi có thể dùng làm gương.
+rough 🐊 A crocodile | has | rough skin. = Cá sấu | có | làn da thô ráp.
+smooth 🥚 The sea | made these stones | smooth. = Biển | đã làm những viên đá này | mịn nhẵn.
+sharp 🔪 Be careful! | The knife | is very sharp. = Cẩn thận! | Con dao | rất sắc.
+hollow 🪵 Some bees | made their home | in the hollow tree. = Đàn ong | đã làm tổ | trong cái cây rỗng.
+steep ⛰️ The stairs | in the lighthouse | are very steep. = Cầu thang | trong ngọn hải đăng | rất dốc.
+narrow 🚪 The street | is too narrow | for a truck. = Con phố | quá hẹp | đối với xe tải.
+>
+This enormous couch must be carried up the stairs. = Cái ghế sofa khổng lồ này phải được khiêng lên cầu thang.
+But the stairs are steep and narrow! = Nhưng cầu thang vừa dốc vừa hẹp!
+Everything can be done with a good plan. = Có kế hoạch tốt thì việc gì cũng làm được.
+Good. You plan, and I will sit on the couch! = Tốt. Bạn lên kế hoạch, còn mình sẽ ngồi trên ghế!
+? What should be done to make your street more beautiful? = Cần làm gì để con phố của bạn đẹp hơn?
+The trash should be picked up every day, and more flowers should be planted. The sidewalk is rough and narrow, so it must be repaired soon.
+@ Con tàu trong chai
+For years a tiny ship has been kept on the desk of Lan's grandfather. = Nhiều năm nay, một con tàu bé xíu được đặt trên bàn của ông Lan.
+It is in a transparent bottle with a very narrow neck. = Nó nằm trong một cái chai trong suốt có cổ rất hẹp.
+"How was the ship put into the bottle?" asks Lan. "It can't be done!" = "Làm sao người ta cho được con tàu vào chai ạ?" Lan hỏi. "Không thể nào làm được!"
+"That question has been asked by everyone in this family," he smiles. = "Cả nhà này ai cũng từng hỏi câu đó," ông mỉm cười.
+Lan looks at the bottle for an hour. The glass is smooth, and it has never been cut. = Lan ngắm cái chai suốt một tiếng. Lớp thủy tinh nhẵn mịn, chưa từng bị cắt.
+"Was the ship put into the bottle when it was a baby?" asks her little brother. = "Có phải con tàu được cho vào chai lúc nó còn là em bé không ạ?" em trai Lan hỏi.
+Her grandfather laughs until he cries. "That is the best answer that has ever been given!" = Ông cười đến chảy nước mắt. "Đó là câu trả lời hay nhất từ trước đến giờ!"
+That evening he takes an empty bottle, sharp scissors and some wood from the drawer. "Tonight," he whispers, "you will both be told everything." = Tối hôm đó, ông lấy từ ngăn kéo một cái chai rỗng, chiếc kéo sắc và ít gỗ. "Tối nay," ông thì thầm, "hai cháu sẽ được biết tất cả."
+- Con tàu nằm ở đâu? | Trong một cái chai trong suốt | Trong ngăn kéo | Trên mái nhà | Ngoài bến cảng
+- Theo em trai Lan, con tàu được cho vào chai lúc nào? | Lúc nó còn là em bé | Lúc nửa đêm | Lúc trời mưa | Lúc chai bị vỡ
+- Buổi tối ông lấy ra những gì? | Chai rỗng, kéo sắc và gỗ | Một con tàu khác | Kính hiển vi | Cái búa
+mix
+The sharp knives must be [washed] carefully. = Những con dao sắc phải được rửa cẩn thận. | wash/washing/washes
+This enormous tree can't be [cut]. = Cái cây khổng lồ này không được chặt. | cutting/cuts/to cut
+The narrow road has been [closed] since Monday. = Con đường hẹp đã bị đóng từ thứ Hai. | close/closing/closes
+The rough floor is [being] repaired now. = Sàn nhà thô ráp hiện đang được sửa. | been/be/having
+Transparent packaging should [be] used. = Nên dùng bao bì trong suốt. | been/being/is
+The statue is hollow, so it can [be] carried by two people. = Bức tượng rỗng nên hai người có thể khiêng được. | been/being/is
+These shiny cars haven't been [sold] yet. = Những chiếc xe sáng bóng này vẫn chưa được bán. | sell/selling/sells
+The steep stairs shouldn't be [used] at night. = Không nên đi cầu thang dốc này vào ban đêm. | use/using/uses
+The tiny parcel will [be] delivered tomorrow. = Gói hàng bé xíu sẽ được giao vào ngày mai. | been/being/is
+talk
+Has the enormous cake been finished? = Cái bánh khổng lồ đã làm xong chưa?
+Yes, but it can't be carried through the narrow door! = Rồi, nhưng không mang qua cánh cửa hẹp được!
+So what should be done? = Thế phải làm gì bây giờ?
+It must be eaten in the kitchen! = Phải ăn hết nó trong bếp thôi!
+
+# 140
+crisis 📉 The company | survived | the crisis. = Công ty | đã sống sót | qua cuộc khủng hoảng.
+explosion 💥 The explosion | broke | every window in the street. = Vụ nổ | đã làm vỡ | mọi cửa sổ trên phố.
+siren 🚨 When the siren starts, | go | to the shelter. = Khi còi báo động vang lên, | hãy đến | nơi trú ẩn.
+alarm ⏰ My alarm | didn't work, | so I was late. = Đồng hồ báo thức của tôi | không kêu, | nên tôi đến muộn.
+shelter ⛺ The school | was used | as a shelter. = Ngôi trường | đã được dùng | làm nơi trú ẩn.
+wreckage 🧱 The dog | found a child | in the wreckage. = Chú chó | đã tìm thấy một đứa trẻ | trong đống đổ nát.
+casualty 🚑 There weren't | any casualties | in the accident. = Không có | người thương vong nào | trong vụ tai nạn.
+hostage 🤐 The police officer | talked with the thief | until the hostage was safe. = Viên cảnh sát | nói chuyện với tên trộm | cho đến khi con tin an toàn.
+evacuate 🏃 They evacuated | the hotel | within ten minutes. = Họ đã sơ tán | cả khách sạn | trong vòng mười phút.
+collapse 🏚️ The old bridge | collapsed | during the storm. = Cây cầu cũ | đã sụp đổ | trong cơn bão.
+>
+The alarm! Everyone must evacuate within three minutes! = Chuông báo động! Mọi người phải sơ tán trong vòng ba phút!
+Can I finish my noodles? = Mình ăn nốt bát mì được không?
+No! This is an emergency! = Không! Đây là tình huống khẩn cấp!
+It isn't an emergency. That is the alarm for my eggs! = Có khẩn cấp gì đâu. Đó là chuông hẹn giờ luộc trứng của mình!
+? What should people do during an earthquake? = Mọi người nên làm gì khi có động đất?
+During an earthquake, people should get under a strong table and wait until it stops. After that, they should leave the building and go to a shelter within a few minutes.
+@ Con tin trong nhà bếp
+During lunch the siren started at Lan's school, and the teachers evacuated every classroom within four minutes. = Trong giờ ăn trưa, còi báo động ở trường Lan vang lên, và các thầy cô sơ tán hết các lớp học trong vòng bốn phút.
+"Was there an explosion?" asked Mai. "Has the roof collapsed?" asked Tom. = "Có vụ nổ à?" Mai hỏi. "Mái nhà sập rồi à?" Tom hỏi.
+They waited in the garden until the firefighters arrived. = Mọi người chờ ngoài vườn cho đến khi lính cứu hỏa tới.
+"All the students are safe," said the principal, "but the cook is still in the kitchen! He is a hostage!" = "Tất cả học sinh đều an toàn," thầy hiệu trưởng nói, "nhưng bác đầu bếp vẫn còn trong bếp! Bác ấy là con tin!"
+The firefighters opened the door. There was a lot of smoke, and a man was standing on a table. = Lính cứu hỏa mở cửa. Khói mù mịt, và một người đàn ông đang đứng trên bàn.
+"Don't come in!" he shouted. "It is under the oven!" = "Đừng vào!" bác hét lên. "Nó ở dưới lò nướng!"
+It was a tiny mouse. The cook had been too scared to leave, and his fish had burned. = Đó là một con chuột bé xíu. Bác đầu bếp sợ quá không dám ra, và món cá của bác đã cháy khét.
+By two o'clock everything was fine again. The only casualty was the fish. = Đến hai giờ, mọi thứ lại ổn cả. "Thương vong" duy nhất là món cá.
+- Chuyện xảy ra lúc nào? | Trong giờ ăn trưa | Buổi sáng sớm | Nửa đêm | Giờ tan học
+- Bác đầu bếp sợ cái gì? | Một con chuột | Khói | Con nhện | Vụ nổ
+- "Thương vong" duy nhất là gì? | Món cá | Con chuột | Cái bàn | Cái lò nướng
+mix
+Everyone must evacuate [within] ten minutes. = Mọi người phải sơ tán trong vòng mười phút. | until/by/while
+The bridge collapsed [during] the earthquake. = Cây cầu đã sụp đổ trong trận động đất. | while/until/within
+We waited in the shelter [until] morning. = Chúng tôi đã chờ ở nơi trú ẩn cho đến sáng. | by/within/while
+The alarm must be repaired [by] Friday. = Chuông báo động phải được sửa chậm nhất vào thứ Sáu. | until/during/within
+They didn't leave the wreckage [until] everyone was safe. = Họ không rời khỏi đống đổ nát cho đến khi mọi người an toàn. | by/during/within
+The hostages didn't eat [during] the crisis. = Các con tin không ăn gì trong suốt cuộc khủng hoảng. | while/by/within
+The siren won't stop [until] midnight. = Còi báo động sẽ không ngừng cho đến nửa đêm. | during/within/while
+[By] noon, the explosion was on every channel. = Đến trưa, tin về vụ nổ đã có trên mọi kênh. | Within/While/Since
+The company must find money [within] a month to survive the crisis. = Công ty phải tìm được tiền trong vòng một tháng để sống sót qua khủng hoảng. | by/until/while
+talk
+How many casualties were there? = Có bao nhiêu người thương vong?
+None. Everyone evacuated within five minutes. = Không ai cả. Mọi người đã sơ tán trong vòng năm phút.
+Is the building safe now? = Giờ tòa nhà an toàn chưa?
+No, we must wait in the shelter until tonight. = Chưa, chúng ta phải chờ ở nơi trú ẩn đến tối nay.
