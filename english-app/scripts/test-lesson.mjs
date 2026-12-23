@@ -4,10 +4,10 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
+import { contentFiles } from './content-files.mjs';
 
 const js = join(dirname(fileURLToPath(import.meta.url)), '..', 'www', 'js');
-const FILES = ['content/a0.js', 'content/a1.js', 'content/readings.js', 'content/talks.js', 'content/pos.js', 'content/drills.js', 'content/course.js',
-  'core.js', 'gen.js', 'exercises.js', 'ui.js', 'flows.js'];
+const FILES = [...contentFiles(), 'core.js', 'gen.js', 'exercises.js', 'ui.js', 'flows.js'];
 const store = new Map();
 const localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
 const window = { localStorage, matchMedia: () => ({ matches: false }) };
@@ -119,8 +119,11 @@ console.log('Phần ngẫu nhiên của sao 1:');
 }
 
 console.log('Câu ngữ pháp soạn sẵn:');
-C.grammar.forEach((g) => {
-  const D = Gen.drills(g), err = [], known = new Set(Core.Voice.vocab());
+C.lessons.forEach((les) => {
+  const g = grammarOf(les.grammarId), D = Gen.drills(g, les), err = [];
+  Core.Voice.lesson = les; // đang mở bài này (js/flows.js đặt)
+  const known = new Set(Core.Voice.vocab());
+  Core.Voice.lesson = null;
   D.easy.concat(D.mix).forEach((x) => {
     const ok = new Set(x.accept.map(norm));
     if (!ok.has(norm(x.en))) err.push('câu mẫu không được chấm đúng: ' + x.en);

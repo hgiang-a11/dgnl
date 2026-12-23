@@ -841,4 +841,8 @@
       ],
     },
   };
+  // ===== TỪ BÀI 26: tạo tự động bởi scripts/build-content.mjs, không sửa tay =====
+  Object.assign(D.drills, {
+  });
+  // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();

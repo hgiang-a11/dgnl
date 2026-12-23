@@ -71,10 +71,11 @@
     return outp.map((x) => (typeof x === 'string' ? document.createTextNode(x) : x));
   }
   const picKey = (e) => [...String(e)].map((c) => c.codePointAt(0).toString(16)).filter((h) => h !== 'fe0f').join('-');
-  function pic(e) {
+  // lazy: ảnh chỉ tải khi sắp hiện trên màn hình (các thẻ bài học ở hai bên của Trang chủ)
+  function pic(e, lazy) {
     if (!e) return '';
     // Ảnh minh họa riêng cho từ (vẽ sẵn trong www/img/art, xem scripts/make-art.mjs)
-    if (String(e).startsWith('art:')) return el('img', { class: 'pic art', src: 'img/art/' + String(e).slice(4) + '.webp', alt: '', draggable: 'false', decoding: 'async' });
+    if (String(e).startsWith('art:')) return el('img', { class: 'pic art', loading: lazy ? 'lazy' : 'eager', src: 'img/art/' + String(e).slice(4) + '.webp', alt: '', draggable: 'false', decoding: 'async' });
     // Bìa và chân dung nhân vật của các vụ án (www/img/case, xem scripts/make-cases.mjs)
     if (String(e).startsWith('case:')) return el('img', { class: 'pic case', src: 'img/case/' + String(e).slice(5) + '.webp', alt: '', draggable: 'false', decoding: 'async' });
     const k = picKey(e);
@@ -302,12 +303,15 @@
   const blank = () => ({
     v: 3, words: {}, extra: [], lessonsDone: [], lessonDays: {}, days: {}, parts: {},
     streak: { count: 0, last: '' }, gram: {}, cases: {}, recent: [], set: defaults(),
+    chest: { last: '', ids: [] }, // rương thưởng: ngày nhận gần nhất, các từ của rương đang mở
   });
   function migrate(s) {
     const b = blank();
     const out = Object.assign(b, s);
     out.set = Object.assign(defaults(), s.set || {});
     out.set.remind = Object.assign(defaults().remind, (s.set && s.set.remind) || {});
+    const ch = s.chest || {};
+    out.chest = { last: typeof ch.last === 'string' ? ch.last : '', ids: Array.isArray(ch.ids) ? ch.ids : [] };
     if (!s.v || s.v < 2) { // từ bản đầu tiên
       if (s.goal) out.set.goal = s.goal;
       out.lessonDays = s.lessonDays || {};
@@ -403,8 +407,49 @@
     const art = artSlug(w.en);
     INDEX.set(id, { ...w, emoji: window.ART && window.ART.has(art) ? 'art:' + art : w.emoji, id, lessonNo: les.no, lessonId: les.id, phase: les.phase, grammarId: les.grammarId, extra: false, pos: (C.pos || {})[w.en.toLowerCase()] || '' });
   }));
-  function syncExtra() { S.extra.forEach((w) => INDEX.set(w.id, { ...w, extra: true, lessonNo: 0 })); }
+  // Kho từ (content/bank.js): có trong INDEX để tra nghĩa và nạp từ, nhưng chỉ vào từ điển của người học (S.words) khi nhận được từ rương
+  // thưởng hoặc tự nạp. Không có câu ví dụ (ex: null). BANK: mã từ xếp từ A1 tới C2.
+  const BANK = [];
+  Object.entries(C.bank || {}).forEach(([level, text]) => text.split('\n').forEach((row) => {
+    const [en, vi, ipa, pos] = row.split('|');
+    const id = 'K' + String(BANK.length + 1).padStart(4, '0');
+    BANK.push(id);
+    INDEX.set(id, { id, en, vi, ipa, pos, level, emoji: '📝', ex: null, lessonNo: 0, extra: false, bank: true });
+  }));
+  let byEn = null, byTwin = null; // chữ thường → từ. Một chữ có ở nhiều nơi thì lấy theo thứ tự: bài học, kho từ, từ tự nạp
+  function syncExtra() {
+    INDEX.forEach((w, id) => { if (w.extra) INDEX.delete(id); }); // bỏ từ tự nạp của dữ liệu cũ (sau khi xóa tiến độ hoặc khôi phục)
+    S.extra.forEach((w) => INDEX.set(w.id, { ...w, extra: true, lessonNo: 0 }));
+    byEn = byTwin = null;
+  }
   syncExtra();
+  function findWord(en) {
+    if (!byEn) { byEn = new Map(); INDEX.forEach((w) => { const k = w.en.toLowerCase(); if (!byEn.has(k)) byEn.set(k, w); }); }
+    return byEn.get(String(en).toLowerCase()) || null;
+  }
+  // Các từ khác có nghĩa tiếng Việt giống hệt (mother – mom: "mẹ") hoặc đọc giống hệt (sun – son).
+  // Có hơn 5.000 từ nên hay gặp: không dùng làm đáp án sai của nhau, và gõ hay nói từ nào cũng đúng
+  const sameVi = (a, b) => a.vi.toLowerCase() === b.vi.toLowerCase();
+  const sameSound = (a, b) => !!a.ipa && a.ipa === b.ipa;
+  function twins(w, how) {
+    if (!byTwin) {
+      byTwin = new Map();
+      INDEX.forEach((x) => ['v:' + x.vi.toLowerCase(), x.ipa && 's:' + x.ipa].forEach((k) => { if (k) (byTwin.get(k) || byTwin.set(k, []).get(k)).push(x.en); }));
+    }
+    return (byTwin.get(how === 'sound' ? 's:' + w.ipa : 'v:' + w.vi.toLowerCase()) || []).filter((en) => en.toLowerCase() !== w.en.toLowerCase());
+  }
+  // Tìm từ theo một dạng bất kỳ: children → child, went → go, bigger → big. Không thấy: null
+  function findForm(en) {
+    const t = String(en).toLowerCase();
+    const w = findWord(t);
+    if (w) return w;
+    for (const [b, kind] of C.baseForms(t)) {
+      const x = findWord(b);
+      // -er, -est, -ly chỉ tính khi từ gốc là tính từ hoặc trạng từ (corner không phải là corn + er)
+      if (x && (!/^(?:comp|ly)$/.test(kind) || /^ad[jv]$/.test(x.pos))) return x;
+    }
+    return null;
+  }
   const getWord = (id) => INDEX.get(id);
   const lessonByNo = (no) => C.lessons.find((l) => l.no === no);
   const lessonWords = (no) => lessonByNo(no).words.map((_, i) => INDEX.get(`L${no}-${i + 1}`));
@@ -418,7 +463,10 @@
   }
   function introduceLesson(no) {
     let n = 0;
-    lessonWords(no).forEach((w) => { if (!S.words[w.id]) { S.words[w.id] = { level: 2, due: Date.now(), ok: 0, bad: 0 }; n++; } });
+    lessonWords(no).forEach((w) => {
+      const st = S.words[w.id];
+      if (!st) { S.words[w.id] = { level: 2, due: Date.now(), ok: 0, bad: 0 }; n++; } else if (st.level < 2) st.level = 2; // từ đã tự nạp trước khi học bài
+    });
     today().newWords += n;
     save();
   }
@@ -428,8 +476,68 @@
       S.lessonDays[les.id] = dayKey();
       today().lessons++;
     }
-    if (!S.gram[les.grammarId]) S.gram[les.grammarId] = { level: 1, ok: 0, total: 0 };
+    // Bài C1, C2 (review) ôn lại một cấu trúc cũ: chưa học tới phần Ngữ pháp thì chưa ghi gì
+    if (!les.review && !S.gram[les.grammarId]) S.gram[les.grammarId] = { level: 1, ok: 0, total: 0 };
     markActive();
+  }
+  // Nạp từ người học tự nhập: list = [{ en, vi }]. Từ có sẵn trong app (kho từ, bài học) mà chưa có trong từ điển
+  // thì dùng mã có sẵn, không tạo bản trùng; từ lạ thì tạo mã X mới. Trả về số từ đã thêm
+  function importWords(list) {
+    const now = Date.now();
+    const have = new Set(learnedWords().map((w) => w.en.toLowerCase()));
+    let n = 0;
+    list.forEach((it, i) => {
+      const k = it.en.toLowerCase();
+      if (have.has(k)) return;
+      have.add(k);
+      const known = findWord(k);
+      const id = known ? known.id : 'X' + now.toString(36) + i;
+      if (!known) S.extra.push({ id, en: it.en, vi: it.vi, ipa: '', emoji: '📝', ex: null });
+      S.words[id] = { level: 1, due: now, ok: 0, bad: 0 };
+      n++;
+    });
+    syncExtra();
+    save();
+    return n;
+  }
+
+  // ================= Rương thưởng: mỗi ngày 1 rương, 10 từ của Kho từ =================
+  const CHEST_SIZE = 10;
+  const BANK_LEVELS = Object.keys(C.bank || {}); // A1 → C2
+  // Từ trong kho chưa có trong từ điển (kể cả khi người học đã tự nạp chữ đó)
+  function chestPool() {
+    const have = new Set(learnedWords().map((w) => w.en.toLowerCase()));
+    return BANK.filter((id) => !S.words[id] && !have.has(INDEX.get(id).en.toLowerCase()));
+  }
+  // Có rương để mở không: hôm nay chưa nhận, và kho còn từ. Rương chưa nhận thì còn nguyên, không cộng dồn
+  const chestReady = () => S.chest.last !== dayKey() && chestPool().length > 0;
+  // Từ của rương đang mở. Lần đầu: chọn ngẫu nhiên trong trình độ thấp nhất còn từ, thiếu thì lấy thêm ở trình độ kế tiếp, rồi lưu ngay.
+  // Trong một rương tránh lấy hai từ giống hệt nghĩa hoặc giống hệt cách đọc (khó ghép cột).
+  // Những lần sau trả về đúng các từ đó; từ nào nay đã có trong từ điển (mới nạp, mới khôi phục) thì thay bằng từ khác
+  function chestWords() {
+    const free = new Set(chestPool());
+    const ids = uniqBy(S.chest.ids.filter((id) => free.has(id)), (x) => x).slice(0, CHEST_SIZE);
+    ids.forEach((id) => free.delete(id));
+    const alike = (id) => ids.some((x) => { const a = INDEX.get(x), b = INDEX.get(id); return sameVi(a, b) || sameSound(a, b); });
+    for (const lv of BANK_LEVELS) {
+      const list = shuffle([...free].filter((id) => INDEX.get(id).level === lv)), later = [];
+      list.forEach((id) => { if (ids.length < CHEST_SIZE) (alike(id) ? later : ids).push(id); });
+      ids.push(...later.slice(0, CHEST_SIZE - ids.length)); // trình độ này chỉ còn các từ giống nhau
+      if (ids.length >= CHEST_SIZE) break;
+    }
+    S.chest.ids = ids;
+    save();
+    return ids.map(getWord);
+  }
+  // Nhận thưởng: từ vào từ điển, tính từ mới, tính chuỗi ngày, đóng rương. Tất cả trong một lần lưu (markActive gọi save)
+  function claimChest() {
+    if (S.chest.last === dayKey() || !S.chest.ids.length) return [];
+    const got = S.chest.ids.filter((id) => INDEX.has(id) && !S.words[id]);
+    got.forEach((id) => { S.words[id] = { level: 2, due: Date.now(), ok: 0, bad: 0 }; });
+    today().newWords += got.length;
+    S.chest = { last: dayKey(), ids: [] };
+    markActive();
+    return got.map(getWord);
   }
   // Đếm câu trả lời (thống kê và tỷ lệ đúng)
   function countAnswer(ok) {
@@ -693,20 +801,23 @@
       })();
       return this._loading;
     },
-    // Bộ từ cho máy nhận diện: chỉ các từ có trong khóa học (giúp nhận đúng hơn)
-    vocab() {
+    // Bộ từ cho máy nhận diện, càng gọn càng nhận đúng: từ trong từ điển của người học (kèm từ ngữ pháp của các bài đã học),
+    // từ của bài đang mở và câu hoặc hội thoại đang luyện (expect: [câu, …]). Không nạp cả 5.000 từ của app.
+    lesson: null, // bài đang mở (js/flows.js đặt khi vào bài, bỏ khi ra)
+    vocab(expect) {
       const set = new Set(C.names);
-      C.lessons.forEach((l) => {
-        l.words.forEach((w) => tokens(w.en + ' ' + w.ex.en).forEach((t) => set.add(t)));
-        (l.extra || []).forEach((t) => set.add(t));
-        (l.dialog || []).forEach((d) => tokens(d[1]).forEach((t) => set.add(t)));
-        if (l.reading) l.reading.lines.forEach((x) => tokens(x.en).forEach((t) => set.add(t)));
-        if (l.ask) tokens(l.ask.q + ' ' + l.ask.sample).forEach((t) => set.add(t));
-      });
-      Object.values(C.drills || {}).forEach((d) => d.talk.forEach((x) => tokens(x[1] + ' ' + shortText(x[1])).forEach((t) => set.add(t)))); // hội thoại của sao 3, viết đủ và viết tắt
-      C.grammar.forEach((g) => g.allow.forEach((t) => set.add(t)));
-      (C.talks || []).forEach((t) => t.lines.forEach((x) => tokens(x[1]).forEach((w) => set.add(w))));
-      S.extra.forEach((w) => tokens(w.en).forEach((t) => set.add(t)));
+      const add = (t) => tokens(t).forEach((x) => set.add(x));
+      learnedWords().forEach((w) => add(w.en));
+      const les = learnedLessons().filter((l) => l !== this.lesson);
+      les.forEach((l) => (l.extra || []).forEach(add));
+      C.grammar.forEach((g) => { if (S.gram[g.id] || (this.lesson && this.lesson.grammarId === g.id)) g.allow.forEach(add); });
+      if (this.lesson) {
+        const l = this.lesson, d = (C.drills || {})[l.review ? l.id : l.grammarId];
+        l.words.forEach((w) => add(w.en + ' ' + w.ex.en));
+        (l.extra || []).forEach(add);
+        (l.dialog || []).concat(d ? d.talk : []).forEach((x) => add(x[1] + ' ' + shortText(x[1]))); // viết đủ và viết tắt
+      }
+      (expect || []).forEach((t) => add(t + ' ' + shortText(t) + ' ' + fullText(t)));
       return [...set].filter((t) => /^[a-z']+$/.test(t)).concat(['[unk]']);
     },
     // Bộ nhận giọng nói của Android (plugin mã nguồn mở @capacitor-community/speech-recognition)
@@ -751,6 +862,7 @@
     },
     // Lỗi thoáng qua của bộ nhận giọng Android (đang bận, lỗi phía máy, lỗi thu âm): thử lại được, không đổi bộ nhận giọng
     transientError: (msg) => /busy|client side|audio recording|recognitionservice/i.test(msg || ''),
+    // opts.expect: các câu đang luyện (để máy biết trước những từ có thể gặp, xem vocab)
     // Trả về: { text, alts, engine } khi nghe xong · null nếu máy không có bộ nhận giọng nói · { error } nếu micro bị chặn / lỗi
     async listen(opts) {
       const o = Object.assign({ maxMs: 8000, onLevel: null, free: false }, opts);
@@ -795,7 +907,7 @@
       const ctx = new (window.AudioContext || window.webkitAudioContext)();
       let rec;
       try {
-        rec = o.free ? new model.KaldiRecognizer(ctx.sampleRate) : new model.KaldiRecognizer(ctx.sampleRate, JSON.stringify(this.vocab()));
+        rec = o.free ? new model.KaldiRecognizer(ctx.sampleRate) : new model.KaldiRecognizer(ctx.sampleRate, JSON.stringify(this.vocab(o.expect)));
       } catch (e) {
         rec = new model.KaldiRecognizer(ctx.sampleRate);
       }
@@ -881,7 +993,8 @@
     SPEECH, HOMOPHONES, CONTRACTIONS, fullText, shortText, shortNotes, writtenForms, matchWritten, speechScore, scoreHeard, speechPass, speechUnits, speechWords, wordEq,
     S, save, resetAll, exportCode, importCode,
     dayKey, today, dayOf, addSeconds, markActive, streakNow, week, accuracy,
-    INDEX, getWord, syncExtra, lessonByNo, lessonWords, levelOf, poolIds, learnedWords, levelCounts,
+    INDEX, BANK, artSlug, getWord, findWord, findForm, sameVi, sameSound, twins, syncExtra, importWords, lessonByNo, lessonWords, levelOf, poolIds, learnedWords, levelCounts,
+    chestReady, chestWords, claimChest,
     introduceLesson, completeLesson, countAnswer, creditSkill, skillsOf, pickReview, dueCount,
     SKILLS, SKILL_NAMES, DIFF_NAMES, JUMP, CAP, nextLevel,
     doneToday, currentLesson, lessonState, starsOf, levelNo, grammarOf, learnedGrammar, learnedLessons,

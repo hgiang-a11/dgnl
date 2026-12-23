@@ -62,11 +62,14 @@
     render();
     // Đếm thời gian học khi đang làm bài và ứng dụng đang mở
     setInterval(() => { if (document.body.classList.contains('in-flow') && !document.hidden) addSeconds(10); }, 10000);
-    document.addEventListener('visibilitychange', () => {
+    // Sang ngày mới (mở lại app, hoặc app đang mở mà qua nửa đêm): vẽ lại để có rương thưởng mới, số liệu của ngày mới
+    const newDay = () => {
       if (document.hidden) return;
       const k = window.Core.dayKey();
-      if (k !== day) { day = k; if (document.getElementById('overlay').hidden) refresh(); }
-    });
+      if (k !== day && document.getElementById('overlay').hidden) { day = k; refresh(); }
+    };
+    document.addEventListener('visibilitychange', newDay);
+    setInterval(newDay, 15000);
     const A = Native.P.App;
     if (A && A.addListener) A.addListener('backButton', onBack);
     // Ghi trạng thái bộ nhận giọng nói vào nhật ký (giúp kiểm tra trên máy thật / máy ảo)

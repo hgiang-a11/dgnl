@@ -1504,3 +1504,35 @@ body.in-flow:has(.case-page) .toast { bottom: auto; top: calc(72px + var(--sat))
 .cs-left { margin: 0; font-size: 13px; color: var(--muted); font-weight: 700; }
 @media (max-height: 720px) { .cs-cover { height: 66px; } .cs-face.big { width: 64px; height: 64px; border-radius: 20px; } .cs-face.huge { width: 88px; height: 88px; border-radius: 27px; } .cs-wrong { padding-top: 4px; } .cs-card .cs-face { width: 64px; height: 64px; border-radius: 20px; } }
 @media (max-width: 340px) { .cs-solve { font-size: 16px; padding-left: 8px; padding-right: 8px; } .cs-solve small { font-size: 12.5px; } }
+
+/* ===== Rương thưởng mỗi ngày (Trang chủ) ===== */
+.chest-btn { position: absolute; z-index: 3; top: 4px; right: 14px; width: 84px; height: 84px; padding: 0; animation: chestIn .5s var(--spring) both; }
+.chest-btn > span { position: absolute; inset: 0; display: block; }
+.chest-pic, .chest-pic svg { display: block; width: 100%; height: 100%; }
+.chest-a { transform-origin: 50% 90%; animation: chestHop 2.6s ease-in-out .6s infinite; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35)); }
+.chest-b { opacity: 0; transform-origin: 50% 90%; filter: drop-shadow(0 0 14px rgba(255, 213, 74, .55)); }
+.chest-dot { position: absolute; right: 3px; top: 9px; width: 16px; height: 16px; border-radius: 50%; background: var(--red); border: 2.5px solid #0b0b16; }
+.chest-dot::after { content: ''; position: absolute; inset: -2.5px; border-radius: 50%; border: 2px solid var(--red); animation: starRing 2s ease-out infinite; }
+.chest-btn:active .chest-a { animation: none; transform: scale(.94); }
+.chest-btn.open { pointer-events: none; }
+.chest-btn.open .chest-a { opacity: 0; animation: none; }
+.chest-btn.open .chest-b { opacity: 1; animation: chestOpen .6s var(--spring) both; }
+.chest-btn.open .chest-dot { display: none; }
+@media (max-height: 699px) { .chest-btn { width: 72px; height: 72px; } .chest-dot { right: 1px; top: 7px; } }
+@keyframes chestIn { from { opacity: 0; transform: scale(.4); } }
+@keyframes chestHop { 0%, 62%, 100% { transform: none; } 70% { transform: scale(1.06, .92); } 78% { transform: translateY(-7px) rotate(-3deg) scale(.98, 1.04); } 85% { transform: translateY(-3px) rotate(3deg); } 92% { transform: scale(1.04, .95); } }
+@keyframes chestOpen { 0% { transform: scale(.86, .8); } 45% { transform: translateY(-6px) scale(1.12, 1.16); } 100% { transform: none; } }
+.sum-icon .chest-pic { width: 1.5em; height: 1.5em; margin: -.12em auto -.16em; }
+.chest-words { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; position: relative; animation: rise .5s var(--ease) .35s both; }
+.chest-words button { min-width: 0; background: var(--card); border-radius: 13px; padding: 7px 10px; text-align: left; display: flex; flex-direction: column; border: 1px solid rgba(255, 213, 74, .22); }
+.chest-words b, .chest-words small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chest-words b { font-size: 15px; font-weight: 900; color: var(--yellow); } .chest-words small { font-size: 12.5px; color: #c9c9e2; }
+
+/* Lộ trình: chương thu gọn được */
+button.phase-head { width: 100%; padding: 0; text-align: left; }
+.phase-head > div { flex: 1; min-width: 0; }
+.phase-chev { width: 20px; height: 20px; flex: none; color: var(--muted); transform: rotate(90deg); transition: transform .25s var(--ease); }
+.phase-chev svg { display: block; width: 100%; height: 100%; }
+.phase.on .phase-chev { transform: rotate(-90deg); }
+.phase-rows { display: flex; flex-direction: column; gap: 2px; }
+.phase-rows[hidden] { display: none; }

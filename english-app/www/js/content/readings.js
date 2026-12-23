@@ -662,4 +662,6 @@
       ['B', 'Two days of homework? Sorry!', 'Hai ngày làm bài tập á? Tội bạn quá!'],
     ],
   });
+  // ===== TỪ BÀI 26: tạo tự động bởi scripts/build-content.mjs, không sửa tay =====
+  // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();

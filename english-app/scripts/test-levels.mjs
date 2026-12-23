@@ -4,9 +4,10 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
+import { contentFiles } from './content-files.mjs';
 
 const js = join(dirname(fileURLToPath(import.meta.url)), '..', 'www', 'js');
-const FILES = ['content/a0.js', 'content/a1.js', 'content/readings.js', 'content/talks.js', 'content/pos.js', 'content/drills.js', 'content/course.js', 'core.js'];
+const FILES = [...contentFiles(), 'core.js'];
 // Nạp core.js với một bộ nhớ (localStorage) giả, có thể đặt sẵn dữ liệu cũ
 function boot(saved) {
   const store = new Map(saved ? [['hoc-tieng-anh-v1', JSON.stringify(saved)]] : []);

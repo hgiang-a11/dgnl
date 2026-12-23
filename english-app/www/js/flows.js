@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  const { C, S, el, pic, shuffle, pick, save, fold, getWord, INDEX, lessonWords, levelOf, LEVELS, introduceLesson, completeLesson,
+  const { C, S, el, pic, shuffle, pick, save, fold, getWord, findWord, findForm, lessonWords, levelOf, LEVELS, introduceLesson, completeLesson,
     countAnswer, creditSkill, skillsOf, SKILLS, CAP, nextLevel, today, pickReview, learnedWords, learnedGrammar, learnedLessons, grammarOf, lessonState, starsOf,
     PART_NAMES, partsOf, nextPart, completePart, Sfx, buzz, Fx, Voice, Native, markActive, CONTRACTIONS, fullText } = window.Core;
   const { make, sayBtn, emojiCard, ICON } = window.Ex;
@@ -22,7 +22,7 @@
     let exitRes;
     const exitP = new Promise((r) => { exitRes = r; });
     const onExit = async () => {
-      const yes = await confirm('Thoát bây giờ? Những câu đã làm vẫn được lưu.', 'Thoát', 'Học tiếp');
+      const yes = await confirm(opts.exitText || 'Thoát bây giờ? Những câu đã làm vẫn được lưu.', 'Thoát', 'Học tiếp');
       if (yes) exitRes({ exit: true });
     };
     const unBack = Native.onBack(onExit);
@@ -121,10 +121,10 @@
       const node = el('div', { class: 'summary' },
         el('div', { class: 'sum-glow' }),
         still ? null : el('div', { class: 'sum-sweep', 'aria-hidden': 'true' }, el('i')),
-        el('div', { class: 'sum-icon' }, pic(o.icon || '🎉')),
+        el('div', { class: 'sum-icon' }, o.icon && o.icon.nodeType ? o.icon : pic(o.icon || '🎉')), // icon: biểu tượng, hoặc hình vẽ riêng (rương thưởng)
         el('h1', {}, o.title),
         o.sub ? el('p', { class: 'sum-sub' }, o.sub) : null,
-        stars, tiles,
+        stars, o.stats && o.stats.length ? tiles : null,
         o.skipped ? el('p', { class: 'sum-skip' }, '⏭ Đã bỏ qua ' + o.skipped + ' câu nói (không tính đúng)') : null,
         changes.length ? el('div', { class: 'sum-ups' }, el('div', { class: 'sum-ups-t' }, o.upsTitle || '⬆️ Từ lên cấp'),
           el('div', { class: 'chips' }, changes.map((c) => el('span', { class: 'lvl-chip', style: { '--c': LEVELS[c.level].color } }, c.label + ' · ' + LEVELS[c.level].name)))) : null,
@@ -165,13 +165,13 @@
   // Sao 2 – Ngữ pháp: một cấu trúc, câu có từ đơn giản trước. Thẻ giới thiệu → 5 câu điền từ → 5 câu xếp từ → 2 câu tự viết
   function grammarItems(les) {
     const g = grammarOf(les.grammarId);
-    const all = Gen.drills(g).easy; // đã xếp từ dễ tới khó
-    const S = partsOf(les)[1] ? shuffle(all) : all; // học lại: xáo để không lặp y như lần trước
+    const all = Gen.drills(g, les).easy; // đã xếp từ dễ tới khó
+    const S = les.review || partsOf(les)[1] ? shuffle(all) : all; // học lại hoặc bài ôn (C1, C2): xáo để không lặp y như lần trước
     const fill = S.slice(0, 5), fresh = S.slice(5, 10);
     const seen = shuffle(fill), k = 5 - fresh.length; // thiếu câu mới thì xếp lại k câu vừa điền
     const next = Gen.shortSome([...seen.slice(0, k), ...fresh, ...twoToWrite(seen.slice(k).concat(fresh))], les.no, Gen.short); // 2 câu tự viết: câu mới gặp một lần
     return [
-      make.gIntro(g),
+      make.gIntro(g, les.review),
       ...Gen.shortSome(fill, les.no, Gen.shortAround).map((x) => make.gFillVi(g, x)),
       ...next.slice(0, 5).map((x) => make.gBuild(g, x)),
       ...next.slice(5).map((x) => make.gType(g, x)),
@@ -179,7 +179,7 @@
   }
   // Sao 3 – Thực hành: đưa từ của bài vào cấu trúc của bài. Cột nghe 5–5 → 5 câu xếp từ → hội thoại ngắn (nói 2 câu) → 2 câu tự viết
   function practiceItems(les) {
-    const g = grammarOf(les.grammarId), W = lessonWords(les.no), D = Gen.drills(g);
+    const g = grammarOf(les.grammarId), W = lessonWords(les.no), D = Gen.drills(g, les);
     const write = twoToWrite(D.mix);
     // Trong 7 câu có ít nhất: bài 10 một câu viết tắt được, bài 15 hai câu, bài 20 ba câu, bài 25 bốn câu
     const rest = shuffle(D.mix.filter((x) => !write.includes(x)));
@@ -201,7 +201,9 @@
 
   // Chạy một phần của bài; trả về null nếu thoát giữa chừng
   async function runPart(les, k) {
-    const r = await runSession(lessonItems(les, k), { onAnswer: (ex, res, first) => { if (first && ex.gid) today().grammar++; } });
+    Voice.lesson = les; // để máy nghe nhận đúng từ của bài đang học (xem Voice.vocab)
+    let r;
+    try { r = await runSession(lessonItems(les, k), { onAnswer: (ex, res, first) => { if (first && ex.gid) today().grammar++; } }); } finally { Voice.lesson = null; }
     if (r.exited) return null;
     const again = partsOf(les)[k];
     completePart(les, k);
@@ -363,7 +365,6 @@
   }
 
   // ================= Màn đọc (bài đọc, truyện) =================
-  const GLOSS = (() => { const m = new Map(); INDEX.forEach((w) => m.set(w.en.toLowerCase(), w.vi)); return m; })();
   // Bảng nghĩa riêng của vụ án đang chơi (js/cases.js đặt khi mở vụ án, bỏ khi thoát): tra trước từ điển của khóa học
   let caseGloss = null; // { map: { từ: nghĩa }, names: Set tên riêng }
   function useGloss(map, names) { caseGloss = map ? { map, names: new Set(names || []) } : null; }
@@ -399,12 +400,15 @@
     if (G[low]) return G[low];
     if (short) return short;
     const t = low.replace(/'s$/, '');
-    if (GLOSS.has(t)) return GLOSS.get(t);
+    if (C.names.includes(t) && /^'*[A-Z]/.test(token)) return 'tên riêng'; // Lucky (tên con chó) khác với lucky (may mắn)
+    const w = findWord(t);
+    if (w) return w.vi;
     if (G[t]) return G[t];
-    for (const [en, vi] of GLOSS) if (!en.includes(' ') && Gen.forms(en).includes(t)) return vi;
-    for (const en of Object.keys(G)) if (Gen.forms(en).includes(t)) return G[en];
-    if (C.names.includes(t)) return 'tên riêng';
-    return null;
+    const f = findForm(t);
+    if (f) return f.vi;
+    const b = C.baseForms(t).find(([x]) => G[x]);
+    if (b) return G[b[0]];
+    return C.names.includes(t) ? 'tên riêng' : null;
   }
   // Chữ tiếng Anh tách từng từ: chạm vào từ để xem nghĩa và nghe đọc
   const wordNodes = (text) => text.split(/([A-Za-z']+)/).map((p) => (/^[A-Za-z']+$/.test(p) && /[A-Za-z]/.test(p)

@@ -1,4 +1,4 @@
-/* Ghép nội dung các cấp thành window.COURSE. Thêm cấp mới: tạo file a2.js rồi thêm vào index.html. */
+/* Ghép nội dung các cấp thành window.COURSE. Cấp chưa có bài nào thì tự hiện "Sắp có" (soon). Cách viết thêm bài: docs/PROMPT_TAO_NOI_DUNG.md */
 (function () {
   const D = window.COURSE_DATA || { lessons: [], grammar: [] };
   D.lessons.sort((a, b) => a.no - b.no);
@@ -6,18 +6,20 @@
     phases: [
       { id: 'A0', name: 'A0 · Làm quen', desc: 'Chào hỏi, số đếm, màu sắc, đồ vật, con vật', color: '#34d17a' },
       { id: 'A1', name: 'A1 · Sơ cấp', desc: 'Thói quen, nơi chốn, mua sắm, hỏi đáp, quá khứ đơn giản', color: '#3d8bff' },
-      { id: 'A2', name: 'A2 · Tiền trung cấp', desc: 'Sắp có', color: '#8b5cf6', soon: true },
-      { id: 'B1', name: 'B1 · Trung cấp', desc: 'Sắp có', color: '#f59e0b', soon: true },
-      { id: 'B2', name: 'B2 · Trung cao cấp', desc: 'Sắp có', color: '#f97316', soon: true },
-      { id: 'C1', name: 'C1 · Cao cấp', desc: 'Sắp có', color: '#ef4444', soon: true },
-      { id: 'C2', name: 'C2 · Thành thạo', desc: 'Sắp có', color: '#ec4899', soon: true },
-    ],
+      { id: 'A2', name: 'A2 · Tiền trung cấp', desc: 'Nhà bếp, sức khỏe, thành phố, du lịch, quá khứ và dự định', color: '#8b5cf6' },
+      { id: 'B1', name: 'B1 · Trung cấp', desc: 'Công việc, tiền bạc, sân bay, tin tức, hiện tại hoàn thành, câu bị động', color: '#f59e0b' },
+      { id: 'B2', name: 'B2 · Trung cao cấp', desc: 'Kinh doanh, công nghệ, y tế, luật pháp, câu điều kiện, câu ghép', color: '#f97316' },
+      { id: 'C1', name: 'C1 · Cao cấp', desc: 'Tài chính, khoa học, xã hội, văn học, ôn lại ngữ pháp B1–B2', color: '#ef4444' },
+      { id: 'C2', name: 'C2 · Thành thạo', desc: 'Học thuật, triết học, nghệ thuật, từ ngữ tinh tế, ôn lại ngữ pháp B2', color: '#ec4899' },
+    ].map((p) => (D.lessons.some((l) => l.phase === p.id) ? p : Object.assign(p, { desc: 'Sắp có', soon: true }))),
     lessons: D.lessons,
     grammar: D.grammar,
     cases: D.cases || [], // vụ án của tab Truyện (cases-a0.js … cases-c2.js)
     caseWords: D.caseWords || {}, // nghĩa các từ hay gặp trong vụ án từ A2 trở lên (cases-gloss.js)
     talks: D.talks || [],
     drills: D.drills || {}, // câu luyện ngữ pháp của sao 2 và sao 3 (drills.js)
+    bank: D.bank || {}, // kho từ theo trình độ (bank.js): từ của rương thưởng mỗi ngày
+    irregular: D.irregular, uncountable: D.uncountable, baseForms: D.baseForms, // các dạng của từ (forms.js)
     pos: D.pos || {},
     posNames: D.posNames || {},
     names: ['lan', 'nam', 'mai', 'minh', 'tom', 'lucky', 'mimi'],

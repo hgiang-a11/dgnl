@@ -5,8 +5,9 @@
   "description": "Ứng dụng học tiếng Anh mỗi ngày, chạy trên Android, không cần mạng và không cần tài khoản",
   "license": "MIT",
   "scripts": {
-    "check": "node scripts/validate-course.mjs && node scripts/check-cases.mjs",
+    "check": "node scripts/build-content.mjs --check && node scripts/validate-course.mjs && node scripts/check-cases.mjs",
     "test": "node scripts/test-speech.mjs && node scripts/test-levels.mjs && node scripts/test-lesson.mjs && node scripts/test-ai.mjs && node scripts/test-exam.mjs",
+    "build:content": "node scripts/build-content.mjs",
     "sync": "npm run check && npx cap sync android",
     "apk": "npm run sync && cd android && ./gradlew assembleDebug",
     "build:sdk": "esbuild scripts/ai-sdk-entry.mjs --bundle --format=iife --platform=browser --target=es2020 --minify --legal-comments=eof --banner:js=\"/*! @anthropic-ai/sdk 1.17.0 (Apache-2.0) https://github.com/anthropics/anthropic-sdk-typescript */\" --outfile=www/vendor/anthropic-sdk.js"

@@ -1,6 +1,7 @@
 /*
  * LOẠI TỪ của từng từ (hiện ở khung học từ mới). Mã: n danh từ · v động từ · adj tính từ · adv trạng từ ·
- * num số từ · int thán từ · phr cụm từ · pv cụm động từ · q từ để hỏi. Kiểm tra: npm run check
+ * num số từ · int thán từ · phr cụm từ · pv cụm động từ · q từ để hỏi · pron đại từ · prep giới từ · conj liên từ · det từ hạn định ·
+ * mod động từ khuyết thiếu. Kiểm tra: npm run check
  */
 (function () {
   const D = (window.COURSE_DATA = window.COURSE_DATA || { lessons: [], grammar: [] });
@@ -25,6 +26,9 @@
   add('n', 'music, sport, football, game, movie, song, car, bus, bike, train, plane, boat, taxi, motorbike, ticket, money, price, cash');
   add('n', 'question, answer, pen, pencil, notebook, classroom, homework, lesson, test, english, chicken, meat, vegetable, fruit, banana');
   add('n', 'cake, soup, salt, sugar, sandwich, hour, minute, month, birthday, party, holiday, weekend');
+  // ===== TỪ BÀI 26: tạo tự động bởi scripts/build-content.mjs, không sửa tay =====
+  // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
   D.pos = P;
-  D.posNames = { n: 'danh từ', v: 'động từ', adj: 'tính từ', adv: 'trạng từ', num: 'số từ', int: 'thán từ', phr: 'cụm từ', pv: 'cụm động từ', q: 'từ để hỏi' };
+  D.posNames = { n: 'danh từ', v: 'động từ', adj: 'tính từ', adv: 'trạng từ', num: 'số từ', int: 'thán từ', phr: 'cụm từ', pv: 'cụm động từ', q: 'từ để hỏi',
+    pron: 'đại từ', prep: 'giới từ', conj: 'liên từ', det: 'từ hạn định', mod: 'động từ khuyết thiếu' };
 })();

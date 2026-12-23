@@ -4,10 +4,10 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
+import { contentFiles } from './content-files.mjs';
 
 const js = join(dirname(fileURLToPath(import.meta.url)), '..', 'www', 'js');
-const FILES = ['content/a0.js', 'content/a1.js', 'content/readings.js', 'content/talks.js', 'content/pos.js', 'content/drills.js', 'content/course.js',
-  'core.js', 'gen.js', 'exercises.js', 'ui.js', 'flows.js', 'ai.js', 'exam.js'];
+const FILES = [...contentFiles(), 'core.js', 'gen.js', 'exercises.js', 'ui.js', 'flows.js', 'ai.js', 'exam.js'];
 const store = new Map();
 const localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
 const window = { localStorage, matchMedia: () => ({ matches: false }) };

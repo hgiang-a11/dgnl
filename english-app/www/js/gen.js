@@ -5,7 +5,7 @@
  */
 (function () {
   'use strict';
-  const { C, shuffle, pick, uniqBy, norm, getWord, learnedWords, learnedLessons, lessonByNo, lessonWords, pickReview, tokens, shortText, shortNotes } = window.Core;
+  const { C, shuffle, pick, uniqBy, norm, getWord, learnedWords, learnedLessons, lessonByNo, lessonWords, pickReview, tokens, shortText, shortNotes, findWord, findForm } = window.Core;
   // (bài đọc mạch lạc nằm ở les.reading – xem content/readings.js)
 
   // Từ để luyện: đến hạn trước, mức thấp trước
@@ -59,12 +59,22 @@
     return { passages: out, used };
   }
 
-  // Các dạng của một từ trong câu: shoe → shoes, dance → dancing, get up → gets up …
+  // Các dạng của một từ trong câu: shoe → shoes, dance → dancing, get up → gets up, child → children, go → went, big → bigger, slow → slowly…
+  const NO_LY = /^(?:hard|near|late|high|short|bare|like)$/; // hardly, nearly, lately… có nghĩa khác hẳn
   function forms(en) {
     const [first, ...rest] = en.split(' ');
     const tail = rest.length ? ' ' + rest.join(' ') : '';
-    const f = first;
-    const v = [f, f + 's', f + 'es', f + 'ing', f + 'ed', f.replace(/e$/, '') + 'ing', f.replace(/e$/, '') + 'ed', f + f.slice(-1) + 'ing', f.replace(/y$/, 'ies')];
+    const f = first, cut = f.replace(/e$/, ''), twin = f + f.slice(-1), low = f.toLowerCase(), I = C.irregular || {};
+    const v = [f, f + 's', f + 'es', f + 'ing', f + 'ed', cut + 'ing', cut + 'ed', twin + 'ing', f.replace(/y$/, 'ies'),
+      twin + 'ed', f.replace(/y$/, 'ied'), f.replace(/ie$/, 'ying')]
+      .concat((I.plural || {})[low] || [], (I.verb || {})[low] || []);
+    const w = findWord(en);
+    // So sánh hơn, so sánh nhất và trạng từ -ly: chỉ của tính từ và trạng từ (teacher không phải là dạng của teach)
+    if (w && !tail && /^ad[jv]$/.test(w.pos)) {
+      const y = f.replace(/y$/, 'i');
+      v.push(...['er', 'est'].flatMap((x) => [y + x, cut + x, twin + x]), ...((I.comp || {})[low] || []));
+      if (w.pos === 'adj' && !NO_LY.test(low)) v.push(y + 'ly', f.replace(/le$/, 'ly'), f.replace(/ic$/, 'ically'));
+    }
     return [...new Set(v)].map((x) => x + tail).sort((a, b) => b.length - a.length);
   }
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -173,7 +183,12 @@
     ['this', 'that', 'these', 'those'], ['do', 'does', 'did', 'is'], ["don't", "doesn't", "isn't", "aren't", 'not'],
     ['have', 'has', 'had', 'is'], ['can', "can't", 'do', 'does'], ['some', 'any', 'a', 'many'], ['go', 'goes', 'to', 'going']];
   // Câu luyện của một cấu trúc: câu ví dụ của 10 từ trong bài + ví dụ của cấu trúc + hội thoại của bài
+  // Từ g26 trở đi (không có trong FOCUS): dùng thẳng các câu soạn sẵn của sao 2 và sao 3, đã có chỗ khuyết và đáp án sai
   function grammarSentences(g) {
+    if (g.lessonNo > 25 && C.drills[g.id]) {
+      const D = drills(g);
+      return D.easy.concat(D.mix).map((x) => Object.assign(x, { focus: true }));
+    }
     const les = lessonByNo(g.lessonNo);
     const W = les ? lessonWords(les.no) : [];
     const focus = FOCUS[g.id] || [];
@@ -217,7 +232,8 @@
   // ================= Câu luyện của sao 2 và sao 3 (content/drills.js) =================
   // Từ chỉ thời gian đứng đầu hay cuối câu đều đúng
   const TIME = new RegExp('^(?:' + ['yesterday|today|tomorrow|at night', 'in the (?:morning|afternoon|evening)', 'in (?:the )?(?:summer|winter)',
-    'on [a-z]+day(?: and (?:on )?[a-z]+day)?', 'last [a-z]+', "at (?:one|two|three|four|five|six|seven|eight|nine|ten)(?: o'clock)?", '[a-z]+ [a-z]+ ago'].join('|') + ')$', 'i');
+    'on [a-z]+day(?: and (?:on )?[a-z]+day)?', 'last [a-z]+', "at (?:one|two|three|four|five|six|seven|eight|nine|ten)(?: o'clock)?", '[a-z]+ [a-z]+ ago',
+    'now|soon|tonight', '(?:every|next|this) (?:day|week|month|year|morning|afternoon|evening|night|weekend|summer|winter|[a-z]+day)', 'at the (?:weekend|moment)'].join('|') + ')$', 'i');
   const BE = /^(?:am|is|are|was|were)$/i;
   // "I was busy last week" → "last week I was busy" · "On Sunday, we eat fish" → "we eat fish On Sunday" · "Two eggs, please" → "please Two eggs"
   function moved(en) {
@@ -233,36 +249,63 @@
     }
     return null;
   }
+  // Câu có mệnh đề phụ: "If it rains, I will stay" ↔ "I will stay if it rains". Đặt mệnh đề nào trước cũng đúng
+  const LINK = 'if|when|before|after|because|although|though|even though|even if|while|unless|until|as soon as|in case|once|since|whereas';
+  const FRONT = new RegExp('^(' + LINK + ') ([^,]+), ([^,]+)$', 'i'), BACK = new RegExp('^([^,]+?),? (' + LINK + ') ([^,]+)$', 'i');
+  function swapped(en) {
+    const t = en.replace(/[.!?]+$/, '');
+    if (/[.!?] /.test(t)) return null; // hai câu riêng
+    let m = t.match(FRONT);
+    if (m) return m[3] + ' ' + m[1] + ' ' + m[2];
+    m = t.match(BACK);
+    return m && m[1].includes(' ') && m[3].includes(' ') ? m[2] + ' ' + m[3] + ' ' + m[1] : null;
+  }
   // the → a/an và a/an → one: nghĩa tiếng Việt thường không cho biết phải dùng từ nào, nên đều được chấm đúng
   const NO_AN = /^(?:morning|afternoon|evening|summer|winter|water|milk|bread|rice|juice|week|day)$/; // không đổi được (a milk, seven days one week…)
+  // Mạo từ ở vị trí i đi với danh từ đếm được số ít thì mới đổi được (không có "a children", "an information", "a biggest shop", "a same day")
+  const ONLY_THE = /^(?:first|second|third|last|next|same|only|other|lot|few|little|most|least|best|worst|more|many)$/;
+  const PLURALS = new Set(Object.entries((C.irregular || {}).plural || {}).flatMap(([one, many]) => many.filter((x) => x !== one)));
+  const UNCOUNT = new Set(C.uncountable || []);
+  function single(t, i) {
+    for (let j = i + 1; j < t.length; j++) {
+      const w = t[j].toLowerCase().replace(/[^a-z'-]/g, '');
+      if (!w || ONLY_THE.test(w) || PLURALS.has(w) || UNCOUNT.has(w)) return false;
+      const x = findForm(w);
+      if (x && x.pos === 'adj') { if (/est$/.test(w) && x.en.toLowerCase() !== w) return false; continue; }
+      return !/[^su]s$/.test(w);
+    }
+    return true;
+  }
   function articles(en, one) {
     const t = en.split(' ');
     let out = [''];
     t.forEach((w, i) => {
       const low = w.toLowerCase(), next = (t[i + 1] || '').toLowerCase().replace(/[^a-z']/g, '');
       const alt = [w], plural = /[^su]s$/.test(next);
-      if (low === 'the' && next && !plural && !NO_AN.test(next)) alt.push(/^[aeiou]/.test(next) ? 'an' : 'a');
-      if ((low === 'a' || low === 'an') && one && !NO_AN.test(next)) alt.push('one');
+      if (low === 'the' && next && !plural && !NO_AN.test(next) && single(t, i)) alt.push(/^[aeiou]/.test(next) ? 'an' : 'a');
+      if ((low === 'a' || low === 'an') && one && !NO_AN.test(next) && !ONLY_THE.test(next)) alt.push('one');
       out = out.flatMap((s) => alt.map((x) => (s ? s + ' ' + x : x)));
     });
     return out;
   }
+  // les: bài đang học (không có: bài của cấu trúc g). Bài C1, C2 ôn lại cấu trúc cũ: câu easy là của cấu trúc, còn mix và talk
+  // viết riêng theo từ của bài đó nên ghi theo mã bài (vd C.drills['C1-116']).
   // Câu của cấu trúc g: { easy: [câu], mix: [câu], talk }. Câu: { en, vi, before, target, after (chỗ khuyết), wrong: [3 đáp án sai],
   // accept: [mọi cách viết được chấm đúng], wordIds: từ của bài có trong câu }
-  function drills(g) {
-    const D = C.drills[g.id];
-    const W = lessonWords(g.lessonNo);
-    const aboutArticle = g.id === 'g03' || g.id === 'g13'; // đang học chính a / an: phải viết đúng
-    const parse = ([src, vi, wrong, alt]) => {
+  function drills(g, les) {
+    const own = C.drills[g.id] || { easy: [], mix: [], talk: [] };
+    const D = (les && les.review && C.drills[les.id]) || own;
+    const aboutArticle = /^g(?:03|13|38)$/.test(g.id); // đang học chính a / an / the: phải viết đúng
+    const parse = (W) => ([src, vi, wrong, alt]) => {
       const m = src.match(/^([^[]*)\[([^\]]+)\](.*)$/);
       const en = m[1] + m[2] + m[3];
       let accept = [en].concat(alt || []);
-      accept = accept.concat(accept.map(moved).filter(Boolean));
+      accept = accept.concat(accept.map(moved).filter(Boolean), accept.map(swapped).filter(Boolean));
       accept = accept.concat(accept.filter((a) => / o'clock/.test(a)).map((a) => a.replace(/ o'clock/, '')));
       if (!aboutArticle) accept = accept.flatMap((a) => articles(a, /một/i.test(vi)));
       return { en, vi, before: m[1], target: m[2], after: m[3], wrong: wrong.split('/'), accept: uniqBy(accept, norm), wordIds: wordIdsIn(en, W) };
     };
-    return { easy: D.easy.map(parse), mix: D.mix.map(parse), talk: D.talk };
+    return { easy: own.easy.map(parse(lessonWords(g.lessonNo))), mix: D.mix.map(parse(lessonWords(les ? les.no : g.lessonNo))), talk: D.talk };
   }
 
   // ================= Viết tắt theo trình độ: I am → I'm, it is → it's, is not → isn't… =================

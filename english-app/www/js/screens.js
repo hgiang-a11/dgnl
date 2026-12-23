@@ -7,7 +7,7 @@
   'use strict';
   const { C, S, el, pic, save, fold, LEVELS, INDEX, getWord, lessonWords, levelOf, poolIds, levelCounts, dueCount, skillsOf,
     today, week, streakNow, accuracy, currentLesson, lessonState, starsOf, levelNo, learnedGrammar, grammarOf,
-    syncExtra, resetAll, exportCode, importCode, Sfx, Voice, Native, PART_NAMES, partsOf, nextPart, phaseProgress, studyStats } = window.Core;
+    syncExtra, importWords, resetAll, exportCode, importCode, Sfx, Voice, Native, PART_NAMES, partsOf, nextPart, phaseProgress, studyStats } = window.Core;
   const UI = window.UI;
   const { toast, confirm, sheet, page, ring, segmented, countUp } = UI;
   const { ICON } = window.Ex;
@@ -46,18 +46,33 @@
     return el('section', { class: 'screen fit home' }, top, streakBlock, lessonCarousel());
   }
 
-  // Băng chuyền bài học: chỉ tính lại vài thẻ gần giữa, không đọc lại vị trí từng thẻ, chỉ thẻ đang xem có hiệu ứng
+  // Băng chuyền bài học: mỗi bài là một khung trống đúng kích thước, chỉ các thẻ quanh thẻ đang xem mới có nội dung (165 bài vẫn nhẹ).
+  // Khi cuộn chỉ ghi kiểu cho vài thẻ gần giữa, không đọc lại vị trí từng thẻ, chỉ thẻ đang xem có hiệu ứng
+  const NEAR = 4; // số thẻ có nội dung ở mỗi bên của thẻ đang xem
   function lessonCarousel() {
     const lessons = C.lessons;
     const cur = currentLesson();
     const curIdx = cur ? lessons.indexOf(cur) : lessons.length - 1;
     const track = el('div', { class: 'car-track' });
-    const cards = lessons.map((les, i) => lessonCard(les, i));
-    carouselState.done = new Set(lessons.filter((les) => lessonState(les) === 'done'));
-    cards.push(el('div', { class: 'lcard' }, el('div', { class: 'portal soon' }, el('div', { class: 'soon-ico' }, '🚀'), el('div', { class: 'portal-text' }, el('small', {}, 'Sắp ra mắt'), el('h3', {}, 'Cấp A2 → C2')))));
-    cards.forEach((c) => track.append(c));
+    const stateOf = (les) => { const n = starsOf(les); return n === 3 ? 'done' : les === cur ? 'next' : n ? 'started' : 'open'; };
+    const states = lessons.map(stateOf);
+    const before = carouselState.done;
+    carouselState.done = new Set(lessons.filter((_, i) => states[i] === 'done'));
+    const fresh = new Set(before ? [...carouselState.done].filter((les) => !before.has(les)) : []); // vừa học xong: vòng xanh chạy một lượt
+    const cards = lessons.map((_, i) => el('div', { class: 'lcard ' + states[i] }));
+    const filled = new Set();
+    const fill = (i) => { if (i < 0 || i >= lessons.length || filled.has(i)) return; filled.add(i); cards[i].replaceChildren(...lessonCard(lessons[i], i, states[i], fresh.delete(lessons[i]))); };
+    function fillAround(idx) {
+      for (let k = 0; k <= NEAR; k++) { fill(idx - k); fill(idx + k); } // thẻ gần nhất trước
+      filled.forEach((i) => { if (Math.abs(i - idx) > NEAR + 2) { filled.delete(i); cards[i].replaceChildren(); } });
+    }
+    // Thẻ cuối: các trình độ chưa có bài
+    const soon = C.phases.filter((p) => p.soon).map((p) => p.id);
+    if (soon.length) cards.push(el('div', { class: 'lcard' }, el('div', { class: 'portal soon' }, el('div', { class: 'soon-ico' }, '🚀'), el('div', { class: 'portal-text' }, el('small', {}, 'Sắp ra mắt'),
+      el('h3', {}, 'Cấp ' + soon[0] + (soon.length > 1 ? ' → ' + soon[soon.length - 1] : ''))))));
+    track.append(...cards);
     const fab = el('button', { class: 'car-fab', 'aria-label': 'Về bài cần học', hidden: true }, el('span', { html: ARROW }));
-    const wrap = el('div', { class: 'carousel' }, el('div', { class: 'clouds' }), track, fab);
+    const wrap = el('div', { class: 'carousel' }, el('div', { class: 'clouds' }), track, fab, window.Chest.button());
     let cs = 280, raf = 0, active = -1;
     function measure() {
       const w = track.clientWidth, h = track.clientHeight;
@@ -82,6 +97,7 @@
       }
       if (idx !== active) {
         if (cards[active]) cards[active].classList.remove('active');
+        fillAround(idx);
         cards[idx].classList.add('active');
         active = idx;
         carouselState.idx = idx;
@@ -91,63 +107,82 @@
     }
     track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => update(false)); }, { passive: true });
     track.addEventListener('scrollend', () => update(true), { passive: true });
-    const scrollTo = (i, smooth) => track.scrollTo({ left: i * cs, behavior: smooth ? 'smooth' : 'auto' });
+    // Đi xa thì nhảy tới gần đó trước rồi mới trượt, để không phải vẽ mọi thẻ ở giữa đường
+    function scrollTo(i, smooth) {
+      const here = Math.round(track.scrollLeft / cs);
+      if (smooth && Math.abs(i - here) > NEAR) track.scrollTo({ left: (i + (here < i ? -NEAR : NEAR)) * cs, behavior: 'auto' });
+      track.scrollTo({ left: i * cs, behavior: smooth ? 'smooth' : 'auto' });
+    }
     fab.onclick = () => { Sfx.play('tap'); scrollTo(curIdx, true); };
     window.App.onMounted(() => {
       measure();
-      scrollTo(carouselState.idx !== null ? carouselState.idx : curIdx, false);
+      scrollTo(Math.min(carouselState.idx !== null ? carouselState.idx : curIdx, cards.length - 1), false);
       update(true);
     });
     carouselState.scrollTo = (i, smooth) => scrollTo(i, smooth);
-    carouselState.measure = () => { measure(); update(true); };
+    carouselState.measure = () => { const i = active; measure(); if (i >= 0) scrollTo(i, false); update(true); };
     return wrap;
   }
 
   // Bài đã xong (đủ 3 sao): một vòng xanh khép kín ở viền ngoài. fresh: vừa học xong, vòng chạy một lượt rồi đứng yên
   const doneRing = (fresh) => el('svg:svg', { class: 'done-ring' + (fresh ? ' fresh' : ''), viewBox: '0 0 100 100', 'aria-hidden': 'true' },
     el('svg:circle', { cx: 50, cy: 50, r: 49, pathLength: 100 }));
-  function lessonCard(les, i) {
-    const st = lessonState(les);
+  // Nội dung của một thẻ (khung thẻ do lessonCarousel tạo). st: done, next, started, open
+  function lessonCard(les, i, st, fresh) {
     const parts = partsOf(les);
     const nk = nextPart(les);
     const [h1, h2] = HUES[i % HUES.length];
     // Chưa học phần Từ vựng: ẩn từ (dấu ?), vẫn học được ngay. Học xong: hiện hình các từ
     const art = parts[0]
-      ? lessonWords(les.no).slice(0, 6).map((w, k) => el('span', { class: 'float f' + k, style: { '--d': (k * 0.6) + 's' } }, pic(w.emoji)))
+      ? lessonWords(les.no).slice(0, 6).map((w, k) => el('span', { class: 'float f' + k, style: { '--d': (k * 0.6) + 's' } }, pic(w.emoji, true)))
       : [el('span', { class: 'mystery' }, '?'), el('span', { class: 'mystery m2' }, '?')];
     const label = nk < 0 ? 'Ôn lại' : (nk === 0 && st !== 'next' ? 'Học bài này' : (nk + 1) + ' · ' + PART_NAMES[nk]);
     // 3 sao = 3 phần: Từ vựng · Ngữ pháp · Thực hành. Chạm vào sao để học phần đó
     const stars = el('div', { class: 'pstars' }, [0, 1, 2].map((k) => el('button', { class: 'pstar' + (parts[k] ? ' on' : '') + (k === nk ? ' next' : ''),
       'aria-label': 'Phần ' + (k + 1) + ': ' + PART_NAMES[k], onclick: (e) => { e.stopPropagation(); Sfx.play('tap'); Flow.lesson(les, k); } }, el('span', { html: STAR }))));
-    return el('div', { class: 'lcard ' + st },
+    return [
       el('div', { class: 'portal', style: { '--h1': h1, '--h2': h2 } },
         el('div', { class: 'portal-art' }, art, el('span', { class: 'portal-icon' }, pic(les.icon))),
         el('div', { class: 'portal-text' }, el('small', {}, 'Bài học ' + les.no + ' · ' + les.phase), el('h3', {}, les.title)),
         stars,
         el('button', { class: 'portal-btn ' + st, onclick: (e) => { e.stopPropagation(); Sfx.play('tap'); Flow.lesson(les); } }, label)),
-      st === 'done' ? doneRing(carouselState.done && !carouselState.done.has(les)) : null);
+      st === 'done' ? doneRing(fresh) : null].filter(Boolean);
   }
 
+  // Lộ trình: mở sẵn chương đang học, các chương khác thu gọn, chạm vào tên chương để mở hoặc đóng
   function pathSheet() {
     const body = el('div', { class: 'path' });
+    const pp = phaseProgress(), cur = currentLesson();
     C.phases.forEach((p) => {
       const ls = C.lessons.filter((l) => l.phase === p.id);
       const done = ls.filter((l) => starsOf(l) === 3).length;
-      const block = el('div', { class: 'phase' + (p.soon ? ' soon' : ''), style: { '--c': p.color } },
-        el('div', { class: 'phase-head' }, el('span', { class: 'phase-badge' }, p.id), el('div', {}, el('b', {}, p.name), el('small', {}, p.soon ? 'Sắp có' : done + '/' + ls.length + ' bài · ' + p.desc))),
-        p.soon ? null : el('div', { class: 'phase-bar' }, el('i', { style: { width: (ls.length ? (100 * done) / ls.length : 0) + '%' } })));
-      ls.forEach((l) => {
-        const st = lessonState(l);
-        block.append(el('button', { class: 'lrow ' + st, onclick: () => { sh.close(); if (carouselState.scrollTo) carouselState.scrollTo(C.lessons.indexOf(l), true); setTimeout(() => Flow.lesson(l), 250); } },
+      const rows = el('div', { class: 'phase-rows', hidden: true });
+      const head = el(p.soon ? 'div' : 'button', { class: 'phase-head', onclick: p.soon ? null : () => { Sfx.play('tap'); toggle(rows.hidden); } },
+        el('span', { class: 'phase-badge' }, p.id), el('div', {}, el('b', {}, p.name), el('small', {}, p.soon ? 'Sắp có' : done + '/' + ls.length + ' bài · ' + p.desc)),
+        p.soon ? null : el('span', { class: 'phase-chev', html: CHEV }));
+      const block = el('div', { class: 'phase' + (p.soon ? ' soon' : ''), style: { '--c': p.color } }, head,
+        p.soon ? null : el('div', { class: 'phase-bar' }, el('i', { style: { width: (ls.length ? (100 * done) / ls.length : 0) + '%' } })), rows);
+      function toggle(on) {
+        if (on && !rows.childElementCount) rows.append(...ls.map(lessonRow)); // danh sách bài chỉ vẽ khi mở chương
+        rows.hidden = !on;
+        block.classList.toggle('on', on);
+        if (!p.soon) head.setAttribute('aria-expanded', String(on));
+      }
+      const lessonRow = (l) => {
+        const st = lessonState(l), g = grammarOf(l.grammarId);
+        return el('button', { class: 'lrow ' + st, onclick: () => { sh.close(); if (carouselState.scrollTo) carouselState.scrollTo(C.lessons.indexOf(l), true); setTimeout(() => Flow.lesson(l), 250); } },
           el('span', { class: 'lrow-ico' }, st === 'done' ? '✅' : st === 'next' ? '▶️' : st === 'started' ? '📗' : '📘'),
-          el('div', { class: 'lrow-t' }, el('b', {}, l.no + '. ' + l.title), el('small', {}, grammarOf(l.grammarId).title)),
-          el('span', { class: 'lrow-stars' }, '★'.repeat(starsOf(l)) + '☆'.repeat(3 - starsOf(l)))));
-      });
+          el('div', { class: 'lrow-t' }, el('b', {}, l.no + '. ' + l.title), el('small', {}, (l.review ? 'Ôn: ' : '') + g.title)),
+          el('span', { class: 'lrow-stars' }, '★'.repeat(starsOf(l)) + '☆'.repeat(3 - starsOf(l))));
+      };
+      if (!p.soon) toggle(p.id === pp.phase.id);
       body.append(block);
     });
-    const pp = phaseProgress();
     const sh = sheet('Lộ trình học A0 → C2', el('div', {},
       el('p', { class: 'muted' }, 'Chương đang học: ' + pp.phase.name + ' · ' + pp.got + '/' + pp.total + ' sao (' + Math.round(pp.pct * 100) + '%). Mỗi bài có 3 sao = 3 phần: Từ vựng, Ngữ pháp, Thực hành. Học bài nào, phần nào cũng được.'), body), { bottom: true });
+    // Đưa bài cần học tiếp vào giữa khung nhìn (chương dài 30 bài)
+    const next = body.querySelector('.lrow.next');
+    if (next && C.lessons.filter((l) => l.phase === cur.phase).indexOf(cur) > 3) requestAnimationFrame(() => next.scrollIntoView({ block: 'center' }));
   }
 
   // ================= TAB ÔN TẬP =================
@@ -276,7 +311,7 @@
   }
 
   // ================= Từ điển: sắp xếp, từ loại, kỹ năng đã luyện =================
-  const POS_ABBR = { n: 'n', v: 'v', adj: 'adj', adv: 'adv', num: 'num', int: 'int', phr: 'phr', pv: 'phr v', q: 'q' };
+  const POS_ABBR = { n: 'n', v: 'v', adj: 'adj', adv: 'adv', num: 'num', int: 'int', phr: 'phr', pv: 'phr v', q: 'q', pron: 'pron', prep: 'prep', conj: 'conj', det: 'det', mod: 'modal v' };
   const SORTS = [['az', 'A → Z'], ['za', 'Z → A'], ['old', 'Cũ → mới', 'theo thứ tự đã học'], ['new', 'Mới → cũ', 'từ vừa học lên đầu'], ['hi', 'Cấp cao → thấp'], ['lo', 'Cấp thấp → cao']];
   const SKILL_ICO = {
     m: '<svg viewBox="0 0 24 24"><text x="12" y="17" text-anchor="middle" font-size="13" font-weight="900" fill="currentColor" font-family="inherit">Aa</text></svg>',
@@ -301,12 +336,13 @@
     const sortBtn = el('button', { class: 'chip-btn wb-sort', 'aria-label': 'Sắp xếp', onclick: () => sortDialog() }, el('span', { class: 'ico', html: SORT_ICO }), sortLabel);
     const sorted = (ids) => {
       const lvl = (id) => levelOf(id);
-      const en = (id) => getWord(id).en.toLowerCase();
+      const low = new Map(ids.map((id) => [id, getWord(id).en.toLowerCase()])), en = (id) => low.get(id);
       const pos = new Map(ids.map((id, i) => [id, i]));
+      const abc = new Intl.Collator('en').compare;
       const by = {
-        az: (a, b) => en(a).localeCompare(en(b)), za: (a, b) => en(b).localeCompare(en(a)),
+        az: (a, b) => abc(en(a), en(b)), za: (a, b) => abc(en(b), en(a)),
         old: (a, b) => pos.get(a) - pos.get(b), new: (a, b) => pos.get(b) - pos.get(a),
-        hi: (a, b) => lvl(b) - lvl(a) || en(a).localeCompare(en(b)), lo: (a, b) => lvl(a) - lvl(b) || en(a).localeCompare(en(b)),
+        hi: (a, b) => lvl(b) - lvl(a) || abc(en(a), en(b)), lo: (a, b) => lvl(a) - lvl(b) || abc(en(a), en(b)),
       }[sort];
       return ids.slice().sort(by);
     };
@@ -315,15 +351,23 @@
       chips.replaceChildren(...[0, 1, 2, 3, 4, 5].map((l) => el('button', { class: 'wb-chip' + (filter === l ? ' on' : ''), style: { '--c': l ? LEVELS[l].color : '#fff' }, onclick: () => { filter = l; draw(); } }, l ? LEVELS[l].name : 'Tất cả')));
       const fq = fold(q);
       const rows = sorted(poolIds()).map(getWord).filter((w) => (!filter || levelOf(w.id) === filter) && (!fq || fold(w.en).includes(fq) || fold(w.vi).includes(fq)));
-      list.replaceChildren(...rows.slice(0, 250).map((w) => {
+      rest = rows.slice();
+      list.replaceChildren();
+      more();
+      if (!rows.length) list.append(el('p', { class: 'muted center' }, poolIds().length ? 'Không có từ phù hợp' : 'Chưa có từ nào. Học phần Từ vựng của một bài để mở khóa từ mới.'));
+    };
+    // Danh sách dài: mỗi lần vẽ 100 từ, cuộn gần hết thì vẽ tiếp
+    let rest = [];
+    const more = () => {
+      list.append(...rest.splice(0, 100).map((w) => {
         const lv = levelOf(w.id);
         return el('button', { class: 'wb-row', onclick: () => { Voice.speak(w.en); wordDialog(w); } },
           el('div', { class: 'wb-t' }, el('b', {}, w.en, posTag(w)), el('small', {}, w.vi + (w.ipa ? '  ·  ' + w.ipa : ''))),
           skillDots(w.id),
           el('span', { class: 'lvl-chip', style: { '--c': LEVELS[lv].color } }, LEVELS[lv].name));
       }));
-      if (!rows.length) list.append(el('p', { class: 'muted center' }, poolIds().length ? 'Không có từ phù hợp' : 'Chưa có từ nào. Học phần Từ vựng của một bài để mở khóa từ mới.'));
     };
+    list.addEventListener('scroll', () => { if (rest.length && list.scrollTop + list.clientHeight > list.scrollHeight - 600) more(); }, { passive: true });
     function sortDialog() {
       const sh = sheet('Sắp xếp từ', el('div', { class: 'sort-list' }, SORTS.map(([v, label, sub]) => el('button', { class: 'sort-row' + (v === sort ? ' on' : ''), onclick: () => {
         sort = v; remember('wb-sort', v); Sfx.play('tap'); sh.close(); draw(); list.scrollTop = 0;
@@ -498,7 +542,7 @@
     const mic = window.Ex.micButton(async () => {
       if (busy) { Voice.stopListen(); return; }
       busy = true; mic.classList.add('rec'); status.textContent = 'Đang nghe…';
-      const r = await Voice.listen({ maxMs: 6000, onLevel: mic.level });
+      const r = await Voice.listen({ maxMs: 6000, onLevel: mic.level, expect: ['Hello, my name is Lan.'] });
       busy = false; mic.classList.remove('rec'); mic.level(0);
       if (!r) status.textContent = 'Vosk chưa dùng được (' + ({ missing: 'không có trong bản cài', error: 'lỗi khi mở' }[Voice.state] || Voice.state) + ').' + (set.speech === 'vosk' ? ' Hãy chọn Tự động hoặc Android.' : ' Máy cũng không có bộ nhận giọng nói của Android.');
       else if (r.error) status.textContent = window.Ex.explainFail(r).replace(' Hãy tự đánh giá bên dưới.', '');
@@ -550,19 +594,9 @@
       el('button', { class: 'btn-main wide', onclick: () => {
         const list = parseWords(area.value);
         if (!list.length) { toast('Chưa đọc được từ nào, kiểm tra lại định dạng', '⚠️'); return; }
-        const have = new Set([...INDEX.values()].map((w) => w.en.toLowerCase()));
-        let n = 0;
-        const now = Date.now();
-        list.forEach((it, i) => {
-          if (have.has(it.en.toLowerCase())) return;
-          have.add(it.en.toLowerCase());
-          const id = 'X' + now.toString(36) + i;
-          S.extra.push({ id, en: it.en, vi: it.vi, ipa: '', emoji: '📝', ex: null });
-          S.words[id] = { level: 1, due: now, ok: 0, bad: 0 };
-          n++;
-        });
-        syncExtra(); save(); sh.close();
-        toast(n ? 'Đã nạp ' + n + ' từ mới' : 'Các từ này đã có trong kho', n ? '✅' : 'ℹ️');
+        const n = importWords(list);
+        sh.close();
+        toast(n ? 'Đã nạp ' + n + ' từ mới' : 'Các từ này đã có trong từ điển của bạn', n ? '✅' : 'ℹ️');
       } }, 'Nạp từ')));
   }
   function backupSheet() {
