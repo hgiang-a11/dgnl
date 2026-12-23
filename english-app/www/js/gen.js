@@ -102,10 +102,10 @@
 
   // Câu dùng chữ của từ (để biết câu nào chứa từ nào khi chấm điểm)
   function wordIdsIn(text, words) {
-    const toks = new Set(tokens(text));
+    const toks = new Set(tokens(text).flatMap((t) => [t, t.replace(/'s$/, '')])); // the boy's dog có từ boy
     return words.filter((w) => {
       const f = forms(w.en.toLowerCase());
-      return f.some((x) => (x.includes(' ') ? text.toLowerCase().includes(x) : toks.has(x)));
+      return f.some((x) => (/[ -]/.test(x) ? text.toLowerCase().includes(x) : toks.has(x))); // ice cream, T-shirt
     }).map((w) => w.id);
   }
 
@@ -231,9 +231,11 @@
 
   // ================= Câu luyện của sao 2 và sao 3 (content/drills.js) =================
   // Từ chỉ thời gian đứng đầu hay cuối câu đều đúng
-  const TIME = new RegExp('^(?:' + ['yesterday|today|tomorrow|at night', 'in the (?:morning|afternoon|evening)', 'in (?:the )?(?:summer|winter)',
-    'on [a-z]+day(?: and (?:on )?[a-z]+day)?', 'last [a-z]+', "at (?:one|two|three|four|five|six|seven|eight|nine|ten)(?: o'clock)?", '[a-z]+ [a-z]+ ago',
-    'now|soon|tonight', '(?:every|next|this) (?:day|week|month|year|morning|afternoon|evening|night|weekend|summer|winter|[a-z]+day)', 'at the (?:weekend|moment)'].join('|') + ')$', 'i');
+  const DAYPART = 'noon|midnight|dawn|dusk|midday';
+  const WHEN = ['yesterday|today|tomorrow|tonight', 'last [a-z]+', '(?:every|next|this) (?:day|week|month|year|morning|afternoon|evening|night|weekend|summer|winter|[a-z]+day)'].join('|');
+  const TIME = new RegExp('^(?:' + [WHEN, 'now|soon', 'in the (?:morning|afternoon|evening)', 'in (?:the )?(?:summer|winter)', 'on [a-z]+day(?: and (?:on )?[a-z]+day)?',
+    "at (?:one|two|three|four|five|six|seven|eight|nine|ten)(?: o'clock)?", '[a-z]+ [a-z]+ ago', 'at (?:night|the weekend|the moment|' + DAYPART + ')', '(?:at )?this time (?:tomorrow|next [a-z]+)',
+    '(?:by|since|until|before) (?:' + WHEN + '|' + DAYPART + '|breakfast|lunch|dinner|morning|[a-z]+day)'].join('|') + ')$', 'i');
   const BE = /^(?:am|is|are|was|were)$/i;
   // "I was busy last week" → "last week I was busy" · "On Sunday, we eat fish" → "we eat fish On Sunday" · "Two eggs, please" → "please Two eggs"
   function moved(en) {
@@ -250,7 +252,7 @@
     return null;
   }
   // Câu có mệnh đề phụ: "If it rains, I will stay" ↔ "I will stay if it rains". Đặt mệnh đề nào trước cũng đúng
-  const LINK = 'if|when|before|after|because|although|though|even though|even if|while|unless|until|as soon as|in case|once|since|whereas';
+  const LINK = 'if|when|before|after|because|although|though|even though|even if|while|unless|until|as soon as|as long as|provided that|by the time|in case|once|since|whereas|despite|in spite of|due to|thanks to';
   const FRONT = new RegExp('^(' + LINK + ') ([^,]+), ([^,]+)$', 'i'), BACK = new RegExp('^([^,]+?),? (' + LINK + ') ([^,]+)$', 'i');
   function swapped(en) {
     const t = en.replace(/[.!?]+$/, '');
@@ -258,10 +260,18 @@
     let m = t.match(FRONT);
     if (m) return m[3] + ' ' + m[1] + ' ' + m[2];
     m = t.match(BACK);
-    return m && m[1].includes(' ') && m[3].includes(' ') ? m[2] + ' ' + m[3] + ' ' + m[1] : null;
+    return m && m[1].includes(' ') && m[3].includes(' ') && !BE.test(m[1].split(' ').pop()) ? m[2] + ' ' + m[3] + ' ' + m[1] : null;
+  }
+  // Các cách nói như nhau: although = though = even though · "He said that he was tired" bỏ được "that" (sau động từ kể, biết, mong… và trước chủ ngữ)
+  const CONCEDE = /\b(?:even though|although|though)\b/i;
+  const SAY_THAT = new RegExp("\\b((?:say|says|said|know|knows|knew|hope|hopes|hoped|promise|promised|suggest|suggested|recommend|recommended|insist|insisted|request|requested|important|true|infer|inferred|boast|boasts|boasted"
+    + "|(?:tell|tells|told) (?:me|you|him|her|us|them|the [a-z]+|my [a-z]+)) )that (?=(?:i|you|he|she|it|we|they|there|everyone|each|the|a|an|my|your|his|her|our|their|" + (C.names || []).join('|') + ')\\b)', 'i');
+  function reworded(en) {
+    const out = CONCEDE.test(en) ? ['although', 'though', 'even though'].map((x) => en.replace(CONCEDE, x)) : [en];
+    return SAY_THAT.test(en) ? out.concat(out.map((x) => x.replace(SAY_THAT, '$1'))) : out;
   }
   // the → a/an và a/an → one: nghĩa tiếng Việt thường không cho biết phải dùng từ nào, nên đều được chấm đúng
-  const NO_AN = /^(?:morning|afternoon|evening|summer|winter|water|milk|bread|rice|juice|week|day)$/; // không đổi được (a milk, seven days one week…)
+  const NO_AN = /^(?:morning|afternoon|evening|summer|winter|water|milk|bread|rice|juice|week|day|time|police|sun|moon|sky|sea|world|internet|past|future)$/; // không đổi được (a milk, seven days one week, by a time…)
   // Mạo từ ở vị trí i đi với danh từ đếm được số ít thì mới đổi được (không có "a children", "an information", "a biggest shop", "a same day")
   const ONLY_THE = /^(?:first|second|third|last|next|same|only|other|lot|few|little|most|least|best|worst|more|many)$/;
   const PLURALS = new Set(Object.entries((C.irregular || {}).plural || {}).flatMap(([one, many]) => many.filter((x) => x !== one)));
@@ -295,12 +305,12 @@
   function drills(g, les) {
     const own = C.drills[g.id] || { easy: [], mix: [], talk: [] };
     const D = (les && les.review && C.drills[les.id]) || own;
-    const aboutArticle = /^g(?:03|13|38)$/.test(g.id); // đang học chính a / an / the: phải viết đúng
+    const aboutArticle = /^g(?:03|13|38|97)$/.test(g.id); // đang học chính a / an / the (g97: the more… the more): phải viết đúng
     const parse = (W) => ([src, vi, wrong, alt]) => {
       const m = src.match(/^([^[]*)\[([^\]]+)\](.*)$/);
       const en = m[1] + m[2] + m[3];
       let accept = [en].concat(alt || []);
-      accept = accept.concat(accept.map(moved).filter(Boolean), accept.map(swapped).filter(Boolean));
+      accept = accept.concat(accept.map(moved).filter(Boolean), accept.map(swapped).filter(Boolean)).flatMap(reworded);
       accept = accept.concat(accept.filter((a) => / o'clock/.test(a)).map((a) => a.replace(/ o'clock/, '')));
       if (!aboutArticle) accept = accept.flatMap((a) => articles(a, /một/i.test(vi)));
       return { en, vi, before: m[1], target: m[2], after: m[3], wrong: wrong.split('/'), accept: uniqBy(accept, norm), wordIds: wordIdsIn(en, W) };

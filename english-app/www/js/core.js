@@ -142,6 +142,8 @@
   // Viết thiếu dấu ' (im, dont, whats…). Bỏ những chữ trùng với từ khác: ill, well, were, wed, shell, hell, shed, id
   const NO_APOS = new Map(Object.keys(CONTRACTIONS).filter((k) => k.includes("'")).map((k) => [k.replace("'", ''), CONTRACTIONS[k]])
     .filter(([k]) => !/^(?:ill|well|were|wed|shell|hell|shed|hed|id)$/.test(k)));
+  // It's = It is hoặc It has · I'd = I would hoặc I had: khi chấm đọc, nghe ra cách nào cũng đúng (viết là "is|has")
+  const EITHER = { is: 'is|has', would: 'would|had' };
   const HOMO = new Map();
   HOMOPHONES.forEach((g) => g.forEach((w) => HOMO.set(w, g[0])));
   const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
@@ -163,7 +165,7 @@
     if (m) return canonWord(m[1]).concat(m[2] === '00' ? ['oclock'] : canonWord(String(Number(m[2]))));
     if (w === "o'clock" || w === 'oclock') return ['oclock'];
     const whole = CONTRACTIONS[w] || NO_APOS.get(w); // bộ nhận giọng có khi viết "dont", "its"
-    if (whole) return whole.split(' ').map((x) => HOMO.get(x) || x);
+    if (whole) return whole.split(' ').map((x, i) => (i && EITHER[x] && /[sd]$/.test(w) ? EITHER[x] : HOMO.get(x) || x));
     if (/[^\p{L}\p{N}']/u.test(w)) return w.split(/[^\p{L}\p{N}']+/u).flatMap(canonWord); // twenty-five, T-shirt…
     if (/^\d+$/.test(w)) return numberWords(Number(w)).split(' ');
     return [HOMO.get(w) || w];
@@ -184,7 +186,8 @@
   const speechWords = (text) => String(text || '').toLowerCase().replace(/\bo\s+clock\b/g, "o'clock").split(/\s+/).flatMap(canonWord);
   const isName = (w) => (C.names || []).includes(w);
   // Từ phải khớp đúng (sau khi chuẩn hóa). Chỉ tên riêng mới được lệch tối đa 1/4 số chữ cái.
-  const wordEq = (target, heard) => target === heard || (isName(target) && lev(target, heard) / Math.max(target.length, heard.length) <= SPEECH.NAME_SLACK);
+  const wordEq = (target, heard) => target === heard || (isName(target) && lev(target, heard) / Math.max(target.length, heard.length) <= SPEECH.NAME_SLACK)
+    || ((target + heard).includes('|') && target.split('|').some((x) => heard.split('|').includes(x)));
   // Ngưỡng đạt (dùng chung mọi nơi): dưới 5 từ phải đúng hết, từ 5 từ trở lên đúng ít nhất 80%
   const speechPass = (correct, total) => total > 0 && (total < SPEECH.SHORT ? correct === total : (100 * correct) / total >= SPEECH.PASS_PCT);
   // Chấm một câu: so từng từ theo đúng thứ tự (dãy con chung dài nhất).
@@ -225,21 +228,38 @@
   // ================= Từ viết tắt trong câu: I am = I'm · what is = what's · I will = I'll · do not = don't =================
   // Câu gõ được so theo chữ cái, không xét dấu ' và khoảng trắng: "I'm sorry", "im sorry", "i m sorry" đều đúng với "I am sorry".
   const squash = (t) => norm(t).replace(/[' ]/g, '');
+  // Quá khứ phân từ (V3): seen, been, worked… Sau have / has / had là V3 thì have là trợ động từ, viết tắt được: I've seen. Không phải: I've a dog
+  const V3 = new Set(['got'].concat(Object.values((C.irregular || {}).verb || {}).map((f) => f[f.length - 1])));
+  const SAME_V3 = new Set(Object.entries((C.irregular || {}).verb || {}).filter(([b, f]) => f[f.length - 1] === b).map(([b]) => b)); // cut, put, come: V3 giống động từ gốc
+  const isV3 = (w) => V3.has(w) || (/..ed$/.test(w) && !/^(?:red|bed|shed|sled|need|seed|weed|speed|feed|greed|breed|hundred|naked|sacred|wicked|indeed)$/.test(w));
+  const ADV = /^(?:never|always|already|just|also|ever|still|recently|finally)$/; // trạng từ hay đứng giữa have và V3
+  const isPart = (w) => w === 'not' || ADV.test(w) || isV3(w);
+  // Dạng đầy đủ của một từ viết tắt (chữ thường), nhìn hai từ đứng sau: it's been = it has · it's cold = it is · I'd seen, I'd better = I had · I'd like = I would
+  function expand(w, c, d) {
+    const f = CONTRACTIONS[w];
+    if (!f) return null;
+    const x = ADV.test(c) ? d : c;
+    if (/'s$/.test(w) && / is$/.test(f) && (/^(?:been|got|had|gone|come|become|begun|happened|arrived|disappeared)$/.test(x) || (x !== c && V3.has(x)))) return f.replace(/is$/, 'has');
+    if (/'d$/.test(w) && (x === 'better' || (isV3(x) && !SAME_V3.has(x)))) return f.replace(/would$/, 'had');
+    return f;
+  }
   // Viết đủ mọi từ viết tắt, giữ chữ hoa và dấu câu: "I'm fine. Don't run!" → "I am fine. Do not run!"
   const keepCase = (from, to) => (/^[A-Z]/.test(from) ? to[0].toUpperCase() + to.slice(1) : to);
   // loose: hiểu cả chữ viết thiếu dấu ' (dont → do not), chỉ dùng cho câu người học tự gõ
-  const fullText = (t, loose) => String(t || '').replace(/[’`]/g, "'").replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g, (w) => {
-    const f = CONTRACTIONS[w.toLowerCase()] || (loose && NO_APOS.get(w.toLowerCase()));
-    return f ? keepCase(w, f.replace(/^i\b/, 'I')) : w;
-  });
+  const fullText = (t, loose) => String(t || '').replace(/[’`]/g, "'").replace(/[A-Za-z]+(?:'[A-Za-z]+)?/g, (w, at, all) =>
+    fullForm(w, all.slice(at + w.length)) || (loose && NO_APOS.has(w.toLowerCase()) ? keepCase(w, NO_APOS.get(w.toLowerCase()).replace(/^i\b/, 'I')) : w));
+  // Dạng đầy đủ của từ viết tắt w (after: phần câu đứng ngay sau nó). Không phải từ viết tắt: trả về null
+  function fullForm(w, after) {
+    const [, c, d] = String(after || '').toLowerCase().match(/^ +([a-z']+)(?: +([a-z']+))?/) || [];
+    const f = expand(w.toLowerCase(), c || '', d || '');
+    return f && keepCase(w, f.replace(/^i\b/, 'I'));
+  }
   const NEG = { is: "isn't", are: "aren't", was: "wasn't", were: "weren't", do: "don't", does: "doesn't", did: "didn't", have: "haven't", has: "hasn't", had: "hadn't",
     can: "can't", could: "couldn't", will: "won't", would: "wouldn't", should: "shouldn't", must: "mustn't", need: "needn't" };
-  // have / has / had chỉ viết tắt được ('ve, 's, 'd) khi là trợ động từ, tức là đứng trước những từ như thế này: I've seen. Không phải: I've a dog
-  const PART = /^(?:not|never|always|already|just|been|got|gone|done|seen|had|made|met|lost|found|left|bought|heard|taken|given|eaten|written|known|come|finished|started|lived|worked|learned|visited|decided|changed|stopped)$/;
   // Danh từ + is: my name's Lan. Không áp dụng cho từ kết thúc bằng âm s, và các từ không làm chủ ngữ
   const NO_S = /(?:s|x|z|ch|sh|ce|ge|se|ze)$|^(?:these|those|much|many|i|you|we|they|am|are|were|not|and|or|but|so|to|the|a|an|my|your|her|our|their|in|on|at|by|yesterday)$/;
-  // Các cách viết tắt của hai từ a + b đứng cạnh nhau (c: từ ngay sau, last: b là từ cuối câu). usual: chỉ lấy cách thường dùng khi viết
-  function shortOf(a, b, c, last, usual) {
+  // Các cách viết tắt của hai từ a + b đứng cạnh nhau (c, d: hai từ ngay sau, last: b là từ cuối câu). usual: chỉ lấy cách thường dùng khi viết
+  function shortOf(a, b, c, d, last, usual) {
     const out = [];
     if (b === 'not' && NEG[a]) out.push(NEG[a]);
     if (last) return out; // "Yes, I am." không viết tắt được
@@ -248,11 +268,14 @@
     if (b === 'is' && (pro || (!usual && !NO_S.test(a)))) out.push(a + "'s");
     if (b === 'are' && (usual ? /^(?:you|we|they)$/ : /^(?:you|we|they|there|what|where|how|when|why)$/).test(a)) out.push(a + "'re");
     if (b === 'will' && /^(?:i|you|he|she|it|we|they|that|there|who|what)$/.test(a)) out.push(a + "'ll");
-    if (b === 'have' && /^(?:i|you|we|they)$/.test(a) && (!usual || PART.test(c))) out.push(a + "'ve");
-    if (b === 'has' && pro && PART.test(c)) out.push(a + "'s");
-    if ((b === 'would' || (b === 'had' && PART.test(c))) && /^(?:i|you|he|she|it|we|they)$/.test(a)) out.push(a + "'d");
+    const aux = usual ? isV3(ADV.test(c) ? d : c) : isPart(c); // have / has / had là trợ động từ
+    if (b === 'have' && /^(?:i|you|we|they)$/.test(a) && (!usual || aux)) out.push(a + "'ve");
+    if (b === 'have' && !usual && /^(?:could|should|would|must|might)$/.test(a)) out.push(a + "'ve");
+    if (b === 'has' && pro && aux) out.push(a + "'s");
+    if ((b === 'would' || (b === 'had' && (aux || c === 'better'))) && (usual ? /^(?:i|you|he|she|we|they)$/ : /^(?:i|you|he|she|it|we|they)$/).test(a)) out.push(a + "'d");
     if (a === 'let' && b === 'us') out.push("let's");
-    return out;
+    // App chỉ tự viết tắt khi người đọc hiểu đúng lại được: "She has finished" không viết thành "She's finished" (dễ hiểu là She is finished)
+    return usual ? out.filter((s) => /n't$/.test(s) || expand(s, c, d) === a + ' ' + b) : out;
   }
   // Tách câu thành từ để ghép cặp: { w: nguyên văn, k: chữ thường không dấu câu, end: có dấu câu ngay sau }
   const wordParts = (t) => t.split(' ').filter(Boolean).map((w) => ({ w, k: w.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, ''), end: /[^A-Za-z']$/.test(w) }));
@@ -267,7 +290,7 @@
       const y = t[i + 1], z = t[i + 2];
       const add = (n, s) => at[i].forEach((head) => at[i + n].push(head ? head + ' ' + s : s));
       add(1, x.w);
-      if (y && !x.end) shortOf(x.k, y.k, z ? z.k : '', !z, false).forEach((s) => add(2, glue(x, y, s)));
+      if (y && !x.end) shortOf(x.k, y.k, z ? z.k : '', '', !z, false).forEach((s) => add(2, glue(x, y, s)));
     });
     return at[t.length];
   }
@@ -288,15 +311,19 @@
       const x = t[i], y = t[i + 1], z = t[i + 2];
       const keep = !y || x.end || (y.end && y.k !== 'not') // hết câu, hết vế: "Yes, it is."
         || (z && z.k === 'not' && NEG[y.k]) // "She is not" → để is + not thành isn't
+        || (y.k === 'have' && i && /^(?:will|would|can|could|should|may|might|must|do|did)$/.test(t[i - 1].k)) // "Will you have finished?"
         || (/^wh|^how$/.test(x.k) && z && z.end && /^(?:it|he|she)$/.test(z.k)); // "What is it?"
-      const s = keep ? null : shortOf(x.k, y.k, z ? z.k : '', !z, true)[0];
+      const s = keep ? null : shortOf(x.k, y.k, z ? z.k : '', t[i + 3] ? t[i + 3].k : '', !z, true)[0];
       if (s) { out.push(glue(x, y, s)); i++; } else out.push(x.w);
     }
     return out.join(' ');
   }
   // Các từ viết tắt có trong câu kèm nghĩa đầy đủ: "It's = It is · don't = do not"
-  const shortNotes = (text) => uniqBy((String(text || '').replace(/[’`]/g, "'").match(/[A-Za-z]+'[A-Za-z]+/g) || []).filter((w) => CONTRACTIONS[w.toLowerCase()]), (w) => w.toLowerCase())
-    .map((w) => w + ' = ' + fullText(w).replace('can not', 'cannot')).join(' · ');
+  function shortNotes(text) {
+    const t = String(text || '').replace(/[’`]/g, "'"), out = [];
+    t.replace(/[A-Za-z]+'[A-Za-z]+/g, (w, at) => { if (CONTRACTIONS[w.toLowerCase()]) out.push(w + ' = ' + fullForm(w, t.slice(at + w.length)).replace('can not', 'cannot')); });
+    return uniqBy(out, (x) => x.toLowerCase()).join(' · ');
+  }
 
   // ================= Lưu trữ =================
   const defaults = () => ({ goal: 15, sfx: true, vibe: true, rate: 0.9, speech: 'auto', remind: { on: false, h: 19, m: 30 } });
@@ -817,7 +844,7 @@
         (l.extra || []).forEach(add);
         (l.dialog || []).concat(d ? d.talk : []).forEach((x) => add(x[1] + ' ' + shortText(x[1]))); // viết đủ và viết tắt
       }
-      (expect || []).forEach((t) => add(t + ' ' + shortText(t) + ' ' + fullText(t)));
+      (expect || []).forEach((t) => add([t, fullText(t), ...writtenForms(t)].join(' '))); // câu đang chờ đọc: mọi cách viết đủ và viết tắt
       return [...set].filter((t) => /^[a-z']+$/.test(t)).concat(['[unk]']);
     },
     // Bộ nhận giọng nói của Android (plugin mã nguồn mở @capacitor-community/speech-recognition)
@@ -990,11 +1017,11 @@
 
   window.Core = {
     C, DAY, GAP, LEVELS, $, $$, el, pic, rnd, shuffle, pick, uniqBy, sleep, norm, fold, tokens,
-    SPEECH, HOMOPHONES, CONTRACTIONS, fullText, shortText, shortNotes, writtenForms, matchWritten, speechScore, scoreHeard, speechPass, speechUnits, speechWords, wordEq,
+    SPEECH, HOMOPHONES, CONTRACTIONS, fullText, fullForm, shortText, shortNotes, writtenForms, matchWritten, speechScore, scoreHeard, speechPass, speechUnits, speechWords, wordEq,
     S, save, resetAll, exportCode, importCode,
     dayKey, today, dayOf, addSeconds, markActive, streakNow, week, accuracy,
     INDEX, BANK, artSlug, getWord, findWord, findForm, sameVi, sameSound, twins, syncExtra, importWords, lessonByNo, lessonWords, levelOf, poolIds, learnedWords, levelCounts,
-    chestReady, chestWords, claimChest,
+    chestPool, chestReady, chestWords, claimChest,
     introduceLesson, completeLesson, countAnswer, creditSkill, skillsOf, pickReview, dueCount,
     SKILLS, SKILL_NAMES, DIFF_NAMES, JUMP, CAP, nextLevel,
     doneToday, currentLesson, lessonState, starsOf, levelNo, grammarOf, learnedGrammar, learnedLessons,

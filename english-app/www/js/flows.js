@@ -6,7 +6,7 @@
   'use strict';
   const { C, S, el, pic, shuffle, pick, save, fold, getWord, findWord, findForm, lessonWords, levelOf, LEVELS, introduceLesson, completeLesson,
     countAnswer, creditSkill, skillsOf, SKILLS, CAP, nextLevel, today, pickReview, learnedWords, learnedGrammar, learnedLessons, grammarOf, lessonState, starsOf,
-    PART_NAMES, partsOf, nextPart, completePart, Sfx, buzz, Fx, Voice, Native, markActive, CONTRACTIONS, fullText } = window.Core;
+    PART_NAMES, partsOf, nextPart, completePart, Sfx, buzz, Fx, Voice, Native, markActive, fullForm } = window.Core;
   const { make, sayBtn, emojiCard, ICON } = window.Ex;
   const { toast, confirm, openFlow, closeFlow, countUp } = window.UI;
   const Gen = window.Gen;
@@ -387,10 +387,11 @@
     const b = baseForms(t).find((x) => map[x]);
     return b ? map[b] : null;
   }
-  function glossOf(token) {
+  // after: phần câu đứng ngay sau từ đó, để biết It's là It is hay It has
+  function glossOf(token, after) {
     const low = token.toLowerCase().replace(/^'+/, '');
     const G = C.gloss || {};
-    const short = CONTRACTIONS[low] && fullText(token); // they're = they are
+    const short = fullForm(token.replace(/^'+/, ''), after); // they're = they are
     if (caseGloss) {
       // Tên nhân vật viết hoa (Bell, Grey…) là tên riêng, dù trùng với một từ thường
       if (caseGloss.names.has(token.replace(/^'+|'s?$/g, ''))) return 'tên riêng';
@@ -411,8 +412,8 @@
     return C.names.includes(t) ? 'tên riêng' : null;
   }
   // Chữ tiếng Anh tách từng từ: chạm vào từ để xem nghĩa và nghe đọc
-  const wordNodes = (text) => text.split(/([A-Za-z']+)/).map((p) => (/^[A-Za-z']+$/.test(p) && /[A-Za-z]/.test(p)
-    ? el('span', { class: 'tok', onclick: (e) => { e.stopPropagation(); const g = glossOf(p); toast(g ? p + ' = ' + g : p, '📖'); Voice.speak(p); } }, p) : p));
+  const wordNodes = (text, then) => text.split(/([A-Za-z']+)/).map((p, i, all) => (/^[A-Za-z']+$/.test(p) && /[A-Za-z]/.test(p)
+    ? el('span', { class: 'tok', onclick: (e) => { e.stopPropagation(); const g = glossOf(p, all.slice(i + 1).join('')); toast(g ? p + ' = ' + g : p, '📖'); Voice.speak(p); if (then) then(); } }, p) : p));
   // translate (không bắt buộc): bài AI không kèm nghĩa, chạm vào câu mới tạo nghĩa (xem Ex.fillVi)
   function lineNode(text, vi, opts, translate) {
     const viEl = el('div', { class: 'line-vi', hidden: true }, vi);
@@ -436,8 +437,7 @@
         if (speak) Voice.speak(l.en);
       };
       // Bài AI (không có nút "Dịch cả đoạn"): chạm vào từ vẫn tra nghĩa từ, đồng thời mở nghĩa của câu chứa từ đó (không đọc cả câu)
-      const toks = l.en.split(/([A-Za-z']+)/).map((p) => (/^[A-Za-z']+$/.test(p)
-        ? el('span', { class: 'tok', onclick: (e) => { e.stopPropagation(); const g = glossOf(p); toast(g ? p + ' = ' + g : p, '📖'); Voice.speak(p); if (translate) pick(false); } }, p) : p));
+      const toks = wordNodes(l.en, translate ? () => pick(false) : null);
       return el('span', { class: 'sent', onclick: () => pick(true) }, toks, ' ');
     });
     const toggle = el('button', { class: 'chip-btn', hidden: !!translate && !lines.every((l) => l.vi), onclick: () => { // không dịch hàng loạt

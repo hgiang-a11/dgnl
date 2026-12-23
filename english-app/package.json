@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "check": "node scripts/build-content.mjs --check && node scripts/validate-course.mjs && node scripts/check-cases.mjs",
-    "test": "node scripts/test-speech.mjs && node scripts/test-levels.mjs && node scripts/test-lesson.mjs && node scripts/test-ai.mjs && node scripts/test-exam.mjs",
+    "test": "node scripts/test-speech.mjs && node scripts/test-levels.mjs && node scripts/test-lesson.mjs && node scripts/test-bank.mjs && node scripts/test-ai.mjs && node scripts/test-exam.mjs",
     "build:content": "node scripts/build-content.mjs",
     "sync": "npm run check && npx cap sync android",
     "apk": "npm run sync && cd android && ./gradlew assembleDebug",

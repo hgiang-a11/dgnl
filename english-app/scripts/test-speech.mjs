@@ -51,6 +51,12 @@ expectPass('We were late', 'we were late', true);
 expectPass('We are late', 'were late', false);
 expectPass('I will go home', "I'll go home", true);
 expectPass("You should've called me", 'you should have called me', true);
+// 's là is hoặc has, 'd là would hoặc had: tùy từ đứng sau
+expectPass('It has been raining', "It's been raining", true);
+expectPass('She has finished her homework', 'shes finished her homework', true);
+expectPass("I'd already left", 'I had already left', true);
+expectPass("I'd like some tea", 'I would like some tea', true);
+expectPass('He has a car', 'He is a car', false);
 expectPass("It is ten o'clock", "It's 10 o'clock", true);
 expectPass("seven o'clock", '7:00', true);
 expectPass('I am twenty five', 'I am 25', true);
@@ -72,6 +78,25 @@ expectPass('My father goes to the bank', 'father goes to bank', false); // 4/6 =
 // Tô màu: chỉ các từ đọc đúng nằm trong hit
 check('"I have fine book" → chỉ "I", "have" xanh', [...fine.hit].join(',') === '0,1', [...fine.hit].join(','));
 // Xét tối đa 5 kết quả của bộ nhận giọng (kết quả chính + dự phòng), lấy kết quả tốt nhất (bản 2.3.21: nói dễ hơn)
+// Danh sách từ đưa cho bộ nhận giọng: từ đã có trong từ điển, từ của bài đang mở và câu đang chờ đọc. Không nạp cả 5.000 từ
+{
+  const { S, lessonByNo, getWord, BANK } = window.Core, has = (v, ...t) => t.every((x) => v.includes(x));
+  const n0 = Voice.vocab().length;
+  check('mới cài app: danh sách rất ngắn', n0 < 20, n0);
+  Voice.lesson = lessonByNo(80);
+  const v = Voice.vocab(['She has finished it.']);
+  check('bài đang mở: có từ, câu ví dụ, hội thoại của bài và mọi cách viết của câu chờ đọc', has(v, ...lessonByNo(80).words[0].en.toLowerCase().split(' '), 'she', 'has', "she's", 'finished', '[unk]') && v.length < 400, v.length);
+  Voice.lesson = null;
+  const odd = getWord(BANK[3000]).en.toLowerCase().split(/[^a-z']+/)[0];
+  check('từ trong kho chưa nhận thì không có trong danh sách', !has(Voice.vocab(), odd));
+  S.words[BANK[3000]] = { level: 2, due: 0, ok: 0, bad: 0 };
+  check('nhận rồi thì có', has(Voice.vocab(), odd), odd);
+  for (let no = 1; no <= 165; no++) lessonByNo(no).words.forEach((w, i) => { S.words[`L${no}-${i + 1}`] = { level: 2, due: 0, ok: 0, bad: 0 }; });
+  const all = Voice.vocab();
+  check('học hết 165 bài: chỉ các từ đã học, dưới 2.000 mục', has(all, 'kitchen') && all.length < 2000, all.length);
+  Object.keys(S.words).forEach((k) => delete S.words[k]);
+}
+
 check('xét tối đa 5 kết quả', SPEECH.ALTS === 5);
 const best = scoreHeard('I have five books', ['I have fine book', 'I have five books']);
 check('kết quả dự phòng đúng → đạt', best.pass === true);

@@ -36,6 +36,13 @@
       do: 'làm; dùng để hỏi', does: 'làm; dùng để hỏi', "don't": 'không (làm gì)', "doesn't": 'không (làm gì)', some: 'một vài, một ít',
       any: 'nào, chút nào', have: 'có', has: 'có', for: 'cho, để, trong (bao lâu)', now: 'bây giờ', was: 'đã là, đã ở', were: 'đã là, đã ở',
       "wasn't": 'đã không', "weren't": 'đã không', its: 'của nó', good: 'tốt, giỏi', morning: 'buổi sáng', then: 'rồi, sau đó',
+      // Bài 26 trở đi: từ ngữ pháp và các từ nằm trong một cụm (light bulb, scuba diving…)
+      be: 'thì, là, ở', been: 'đã, từng (của be)', get: 'nhận, lấy; trở nên', so: 'vì vậy; rất', as: 'như, bằng; khi', from: 'từ', would: 'sẽ, muốn (would like)', could: 'có thể, đã có thể', might: 'có lẽ, có thể',
+      unless: 'trừ khi', none: 'không cái nào, không ai', nor: 'cũng không (neither … nor)', rather: 'thích … hơn (would rather)', spite: 'mặc dù (in spite of)', due: 'do, vì (due to)', thanks: 'cảm ơn; nhờ có (thanks to)', thank: 'cảm ơn',
+      left: 'bên trái; đã rời đi, để lại (của leave)', found: 'đã tìm thấy (của find); thành lập', saw: 'đã nhìn thấy (của see); cái cưa', born: 'được sinh ra', noon: '12 giờ trưa', melt: 'tan chảy', sing: 'hát',
+      post: 'bưu điện (post office)', japan: 'nước Nhật', log: 'đăng nhập (log in)', cart: 'xe đẩy', 'three-hour': 'dài ba giờ', vacuum: 'hút bụi', cleaner: 'máy làm sạch; sạch hơn', machine: 'máy', bulb: 'bóng đèn',
+      solar: 'thuộc về mặt trời', panel: 'tấm', turbine: 'tua-bin (máy phát điện nhờ gió, nước)', dioxide: 'khí CO₂ (carbon dioxide)', unpopular: 'không được ưa thích', scuba: 'lặn có bình khí (scuba diving)', diving: 'lặn',
+      stock: 'cổ phiếu', coral: 'san hô', reef: 'rạn (san hô)',
     },
   };
 })();

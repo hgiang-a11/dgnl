@@ -1,4 +1,4 @@
-// Kiểm thử quy trình học 3 sao ở Trang chủ (Flow.lessonItems và Flow.runSession trong www/js/flows.js) trên cả 25 bài:
+// Kiểm thử quy trình học 3 sao ở Trang chủ (Flow.lessonItems và Flow.runSession trong www/js/flows.js) trên mọi bài:
 // đúng thứ tự, đúng số câu, đúng từ, và câu sai được làm lại ở cuối; từ viết tắt (I'm = im = I am). Chạy: npm test
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -22,7 +22,8 @@ function check(name, cond, info) {
   failed++;
   console.error('  ✗ ' + name + (info ? '  → ' + info : ''));
 }
-const RUNS = 30; // các bài có phần ngẫu nhiên: thử nhiều lần
+const runs = (les) => (les.no <= 25 ? 30 : 5); // các bài có phần ngẫu nhiên: thử nhiều lần
+const N = C.lessons.length;
 const uniq = (a) => new Set(a).size === a.length;
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 const sameSet = (a, b) => same([...a].sort(), [...b].sort());
@@ -67,15 +68,15 @@ const CHECKS = [
     const err = [], easy = Gen.drills(grammarOf(les.grammarId)).easy.map((x) => fullText(x.en)); // so câu viết đủ: câu trong bài có thể đã viết tắt
     const fill = of(items, 'điền từ'), build = of(items, 'xếp câu'), type = of(items, 'tự viết câu');
     if (!items.slice(1).every((e) => e.gid === les.grammarId)) err.push('có câu của cấu trúc khác');
-    if (!replay && !same(fill.map((e) => fullText(e.explain)), easy.slice(0, 5))) err.push('lần đầu phải bắt đầu bằng 5 câu dễ nhất');
+    if (!replay && !les.review && !same(fill.map((e) => fullText(e.explain)), easy.slice(0, 5))) err.push('lần đầu phải bắt đầu bằng 5 câu dễ nhất'); // bài C1, C2 ôn cấu trúc cũ: câu xáo trộn
     const F = fill.map((e) => fullText(e.explain)), B = build.map((e) => fullText(e.answer)), T = type.map((e) => fullText(e.answer)), seen = F.concat(B);
     if (!uniq(F) || !uniq(B) || !uniq(T)) err.push('có câu bị lặp trong cùng một phần');
     if (!T.every((t) => seen.filter((x) => x === t).length === 1)) err.push('câu tự viết phải là câu mới gặp một lần');
-    if (!easy.slice(0, 10).every((x) => replay || seen.includes(x))) err.push('còn câu chưa được luyện');
+    if (!les.review && !easy.slice(0, 10).every((x) => replay || seen.includes(x))) err.push('còn câu chưa được luyện');
     return err;
   },
   (les, items) => {
-    const err = [], W = lessonWords(les.no).map((w) => w.id), D = Gen.drills(grammarOf(les.grammarId));
+    const err = [], W = lessonWords(les.no).map((w) => w.id), D = Gen.drills(grammarOf(les.grammarId), les);
     const pairs = items[0].pairs.map((p) => p.id), lines = of(items, 'hội thoại')[0].lines;
     const sent = items.filter((e) => e.gid), used = new Set(sent.flatMap((e) => e.wordIds));
     if (!uniq(pairs) || !pairs.every((id) => W.includes(id))) err.push('cột nghe phải là 5 từ của bài');
@@ -87,13 +88,13 @@ const CHECKS = [
   },
 ];
 
-console.log('Thứ tự học của 3 sao (25 bài, mỗi sao ' + RUNS + ' lần):');
+console.log('Thứ tự học của 3 sao (' + N + ' bài):');
 C.lessons.forEach((les) => {
   [false, true].forEach((replay) => {
     S.parts[les.id] = [replay, replay, replay];
     [0, 1, 2].forEach((k) => {
       const err = new Set();
-      for (let i = 0; i < RUNS; i++) {
+      for (let i = 0; i < runs(les); i++) {
         const items = Flow.lessonItems(les, k);
         const got = items.map((e) => (e ? typeOf(e) : 'trống'));
         if (!same(got, ORDER[k])) { err.add('sai thứ tự: ' + got.join(', ')); break; }
@@ -127,7 +128,8 @@ C.lessons.forEach((les) => {
   D.easy.concat(D.mix).forEach((x) => {
     const ok = new Set(x.accept.map(norm));
     if (!ok.has(norm(x.en))) err.push('câu mẫu không được chấm đúng: ' + x.en);
-    x.wrong.forEach((w) => { const s = x.before + w + x.after; if ([s, shortText(s), shortText(s).replace(/'/g, '')].some((t) => matchWritten(t, x.accept))) err.push('đáp án sai lại thành câu đúng: ' + s); });
+    // Đáp án sai mà gõ ra vẫn được chấm đúng thì chỉ được phép khi khác nhau dấu ' (her's / hers), hoặc cùng một cách viết tắt ('s = is / has)
+    x.wrong.forEach((w) => { const s = x.before + w + x.after; if (w.replace(/'/g, '') !== x.target.replace(/'/g, '') && (matchWritten(s, x.accept) || (w !== 'is' && matchWritten(shortText(s), x.accept)))) err.push('đáp án sai lại thành câu đúng: ' + s); });
     // Câu viết đủ và câu viết tắt đều phải thành bài hợp lệ
     [x, Gen.shortAround(x)].forEach((y) => {
       const fill = Ex.make.gFillVi(g, y);
@@ -136,12 +138,12 @@ C.lessons.forEach((les) => {
     });
     [x, Gen.short(x)].forEach((y) => {
       const build = Ex.make.gBuild(g, y), type = Ex.make.gType(g, y);
-      const bank = build.bank.map(norm).sort(), need = tokens(y.en).sort();
+      const bank = build.bank.flatMap(tokens).sort(), need = tokens(y.en).sort(); // T-shirt là một mảnh, hai từ
       need.forEach((t) => { const i = bank.indexOf(t); if (i < 0) err.push('thiếu mảnh "' + t + '": ' + y.en); else bank.splice(i, 1); });
       if (bank.length > 2 || bank.some((t) => need.includes(t))) err.push('mảnh thừa không hợp lệ (' + bank + '): ' + y.en);
       if (build.accept !== x.accept || type.accept !== x.accept) err.push('thiếu các cách viết được chấm đúng: ' + y.en);
       if (fullText(y.en) !== fullText(x.en)) err.push('viết tắt làm đổi câu: ' + y.en);
-      if (y !== x && (!y.note || y.bare.some((w) => matchWritten(y.en.replace(/[A-Za-z]+'[A-Za-z]+/, w), x.accept)))) err.push('câu viết tắt thiếu ghi chú, hoặc quên viết tắt mà vẫn đúng: ' + y.en);
+      if (y !== x && (!y.note || y.bare.some((w) => matchWritten(y.en.replace(/[A-Za-z]+'[A-Za-z]+/, w), [x.en])))) err.push('câu viết tắt thiếu ghi chú, hoặc quên viết tắt mà vẫn đúng: ' + y.en);
       // Gõ kiểu nào cũng đúng: viết đủ, viết tắt, bỏ dấu ', chữ thường, không dấu câu
       [fullText(y.en), shortText(y.en), shortText(y.en).replace(/'/g, ''), norm(y.en), norm(y.en).replace(/'/g, ' ')].forEach((t) => { if (!matchWritten(t, [y.en])) err.push('gõ "' + t + '" phải được chấm đúng'); });
     });
@@ -149,6 +151,22 @@ C.lessons.forEach((les) => {
   D.talk.forEach(([, en]) => tokens(en + ' ' + shortText(en)).forEach((t) => { if (!known.has(t)) err.push('máy nhận giọng nói chưa có từ "' + t + '"'); }));
   check(g.id + ' ' + g.title, !err.length, err.slice(0, 3).join('; '));
 });
+
+console.log('Cách nói khác cũng đúng (câu tự viết):');
+{
+  const all = C.lessons.flatMap((l) => { const D = Gen.drills(grammarOf(l.grammarId), l); return (l.review ? [] : D.easy).concat(D.mix); });
+  const say = (en, typed, want) => {
+    const x = all.find((y) => y.en === en);
+    check('"' + typed + '" ' + (want ? '' : 'KHÔNG ') + 'đúng với "' + en + '"', x && !!matchWritten(typed, x.accept) === want, x ? x.accept.join(' ; ') : 'không có câu này');
+  };
+  say('He said that he was tired.', 'he said he was tired', true); // bỏ that
+  say('She told me that the article was funny.', 'she told me the article was funny', true);
+  say('The dog that followed me is black.', 'the dog followed me is black', false); // that làm chủ ngữ thì không bỏ được
+  say('Although it was cold, we swam.', 'even though it was cold we swam', true); say('Although it was cold, we swam.', 'we swam though it was cold', true); say('Although it was cold, we swam.', 'despite it was cold we swam', false);
+  say('By noon, we will have finished.', "we'll have finished by noon", true); say('This time tomorrow, I will be swimming in the sea.', "i'll be swimming in the sea this time tomorrow", true);
+  say('By the time you called, I had left.', "i'd left by the time you called", true); say('I have to finish this by Friday.', 'by friday i have to finish this', true);
+  say('He has worked for this employer since last year.', 'since last year he has worked for this employer', true); say('He has worked for this employer since last year.', 'last year he has worked for this employer since', false);
+}
 
 console.log('Từ viết tắt khi gõ câu (có hay không có dấu \' đều được):');
 {
@@ -167,6 +185,9 @@ console.log('Từ viết tắt khi gõ câu (có hay không có dấu \' đều 
   no('i sorry', 'I am sorry.'); no('i is sorry', 'I am sorry.'); no('is sorry', 'I am sorry.'); no('im', 'Yes, I am.'); no('yes im', 'Yes, I am.'); no('yes its', 'Yes, it is.');
   no('she a teacher', 'She is a teacher.'); no('what your name', 'What is your name?'); no('hes a cat', 'He has a cat.'); no('shes two dogs', 'She has two dogs.'); no('she not angry', 'She is not angry.');
   no('i can swim', "I can't swim."); no('i dont like tea', 'I like tea.'); no('he dont know', "He doesn't know."); no('these is my hat', 'This is my hat.'); no('', 'I am sorry.'); no("'", 'I am sorry.');
+  // Thì hoàn thành (bài 60 trở đi): 've, 's = has, 'd = had. Khi viết tắt 's hiểu được hai cách (She's finished) thì app viết đủ, nhưng gõ vẫn được chấm đúng
+  ok('shes finished her homework', 'She has finished her homework.', "She's finished her homework."); ok("i'd never seen it", 'I had never seen it.'); ok('youd better go', 'You had better go.', "You'd better go."); ok('you shouldve told me', 'You should have told me.');
+  ok('ill have finished by noon', 'I will have finished by noon.', "I'll have finished by noon."); ok('i wouldve helped you', 'I would have helped you.'); no('shes a car', 'She has a car.'); no('i had finish', 'I had finished.');
   check('một câu có vài cách viết', writtenForms('It is not cold.').slice().sort().join('|') === ["It is not cold.", "It isn't cold.", "It's not cold."].sort().join('|'), writtenForms('It is not cold.').join('|'));
 
   // Câu app tự viết tắt: chỉ ở chỗ người bản xứ hay viết tắt, giữ chữ hoa và dấu câu
@@ -174,24 +195,30 @@ console.log('Từ viết tắt khi gõ câu (có hay không có dấu \' đều 
   s('It is cold and I am tired.', "It's cold and I'm tired."); s('She is not angry.', "She isn't angry."); s('I am not Nam.', "I'm not Nam."); s('We cannot swim.', "We can't swim."); s('What is your name?', "What's your name?"); s('What is that?', "What's that?");
   s('Yes, I am.', 'Yes, I am.'); s('Yes, it is.', 'Yes, it is.'); s('What is it?', 'What is it?'); s('Where is he?', 'Where is he?'); s('My father is a doctor.', 'My father is a doctor.'); s('This is my book.', 'This is my book.'); s('How much is it?', 'How much is it?');
   s('I have red shoes.', 'I have red shoes.'); s('They have chicken.', 'They have chicken.'); s('She has long hair.', 'She has long hair.'); s("It is Lan's hat.", "It's Lan's hat."); s('I have never seen it.', "I've never seen it."); s('I will call you.', "I'll call you.");
+  s('It has been raining.', "It's been raining."); s('She has finished it.', 'She has finished it.'); s('He has a red car.', 'He has a red car.'); s('I had never met her.', "I'd never met her."); s('You had better not go.', "You'd better not go."); s('Will you have finished?', 'Will you have finished?');
+  s('If I had known, I would have called you.', "If I'd known, I'd have called you."); s('They have already cleaned it.', "They've already cleaned it."); s('We have red shoes.', 'We have red shoes.');
+  const full = (a, b) => check('đọc lại: ' + a, fullText(a) === b, fullText(a));
+  full("She's been here. She's late.", 'She has been here. She is late.'); full("I'd seen it. I'd like it. You'd better go.", 'I had seen it. I would like it. You had better go.'); full("He's already eaten.", 'He has already eaten.'); full("It's made of wood.", 'It is made of wood.');
+  check('ghi chú: It\'s = It has', shortNotes("It's been cold. I'd better go.") === "It's = It has · I'd = I had", shortNotes("It's been cold. I'd better go."));
   check('ghi chú: It\'s = It is', shortNotes("It's cold and I can't sleep. It's late.") === "It's = It is · can't = cannot", shortNotes("It's cold and I can't sleep. It's late."));
 
   // Trình độ càng cao càng nhiều câu viết tắt
   const share = C.lessons.map((l) => Gen.shortShare(l.no));
-  check('bài 1–5 viết đủ, sau đó tăng dần, bài 25 trở đi viết tắt hết', share.slice(0, 5).every((x) => x === 0) && share.slice(5).every((x, i) => x > share[i + 4]) && share[24] === 1 && Gen.shortShare(60) === 1 && Gen.shortShare(0) === 0, share.join(' '));
+  check('bài 1–5 viết đủ, sau đó tăng dần, bài 25 trở đi viết tắt hết', share.slice(0, 5).every((x) => x === 0) && share.slice(5, 25).every((x, i) => x > share[i + 4]) && share.slice(24).every((x) => x === 1) && Gen.shortShare(0) === 0, share.join(' '));
   const count = (les) => { let n = 0, none = 0; for (let i = 0; i < 60; i++) { const c = [1, 2].map((k) => Flow.lessonItems(les, k).flatMap((e) => (e.kind === 'talk' ? e.lines.map((l) => l.en) : [e.explain || e.answer || ''])).filter(shortNotes).length); n += c[0] + c[1]; none += !c[0] || !c[1]; } return { n: n / 60, none }; };
   C.lessons.forEach((l) => { S.parts[l.id] = [false, false, false]; });
-  const per = C.lessons.map(count), avg = (a, b) => per.slice(a - 1, b).reduce((t, x) => t + x.n, 0) / (b - a + 1);
+  const some = C.lessons.filter((l) => l.no <= 25 || l.no % 7 === 0); // 25 bài đầu, sau đó cách 7 bài xem một bài
+  const per = some.map(count), avg = (a, b) => per.slice(a - 1, b).reduce((t, x) => t + x.n, 0) / (b - a + 1);
   check('bài 1–5 không có câu viết tắt nào', per.slice(0, 5).every((x) => x.n === 0));
-  check('từ bài 9 trở đi, sao 2 và sao 3 lúc nào cũng có câu viết tắt', per.slice(8).every((x) => x.none === 0), per.map((x, i) => (i > 7 && x.none ? 'bài ' + (i + 1) : '')).filter(Boolean).join(', '));
+  check('từ bài 9 trở đi, sao 2 và sao 3 lúc nào cũng có câu viết tắt', per.slice(8).every((x) => x.none === 0), per.map((x, i) => (i > 7 && x.none ? 'bài ' + some[i].no : '')).filter(Boolean).join(', '));
   check('càng về sau càng nhiều', avg(1, 5) < avg(6, 10) && avg(6, 10) < avg(11, 16) && avg(11, 16) < avg(17, 25), [avg(1, 5), avg(6, 10), avg(11, 16), avg(17, 25)].map((x) => x.toFixed(1)).join(' < '));
   // Ôn tập ngữ pháp: theo số bài đã học
   const learn = (n) => { S.gram = {}; S.lessonsDone = []; C.lessons.forEach((l) => { S.parts[l.id] = l.no <= n ? [true, true, true] : [false, false, false]; if (l.no <= n) { S.gram[l.grammarId] = { level: 2, ok: 0, total: 0 }; S.lessonsDone.push(l.id); l.words.forEach((_, i) => { S.words['L' + l.no + '-' + (i + 1)] = { level: 2, due: 0, ok: 0, bad: 0 }; }); } }); };
   const review = (n) => { learn(n); let c = 0, bad = 0; for (let i = 0; i < 40; i++) ['easy', 'mid', 'hard', 'mix'].forEach((d) => Flow.grammarSet(grammarOf('g04'), 10, d, Core.learnedWords()).forEach((e) => { if (shortNotes(e.explain || e.answer)) c++; if (e.kind === 'choice' && (!e.options.some((o) => o.id === e.correctId) || fullText(e.big.replace('_____', e.options.find((o) => o.id === e.correctId).label)) !== fullText(e.explain))) bad++; })); return { c, bad }; };
-  const r = [5, 15, 25].map(review);
+  const r = [5, 15, 25, N].map(review);
   check('Ôn tập ngữ pháp: mới học 5 bài thì viết đủ, học nhiều bài thì nhiều câu viết tắt hơn', r[0].c === 0 && r[1].c > 0 && r[2].c > r[1].c && r.every((x) => !x.bad), JSON.stringify(r));
   learn(0);
-  check('chạm vào từ viết tắt hiện dạng đầy đủ', Flow.glossOf("They're") === 'They are' && Flow.glossOf("it's") === 'it is' && Flow.glossOf("can't") === 'không thể' && Flow.glossOf("Lan's") === 'tên riêng', [Flow.glossOf("They're"), Flow.glossOf("it's"), Flow.glossOf("can't"), Flow.glossOf("Lan's")].join(' | '));
+  check('chạm vào từ viết tắt hiện dạng đầy đủ', Flow.glossOf("They're") === 'They are' && Flow.glossOf("it's") === 'it is' && Flow.glossOf("can't") === 'không thể' && Flow.glossOf("Lan's") === 'tên riêng' && Flow.glossOf("It's", ' been cold') === 'It has' && Flow.glossOf("I'd", ' better go') === 'I had', [Flow.glossOf("They're"), Flow.glossOf("it's"), Flow.glossOf("can't"), Flow.glossOf("Lan's")].join(' | '));
 }
 
 // Chơi thử cả phiên, trả lời sai ngẫu nhiên: các màn hiện đúng thứ tự, câu sai được làm lại đúng một lần ở cuối, bài cột thì không
@@ -202,7 +229,7 @@ await (async () => {
     const err = new Set();
     let redone = 0;
     for (let i = 0; i < 200; i++) {
-      const items = Flow.lessonItems(C.lessons[i % 25], k), first = [], again = [], wrong = [];
+      const items = Flow.lessonItems(C.lessons[(i * 7) % N], k), first = [], again = [], wrong = [];
       Ex.render = async (ex, c) => {
         if (c.retry) { again.push(ex); return { ok: Math.random() < 0.5, words: [] }; }
         if (again.length) err.add('làm lại trước khi học hết bài');

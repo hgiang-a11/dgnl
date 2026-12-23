@@ -6,13 +6,13 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
+import { contentFiles } from './content-files.mjs';
 
 const www = join(dirname(fileURLToPath(import.meta.url)), '..', 'www');
 const html = readFileSync(join(www, 'index.html'), 'utf8');
 const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const CASE_FILES = ['cases-gloss', ...LEVELS.map((l) => 'cases-' + l.toLowerCase())].map((f) => 'content/' + f + '.js');
-const FILES = ['content/a0.js', 'content/a1.js', 'content/readings.js', 'content/talks.js', 'content/pos.js', 'content/drills.js', 'content/forms.js',
-  ...CASE_FILES, 'content/course.js', 'core.js', 'gen.js', 'exercises.js', 'ui.js', 'flows.js', 'cases.js'];
+const FILES = [...contentFiles(true), 'core.js', 'gen.js', 'exercises.js', 'ui.js', 'flows.js', 'cases.js'];
 const store = new Map();
 const localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
 const window = { localStorage, matchMedia: () => ({ matches: false }) };
