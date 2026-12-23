@@ -1,6 +1,6 @@
 # Học Tiếng Anh Mỗi Ngày (bản Android)
 
-Ứng dụng học tiếng Anh trên điện thoại Android, đi từ A0 đến C2 (hiện có A0 và A1).
+Ứng dụng học tiếng Anh trên điện thoại Android, đi từ A0 đến C2: 165 bài học (1.650 từ, 115 cấu trúc ngữ pháp) và một kho 3.600 từ nữa nhận dần từ rương thưởng mỗi ngày.
 - Không cần mạng sau khi cài, không cần tài khoản. Tiến độ lưu ngay trên máy.
 - Riêng **Bài tập tự chọn** và **Bài tập kiểm tra** dùng trí tuệ nhân tạo (AI) Claude để viết bài mới: cần mạng và khóa API (mã truy cập) của chính bạn, xem mục 7 và 8.
 - Luyện đủ 4 kỹ năng: nghe, nói, đọc, viết. Nhận diện giọng nói dùng bộ nhận giọng của Android, dự phòng bằng Vosk (mã nguồn mở, chạy trên máy).
@@ -32,10 +32,13 @@ Nếu điện thoại báo **"gói có vẻ không hợp lệ"**:
 Thanh dưới có 4 tab: Trang chủ, Ôn tập, Truyện, Cài đặt.
 
 **Trang chủ**
-- Băng chuyền bài học: vuốt ngang để xem các bài. Không khóa bài: bài chưa học chỉ giấu từ vựng (dấu ?), học được ngay.
+- Băng chuyền bài học: vuốt ngang để xem 165 bài. Không khóa bài: bài chưa học chỉ giấu từ vựng (dấu ?), học được ngay. Để app nhẹ, chỉ 4 thẻ mỗi bên của thẻ đang xem được vẽ nội dung và tải ảnh.
+- Nút "Cấp độ" mở **Lộ trình**: 7 chương A0–C2, mở sẵn chương đang học, chạm tên chương khác để mở hoặc đóng.
+- **Rương thưởng mỗi ngày** ở góc phải, dưới nút "Cấp độ" (chấm đỏ: chưa nhận). Mỗi ngày 1 rương; chưa nhận thì rương ở đó tới khi nhận, không cộng dồn. Bấm vào là vào bài gồm 4 màn: phần 1 học 10 từ bằng hai màn cột 5–5 (xem các cặp Anh – Việt, bấm "Xáo trộn" rồi ghép), phần 2 nghe bằng hai màn cột nghe 5–5. Xong cả 4 màn thì nhận 10 từ vào từ điển ở cấp "Đã học" (ghép sai vẫn nhận), tính vào số từ mới hôm nay và chuỗi ngày. Thoát giữa chừng thì rương còn nguyên, lần sau gặp lại đúng 10 từ đó và làm lại từ đầu.
+  - 10 từ lấy ngẫu nhiên từ Kho từ, trong trình độ thấp nhất còn từ (hết A1 mới sang A2…), chỉ lấy từ chưa có trong từ điển. Hết 3.600 từ thì không còn rương.
 - Mỗi bài có 3 sao = 3 phần, chạm vào sao để học phần đó, hoặc bấm nút trên thẻ để học phần tiếp theo:
   1. **Từ vựng** (10 từ, chia 2 đợt, mỗi đợt 5 từ). Mỗi đợt: hình và từ tiếng Anh, chọn 1 trong 2 nghĩa (nghĩa sai lấy ngẫu nhiên trong 9 từ còn lại của bài) → cột 5–5 (xem các cặp rồi bấm "Xáo trộn" để ghép) → nghe, chọn 1 trong 4 từ. Xong 2 đợt thì xáo cả 10 từ: 5 từ để nghe rồi nói theo, 5 từ còn lại để nghe rồi viết lên các gạch.
-  2. **Ngữ pháp** (mỗi bài một cấu trúc, câu có từ đơn giản trước): thẻ giới thiệu → 5 câu chọn từ điền vào chỗ khuyết, luôn khuyết đúng điểm ngữ pháp đang học → 5 câu xếp từ → 2 câu tự viết từ tiếng Việt sang tiếng Anh.
+  2. **Ngữ pháp** (mỗi bài một cấu trúc, câu có từ đơn giản trước): thẻ giới thiệu → 5 câu chọn từ điền vào chỗ khuyết, luôn khuyết đúng điểm ngữ pháp đang học → 5 câu xếp từ → 2 câu tự viết từ tiếng Việt sang tiếng Anh. Bài C1 và C2 (116–165) không có cấu trúc mới: phần này ôn lại một cấu trúc cũ (ghi "Ôn: …"), bài số n ôn cấu trúc của bài n − 50; học các bài này không làm hạ cấp ngữ pháp đã có.
   3. **Thực hành** (dùng từ của bài trong cấu trúc của bài): cột nghe 5–5 → 5 câu xếp từ → hội thoại ngắn, máy nói trước, bạn nói 2 câu → 2 câu tự viết.
 - Cả 3 phần đều kết thúc bằng việc làm lại các câu đã sai (mỗi câu một lần), trừ các bài cột 5–5. Câu nói đã bấm "Bỏ qua" không bị hỏi lại.
 - Câu xếp và câu tự viết chấp nhận nhiều cách viết đúng (đổi chỗ từ chỉ thời gian…). Viết đúng nhưng khác câu mẫu thì app hiện thêm câu mẫu.
@@ -97,7 +100,7 @@ Phần Nói đã được nới cho dễ đạt hơn: app xét tới 5 kết qu�
 - Khung hỏi chuyện chỉ hiện tiếng Anh ở mọi trình độ (cả câu hỏi, nút bấm, thẻ manh mối); nghĩa tiếng Việt chỉ hiện khi bấm nút dịch hoặc chạm vào từ.
 - Thoát giữa chừng thì lần sau vào tiếp đúng chỗ. Vụ đã giải chơi lại được mà không mất dấu "ĐÃ GIẢI". Chơi vụ án không làm đổi cấp của từ vựng.
 
-**Khác**: nạp từ bên ngoài (dán danh sách hoặc file .txt/.csv), sao lưu và khôi phục bằng mã, nhắc học mỗi ngày, âm thanh hiệu ứng, rung, tốc độ đọc, chọn bộ nhận giọng nói và thử micro (Cài đặt → Giọng nói), nhập khóa AI (Cài đặt → Trợ lý AI).
+**Khác**: nạp từ bên ngoài (dán danh sách hoặc file .txt/.csv; từ có sẵn trong bài học hay trong Kho từ thì dùng luôn từ đó, có đủ phiên âm và loại từ, không tạo bản trùng), sao lưu và khôi phục bằng mã, nhắc học mỗi ngày, âm thanh hiệu ứng, rung, tốc độ đọc, chọn bộ nhận giọng nói và thử micro (Cài đặt → Giọng nói), nhập khóa AI (Cài đặt → Trợ lý AI).
 
 ## 3. Chạy thử trên máy tính
 
@@ -112,17 +115,22 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 
 | Thư mục / file | Việc của nó |
 |---|---|
-| `www/js/content/a0.js`, `a1.js` | Nội dung từng cấp: từ, câu ví dụ, hội thoại, câu hỏi nói, ngữ pháp |
-| `www/js/content/drills.js` | Câu luyện của sao 2 và sao 3 cho 25 cấu trúc ngữ pháp: chỗ khuyết, đáp án sai, các cách viết khác cũng đúng, hội thoại ngắn (tự viết) |
+| `www/js/content/a0.js`, `a1.js` | Nội dung bài 1–25 (viết tay): từ, câu ví dụ, hội thoại, câu hỏi nói, ngữ pháp |
+| `www/js/content/a2.js`, `b1.js`, `b2.js`, `c1.js`, `c2.js` | Nội dung bài 26–165, cùng cấu trúc. **Tạo tự động** từ thư mục `data/` (mục 5), không sửa tay |
+| `www/js/content/bank.js` | Kho từ: 3.600 từ (mã `K0001`–`K3600`) có nghĩa, phiên âm, loại từ, trình độ; không có câu ví dụ và ảnh. Tạo tự động từ `data/excel.json` |
+| `data/excel.json` | Dữ liệu lấy từ file Excel "5000 từ và ngữ pháp A2–C2": tên bài, từ, nghĩa, phiên âm, loại từ, ngữ pháp, kho từ |
+| `data/noi-dung/*.txt` | Phần viết thêm cho bài 26–165: câu ví dụ chia cụm, emoji, hội thoại, câu hỏi nói, bài đọc, câu luyện của sao 2 và sao 3 |
+| `www/js/content/drills.js` | Câu luyện của sao 2 và sao 3 cho 115 cấu trúc ngữ pháp, và câu luyện riêng của 50 bài C1–C2 (ghi theo mã bài, ví dụ `C1-116`): chỗ khuyết, đáp án sai, các cách viết khác cũng đúng, hội thoại ngắn (tự viết). Phần của bài 26–165 nằm giữa hai dòng đánh dấu và được tạo tự động |
 | `www/js/content/readings.js` | Đoạn văn liền mạch, câu hỏi đọc hiểu (từ bản 2.4.2 chưa có màn nào mở) và hội thoại của từng bài (tự viết) |
 | `www/js/content/talks.js` | Hội thoại nhập vai cho phần Nói – Khó (tự viết, dài dần theo cấp độ) |
 | `www/js/content/pos.js` | Loại từ của từng từ (danh từ, động từ, tính từ…) |
 | `www/js/content/cases-a0.js` … `cases-c2.js` | 14 vụ án, mỗi trình độ một file 2 vụ (tự viết). Mỗi vụ có phần `truth` ghi sự thật (thủ phạm, lý do, cách làm, ai ở đâu lúc mấy giờ, vì sao suy ra được), rồi tới lời kể, nhân vật, câu hỏi, manh mối, đoạn kết và bảng nghĩa `gloss` |
 | `www/js/content/cases-gloss.js` | Nghĩa của các từ hay gặp trong vụ án từ A2 trở lên (app chưa có từ điển cho các cấp này) |
 | `www/js/core.js` | Lưu tiến độ, 5 mức ghi nhớ, từ viết tắt (`fullText` viết đủ, `shortText` viết tắt tự nhiên, `matchWritten` so câu người học gõ), giọng đọc, nhận diện giọng nói (Android + Vosk), âm thanh, rung |
-| `www/js/gen.js` | Tạo bài đọc, đoạn điền từ, đoạn nghe, câu hỏi từ những gì đã học; chọn câu nào viết tắt theo bài (`shortShare`, `shortSome`) |
+| `www/js/gen.js` | Chọn câu luyện của từng bài; tạo bài đọc, đoạn điền từ, đoạn nghe, câu hỏi từ những gì đã học; chọn câu nào viết tắt theo bài (`shortShare`, `shortSome`) |
 | `www/js/exercises.js` | Vẽ từng dạng bài và hàm tạo bài |
 | `www/js/flows.js` | Các luồng học: bài mới, ôn từ vựng, ôn ngữ pháp, bài đọc, màn kết quả |
+| `www/js/chest.js` | Rương thưởng mỗi ngày: hình vẽ, nút ở Trang chủ, 4 màn học và màn nhận từ. Cách chọn từ và nhận thưởng nằm ở `core.js` (`chestWords`, `claimChest`) |
 | `www/js/cases.js` | Vụ án: luật chơi (mở khóa câu hỏi, đủ manh mối, biến cố), kể tin nhắn, hỏi chuyện, Sổ manh mối, giải mã, lưu chỗ đang chơi |
 | `www/js/ai.js` | Bài tập tự chọn bằng AI: hộp tạo bài, gọi Claude, kiểm tra bài AI trả về, lưu bài, dịch câu khi chạm, ghi số token, trang nhập khóa. Phần gọi Claude và ghi token dùng chung cho Bài tập kiểm tra |
 | `www/js/exam.js` | Bài tập kiểm tra: màn chính, hộp chọn, chọn từ theo cấp, gọi AI soạn đề, kiểm tra đề AI trả về, 4 phần thi, đồng hồ đếm ngược, chấm điểm, màn kết quả, xem lại, lịch sử 20 lần |
@@ -131,31 +139,38 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 | `www/js/ui.js`, `app.js` | Thành phần dùng chung, điều hướng, nút Back |
 | `www/css/app.css` | Giao diện và hiệu ứng chuyển động (băng kết quả trồi lên có mép gợn sóng và giấy màu, vệt sáng trên đáp án đúng, chuyển câu trượt ngang, tia chớp khi đúng liên tiếp 5, 10, 15… câu, thẻ số liệu bật lần lượt ở màn kết quả, chữ sáng dần theo lời đọc) |
 | `www/fonts/` | Font Nunito (có dấu tiếng Việt, giấy phép OFL) |
-| `www/img/pic/` | 74 biểu tượng giao diện vẽ phẳng 2D cùng phong cách với ảnh từ vựng (chế độ ôn, độ khó, biểu tượng bài học, cúp, ngọn lửa, cài đặt, thông báo…). Chữ có emoji trong app tự được thay bằng hình này |
-| `www/img/art/` | 250 ảnh minh họa phẳng 2D tự vẽ cho cả 250 từ (màu tươi, khối tròn, không viền; dàn nhân vật riêng của app: Lan, Nam, bố, mẹ, ông, bà, em bé). Thứ trong tuần là tờ lịch đúng ngày, số đếm kèm đồ vật, màu là vệt sơn, bộ phận cơ thể có vòng khoanh… |
+| `www/img/pic/` | 192 biểu tượng giao diện vẽ phẳng 2D cùng phong cách với ảnh từ vựng (chế độ ôn, độ khó, biểu tượng bài học, cúp, ngọn lửa, cài đặt, thông báo…). Chữ có emoji trong app tự được thay bằng hình này |
+| `www/img/art/` | 1.650 ảnh minh họa phẳng 2D tự vẽ cho mọi từ của 165 bài (màu tươi, khối tròn, không viền; dàn nhân vật riêng của app: Lan, Nam, bố, mẹ, ông, bà, em bé). Thứ trong tuần là tờ lịch đúng ngày, số đếm kèm đồ vật, màu là vệt sơn, bộ phận cơ thể có vòng khoanh… |
 | `www/img/case/` | 14 bìa vụ án và 52 chân dung nhân vật, vẽ phẳng 2D cùng phong cách |
 | `www/js/content/art.js` | Danh sách từ đã có ảnh minh họa riêng (tạo tự động) |
-| `www/js/content/pics.js` | Danh sách emoji đã có ảnh 3D (emoji không có ảnh thì app hiện emoji chữ như cũ) |
-| `scripts/validate-course.mjs` | Kiểm tra nội dung (chạy `npm run check`) |
+| `www/js/content/pics.js` | Danh sách emoji đã có hình vẽ (emoji không có ảnh thì app hiện emoji chữ như cũ) |
+| `scripts/import-excel.py` | Đọc file Excel, kiểm tra mã và ghi ra `data/excel.json` (chạy: `python3 -I scripts/import-excel.py <file.xlsx>`, cần openpyxl) |
+| `scripts/build-content.mjs`, `content-source.mjs` | Ghép `data/excel.json` với `data/noi-dung/*.txt` thành các file trong `www/js/content` (chạy: `npm run build:content`). `npm run check` báo lỗi nếu file tạo ra không còn khớp với nguồn |
+| `scripts/print-excel.py` | In từ và ngữ pháp của một số bài để tiện viết nội dung (chạy: `python3 -I scripts/print-excel.py 41 55`) |
+| `scripts/validate-course.mjs` | Kiểm tra nội dung (chạy `npm run check`): mỗi bài đủ 10 từ và đủ câu luyện, không trùng từ giữa các bài và kho, câu chỉ dùng từ được phép, mọi từ có nghĩa và phiên âm; nhắc các từ và bài còn thiếu hình |
 | `scripts/check-cases.mjs` | Kiểm tra 14 vụ án (chạy cùng `npm run check`): đủ số tin, nhân vật, câu hỏi và độ dài câu theo trình độ; đúng 1 thủ phạm; thử hết mọi thứ tự hỏi xem có câu nào bị khóa mãi không; mọi từ đều có nghĩa; đủ hình. `node scripts/check-cases.mjs --clues c-b1-1` in riêng các manh mối để đọc lại |
 | `scripts/test-speech.mjs` | Kiểm thử tự động bộ chấm đọc từ và câu và phần bật micro (chạy `npm test`) |
 | `scripts/test-levels.mjs` | Kiểm thử quy tắc lên cấp theo 3 kỹ năng, mốc chặn, nhảy cấp, chuyển dữ liệu cũ (chạy `npm test`) |
-| `scripts/test-lesson.mjs` | Kiểm thử quy trình 3 sao của cả 25 bài: đúng thứ tự, đúng số câu, đúng từ, câu sai được làm lại ở cuối, đáp án sai không thành câu đúng; từ viết tắt được chấm đúng (có hay không có dấu ') và tăng dần theo bài (chạy `npm test`) |
-| `scripts/test-ai.mjs` | Kiểm thử phần đọc bài AI trả về (ô trống, câu hỏi hỏng), khuôn trả lời, mức trần token, lời nhắc gửi AI, dịch khi chạm (lấy lại nghĩa đã lưu, báo khi mất mạng) và câu ôn ngữ pháp của cả 25 cấu trúc (chạy `npm test`, không cần mạng) |
+| `scripts/test-lesson.mjs` | Kiểm thử quy trình 3 sao của cả 165 bài: đúng thứ tự, đúng số câu, đúng từ, câu sai được làm lại ở cuối, đáp án sai không thành câu đúng; từ viết tắt được chấm đúng (có hay không có dấu ') và tăng dần theo bài (chạy `npm test`) |
+| `scripts/test-bank.mjs` | Kiểm thử Kho từ, nạp từ và rương thưởng: chọn từ, thoát giữa chừng, nhận xong, sang ngày mới, bỏ vài ngày, sao lưu rồi khôi phục, giữ nguyên dữ liệu của bản cũ (chạy `npm test`) |
+| `scripts/test-ai.mjs` | Kiểm thử phần đọc bài AI trả về (ô trống, câu hỏi hỏng), khuôn trả lời, mức trần token, lời nhắc gửi AI, dịch khi chạm (lấy lại nghĩa đã lưu, báo khi mất mạng) và câu ôn ngữ pháp của cả 115 cấu trúc (chạy `npm test`, không cần mạng) |
 | `scripts/test-exam.mjs` | Kiểm thử Bài tập kiểm tra: chọn từ theo cấp, lời nhắc và khuôn trả lời gửi AI, kiểm tra đề AI trả về, tách câu phần Nói, chấm phần Viết, tính điểm, lịch sử, số lần gọi AI và mức trần token (dùng AI giả, chạy `npm test`, không cần mạng) |
-| `scripts/flat/`, `scripts/make-art.mjs` | Bộ vẽ tranh phẳng (`kit.mjs`: bảng màu, nhân vật, dáng người; `objs.mjs`: đồ vật dùng chung; `s01`…`s21.mjs`: cảnh của từng nhóm 5 bài) và chương trình xuất ảnh (chạy: `node scripts/make-art.mjs --sheet xem-truoc.png`, cần Playwright) |
+| `scripts/flat/`, `scripts/make-art.mjs` | Bộ vẽ tranh phẳng (`kit.mjs`: bảng màu, nhân vật, dáng người; `objs.mjs`, `lib*.mjs`: đồ vật, con vật, cảnh dùng chung; `s01`…`s21.mjs`: cảnh của bài 1–25; `a2a`…`c2c.mjs`: cảnh của bài 26–165) và chương trình xuất ảnh, chỉ vẽ từ chưa có ảnh (chạy: `node scripts/make-art.mjs`, cần Playwright; vẽ lại một từ: `--only lion`, xem trước: `--sheet xem-truoc.png`) |
 | `scripts/flat/case-covers.mjs`, `case-faces.mjs`, `scripts/make-cases.mjs` | Tranh bìa, chân dung của các vụ án và chương trình xuất ảnh (chạy: `node scripts/make-cases.mjs`, cần Playwright) |
-| `scripts/make-pics.mjs` | Chép ảnh 3D cho mọi emoji app đang dùng và tạo `pics.js` |
+| `scripts/make-pics.mjs` | Xuất hình cho mọi emoji app đang dùng (vẽ trong `scripts/flat/icons.mjs`, `icons2.mjs`) và tạo `pics.js` |
 | `scripts/make-icons.py` | Vẽ biểu tượng app và màn hình chào |
 | `docs/PROMPT_TAO_NOI_DUNG.md` | Mẫu lệnh để AI viết thêm bài |
 
-## 5. Thêm bài học mới (A2 trở đi)
+## 5. Sửa hoặc thêm bài học
 
-1. Tạo file `www/js/content/a2.js` theo mẫu `a1.js` (dùng lệnh trong `docs/PROMPT_TAO_NOI_DUNG.md` để AI viết).
-2. Thêm dòng `<script src="js/content/a2.js"></script>` vào `www/index.html` trước `cases-gloss.js`, và thêm `'a2.js'` vào danh sách file trong `scripts/validate-course.mjs`. Soạn câu luyện của cấu trúc mới (`g26`…) vào `www/js/content/drills.js` (cách viết ghi ở đầu file).
-3. Vẽ cảnh cho từ mới trong `scripts/flat/` rồi chạy `node scripts/make-art.mjs` (chương trình báo lỗi nếu còn từ chưa có cảnh). Nếu mã nguồn dùng emoji giao diện mới, vẽ thêm hình trong `scripts/flat/icons.mjs` rồi chạy `node scripts/make-pics.mjs` (cũng báo lỗi nếu thiếu hình).
-4. Chạy `npm run check` và `npm test`. Bộ kiểm tra báo lỗi nếu câu nào dùng từ chưa học, cụm ghép câu không khớp, bài không đủ 10 từ, từ bị lặp…; `npm test` kiểm tra bộ chấm đọc.
-5. Đẩy mã lên nhánh làm việc. GitHub tự đóng gói APK mới.
+Bài 26–165 và Kho từ được tạo tự động từ thư mục `data/`, đừng sửa thẳng các file `a2.js`…`c2.js`, `bank.js`.
+
+1. **Đổi từ, nghĩa, phiên âm, ngữ pháp**: sửa file Excel rồi chạy `python3 -I scripts/import-excel.py <file.xlsx>`. Giữ nguyên số bài và các mã (`L26-1`, `g26`, `K0001`…) để người đang học không mất tiến độ.
+2. **Đổi câu ví dụ, hội thoại, bài đọc, câu luyện**: sửa file trong `data/noi-dung/`. Cách viết ghi ở đầu `scripts/content-source.mjs`; muốn nhờ AI viết thì dùng mẫu lệnh trong `docs/PROMPT_TAO_NOI_DUNG.md`.
+3. Chạy `npm run build:content` để tạo lại các file trong `www/js/content`.
+4. Từ mới thì vẽ cảnh trong `scripts/flat/` rồi chạy `node scripts/make-art.mjs`. Biểu tượng bài học mới thì vẽ trong `scripts/flat/icons2.mjs` rồi chạy `node scripts/make-pics.mjs`. Từ chưa có ảnh vẫn học được, app tạm hiện emoji.
+5. Chạy `npm run check` và `npm test`. Bộ kiểm tra báo lỗi nếu câu nào dùng từ chưa học, cụm ghép câu không khớp, bài không đủ 10 từ, từ bị lặp…
+6. Đẩy mã lên nhánh làm việc. GitHub tự đóng gói APK mới.
 
 **Thêm hoặc sửa vụ án**: sửa file `www/js/content/cases-<trình độ>.js`. Viết phần `truth` trước, rồi mới viết lời khai cho khớp. Nhân vật hay vụ mới thì vẽ thêm trong `scripts/flat/case-faces.mjs`, `case-covers.mjs` và chạy `node scripts/make-cases.mjs`. Sau đó chạy `npm run check`: bộ kiểm tra chỉ ra câu quá dài, từ chưa có nghĩa, câu hỏi không bao giờ mở được… Giữ nguyên mã câu hỏi (`q1`…) và mã manh mối (`k1`…) thì người đang chơi dở không mất tiến độ.
 
@@ -163,7 +178,7 @@ Mở `http://localhost:8080`, bấm F12 rồi chọn chế độ điện thoại
 
 - Cài đặt → Giọng nói có 3 lựa chọn: **Tự động** (mặc định), **Android**, **Vosk**, kèm nút thử micro và lỗi gần nhất nếu có.
 - Bộ nhận giọng của Android (qua plugin mã nguồn mở `@capacitor-community/speech-recognition`): nhanh và chính xác. Cần mạng, trừ khi máy đã tải gói tiếng Anh ngoại tuyến (Cài đặt điện thoại → Google → Giọng nói / Nhận dạng giọng nói ngoại tuyến).
-- Vosk: khi đóng gói, quy trình trên GitHub tải mô hình tiếng Anh nhỏ (khoảng 40 MB, file `model/model.tgz`; không dùng đuôi `.tar.gz` vì công cụ đóng gói Android tự giải nén và đổi tên file `.gz`) và đưa vào APK, nên chạy không cần mạng; lần đầu mở mất 10–30 giây. Máy chỉ nghe theo bộ từ của khóa học nên nhận đúng hơn với người mới học.
+- Vosk: khi đóng gói, quy trình trên GitHub tải mô hình tiếng Anh nhỏ (khoảng 40 MB, file `model/model.tgz`; không dùng đuôi `.tar.gz` vì công cụ đóng gói Android tự giải nén và đổi tên file `.gz`) và đưa vào APK, nên chạy không cần mạng; lần đầu mở mất 10–30 giây. Máy chỉ nghe theo các từ trong từ điển của bạn, từ của bài đang mở và hội thoại liên quan (không nạp cả 5.000 từ) nên nhận đúng hơn.
 - Chế độ Tự động dùng Android trước, lỗi thì chuyển sang Vosk. Vosk chỉ được mở sẵn khi máy không có bộ nhận của Android, để app không bị nặng.
 - Chống lỗi micro "vừa bật đã tắt": trước khi nghe, app tắt giọng đọc và chờ một chút để micro rảnh; nếu bộ nhận của Android báo đang bận, hoặc vừa bật (dưới 1,5 giây) đã báo không nghe thấy, thì app tự bật lại một lần; vẫn bận thì nhắc bạn chạm lại (không chuyển hẳn sang Vosk). Mới bật micro dưới 0,8 giây thì chạm thêm không làm tắt micro (tránh chạm đúp). Nếu bộ nhận treo, app tự dừng sau thời gian nghe tối đa.
 - Nếu bản cài không có mô hình hoặc micro bị chặn, phần nói vẫn chạy và cho bạn tự đánh giá "Tôi đọc đúng / Chưa đúng".
@@ -222,7 +237,7 @@ Khi tạo bài: app tự chọn tối đa 10 từ ở cấp Đã thuộc và Th�
 
 ## 9. Giới hạn hiện tại
 
-- Có A0 (10 bài) và A1 (15 bài): 250 từ, 25 điểm ngữ pháp, 14 vụ án. Bài học A2–C2 sẽ thêm theo mục 5; riêng Vụ án đã có đủ A0–C2.
+- Có đủ 165 bài từ A0 đến C2 (1.650 từ, 115 cấu trúc ngữ pháp), 3.600 từ trong Kho từ và 14 vụ án. Từ của Kho từ không có câu ví dụ và không có ảnh.
 - Vụ án dùng giọng đọc có sẵn của điện thoại, giọng nam và nữ chỉ khác nhau ở độ cao.
 - Điểm Bài tập kiểm tra chỉ là ước lượng trong app: điểm Nói dựa vào bộ nhận giọng nói, phần Viết không chấm ngữ pháp (trừ khi bấm nhờ AI nhận xét). Cần internet để soạn đề.
 - Gỡ ứng dụng là mất tiến độ, hãy dùng "Sao lưu và khôi phục" trước khi đổi máy. Khóa AI cũng không nằm trong mã sao lưu, đổi máy thì nhập lại.

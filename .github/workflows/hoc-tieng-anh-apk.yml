@@ -109,7 +109,7 @@ jobs:
           key: hta-signing-v1
 
       - name: Đánh số phiên bản và gắn khóa ký
-        # Mã cập nhật (versionCode) là số lần đóng gói, luôn tăng để cài đè được. Tên bản: 2.4.0, 2.4.1…
+        # Mã cập nhật (versionCode) là số lần đóng gói, luôn tăng để cài đè được. Tên bản: 2.5.0, 2.5.1…
         env:
           HTA_KEYSTORE_B64: ${{ secrets.HTA_KEYSTORE_B64 }}
         run: |
@@ -136,7 +136,7 @@ jobs:
           p = pathlib.Path('android/app/build.gradle')
           s = p.read_text(encoding='utf-8')
           s = re.sub(r'versionCode \d+', 'versionCode ' + n, s, count=1)
-          s = re.sub(r'versionName "[^"]*"', 'versionName "2.4.' + str(int(n) - 27) + '"', s, count=1)  # tên bản 2.4.0 là lần đóng gói thứ 27
+          s = re.sub(r'versionName "[^"]*"', 'versionName "2.5.' + str(int(n) - 31) + '"', s, count=1)  # tên bản 2.5.0 là lần đóng gói thứ 31
           s = re.sub(r'applicationId "[^"]*"', 'applicationId "' + os.environ['APP_ID'] + '"', s, count=1)
           ks = os.environ['HTA_KEYSTORE']
           s = s.replace('android {', """android {
