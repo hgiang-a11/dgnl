@@ -3558,6 +3558,165 @@
         ['B', 'We will have crossed it by the time you wake up!', 'Lúc bạn thức dậy thì chúng mình đã vượt qua nó rồi!'],
       ],
     },
+    // 116. Tài chính (ôn g66)
+    'C1-116': {
+      mix: [
+        ['Dividends [are] paid by the company every month.', 'Cổ tức được công ty trả mỗi tháng.', 'is/do/have'],
+        ["This currency isn't [used] by tourists.", 'Loại tiền này không được du khách sử dụng.', 'use/using/uses'],
+        ['The revenue is [written] on the first page.', 'Doanh thu được ghi ở trang đầu tiên.', 'write/writing/wrote'],
+        ['Our biggest assets are [kept] in the bank.', 'Những tài sản lớn nhất của chúng tôi được giữ trong ngân hàng.', 'keep/keeping/keeps'],
+        ['The audit is [done] by a very careful woman.', 'Cuộc kiểm toán được một người phụ nữ rất cẩn thận thực hiện.', 'do/doing/did'],
+        ['Is the stock market [closed] on Sundays?', 'Thị trường chứng khoán có đóng cửa vào Chủ nhật không?', 'close/closing/closes'],
+        ["Many products aren't [sold] during a recession.", 'Trong thời kỳ suy thoái, nhiều sản phẩm không bán được.', 'sell/selling/sells'],
+        ["A loan isn't an asset. It is [called] a liability.", 'Khoản vay không phải là tài sản. Nó được gọi là khoản nợ.', 'call/calling/calls'],
+        ['Because of inflation, prices [are] changed every week.', 'Vì lạm phát, giá cả được thay đổi mỗi tuần.', 'is/do/have'],
+      ],
+      talk: [
+        ['A', 'Why is everything so expensive now?', 'Sao bây giờ cái gì cũng đắt thế?'],
+        ['B', 'It is called inflation. Prices are changed every week!', 'Đó gọi là lạm phát. Tuần nào giá cũng đổi!'],
+        ['A', 'Is your money kept in the bank?', 'Tiền của bạn có gửi trong ngân hàng không?'],
+        ['B', 'No, my biggest asset is kept under my bed!', 'Không, tài sản lớn nhất của mình được giấu dưới gầm giường!'],
+      ],
+    },
+    // 117. Lãnh đạo (ôn g67)
+    'C1-117': {
+      mix: [
+        ['She enjoys [collaborating] with young designers.', 'Cô ấy thích hợp tác với các nhà thiết kế trẻ.', 'collaborate/to collaborate/collaborated'],
+        ['He avoids [delegating] important work.', 'Anh ấy tránh giao những việc quan trọng cho người khác.', 'delegate/to delegate/delegated'],
+        ['Do you mind [summarizing] the strategy again?', 'Bạn tóm tắt lại chiến lược được không?', 'summarize/to summarize/summarized'],
+        ["We can't keep [restructuring] the company every year.", 'Chúng ta không thể năm nào cũng tái cơ cấu công ty.', 'restructure/to restructure/restructured'],
+        ['They finished [discussing] the new objectives at noon.', 'Họ thảo luận xong các mục tiêu mới lúc trưa.', 'discuss/to discuss/discussed'],
+        ["You can't reach a consensus without [listening].", 'Bạn không thể đạt được sự đồng thuận nếu không lắng nghe.', 'listen/to listen/listened'],
+        ["He doesn't mind [being] accountable for his mistakes.", 'Anh ấy không ngại chịu trách nhiệm về lỗi của mình.', 'be/to be/is'],
+        ['She keeps [taking] the initiative in every meeting.', 'Cuộc họp nào cô ấy cũng chủ động.', 'take/to take/took'],
+        ["I don't enjoy [reading] books on leadership.", 'Tôi không thích đọc sách về lãnh đạo.', 'read/to read/reads'],
+      ],
+      talk: [
+        ['A', "What is your team's strategy?", 'Chiến lược của nhóm bạn là gì?'],
+        ['B', 'We avoid working late, and we collaborate every morning.', 'Bọn mình tránh làm khuya, và sáng nào cũng hợp tác với nhau.'],
+        ['A', 'Do you mind being accountable for everything?', 'Bạn có ngại chịu trách nhiệm mọi thứ không?'],
+        ['B', 'No, I enjoy it. That is leadership!', 'Không, mình thích thế. Đó mới là lãnh đạo!'],
+      ],
+    },
+    // 118. Khởi nghiệp (ôn g68)
+    'C1-118': {
+      mix: [
+        ['I will call you when the patent [arrives].', 'Tôi sẽ gọi cho bạn khi bằng sáng chế được gửi đến.', 'will arrive/arrived/arriving'],
+        ["We won't launch it until the prototype [works].", 'Chúng tôi sẽ không ra mắt nó cho đến khi nguyên mẫu chạy được.', 'will work/worked/working'],
+        ['As soon as the startup [has] money, it will hire you.', 'Ngay khi công ty khởi nghiệp có tiền, họ sẽ tuyển bạn.', 'will have/had/having'],
+        ['The entrepreneur will rest after he [finishes] this venture.', 'Nhà khởi nghiệp sẽ nghỉ ngơi sau khi xong dự án này.', 'will finish/finishing/finish'],
+        ['We will launch it before our competitor [finds] this niche.', 'Chúng ta sẽ ra mắt nó trước khi đối thủ tìm ra thị trường ngách này.', 'will find/found/finding'],
+        ["She won't buy the franchise until she [reads] the contract.", 'Cô ấy sẽ không mua nhượng quyền cho đến khi đọc hợp đồng.', 'will read/reading/to read'],
+        ['When they [have] a breakthrough, everyone will know.', 'Khi họ có bước đột phá, ai cũng sẽ biết.', 'will have/had/having'],
+        ['We [will] have a party when this innovation works.', 'Chúng ta sẽ mở tiệc khi sự đổi mới này thành công.', 'are/have/do'],
+      ],
+      talk: [
+        ['A', 'When will your startup launch its first product?', 'Khi nào công ty bạn ra mắt sản phẩm đầu tiên?'],
+        ['B', 'We will launch it as soon as the prototype works.', 'Bọn mình sẽ ra mắt ngay khi nguyên mẫu chạy được.'],
+        ['A', 'Are you worried because of your competitors?', 'Bạn có lo vì các đối thủ không?'],
+        ['B', "No, they won't find our niche until it is too late!", 'Không, lúc họ tìm ra thị trường ngách của bọn mình thì đã quá muộn!'],
+      ],
+    },
+    // 119. Tranh luận (ôn g69)
+    'C1-119': {
+      mix: [
+        ['Could you tell me when the debate [starts]?', 'Bạn cho tôi hỏi khi nào cuộc tranh luận bắt đầu được không?', 'does start/start/did start'],
+        ['Do you know why they [had] an argument?', 'Bạn có biết vì sao họ đã cãi nhau không?', 'did have/having/has'],
+        ["I don't know who [refuted] his theory.", 'Tôi không biết ai đã bác bỏ lý thuyết của ông ấy.', 'did refute/refute/refuting'],
+        ['Could you tell me what your perspective [is]?', 'Bạn cho tôi biết góc nhìn của bạn là gì được không?', 'are/does/be'],
+        ['I want to know if this assumption [is] true.', 'Tôi muốn biết giả định này có đúng không.', 'are/does/be'],
+        ['Do you know how she [persuaded] him?', 'Bạn có biết cô ấy đã thuyết phục anh ấy thế nào không?', 'did persuade/persuading/persuade'],
+        ["I can't tell you [if] they will find a compromise.", 'Tôi không thể nói liệu họ có tìm được thỏa hiệp hay không.', 'what/did/do'],
+        ['Do you know [where] the controversy started?', 'Bạn có biết sự tranh cãi bắt đầu từ đâu không?', 'what/who/which'],
+        ["I don't know why he [contradicts] me every day.", 'Tôi không biết vì sao ngày nào anh ấy cũng nói trái ý tôi.', 'does contradict/contradict/contradicting'],
+      ],
+      talk: [
+        ['A', 'Could you tell me why you are smiling?', 'Bạn cho mình biết vì sao bạn cười được không?'],
+        ['B', 'I have just won the debate with my sister!', 'Mình vừa thắng cuộc tranh luận với chị mình!'],
+        ['A', 'Do you know how you persuaded her?', 'Bạn có biết mình đã thuyết phục chị ấy thế nào không?'],
+        ['B', "Yes. She was sleeping, so she couldn't contradict me!", 'Có. Lúc đó chị ấy đang ngủ nên không cãi lại được!'],
+      ],
+    },
+    // 120. Truyền thông (ôn g70)
+    'C1-120': {
+      mix: [
+        ['At nine, the reporters were [waiting] for the press conference.', 'Lúc chín giờ, các phóng viên đang chờ buổi họp báo.', 'waited/wait/waits'],
+        ['I [was] reading an editorial at that time.', 'Lúc đó tôi đang đọc một bài xã luận.', 'were/am/did'],
+        ["She wasn't [writing] for a tabloid last year.", 'Năm ngoái cô ấy không viết cho báo lá cải.', 'write/wrote/writes'],
+        ['They were [watching] the coverage all night.', 'Họ đã xem đưa tin suốt đêm.', 'watched/watch/watches'],
+        ["We weren't [talking] to a credible witness.", 'Lúc đó chúng tôi không nói chuyện với một nhân chứng đáng tin.', 'talk/talked/talks'],
+        ['The king was [using] propaganda during the battle.', 'Nhà vua đã dùng sự tuyên truyền trong suốt trận chiến.', 'use/used/uses'],
+        ['Last night, misinformation [was] spreading very quickly.', 'Tối qua thông tin sai lệch lan rất nhanh.', 'were/did/has'],
+        ['The journalists were [discussing] censorship when I arrived.', 'Khi tôi đến, các nhà báo đang thảo luận về sự kiểm duyệt.', 'discuss/discussed/discusses'],
+        ["I wasn't [laughing] at your bias.", 'Lúc đó tôi không cười sự thiên vị của bạn.', 'laugh/laughed/laughs'],
+      ],
+      talk: [
+        ['A', 'What were you doing at the press conference?', 'Bạn làm gì ở buổi họp báo vậy?'],
+        ['B', 'I was asking the minister a question.', 'Mình đang hỏi bộ trưởng một câu.'],
+        ['A', 'Did he give you a credible answer?', 'Ông ấy có trả lời bạn đáng tin không?'],
+        ['B', 'No, he was reading a tabloid!', 'Không, ông ấy đang đọc báo lá cải!'],
+      ],
+    },
+    // 121. Vấn đề xã hội (ôn g71)
+    'C1-121': {
+      mix: [
+        ['It takes two hours [to cook] for the homeless.', 'Mất hai tiếng để nấu ăn cho người vô gia cư.', 'cook/cooking/cooked'],
+        ['It [took] the refugees ten days to cross the desert.', 'Những người tị nạn đã mất mười ngày để vượt qua sa mạc.', 'takes/taking/take'],
+        ['How long does it [take] to find a volunteer?', 'Mất bao lâu để tìm được một tình nguyện viên?', 'takes/took/taking'],
+        ['It takes many years [to overcome] poverty.', 'Phải mất nhiều năm mới vượt qua được nghèo đói.', 'overcome/overcoming/overcame'],
+        ["It didn't [take] the charity long to help us.", 'Tổ chức từ thiện đã không mất nhiều thời gian để giúp chúng tôi.', 'took/takes/taking'],
+        ['It took the immigrant a year [to learn] English.', 'Người nhập cư đã mất một năm để học tiếng Anh.', 'learn/learning/learned'],
+        ['It will [take] more than a year to stop discrimination.', 'Sẽ mất hơn một năm để chấm dứt sự phân biệt đối xử.', 'takes/took/taking'],
+        ["It doesn't take long [to read] the new welfare policy.", 'Đọc chính sách phúc lợi mới không mất nhiều thời gian.', 'read/reading/reads'],
+        ['It took them ten years [to write] a law on inequality.', 'Họ đã mất mười năm để viết luật về bất bình đẳng.', 'write/writing/wrote'],
+      ],
+      talk: [
+        ['A', 'How long have you been a volunteer?', 'Bạn làm tình nguyện viên bao lâu rồi?'],
+        ['B', 'For two years. It took me a week to learn everything.', 'Hai năm rồi. Mình mất một tuần để học mọi thứ.'],
+        ['A', 'Is the charity near your home?', 'Tổ chức từ thiện có gần nhà bạn không?'],
+        ['B', 'Yes, it takes me ten minutes to walk to the charity.', 'Có, mình đi bộ đến đó mất mười phút.'],
+      ],
+    },
+    // 122. Tội phạm và pháp luật (ôn g72)
+    'C1-122': {
+      mix: [
+        ['The prosecutor read every document [himself].', 'Công tố viên tự mình đọc từng tài liệu.', 'him/his/he'],
+        ['The thief contradicted [himself] in his testimony.', 'Tên trộm tự mâu thuẫn trong lời khai của mình.', 'him/his/he'],
+        ['She paid the bail [herself].', 'Cô ấy tự trả tiền bảo lãnh.', 'her/hers/she'],
+        ['They smuggled the birds by [themselves].', 'Chúng tự mình buôn lậu những con chim đó.', 'them/their/they'],
+        ["If you are in custody, don't hurt [yourself].", 'Nếu bị tạm giam, đừng tự làm mình bị thương.', 'you/your/yours'],
+        ["I didn't bribe anyone. I won the game [myself].", 'Tôi không hối lộ ai cả. Tôi tự mình thắng trận đấu.', 'me/my/mine'],
+        ['The mother read the verdict [herself].', 'Người mẹ tự mình đọc phán quyết.', 'her/hers/she'],
+        ["The minister wasn't proud of [himself] after the corruption trial.", 'Bộ trưởng không tự hào về bản thân sau phiên tòa tham nhũng.', 'him/his/he'],
+        ["Protect [yourself] from fraud. Don't tell anyone your password.", 'Hãy tự bảo vệ mình khỏi lừa đảo. Đừng nói mật khẩu cho ai.', 'you/your/yours'],
+      ],
+      talk: [
+        ['A', 'Did the suspect have a lawyer?', 'Nghi phạm có luật sư không?'],
+        ['B', 'No, he defended himself at the trial.', 'Không, ông ta tự bào chữa ở phiên tòa.'],
+        ['A', 'And what was the verdict?', 'Thế phán quyết là gì?'],
+        ['B', 'Guilty! He contradicted himself in his testimony.', 'Có tội! Ông ta tự mâu thuẫn trong lời khai của mình.'],
+      ],
+    },
+    // 123. Ngoại giao (ôn g73)
+    'C1-123': {
+      mix: [
+        ["The ambassador didn't ask us [to wait] outside the embassy.", 'Đại sứ không bảo chúng tôi chờ bên ngoài đại sứ quán.', 'wait/waiting/waited'],
+        ['The soldiers told them [not to cross] the border.', 'Những người lính bảo họ không được vượt biên giới.', "don't cross/not cross/not crossing"],
+        ['The diplomat told me [not to talk] to reporters.', 'Nhà ngoại giao bảo tôi đừng nói chuyện với phóng viên.', "don't talk/not talk/not talking"],
+        ["He didn't ask the president [to approve] the treaty.", 'Ông ấy đã không đề nghị tổng thống phê duyệt hiệp ước.', 'approve/approving/approved'],
+        ['The king told his army [to defend] the territory.', 'Nhà vua lệnh cho quân đội bảo vệ lãnh thổ.', 'defend/defending/defended'],
+        ["We aren't asking them [to stop] the sanctions.", 'Chúng tôi không yêu cầu họ dừng lệnh trừng phạt.', 'stop/stopping/stopped'],
+        ["I didn't ask you [to start] an alliance.", 'Tôi đâu có nhờ bạn lập liên minh.', 'start/starting/started'],
+        ['She [told] the army not to attack during the ceasefire.', 'Bà ấy bảo quân đội không được tấn công trong lúc ngừng bắn.', 'said/talked/spoke'],
+        ['The professor asked us [to discuss] sovereignty.', 'Giáo sư yêu cầu chúng tôi thảo luận về chủ quyền.', 'discuss/discussing/discussed'],
+      ],
+      talk: [
+        ['A', 'What did the ambassador say?', 'Đại sứ nói gì vậy?'],
+        ['B', 'She asked us to come to the embassy at nine.', 'Bà ấy mời chúng ta đến đại sứ quán lúc chín giờ.'],
+        ['A', 'Did she tell you to bring your passport?', 'Bà ấy có bảo bạn mang hộ chiếu không?'],
+        ['B', 'Yes, and she told me not to cross the border without it!', 'Có, và bà ấy dặn mình đừng vượt biên giới mà không có nó!'],
+      ],
+    },
   });
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();

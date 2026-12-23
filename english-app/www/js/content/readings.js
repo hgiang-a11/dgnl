@@ -2282,5 +2282,149 @@
       ['Vì sao hai nhà thám hiểm quay về?', 'Vì sợ em ăn hết bánh', 'Vì trời mưa', 'Vì bị lạc', 'Vì mất la bàn'],
     ],
   });
+  R(116, {
+    title: 'Cuộc kiểm toán con heo đất',
+    text: [
+      ["Nam's money is kept in a big plastic pig. The pig is his most important asset.", 'Tiền của Nam được cất trong một con heo nhựa to. Con heo là tài sản quan trọng nhất của cậu.'],
+      ['Every Sunday an audit is done by his little sister, who is extremely careful with coins.', 'Chủ nhật nào em gái cậu, vốn cực kỳ kỹ tính với từng đồng xu, cũng làm một cuộc kiểm toán.'],
+      ['"Your revenue this week is two coins," she says, "but four ice creams were bought. This is a recession!"', '"Doanh thu tuần này của anh là hai đồng xu," cô bé nói, "nhưng anh đã mua bốn cây kem. Đây là suy thoái!"'],
+      ["\"It isn't a recession. It is inflation!\" says Nam. \"Ice cream is getting more expensive every week.\"", '"Đâu phải suy thoái. Là lạm phát đấy!" Nam nói. "Kem tuần nào cũng đắt hơn."'],
+      ['"If you keep eating, the pig will be near bankruptcy by Friday," she says.', '"Anh mà cứ ăn mãi thì đến thứ Sáu con heo phá sản mất," cô bé nói.'],
+      ["She suggests that he wash their neighbors' cars, and Nam agrees.", 'Cô bé gợi ý cậu đi rửa xe cho hàng xóm, và Nam đồng ý.'],
+      ["A month later the pig is so heavy that Nam can't carry it.", 'Một tháng sau, con heo nặng đến nỗi Nam không bê nổi.'],
+      ['His sister receives her first dividend: two big ice creams. "I like this stock market!" she says.', 'Em gái cậu nhận được khoản cổ tức đầu tiên: hai cây kem to. "Em thích thị trường chứng khoán này!" cô bé nói.'],
+    ],
+    qs: [
+      ['Ai kiểm toán con heo đất?', 'Em gái của Nam', 'Mẹ của Nam', 'Cô giáo', 'Nam tự làm'],
+      ['Em gái gợi ý Nam làm gì?', 'Rửa xe cho hàng xóm', 'Bán kem', 'Đi vay tiền', 'Đập con heo'],
+      ['Khoản cổ tức đầu tiên của em gái là gì?', 'Hai cây kem to', 'Hai đồng xu', 'Một con heo mới', 'Một chiếc xe'],
+    ],
+  });
+  R(117, {
+    title: 'Chiến lược dọn phòng',
+    text: [
+      ["Lan's bedroom is extremely dirty, and her mother wants it cleaned by noon.", 'Phòng ngủ của Lan bẩn kinh khủng, và mẹ muốn nó được dọn xong trước trưa.'],
+      ['Lan enjoys making strategies, so she invites Nam, Mai and Minh.', 'Lan thích vạch chiến lược, nên cô bé mời Nam, Mai và Minh đến.'],
+      ['"My vision is a floor without socks," she says. "Our objective is to finish before lunch."', '"Tầm nhìn của mình là một sàn nhà không có tất," cô bé nói. "Mục tiêu của chúng ta là xong trước bữa trưa."'],
+      ['She delegates everything. Nam sweeps, Mai folds the clothes, and Minh carries the books.', 'Việc gì Lan cũng giao cho người khác. Nam quét nhà, Mai gấp quần áo, còn Minh bê sách.'],
+      ['"And you?" asks Nam. "I am accountable for the music!" says Lan.', '"Thế còn cậu?" Nam hỏi. "Mình chịu trách nhiệm phần âm nhạc!" Lan nói.'],
+      ['After ten minutes her friends stop working. They have reached a consensus: this team must be restructured.', 'Mười phút sau, các bạn ngừng tay. Cả nhóm đã nhất trí: đội này phải được tái cơ cấu.'],
+      ['Now Lan sweeps, folds and carries, and her friends enjoy listening to the music.', 'Giờ thì Lan quét, gấp và bê, còn các bạn thì tận hưởng âm nhạc.'],
+      ['At noon her mother opens the door. "What good leadership!" she says. "Lan, you must have worked very hard!"', 'Đến trưa, mẹ mở cửa. "Lãnh đạo giỏi thật!" mẹ nói. "Lan, chắc hẳn con đã làm việc vất vả lắm!"'],
+    ],
+    qs: [
+      ['Mẹ muốn phòng được dọn xong khi nào?', 'Trước trưa', 'Trước tối', 'Ngày mai', 'Cuối tuần'],
+      ['Lúc đầu Lan chịu trách nhiệm việc gì?', 'Âm nhạc', 'Quét nhà', 'Gấp quần áo', 'Bê sách'],
+      ['Các bạn đã nhất trí điều gì?', 'Đội này phải được tái cơ cấu', 'Đi về nhà', 'Đòi trả lương', 'Gọi mẹ của Lan'],
+    ],
+  });
+  R(118, {
+    title: 'Ô cho chó',
+    text: [
+      ['Tom is a young entrepreneur, and he has found a niche: umbrellas for dogs.', 'Tom là một nhà khởi nghiệp trẻ, và cậu đã tìm ra một thị trường ngách: ô cho chó.'],
+      ['"When it rains, every dog in the city will need one!" he tells Minh.', '"Khi trời mưa, con chó nào trong thành phố cũng sẽ cần một cái!" cậu nói với Minh.'],
+      ['The first prototype is made of an old umbrella and a belt, and Lucky has to test it.', 'Nguyên mẫu đầu tiên được làm từ một cái ô cũ và một cái thắt lưng, và Lucky phải thử nó.'],
+      ["\"We won't launch the product until he has walked for an hour,\" says Tom.", '"Chúng ta sẽ chưa ra mắt sản phẩm cho đến khi nó đi bộ được một tiếng," Tom nói.'],
+      ['As soon as they leave home, a strong wind comes, and Lucky is in the air!', 'Vừa ra khỏi nhà, một cơn gió mạnh thổi tới, và Lucky bay lên không trung!'],
+      ["One minute later he is sitting on their competitor's roof.", 'Một phút sau, nó đang ngồi trên mái nhà của đối thủ.'],
+      ["\"This isn't an umbrella,\" says Minh. \"It is a breakthrough: the first parachute for dogs!\"", '"Đây không phải là cái ô," Minh nói. "Đây là một bước đột phá: chiếc dù đầu tiên cho chó!"'],
+      ['They will write the patent as soon as someone brings a ladder.', 'Hai bạn sẽ viết bằng sáng chế ngay khi có người mang thang đến.'],
+    ],
+    qs: [
+      ['Thị trường ngách mà Tom tìm ra là gì?', 'Ô cho chó', 'Giày cho mèo', 'Mũ cho thỏ', 'Áo mưa cho trẻ em'],
+      ['Nguyên mẫu được làm từ gì?', 'Cái ô cũ và cái thắt lưng', 'Gỗ và đinh', 'Cái chăn', 'Túi ni lông'],
+      ['Minh gọi sản phẩm đó là gì?', 'Chiếc dù đầu tiên cho chó', 'Cái ô đắt nhất', 'Cái mũ mới', 'Cái thang biết bay'],
+    ],
+  });
+  R(119, {
+    title: 'Chó hay mèo?',
+    text: [
+      ["Today there is a big debate at Lan's school: dogs or cats?", 'Hôm nay ở trường Lan có một cuộc tranh luận lớn: chó hay mèo?'],
+      ['Tom defends dogs. "Could you tell me which animal rescues people in the mountains?" he asks.', 'Tom bênh vực loài chó. "Bạn cho mình biết con vật nào cứu người trên núi được không?" cậu hỏi.'],
+      ['Lan defends cats. "Do you know how many mice a cat can catch in one night?"', 'Lan bênh vực loài mèo. "Bạn có biết một đêm mèo bắt được bao nhiêu con chuột không?"'],
+      ["\"That is just an assumption!\" shouts Tom. \"My neighbor's cat is scared of mice!\"", '"Đó chỉ là giả định thôi!" Tom hét. "Con mèo nhà hàng xóm mình còn sợ chuột kìa!"'],
+      ['The argument gets longer and longer, and neither of them wants a compromise.', 'Cuộc cãi vã ngày một dài, và chẳng ai chịu thỏa hiệp.'],
+      ['While they are shouting, the door opens, and Lucky walks in with a small cat on his back.', 'Trong lúc hai bạn đang hét, cửa mở ra, và Lucky bước vào với một chú mèo nhỏ trên lưng.'],
+      ["The two animals sit next to each other and eat Tom's sandwich.", 'Hai con vật ngồi cạnh nhau và xơi bánh mì của Tom.'],
+      ['"From their perspective, the debate has finished," smiles the teacher. "Could you tell me who has won?"', '"Theo góc nhìn của chúng thì cuộc tranh luận kết thúc rồi," cô giáo mỉm cười. "Các em cho cô biết ai thắng nào?"'],
+    ],
+    qs: [
+      ['Tom bênh vực con vật nào?', 'Chó', 'Mèo', 'Thỏ', 'Chim'],
+      ['Lan hỏi Tom điều gì?', 'Một đêm mèo bắt được bao nhiêu con chuột', 'Chó ngủ mấy tiếng một ngày', 'Ai nuôi con mèo', 'Vì sao chó hay sủa'],
+      ['Hai con vật đã làm gì?', 'Ngồi cạnh nhau ăn bánh mì của Tom', 'Đánh nhau', 'Chạy ra vườn', 'Ngủ trên bàn'],
+    ],
+  });
+  R(120, {
+    title: 'Món súp màu xanh',
+    text: [
+      ['Minh writes a small tabloid for his school because he wants to be famous.', 'Minh viết một tờ báo lá cải nhỏ cho trường vì cậu muốn nổi tiếng.'],
+      ['On Monday he was walking past the kitchen when he saw the principal with a big green spoon.', 'Hôm thứ Hai, cậu đang đi ngang qua bếp thì nhìn thấy thầy hiệu trưởng cầm một cái thìa to màu xanh.'],
+      ['"The principal was cooking frogs!" he wrote, and he sent the article to everyone.', '"Hiệu trưởng đang nấu ếch!" cậu viết rồi gửi bài báo cho tất cả mọi người.'],
+      ["By two o'clock the misinformation had spread to every classroom.", 'Đến hai giờ, thông tin sai lệch đã lan tới mọi lớp học.'],
+      ['The principal called a press conference in the gym. Ten young reporters were waiting for him.', 'Thầy hiệu trưởng mở họp báo trong phòng tập. Mười phóng viên nhí đang chờ thầy.'],
+      ['"Could you tell us what you were doing at noon?" asked Mai. "I was making cucumber soup. Would you like some?"', '"Thầy cho chúng em biết lúc trưa thầy đang làm gì được không ạ?" Mai hỏi. "Thầy nấu súp dưa chuột. Các em ăn thử không?"'],
+      ["Minh's face was getting redder and redder. He hadn't asked any questions before he wrote the article.", 'Mặt Minh ngày một đỏ. Trước khi viết bài, cậu đã không hỏi câu nào.'],
+      ['The next day there was a new headline: "Sorry! It Was Cucumber!" It was the most credible article in the history of his tabloid.', 'Hôm sau có một tiêu đề mới: "Xin lỗi! Là dưa chuột!" Đó là bài báo đáng tin nhất trong lịch sử tờ báo của cậu.'],
+    ],
+    qs: [
+      ['Minh đã viết tin gì sai?', 'Hiệu trưởng nấu ếch', 'Trường sắp đóng cửa', 'Mai thắng cuộc thi', 'Bếp bị cháy'],
+      ['Thật ra thầy hiệu trưởng nấu gì?', 'Súp dưa chuột', 'Súp ếch', 'Súp gà', 'Trà xanh'],
+      ['Minh đã quên làm gì trước khi viết bài?', 'Đặt câu hỏi', 'Chụp ảnh', 'Xin phép mẹ', 'Ký tên'],
+    ],
+  });
+  R(121, {
+    title: 'Mười chiếc khăn',
+    text: [
+      ['Every winter an old homeless woman sits in front of the library.', 'Mùa đông nào cũng có một bà cụ vô gia cư ngồi trước thư viện.'],
+      ['Mai walks past her every day and gives her some bread.', 'Ngày nào Mai cũng đi ngang qua và cho bà ít bánh mì.'],
+      ['"What are you doing?" asks Mai one morning. "I am making a scarf," says the old woman. "It takes a week to make one."', '"Bà đang làm gì thế ạ?" một sáng nọ Mai hỏi. "Bà làm khăn," bà cụ nói. "Mất một tuần mới xong một chiếc."'],
+      ['On Saturday Mai comes back with four other volunteers and a bag full of old sweaters.', 'Thứ Bảy, Mai quay lại cùng bốn tình nguyện viên khác và một túi đầy áo len cũ.'],
+      ['It takes them all afternoon to learn, but the old woman is a very patient teacher.', 'Cả nhóm mất cả buổi chiều để học, nhưng bà cụ là một cô giáo rất kiên nhẫn.'],
+      ['In a month they make ten beautiful scarves, and a charity sells them at the Christmas market.', 'Trong một tháng, cả nhóm làm được mười chiếc khăn đẹp, và một tổ chức từ thiện bán chúng ở chợ Giáng sinh.'],
+      ['The money is enough to pay the rent of a small, warm room for the old woman.', 'Số tiền đủ để trả tiền thuê một căn phòng nhỏ ấm áp cho bà cụ.'],
+      ['"It took me ten years to find a home," she says, "and it took you one month to find me."', '"Bà mất mười năm mới tìm được một mái nhà," bà nói, "còn các cháu chỉ mất một tháng để tìm thấy bà."'],
+    ],
+    qs: [
+      ['Mùa đông nào bà cụ cũng ngồi ở đâu?', 'Trước thư viện', 'Trong nhà ga', 'Cạnh trường học', 'Ở chợ'],
+      ['Bà cụ dạy các bạn nhỏ làm gì?', 'Làm khăn', 'Nấu súp', 'Đọc sách', 'Vẽ tranh'],
+      ['Số tiền bán khăn được dùng làm gì?', 'Trả tiền thuê phòng cho bà cụ', 'Mua sách', 'Mở cửa hàng', 'Đi du lịch'],
+    ],
+  });
+  R(122, {
+    title: 'Lucky ở sân bay',
+    text: [
+      ['Lucky is working at the airport this week. He helps the customs officers catch people who smuggle animals.', 'Tuần này Lucky làm việc ở sân bay. Nó giúp nhân viên hải quan bắt những kẻ buôn lậu động vật.'],
+      ['A man with a big suitcase stops in front of him. "Good dog," he whispers, and he gives Lucky a bone.', 'Một người đàn ông xách va li to dừng lại trước mặt nó. "Chó ngoan," hắn thì thầm rồi đưa cho Lucky một khúc xương.'],
+      ["He is bribing a police dog! Lucky takes the bone, but he doesn't leave.", 'Hắn đang hối lộ một chú chó cảnh sát! Lucky nhận khúc xương, nhưng nó không bỏ đi.'],
+      ['"There are just clothes in my suitcase," the man tells an officer. "I folded them myself."', '"Trong va li tôi chỉ có quần áo thôi," người đàn ông nói với nhân viên. "Tôi tự tay gấp đấy."'],
+      ['While he is talking, the suitcase shouts: "Help! Help!"', 'Trong lúc hắn đang nói, chiếc va li hét lên: "Cứu với! Cứu với!"'],
+      ['It is full of birds that can talk! One of them gives the best testimony of the day.', 'Bên trong toàn là chim biết nói! Một con đưa ra lời khai hay nhất trong ngày.'],
+      ['Now the man is in custody, and the birds are back in the forest.', 'Giờ người đàn ông bị tạm giam, còn đàn chim đã về rừng.'],
+      ['And Lucky? He has eaten the evidence by himself.', 'Còn Lucky? Nó đã tự mình xơi luôn tang vật.'],
+    ],
+    qs: [
+      ['Lucky làm gì ở sân bay?', 'Giúp bắt kẻ buôn lậu động vật', 'Chở hành lý', 'Đón khách', 'Canh cửa hàng'],
+      ['Người đàn ông hối lộ Lucky bằng gì?', 'Một khúc xương', 'Tiền', 'Cái bánh', 'Quả bóng'],
+      ['Trong va li có gì?', 'Chim biết nói', 'Quần áo', 'Con khỉ', 'Tiền mặt'],
+    ],
+  });
+  R(123, {
+    title: 'Hiệp ước trên khăn giấy',
+    text: [
+      ['Nam and his sister sleep in one bedroom, and they have an argument every day.', 'Nam và em gái ngủ chung một phòng, và ngày nào hai anh em cũng cãi nhau.'],
+      ["On Monday she put red tape on the floor. \"This is the border,\" she told him. \"Don't cross it!\"", 'Thứ Hai, cô bé dán băng dính đỏ trên sàn. "Đây là biên giới," cô bé bảo cậu. "Cấm vượt qua!"'],
+      ['But the door was in her territory, and the window was in his.', 'Nhưng cửa ra vào nằm trong lãnh thổ của em, còn cửa sổ nằm trong lãnh thổ của cậu.'],
+      ['Nam asked her to open the border because he had to go to the bathroom. She told him to use the window!', 'Nam nhờ em mở biên giới vì cậu cần đi vệ sinh. Cô bé bảo cậu đi bằng cửa sổ!'],
+      ['Their mother, the best diplomat in the family, asked them to sit at the kitchen table.', 'Mẹ, nhà ngoại giao giỏi nhất gia đình, bảo hai anh em ngồi vào bàn ăn.'],
+      ['She told Nam to give his sister two chocolates a week, and she told his sister to open the door.', 'Mẹ bảo Nam mỗi tuần đưa em hai viên sô-cô-la, và bảo cô bé mở cửa cho anh.'],
+      ['They wrote the treaty on a napkin, and the ceasefire started before dinner.', 'Hai anh em viết hiệp ước lên khăn giấy, và lệnh ngừng bắn bắt đầu trước bữa tối.'],
+      ['That evening there was a new alliance: the two children asked their mother to buy more chocolate!', 'Tối hôm đó có một liên minh mới: hai đứa trẻ cùng xin mẹ mua thêm sô-cô-la!'],
+    ],
+    qs: [
+      ['Em gái Nam dùng gì làm biên giới?', 'Băng dính đỏ', 'Sợi dây', 'Cái chăn', 'Mấy quyển sách'],
+      ['Vì sao Nam cần mở cửa biên giới?', 'Vì cần đi vệ sinh', 'Vì đói', 'Vì muốn đi ngủ', 'Vì phải đi học'],
+      ['Hiệp ước được viết ở đâu?', 'Trên khăn giấy', 'Trên tường', 'Trong quyển vở', 'Trên bảng'],
+    ],
+  });
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();
