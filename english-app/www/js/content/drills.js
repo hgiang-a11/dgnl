@@ -4057,6 +4057,186 @@
         ['B', 'No, we must wait in the shelter until tonight.', 'Chưa, chúng ta phải chờ ở nơi trú ẩn đến tối nay.'],
       ],
     },
+    // 141. Nghiên cứu học thuật (ôn g91)
+    'C2-141': {
+      mix: [
+        ['He answered the questions on his thesis [confidently].', 'Anh ấy tự tin trả lời các câu hỏi về luận văn của mình.', 'confident/confidence/more confident', ['He confidently answered the questions on his thesis']],
+        ['We need a [careful] methodology.', 'Chúng tôi cần một phương pháp luận cẩn thận.', 'carefully/care/more carefully'],
+        ['They scrutinized the data [carefully].', 'Họ đã cẩn thận xem xét kỹ lưỡng dữ liệu.', 'careful/care/more careful', ['They carefully scrutinized the data']],
+        ['This hypothesis is [extremely] important.', 'Giả thuyết này cực kỳ quan trọng.', 'extreme/extremes/more extreme'],
+        ["It isn't a [strong] correlation.", 'Đó không phải là một sự tương quan mạnh.', 'strongly/strength/more strongly'],
+        ['She [quickly] wrote a synthesis of the articles.', 'Cô ấy nhanh chóng viết một bản tổng hợp các bài báo.', 'quick/quickness/more quick', ['She wrote a synthesis of the articles quickly']],
+        ["Their academic discourse wasn't [polite].", 'Cuộc trao đổi học thuật của họ không lịch sự.', 'politely/politeness/more politely'],
+        ['He writes citations very [badly].', 'Anh ấy viết trích dẫn rất tệ.', 'bad/worse/worst'],
+        ["The professor's empirical evidence isn't [new].", 'Bằng chứng thực nghiệm của giáo sư không mới.', 'newly/newness/more newly'],
+      ],
+      talk: [
+        ['A', 'How did the professor answer your question?', 'Giáo sư trả lời câu hỏi của bạn thế nào?'],
+        ['B', 'Very politely. He asked for empirical evidence.', 'Rất lịch sự. Thầy yêu cầu bằng chứng thực nghiệm.'],
+        ['A', 'And is your hypothesis strong?', 'Thế giả thuyết của bạn có vững không?'],
+        ['B', 'It is strong, but my evidence is extremely weak!', 'Nó vững, nhưng bằng chứng của mình cực kỳ yếu!'],
+      ],
+    },
+    // 142. Triết học (ôn g92)
+    'C2-142': {
+      mix: [
+        ['She has been [studying] ethics since Monday.', 'Cô ấy học đạo đức học từ thứ Hai đến giờ.', 'study/studied/studies'],
+        ['I have [been] reading this book on logic for two hours.', 'Tôi đã đọc quyển sách về lô-gic này suốt hai tiếng rồi.', 'be/being/was'],
+        ['They [have] been discussing this dilemma all morning.', 'Họ đã thảo luận về tình thế tiến thoái lưỡng nan này suốt cả buổi sáng.', 'are/were/has'],
+        ['The monk has been looking for enlightenment [for] ten years.', 'Nhà sư đã đi tìm sự khai sáng suốt mười năm nay.', 'since/during/from'],
+        ["He hasn't been [teaching] morality for long.", 'Ông ấy dạy đạo đức chưa lâu.', 'teach/taught/teaches'],
+        ['We have been asking existential questions [since] midnight.', 'Chúng tôi đã hỏi những câu hỏi hiện sinh từ lúc nửa đêm đến giờ.', 'for/during/in'],
+        ['How long have you been [writing] on this paradox?', 'Bạn viết về nghịch lý này bao lâu rồi?', 'write/written/wrote'],
+        ['The two professors have been [refuting] that dogma for years.', 'Hai giáo sư đã bác bỏ giáo điều đó suốt nhiều năm nay.', 'refute/refuted/refutes'],
+        ['My mother [has] been listening with skepticism.', 'Mẹ tôi nãy giờ vẫn nghe với sự hoài nghi.', 'is/was/have'],
+      ],
+      talk: [
+        ['A', 'How long have you been sitting in this room?', 'Bạn ngồi trong phòng này bao lâu rồi?'],
+        ['B', 'I have been studying ethics since breakfast.', 'Mình học đạo đức học từ bữa sáng đến giờ.'],
+        ['A', 'Do you understand everything?', 'Bạn có hiểu hết không?'],
+        ['B', 'No, I have been reading the first page for three hours!', 'Không, mình đọc trang đầu tiên suốt ba tiếng rồi!'],
+      ],
+    },
+    // 143. Kinh tế vĩ mô (ôn g93)
+    'C2-143': {
+      mix: [
+        ["You can't get a loan [unless] you have collateral.", 'Bạn không thể vay tiền trừ khi bạn có tài sản thế chấp.', 'as long as/in case/because', ["You can't get a loan if you don't have collateral"]],
+        ['We will buy it [as long as] the tariff is small.', 'Chúng tôi sẽ mua nó miễn là thuế quan thấp.', 'unless/in case/although', ['We will buy it provided that the tariff is small']],
+        ['Keep some money at home [in case] the bank is insolvent.', 'Hãy giữ ít tiền ở nhà phòng khi ngân hàng mất khả năng thanh toán.', 'unless/as long as/although'],
+        ['[Unless] the subsidy arrives, the farm will close.', 'Trừ khi có trợ cấp, nông trại sẽ đóng cửa.', 'As long as/In case/Because'],
+        ['The conglomerate will launch it [provided] that the price is right.', 'Tập đoàn đa ngành sẽ ra mắt nó miễn là giá cả hợp lý.', 'unless/in case/although', ['The conglomerate will launch it as long as the price is right']],
+        ["They won't have a monopoly [unless] they buy their competitor.", 'Họ sẽ không có sự độc quyền trừ khi họ mua lại đối thủ.', 'as long as/in case/because'],
+        ["The deficit isn't dangerous [as long as] it is small.", 'Mức thâm hụt không nguy hiểm miễn là nó nhỏ.', 'unless/in case/although', ["The deficit isn't dangerous provided that it is small"]],
+        ['The city keeps a surplus [in case] there is a crisis.', 'Thành phố giữ một khoản thặng dư phòng khi có khủng hoảng.', 'unless/as long as/although'],
+        ["Austerity won't work [unless] everyone agrees.", 'Chính sách thắt lưng buộc bụng sẽ không có hiệu quả trừ khi mọi người đồng ý.', 'as long as/in case/because'],
+      ],
+      talk: [
+        ['A', 'Will the bank give us a loan?', 'Ngân hàng có cho chúng ta vay không?'],
+        ['B', 'Not unless we have some collateral.', 'Không, trừ khi chúng ta có tài sản thế chấp.'],
+        ['A', 'We have my old bike.', 'Mình có chiếc xe đạp cũ.'],
+        ['B', "Fine, as long as the wheels don't come off!", 'Được, miễn là bánh xe đừng rơi ra!'],
+      ],
+    },
+    // 144. Chính trị (ôn g94)
+    'C2-144': {
+      mix: [
+        ['If I [were] the president, I would stop the bureaucracy.', 'Nếu tôi là tổng thống, tôi sẽ chấm dứt bộ máy quan liêu.', 'am/be/will be', ['If I was the president, I would stop the bureaucracy']],
+        ['If there [were] a referendum, we would vote.', 'Nếu có một cuộc trưng cầu dân ý, chúng tôi sẽ bỏ phiếu.', 'is/be/will be', ['If there was a referendum, we would vote']],
+        ['They would [impeach] him if he broke the law.', 'Họ sẽ luận tội ông ấy nếu ông ấy phạm luật.', 'impeached/impeaches/impeaching'],
+        ['If the coalition [had] a plan, people would vote for it.', 'Nếu liên minh có kế hoạch, mọi người sẽ bỏ phiếu cho họ.', 'has/have/having'],
+        ["The army wouldn't start a coup if the king [were] kind.", 'Quân đội sẽ không làm đảo chính nếu nhà vua tốt bụng.', 'is/be/will be', ["The army wouldn't start a coup if the king was kind"]],
+        ['If his rhetoric [were] better, he would have more votes.', 'Nếu thuật hùng biện của ông ấy hay hơn, ông ấy sẽ có nhiều phiếu hơn.', 'is/be/has', ['If his rhetoric was better, he would have more votes']],
+        ['What [would] you ask if you met a lobbyist?', 'Bạn sẽ hỏi gì nếu gặp một người vận động hành lang?', 'will/do/are'],
+        ["If this weren't an autocracy, we [would] have an election.", 'Nếu đây không phải là chế độ chuyên quyền, chúng ta sẽ có bầu cử.', 'will/are/did', ["If this wasn't an autocracy, we would have an election"]],
+        ["He wouldn't lose his constituency if he [listened] to people.", 'Ông ấy sẽ không mất khu vực bầu cử nếu ông ấy lắng nghe mọi người.', 'listens/will listen/listening'],
+      ],
+      talk: [
+        ['A', 'What would you do if you were the president?', 'Bạn sẽ làm gì nếu bạn là tổng thống?'],
+        ['B', 'I would have a referendum on ice cream.', 'Mình sẽ mở cuộc trưng cầu dân ý về kem.'],
+        ['A', "And if the lobbyists didn't like it?", 'Thế nếu những người vận động hành lang không thích thì sao?'],
+        ['B', "If they didn't like it, I would give them chocolate!", 'Nếu họ không thích, mình sẽ cho họ sô-cô-la!'],
+      ],
+    },
+    // 145. Tố tụng (ôn g95)
+    'C2-145': {
+      mix: [
+        ['This time tomorrow, the jury will [be] reading the statute.', 'Giờ này ngày mai, bồi thẩm đoàn sẽ đang đọc đạo luật.', 'is/been/being'],
+        ['The plaintiff will be [waiting] for you at nine.', 'Nguyên đơn sẽ đang chờ bạn lúc chín giờ.', 'wait/waited/waits'],
+        ["We won't be [talking] to the defendant tonight.", 'Tối nay chúng tôi sẽ không nói chuyện với bị cáo.', 'talk/talked/talks'],
+        ['[Will] you be using this subpoena?', 'Bạn sẽ dùng trát hầu tòa này chứ?', 'Do/Are/Have'],
+        ['At noon, the prosecutor will be [indicting] the thief.', 'Đúng trưa, công tố viên sẽ đang truy tố tên trộm.', 'indict/indicted/indicts', ['The prosecutor will be indicting the thief at noon']],
+        ['She will [be] asking the king for clemency this evening.', 'Tối nay cô ấy sẽ xin nhà vua ban sự khoan hồng.', 'is/been/being'],
+        ['I will be [studying] this infringement all week.', 'Tôi sẽ nghiên cứu sự vi phạm này suốt cả tuần.', 'study/studied/studies'],
+        ["They won't be [leaving] our jurisdiction on Friday.", 'Họ sẽ không rời khỏi khu vực thuộc quyền tài phán của chúng ta vào thứ Sáu.', 'leave/left/leaves'],
+        ['This time next week, he will be [sitting] in prison for perjury.', 'Giờ này tuần sau, ông ta sẽ đang ngồi tù vì tội khai man.', 'sit/sat/sits'],
+      ],
+      talk: [
+        ['A', 'What will you be doing at ten tomorrow?', 'Mười giờ ngày mai bạn sẽ đang làm gì?'],
+        ['B', 'I will be talking to the defendant.', 'Mình sẽ đang nói chuyện với bị cáo.'],
+        ['A', 'Will the jury be listening?', 'Bồi thẩm đoàn có nghe không?'],
+        ['B', 'No, they will be eating breakfast!', 'Không, họ sẽ đang ăn sáng!'],
+      ],
+    },
+    // 146. Phẩm chất con người (ôn g96)
+    'C2-146': {
+      mix: [
+        ['We won the trial [thanks to] our eloquent lawyer.', 'Chúng tôi thắng phiên tòa nhờ vị luật sư có tài hùng biện.', 'because/so/although', ['We won the trial because of our eloquent lawyer']],
+        ["People don't like him [because of] his pompous rhetoric.", 'Mọi người không thích ông ấy vì lối hùng biện khoa trương.', 'because/so/although', ["People don't like him due to his pompous rhetoric"]],
+        ['He lost his money [because] he was gullible.', 'Anh ấy mất tiền vì anh ấy cả tin.', 'because of/due to/thanks to'],
+        ['[Thanks to] a benevolent stranger, she found her passport.', 'Nhờ một người lạ nhân từ, cô ấy đã tìm được hộ chiếu.', 'Because/Although/So', ['She found her passport thanks to a benevolent stranger']],
+        ['The city was destroyed [because of] a ruthless king.', 'Thành phố đã bị phá hủy vì một vị vua tàn nhẫn.', 'because/so/although', ['The city was destroyed due to a ruthless king']],
+        ["She isn't worried [because] she is frugal.", 'Cô ấy không lo lắng vì cô ấy tằn tiện.', 'because of/due to/thanks to'],
+        ['[Thanks to] his diligent students, the professor finished the book.', 'Nhờ những sinh viên siêng năng, giáo sư đã hoàn thành quyển sách.', 'Because/Although/So', ['The professor finished the book thanks to his diligent students']],
+        ["I can't sleep [because of] my eccentric neighbor.", 'Tôi không ngủ được vì người hàng xóm lập dị.', 'because/so/although', ["I can't sleep due to my eccentric neighbor"]],
+        ["He didn't scream [because] he was stoic.", 'Ông ấy không la hét vì ông ấy kiên cường.', 'because of/due to/thanks to'],
+      ],
+      talk: [
+        ['A', 'Why is your uncle so famous?', 'Sao chú của bạn nổi tiếng thế?'],
+        ['B', 'Because of his eccentric hats.', 'Vì những chiếc mũ lập dị của chú.'],
+        ['A', 'Does he sell them?', 'Chú có bán chúng không?'],
+        ['B', 'Yes, and thanks to them he has bought a castle!', 'Có, và nhờ chúng chú đã mua được một lâu đài!'],
+      ],
+    },
+    // 147. Cảm xúc tinh tế (ôn g97)
+    'C2-147': {
+      mix: [
+        ['The [more] I listen to this song, the more nostalgia I have.', 'Càng nghe bài hát này, tôi càng hoài niệm.', 'most/much/many'],
+        ['The longer he waits, the [bigger] his despair is.', 'Anh ấy chờ càng lâu, nỗi tuyệt vọng càng lớn.', 'big/biggest/more big'],
+        ['I am not angry. The [more] I learn, the less resentment I have.', 'Tôi không giận. Càng học hỏi nhiều, tôi càng ít oán giận.', 'most/much/many'],
+        ['The more stars we saw, [the] more awe we had.', 'Càng nhìn thấy nhiều sao, chúng tôi càng thán phục.', 'a/as/than'],
+        ['The smaller the village is, the [more] serenity I find.', 'Ngôi làng càng nhỏ, tôi càng thấy thanh thản.', 'most/much/many'],
+        ['The longer he looks at the photo, the [stronger] his remorse is.', 'Càng nhìn tấm ảnh lâu, sự hối hận của anh ấy càng mạnh.', 'strong/strongest/more strong'],
+        ["She doesn't shout. The [angrier] she is, the colder her contempt is.", 'Cô ấy không la hét. Cô ấy càng giận, sự khinh miệt càng lạnh lùng.', 'angry/angriest/more angry'],
+        ["Don't wait. The longer you wait, the [worse] your anguish will be.", 'Đừng chờ nữa. Bạn chờ càng lâu, nỗi đau đớn sẽ càng tệ hơn.', 'bad/worst/badly'],
+        ['The [better] they play, the more euphoria there is.', 'Họ chơi càng hay, sự phấn khích càng tột độ.', 'good/best/well'],
+      ],
+      talk: [
+        ['A', 'Why are you so sad today?', 'Sao hôm nay bạn buồn thế?'],
+        ['B', 'The more I look at this photo, the more nostalgia I have.', 'Càng nhìn tấm ảnh này, mình càng hoài niệm.'],
+        ['A', 'Is that you in the photo?', 'Người trong ảnh là bạn à?'],
+        ['B', 'No, it is my old bike!', 'Không, là chiếc xe đạp cũ của mình!'],
+      ],
+    },
+    // 148. Âm thanh (ôn g98)
+    'C2-148': {
+      mix: [
+        ['There are two birds. One chirps, and [the other] sleeps.', 'Có hai con chim. Một con hót líu lo, còn con kia ngủ.', 'other/others/the others'],
+        ["I need [another] pan. This one doesn't sizzle.", 'Tôi cần một cái chảo khác. Cái này không kêu xèo xèo.', 'other/others/the others'],
+        ["Some doors creak, and [others] don't.", 'Một số cánh cửa kêu cót két, còn số khác thì không.', 'other/another/the other'],
+        ['There was [another] thud in the kitchen.', 'Lại có thêm một tiếng uỵch nữa trong bếp.', 'other/others/the others'],
+        ["The [other] lion didn't roar.", 'Con sư tử kia không gầm.', 'others/another/every'],
+        ["One plate clattered, but [the others] didn't.", 'Một cái đĩa kêu loảng xoảng, nhưng những cái còn lại thì không.', 'another/other/the another'],
+        ['She hummed [another] song.', 'Cô ấy ngân nga một bài hát khác.', 'other/others/the others'],
+        ['One child shrieked, and the [other] children laughed.', 'Một đứa trẻ thét lên, và những đứa trẻ khác bật cười.', 'others/another/every'],
+        ['Do you like the murmur of this river or the [other] one?', 'Bạn thích tiếng rì rầm của con sông này hay con sông kia?', 'others/another/every'],
+      ],
+      talk: [
+        ['A', 'Did you shriek?', 'Bạn vừa thét lên à?'],
+        ['B', 'No, that was my other sister.', 'Không, đó là người chị kia của mình.'],
+        ['A', 'And who is humming?', 'Thế ai đang ngân nga vậy?'],
+        ['B', 'That is another guest. He always hums in the shower!', 'Đó là một vị khách khác. Ông ấy lúc nào cũng ngân nga khi tắm!'],
+      ],
+    },
+    // 149. Ánh sáng (ôn g99)
+    'C2-149': {
+      mix: [
+        ['The eclipse had already [finished] when we arrived.', 'Nhật thực đã kết thúc khi chúng tôi đến.', 'finish/finishing/finishes'],
+        ['Before that day, I [had] never met such a radiant woman.', 'Trước ngày đó, tôi chưa từng gặp người phụ nữ nào rạng rỡ đến thế.', 'was/did/am'],
+        ['The candle had [flickered] all night before it went out.', 'Ngọn nến đã bập bùng suốt đêm trước khi tắt.', 'flicker/flickering/flickers'],
+        ["He hadn't [turned] on the lamp, so the room was dim.", 'Anh ấy chưa bật đèn nên căn phòng mờ tối.', 'turn/turning/turns'],
+        ['By the time the police came, the silhouette [had] left.', 'Khi cảnh sát đến, bóng đen đã rời đi.', 'has/was/did'],
+        ['The stars glimmered after the clouds had [gone].', 'Những vì sao le lói sau khi mây đã tan.', 'go/went/going'],
+        ['The lake shimmered because it had [rained].', 'Mặt hồ lung linh vì trời đã mưa.', 'rain/raining/rains'],
+        ["She hadn't [bought] the luminous lamp when I called.", 'Khi tôi gọi, cô ấy vẫn chưa mua chiếc đèn dạ quang.', 'buy/buying/buys'],
+        ["The lantern hadn't [glowed] before I repaired it.", 'Chiếc đèn lồng chưa từng phát sáng trước khi tôi sửa nó.', 'glow/glowing/glows'],
+      ],
+      talk: [
+        ['A', 'Why was the room so dim?', 'Sao căn phòng tối mờ thế?'],
+        ['B', 'The candle had flickered and gone out before I arrived.', 'Ngọn nến đã bập bùng rồi tắt trước khi mình đến.'],
+        ['A', 'And who was the silhouette at the window?', 'Thế bóng đen ở cửa sổ là ai?'],
+        ['B', 'It was me! I had lost my key!', 'Là mình! Mình đã làm mất chìa khóa!'],
+      ],
+    },
   });
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();

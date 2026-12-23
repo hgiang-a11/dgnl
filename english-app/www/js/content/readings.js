@@ -2732,5 +2732,166 @@
       ['"Thương vong" duy nhất là gì?', 'Món cá', 'Con chuột', 'Cái bàn', 'Cái lò nướng'],
     ],
   });
+  R(141, {
+    title: 'Luận văn về bánh mì',
+    text: [
+      ['For the school exhibition, Nam is writing the first thesis of his life.', 'Để tham gia triển lãm của trường, Nam đang viết bản luận văn đầu tiên trong đời.'],
+      ['His hypothesis is that homework makes students hungry.', 'Giả thuyết của cậu là bài tập về nhà làm học sinh đói bụng.'],
+      ['His methodology is careful: he does one exercise, eats one sandwich and writes everything in a notebook.', 'Phương pháp luận của cậu rất cẩn thận: làm một bài tập, ăn một cái bánh mì rồi ghi hết vào sổ.'],
+      ['After six sandwiches he has a lot of empirical evidence and a very full stomach.', 'Sau sáu cái bánh mì, cậu có rất nhiều bằng chứng thực nghiệm và một cái bụng căng tròn.'],
+      ['His teacher scrutinizes every page. "There is a correlation," she says. "But are you hungry because of the homework, or because you are Nam?"', 'Cô giáo xem xét kỹ lưỡng từng trang. "Có sự tương quan đấy," cô nói. "Nhưng em đói vì bài tập, hay vì em là Nam?"'],
+      ['Everyone laughs, and Minh wants to do the experiment again.', 'Cả lớp cười ồ, còn Minh thì muốn làm lại thí nghiệm.'],
+      ["Nam isn't the winner, but his new paradigm has changed the school: there are sandwiches in the library every Friday.", 'Nam không đoạt giải, nhưng mô hình tư duy mới của cậu đã thay đổi cả trường: thứ Sáu nào trong thư viện cũng có bánh mì.'],
+      ['The last page of his thesis has just one citation: "My mother, in the kitchen."', 'Trang cuối luận văn của cậu chỉ có đúng một trích dẫn: "Mẹ em, trong bếp."'],
+    ],
+    qs: [
+      ['Giả thuyết của Nam là gì?', 'Bài tập về nhà làm học sinh đói bụng', 'Bánh mì giúp nhớ lâu', 'Ngủ nhiều thì học giỏi', 'Trẻ em ghét toán'],
+      ['Phương pháp của Nam là gì?', 'Làm một bài tập rồi ăn một cái bánh mì', 'Hỏi các bạn', 'Đọc mười quyển sách', 'Ngủ trong thư viện'],
+      ['Nhờ nghiên cứu của Nam, trường có gì mới?', 'Bánh mì trong thư viện mỗi thứ Sáu', 'Thêm bài tập', 'Phòng thí nghiệm mới', 'Một ngày nghỉ'],
+    ],
+  });
+  R(142, {
+    title: 'Lô-gic của chiếc bánh',
+    text: [
+      ['Minh has been reading a book on logic for a week, and now he has a question for everything.', 'Suốt một tuần nay Minh đọc một quyển sách về lô-gic, và giờ việc gì cậu cũng đặt câu hỏi.'],
+      ['"Why do I have to wash the plates?" he asks. "They will be dirty again tomorrow. It is a paradox!"', '"Sao cháu phải rửa bát ạ?" cậu hỏi. "Mai chúng lại bẩn thôi. Đó là một nghịch lý!"'],
+      ['"And why should I get up early? Is it a question of morality?"', '"Còn sao cháu phải dậy sớm? Đó có phải là vấn đề đạo đức không ạ?"'],
+      ['His mother has been listening with skepticism, but his grandmother smiles.', 'Mẹ nãy giờ nghe với vẻ hoài nghi, còn bà thì mỉm cười.'],
+      ['"Your logic is very strong," says his grandmother. "So I have a dilemma. I have baked an apple cake."', '"Lô-gic của cháu vững lắm," bà nói. "Thế thì bà khó xử quá. Bà vừa nướng một chiếc bánh táo."'],
+      ["\"If you eat it today, there won't be any tomorrow. So why should you eat it?\"", '"Hôm nay cháu ăn thì mai sẽ chẳng còn. Vậy cháu ăn làm gì?"'],
+      ['Minh looks at the cake, at the plates and at his grandmother.', 'Minh nhìn chiếc bánh, nhìn chồng bát, rồi nhìn bà.'],
+      ['"I have found enlightenment," he says, and he washes every plate.', '"Cháu được khai sáng rồi ạ," cậu nói, rồi rửa sạch từng cái bát.'],
+    ],
+    qs: [
+      ['Minh đang đọc sách về gì?', 'Lô-gic', 'Nấu ăn', 'Lịch sử', 'Bóng đá'],
+      ['Bà đã nướng gì?', 'Bánh táo', 'Bánh mì', 'Gà', 'Khoai tây'],
+      ['Cuối cùng Minh làm gì?', 'Rửa sạch bát', 'Đi ngủ', 'Bỏ chạy', 'Viết sách'],
+    ],
+  });
+  R(143, {
+    title: 'Tập đoàn nước chanh',
+    text: [
+      ['This summer is extremely hot, and Lan and Nam are selling lemon juice in front of the park.', 'Hè này nóng kinh khủng, và Lan với Nam bán nước chanh trước công viên.'],
+      ['On Monday they have a monopoly, and every child in the street is their customer.', 'Thứ Hai, hai bạn giữ thế độc quyền, và đứa trẻ nào trên phố cũng là khách của họ.'],
+      ['"As long as it is hot, we will have a surplus!" laughs Nam.', '"Miễn là trời còn nóng, chúng ta sẽ có thặng dư!" Nam cười.'],
+      ['On Tuesday Minh and Tom open another table, and their juice is cheaper.', 'Thứ Ba, Minh và Tom mở thêm một bàn khác, và nước của hai cậu rẻ hơn.'],
+      ['"Unless we do something, we will be insolvent by Friday!" says Lan.', '"Nếu mình không làm gì thì đến thứ Sáu là mất khả năng thanh toán!" Lan nói.'],
+      ['She puts a tariff on ice, because the only fridge near the park is in her kitchen.', 'Cô bé đánh thuế quan lên nước đá, vì chiếc tủ lạnh duy nhất gần công viên nằm trong bếp nhà cô.'],
+      ['On Wednesday it rains. There are no customers, just four wet friends and a surplus of lemons.', 'Thứ Tư trời mưa. Chẳng có khách nào, chỉ có bốn người bạn ướt sũng và một đống chanh dư.'],
+      ['So they start a conglomerate: two of them make tea, two of them bake a cake, and they eat everything themselves.', 'Thế là họ lập một tập đoàn đa ngành: hai bạn pha trà, hai bạn nướng bánh, và cả nhóm tự ăn hết sạch.'],
+    ],
+    qs: [
+      ['Lan và Nam bán gì?', 'Nước chanh', 'Kem', 'Bánh mì', 'Trà'],
+      ['Vì sao Lan đánh thuế được lên nước đá?', 'Vì tủ lạnh nằm trong bếp nhà cô', 'Vì cô là cảnh sát', 'Vì đá rất đắt', 'Vì Minh đồng ý'],
+      ['Thứ Tư chuyện gì xảy ra?', 'Trời mưa và không có khách', 'Minh đóng cửa hàng', 'Tủ lạnh hỏng', 'Lan hết chanh'],
+    ],
+  });
+  R(144, {
+    title: 'Cuộc đảo chính trước giờ ăn tối',
+    text: [
+      ["In Nam's family, his father always decides which channel they watch.", 'Trong nhà Nam, bố luôn là người quyết định cả nhà xem kênh nào.'],
+      ['"This is an autocracy!" says his little sister. "If there were an election, you would lose!"', '"Đây là chế độ chuyên quyền!" em gái cậu nói. "Nếu có bầu cử, bố sẽ thua cho xem!"'],
+      ['The two children and their grandmother start a coalition. Their ideology is this: cartoons before dinner!', 'Hai đứa trẻ và bà lập một liên minh. Hệ tư tưởng của họ là: phim hoạt hình trước bữa tối!'],
+      ['Nam is the lobbyist: he brings his mother a cup of tea and asks for her vote.', 'Nam là người vận động hành lang: cậu mang cho mẹ tách trà và xin lá phiếu của mẹ.'],
+      ['On Saturday there is a referendum in the kitchen. Four people vote for cartoons, and one man votes for football.', 'Thứ Bảy, một cuộc trưng cầu dân ý diễn ra trong bếp. Bốn người bỏ phiếu cho phim hoạt hình, một người bỏ phiếu cho bóng đá.'],
+      ['His father stands up. "If you impeached me," he says sadly, "who would cook dinner?"', 'Bố đứng dậy. "Nếu mọi người luận tội bố," bố buồn bã nói, "thì ai sẽ nấu bữa tối?"'],
+      ['Everyone is very quiet. It is the best rhetoric of the year.', 'Cả nhà im phăng phắc. Đó là màn hùng biện hay nhất năm.'],
+      ['That evening they watch football, and they all eat his delicious noodles.', 'Tối hôm đó, cả nhà xem bóng đá và cùng ăn món mì ngon tuyệt của bố.'],
+    ],
+    qs: [
+      ['Ai luôn quyết định xem kênh nào?', 'Bố của Nam', 'Mẹ của Nam', 'Bà', 'Em gái của Nam'],
+      ['Liên minh muốn xem gì?', 'Phim hoạt hình', 'Bóng đá', 'Tin tức', 'Ca nhạc'],
+      ['Vì sao cuối cùng cả nhà xem bóng đá?', 'Vì bố là người nấu bữa tối', 'Vì ti vi hỏng', 'Vì bà đổi ý', 'Vì hết phim hoạt hình'],
+    ],
+  });
+  R(145, {
+    title: 'Phiên tòa trong bếp',
+    text: [
+      ["The apple cake has been stolen, and there is a trial in Mai's kitchen.", 'Chiếc bánh táo bị lấy trộm, và một phiên tòa diễn ra trong bếp nhà Mai.'],
+      ["The plaintiff is Mai's mother, and the defendant is Mimi the rabbit.", 'Nguyên đơn là mẹ của Mai, còn bị cáo là thỏ Mimi.'],
+      ["\"There is cake on the defendant's ears!\" says Nam, the prosecutor. \"We must indict this rabbit!\"", '"Trên tai bị cáo có bánh!" Nam, công tố viên, nói. "Chúng ta phải truy tố con thỏ này!"'],
+      ['"It is an infringement of every statute in this kitchen!" shouts Tom from the jury.', '"Đây là sự vi phạm mọi đạo luật trong căn bếp này!" Tom hét lên từ hàng ghế bồi thẩm.'],
+      ["Minh, the lawyer, has sent a subpoena to Mai's father, who is very nervous.", 'Minh, luật sư, đã gửi trát hầu tòa cho bố của Mai, và bố đang rất lo lắng.'],
+      ["\"Rabbits can't open a fridge,\" says Minh. \"Remember, perjury is a crime! Who opened it?\"", '"Thỏ đâu mở được tủ lạnh," Minh nói. "Xin nhớ khai man là phạm tội đấy ạ! Ai đã mở?"'],
+      ["\"I did,\" confesses Mai's father. \"Mimi just helped me.\"", '"Là bố," bố của Mai thú nhận. "Mimi chỉ giúp bố thôi."'],
+      ["The jury acquits Mimi. This time tomorrow, Mai's father will be baking a new cake.", 'Bồi thẩm đoàn tuyên Mimi trắng án. Giờ này ngày mai, bố của Mai sẽ đang nướng một chiếc bánh mới.'],
+    ],
+    qs: [
+      ['Nguyên đơn là ai?', 'Mẹ của Mai', 'Nam', 'Mimi', 'Bố của Mai'],
+      ['Minh dùng lý lẽ nào để bảo vệ Mimi?', 'Thỏ không mở được tủ lạnh', 'Thỏ không ăn bánh', 'Mimi đang ngủ', 'Bánh chưa mất'],
+      ['Giờ này ngày mai bố của Mai sẽ làm gì?', 'Nướng một chiếc bánh mới', 'Đi làm', 'Đến tòa án', 'Mua tủ lạnh'],
+    ],
+  });
+  R(146, {
+    title: 'Ông cụ đội mũ tím',
+    text: [
+      ["The apartment above Nam's is home to an eccentric old man.", 'Căn hộ phía trên nhà Nam là nhà của một ông cụ lập dị.'],
+      ['He always wears a purple hat, and he walks his duck in the park every day.', 'Lúc nào ông cũng đội mũ tím, và ngày nào ông cũng dắt vịt đi dạo trong công viên.'],
+      ['Because he is so frugal, everyone says that he has no money.', 'Vì ông quá tằn tiện, ai cũng bảo ông không có tiền.'],
+      ['One day a pompous businessman wanted to buy their building and make it a hotel.', 'Một hôm, một doanh nhân vênh váo muốn mua tòa nhà của họ để làm khách sạn.'],
+      ['He was ruthless: every tenant had to leave within a month.', 'Ông ta rất tàn nhẫn: mọi người thuê nhà phải dọn đi trong vòng một tháng.'],
+      ['The old man put on his purple hat and went to the meeting with his duck.', 'Ông cụ đội chiếc mũ tím và dắt vịt đến cuộc họp.'],
+      ["\"I bought this building nine years ago,\" he said, \"and it isn't for sale.\"", '"Tôi đã mua tòa nhà này chín năm trước," ông nói, "và nó không bán."'],
+      ['Thanks to the eccentric old man, everyone still has a home, and the duck has a new friend: Nam.', 'Nhờ ông cụ lập dị, mọi người vẫn còn nhà, còn chú vịt thì có một người bạn mới: Nam.'],
+    ],
+    qs: [
+      ['Ngày nào ông cụ cũng làm gì?', 'Dắt vịt đi dạo', 'Bán mũ', 'Câu cá', 'Quét cầu thang'],
+      ['Vì sao mọi người bảo ông không có tiền?', 'Vì ông tằn tiện', 'Vì ông ngủ ngoài trời', 'Vì ông hay đi vay', 'Vì ông không có nhà'],
+      ['Vì sao doanh nhân không mua được tòa nhà?', 'Vì ông cụ là chủ tòa nhà', 'Vì ông ta hết tiền', 'Vì thành phố cấm', 'Vì tòa nhà bị sập'],
+    ],
+  });
+  R(147, {
+    title: 'Chiến lược im lặng',
+    text: [
+      ["Minh's football team has lost nine games, and the coach is in despair.", 'Đội bóng của Minh đã thua chín trận, và huấn luyện viên rơi vào tuyệt vọng.'],
+      ['The more he shouts, the worse they play.', 'Ông càng hét, cả đội càng đá tệ.'],
+      ['On Sunday he has a new strategy: he says nothing and eats a sandwich with serenity.', 'Chủ nhật, ông có chiến lược mới: không nói gì và thanh thản ăn bánh mì.'],
+      ['The children look at him in awe. "Is he sick?" whispers Nam.', 'Bọn trẻ nhìn ông đầy kinh ngạc. "Thầy ốm à?" Nam thì thầm.'],
+      ["The less he shouts, the better they play, and in the last minute Minh's shoe flies into the goal with the ball!", 'Ông càng ít hét, cả đội càng đá hay, và ở phút cuối cùng, chiếc giày của Minh bay vào gôn cùng quả bóng!'],
+      ['There is euphoria. The players carry their coach across the field, and he cries.', 'Cả sân vỡ òa. Các cầu thủ khiêng huấn luyện viên chạy ngang sân, và ông bật khóc.'],
+      ['"Are you crying because we won?" asks Minh. "No," says the coach, "because someone has sat on my sandwich!"', '"Thầy khóc vì chúng em thắng ạ?" Minh hỏi. "Không," huấn luyện viên nói, "vì có đứa ngồi lên bánh mì của thầy rồi!"'],
+    ],
+    qs: [
+      ['Đội bóng của Minh đã thua mấy trận?', 'Chín trận', 'Hai trận', 'Năm trận', 'Mười trận'],
+      ['Chiến lược mới của huấn luyện viên là gì?', 'Không nói gì và ăn bánh mì', 'Hét to hơn', 'Đổi hết cầu thủ', 'Tập đến tối'],
+      ['Vì sao huấn luyện viên khóc?', 'Vì có người ngồi lên bánh mì của ông', 'Vì đội thua', 'Vì đau chân', 'Vì nhớ nhà'],
+    ],
+  });
+  R(148, {
+    title: 'Tiếng động lúc bốn giờ sáng',
+    text: [
+      ["Tom can't sleep. One of his windows is closed, but the other is open.", 'Tom không ngủ được. Một cửa sổ đã đóng, nhưng cái kia thì vẫn mở.'],
+      ['The trees rustle, a door creaks, and something murmurs in the kitchen.', 'Cây cối xào xạc, một cánh cửa kêu cót két, và có gì đó rì rầm trong bếp.'],
+      ['"It is a thief," he tells Lucky, "and there may be others!"', '"Là trộm đấy," cậu bảo Lucky, "mà có khi còn mấy tên khác nữa!"'],
+      ['There is a thud, and another, and a lot of plates clatter.', 'Một tiếng uỵch, rồi một tiếng nữa, và bát đĩa kêu loảng xoảng.'],
+      ['Tom takes his guitar in one hand and his helmet in the other, and he opens the door.', 'Tom một tay cầm đàn, tay kia cầm mũ bảo hiểm, rồi mở cửa.'],
+      ['Eggs are sizzling in the pan, and his father is humming. It is four in the morning, and his mother and father are making breakfast for their trip.', 'Trứng đang xèo xèo trong chảo, còn bố thì ngân nga. Lúc đó là bốn giờ sáng, và bố mẹ đang làm bữa sáng cho chuyến đi.'],
+      ['When they look at Tom, they both shriek. "A thief with a guitar!" shouts his father.', 'Vừa nhìn thấy Tom, cả hai cùng thét lên. "Có trộm cầm đàn!" bố hét.'],
+      ["Lucky doesn't shriek. He eats one of the eggs, and a minute later he eats the other.", 'Lucky chẳng thét gì cả. Nó ăn một quả trứng, và một phút sau ăn nốt quả kia.'],
+    ],
+    qs: [
+      ['Vì sao Tom không ngủ được?', 'Vì có nhiều tiếng động', 'Vì đói', 'Vì nóng', 'Vì sắp thi'],
+      ['Tom cầm theo những gì?', 'Cây đàn và mũ bảo hiểm', 'Cái chảo', 'Cái ô', 'Quả bóng'],
+      ['Ai đang ở trong bếp?', 'Bố mẹ của Tom', 'Tên trộm', 'Con mèo', 'Hàng xóm'],
+    ],
+  });
+  R(149, {
+    title: 'Bóng đen sau tấm rèm',
+    text: [
+      ['By the time Mai got home, the sun had gone, and the light in the living room was dim.', 'Khi Mai về đến nhà, mặt trời đã lặn, và ánh sáng trong phòng khách lờ mờ.'],
+      ['A candle flickered on the table. Someone had put ten plates next to it.', 'Một ngọn nến bập bùng trên bàn. Ai đó đã đặt mười cái đĩa bên cạnh.'],
+      ['"Mother?" she whispered, but there was no answer.', '"Mẹ ơi?" cô bé thì thầm, nhưng không có tiếng trả lời.'],
+      ['There was a silhouette behind the curtain. It was tall, and it had two long ears!', 'Sau tấm rèm có một bóng đen. Nó cao, và có hai cái tai dài!'],
+      ['Mai had never been so scared. She picked up a pillow and shouted, "Who are you?"', 'Mai chưa bao giờ sợ đến thế. Cô bé vớ lấy cái gối và hét lên: "Ai đấy?"'],
+      ['Lanterns glowed, luminous stars shimmered on the ceiling, and everyone shouted, "Happy birthday!"', 'Đèn lồng sáng lên, những ngôi sao dạ quang lung linh trên trần, và mọi người hét lên: "Chúc mừng sinh nhật!"'],
+      ['Nam came out from behind the curtain with Mimi on his head. Mai had forgotten her birthday!', 'Nam bước ra từ sau tấm rèm, trên đầu là Mimi. Mai đã quên mất sinh nhật của mình!'],
+      ["Her smile was so radiant that they didn't need the lamp.", 'Nụ cười của cô bé rạng rỡ đến mức cả nhà chẳng cần bật đèn.'],
+    ],
+    qs: [
+      ['Khi Mai về nhà, phòng khách thế nào?', 'Lờ mờ, chỉ có một ngọn nến', 'Sáng trưng', 'Đầy khói', 'Có nhiều người đang nhảy'],
+      ['Bóng đen có hai cái tai dài thật ra là ai?', 'Nam đội Mimi trên đầu', 'Một con ngựa', 'Tên trộm', 'Bố của Mai'],
+      ['Mai đã quên điều gì?', 'Sinh nhật của mình', 'Chìa khóa nhà', 'Bài tập', 'Tắt nến'],
+    ],
+  });
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();

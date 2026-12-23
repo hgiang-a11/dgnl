@@ -1,0 +1,413 @@
+// C2, bài 141–149 (không có ngữ pháp mới: câu mix và talk ôn cấu trúc của bài đứng trước 50 bài)
+# 141
+thesis 📘 She wrote | her thesis | on the history of umbrellas. = Cô ấy đã viết | luận văn | về lịch sử của những chiếc ô.
+hypothesis 💡 My hypothesis | is that cats | understand everything. = Giả thuyết của tôi | là loài mèo | hiểu hết mọi thứ.
+methodology 🧭 The professor | didn't like | my methodology. = Giáo sư | không thích | phương pháp luận của tôi.
+correlation 📈 There is a correlation | between sleep | and memory. = Có sự tương quan | giữa giấc ngủ | và trí nhớ.
+paradigm 🔄 Her theory | has changed | the paradigm. = Lý thuyết của bà | đã thay đổi | cả mô hình tư duy.
+discourse 🗣️ Academic discourse | needs evidence, | not shouting. = Trao đổi học thuật | cần bằng chứng, | không cần la hét.
+citation 🔖 Her thesis | has more citations | than pages. = Luận văn của cô ấy | có nhiều trích dẫn | hơn cả số trang.
+synthesis 🧩 This book | is a synthesis | of ten studies. = Quyển sách này | là sự tổng hợp | của mười nghiên cứu.
+scrutinize 🔍 The jury | scrutinized | every document. = Bồi thẩm đoàn | đã xem xét kỹ lưỡng | từng tài liệu.
+empirical 🧪 We need | empirical evidence, | not just a theory. = Chúng ta cần | bằng chứng thực nghiệm, | không chỉ là một lý thuyết.
+>
+How is your thesis? = Luận văn của bạn thế nào rồi?
+I have a hypothesis: there is a correlation between coffee and pages. = Mình có một giả thuyết: có sự tương quan giữa cà phê và số trang.
+Do you have any empirical evidence? = Bạn có bằng chứng thực nghiệm nào không?
+Yes. Ten cups, no pages. I need a better hypothesis! = Có. Mười cốc, không trang nào. Mình cần một giả thuyết hay hơn!
+? What would you like to research? = Bạn muốn nghiên cứu về điều gì?
+I would like to research the correlation between music and memory. My hypothesis is that students who listen to quiet music remember more. I would need empirical evidence from many schools.
+@ Luận văn về bánh mì
+For the school exhibition, Nam is writing the first thesis of his life. = Để tham gia triển lãm của trường, Nam đang viết bản luận văn đầu tiên trong đời.
+His hypothesis is that homework makes students hungry. = Giả thuyết của cậu là bài tập về nhà làm học sinh đói bụng.
+His methodology is careful: he does one exercise, eats one sandwich and writes everything in a notebook. = Phương pháp luận của cậu rất cẩn thận: làm một bài tập, ăn một cái bánh mì rồi ghi hết vào sổ.
+After six sandwiches he has a lot of empirical evidence and a very full stomach. = Sau sáu cái bánh mì, cậu có rất nhiều bằng chứng thực nghiệm và một cái bụng căng tròn.
+His teacher scrutinizes every page. "There is a correlation," she says. "But are you hungry because of the homework, or because you are Nam?" = Cô giáo xem xét kỹ lưỡng từng trang. "Có sự tương quan đấy," cô nói. "Nhưng em đói vì bài tập, hay vì em là Nam?"
+Everyone laughs, and Minh wants to do the experiment again. = Cả lớp cười ồ, còn Minh thì muốn làm lại thí nghiệm.
+Nam isn't the winner, but his new paradigm has changed the school: there are sandwiches in the library every Friday. = Nam không đoạt giải, nhưng mô hình tư duy mới của cậu đã thay đổi cả trường: thứ Sáu nào trong thư viện cũng có bánh mì.
+The last page of his thesis has just one citation: "My mother, in the kitchen." = Trang cuối luận văn của cậu chỉ có đúng một trích dẫn: "Mẹ em, trong bếp."
+- Giả thuyết của Nam là gì? | Bài tập về nhà làm học sinh đói bụng | Bánh mì giúp nhớ lâu | Ngủ nhiều thì học giỏi | Trẻ em ghét toán
+- Phương pháp của Nam là gì? | Làm một bài tập rồi ăn một cái bánh mì | Hỏi các bạn | Đọc mười quyển sách | Ngủ trong thư viện
+- Nhờ nghiên cứu của Nam, trường có gì mới? | Bánh mì trong thư viện mỗi thứ Sáu | Thêm bài tập | Phòng thí nghiệm mới | Một ngày nghỉ
+mix
+He answered the questions on his thesis [confidently]. = Anh ấy tự tin trả lời các câu hỏi về luận văn của mình. | confident/confidence/more confident | He confidently answered the questions on his thesis
+We need a [careful] methodology. = Chúng tôi cần một phương pháp luận cẩn thận. | carefully/care/more carefully
+They scrutinized the data [carefully]. = Họ đã cẩn thận xem xét kỹ lưỡng dữ liệu. | careful/care/more careful | They carefully scrutinized the data
+This hypothesis is [extremely] important. = Giả thuyết này cực kỳ quan trọng. | extreme/extremes/more extreme
+It isn't a [strong] correlation. = Đó không phải là một sự tương quan mạnh. | strongly/strength/more strongly
+She [quickly] wrote a synthesis of the articles. = Cô ấy nhanh chóng viết một bản tổng hợp các bài báo. | quick/quickness/more quick | She wrote a synthesis of the articles quickly
+Their academic discourse wasn't [polite]. = Cuộc trao đổi học thuật của họ không lịch sự. | politely/politeness/more politely
+He writes citations very [badly]. = Anh ấy viết trích dẫn rất tệ. | bad/worse/worst
+The professor's empirical evidence isn't [new]. = Bằng chứng thực nghiệm của giáo sư không mới. | newly/newness/more newly
+talk
+How did the professor answer your question? = Giáo sư trả lời câu hỏi của bạn thế nào?
+Very politely. He asked for empirical evidence. = Rất lịch sự. Thầy yêu cầu bằng chứng thực nghiệm.
+And is your hypothesis strong? = Thế giả thuyết của bạn có vững không?
+It is strong, but my evidence is extremely weak! = Nó vững, nhưng bằng chứng của mình cực kỳ yếu!
+
+# 142
+ethics ⚖️ Doctors | study ethics | at university. = Bác sĩ | học đạo đức học | ở trường đại học.
+morality 😇 This fable | teaches children | morality. = Truyện ngụ ngôn này | dạy trẻ em | về đạo đức.
+logic 🧠 By my daughter's logic, | ice cream | is a fruit. = Theo lô-gic của con gái tôi, | kem | là một loại trái cây.
+virtue 🌼 Being patient | is | a virtue. = Kiên nhẫn | là | một đức hạnh.
+dilemma 🔀 I have a dilemma: | cake | or ice cream? = Tôi đang tiến thoái lưỡng nan: | bánh ngọt | hay kem?
+paradox 🔁 It is a paradox: | the more I learn, | the less I know. = Đó là một nghịch lý: | càng học nhiều, | tôi càng thấy mình biết ít.
+dogma 🪧 The young scientist | refuted | the old dogma. = Nhà khoa học trẻ | đã bác bỏ | giáo điều cũ.
+skepticism 🤨 Her father | listened to the plan | with skepticism. = Bố cô ấy | nghe kế hoạch đó | với sự hoài nghi.
+enlightenment 💡 The monk | walked for years | to find enlightenment. = Nhà sư | đã đi bộ nhiều năm | để tìm sự khai sáng.
+existential 🌌 At midnight | my son asks me | existential questions. = Lúc nửa đêm, | con trai tôi hỏi tôi | những câu hỏi hiện sinh.
+>
+What have you been doing all night? = Suốt đêm qua bạn làm gì thế?
+I have been reading a book on logic. = Mình đọc một quyển sách về lô-gic.
+And what have you learned? = Thế bạn học được gì?
+That people who read all night are late for school! = Rằng ai đọc sách cả đêm thì sẽ đi học muộn!
+? What have you been learning this year? = Năm nay bạn đang học những gì?
+I have been learning to play the guitar since my birthday. My fingers hurt, but my teacher says that being patient is a virtue. I have also been reading a book on ethics.
+@ Lô-gic của chiếc bánh
+Minh has been reading a book on logic for a week, and now he has a question for everything. = Suốt một tuần nay Minh đọc một quyển sách về lô-gic, và giờ việc gì cậu cũng đặt câu hỏi.
+"Why do I have to wash the plates?" he asks. "They will be dirty again tomorrow. It is a paradox!" = "Sao cháu phải rửa bát ạ?" cậu hỏi. "Mai chúng lại bẩn thôi. Đó là một nghịch lý!"
+"And why should I get up early? Is it a question of morality?" = "Còn sao cháu phải dậy sớm? Đó có phải là vấn đề đạo đức không ạ?"
+His mother has been listening with skepticism, but his grandmother smiles. = Mẹ nãy giờ nghe với vẻ hoài nghi, còn bà thì mỉm cười.
+"Your logic is very strong," says his grandmother. "So I have a dilemma. I have baked an apple cake." = "Lô-gic của cháu vững lắm," bà nói. "Thế thì bà khó xử quá. Bà vừa nướng một chiếc bánh táo."
+"If you eat it today, there won't be any tomorrow. So why should you eat it?" = "Hôm nay cháu ăn thì mai sẽ chẳng còn. Vậy cháu ăn làm gì?"
+Minh looks at the cake, at the plates and at his grandmother. = Minh nhìn chiếc bánh, nhìn chồng bát, rồi nhìn bà.
+"I have found enlightenment," he says, and he washes every plate. = "Cháu được khai sáng rồi ạ," cậu nói, rồi rửa sạch từng cái bát.
+- Minh đang đọc sách về gì? | Lô-gic | Nấu ăn | Lịch sử | Bóng đá
+- Bà đã nướng gì? | Bánh táo | Bánh mì | Gà | Khoai tây
+- Cuối cùng Minh làm gì? | Rửa sạch bát | Đi ngủ | Bỏ chạy | Viết sách
+mix
+She has been [studying] ethics since Monday. = Cô ấy học đạo đức học từ thứ Hai đến giờ. | study/studied/studies
+I have [been] reading this book on logic for two hours. = Tôi đã đọc quyển sách về lô-gic này suốt hai tiếng rồi. | be/being/was
+They [have] been discussing this dilemma all morning. = Họ đã thảo luận về tình thế tiến thoái lưỡng nan này suốt cả buổi sáng. | are/were/has
+The monk has been looking for enlightenment [for] ten years. = Nhà sư đã đi tìm sự khai sáng suốt mười năm nay. | since/during/from
+He hasn't been [teaching] morality for long. = Ông ấy dạy đạo đức chưa lâu. | teach/taught/teaches
+We have been asking existential questions [since] midnight. = Chúng tôi đã hỏi những câu hỏi hiện sinh từ lúc nửa đêm đến giờ. | for/during/in
+How long have you been [writing] on this paradox? = Bạn viết về nghịch lý này bao lâu rồi? | write/written/wrote
+The two professors have been [refuting] that dogma for years. = Hai giáo sư đã bác bỏ giáo điều đó suốt nhiều năm nay. | refute/refuted/refutes
+My mother [has] been listening with skepticism. = Mẹ tôi nãy giờ vẫn nghe với sự hoài nghi. | is/was/have
+talk
+How long have you been sitting in this room? = Bạn ngồi trong phòng này bao lâu rồi?
+I have been studying ethics since breakfast. = Mình học đạo đức học từ bữa sáng đến giờ.
+Do you understand everything? = Bạn có hiểu hết không?
+No, I have been reading the first page for three hours! = Không, mình đọc trang đầu tiên suốt ba tiếng rồi!
+
+# 143
+monopoly 🎩 One company | has a monopoly | on trains. = Một công ty | giữ sự độc quyền | về tàu hỏa.
+conglomerate 🏙️ The conglomerate | makes everything | from soap to planes. = Tập đoàn đa ngành đó | sản xuất mọi thứ | từ xà phòng đến máy bay.
+subsidy 🌾 Without the subsidy, | many farmers | can't buy fertilizer. = Nếu không có trợ cấp, | nhiều nông dân | không mua nổi phân bón.
+tariff 🛃 Because of the new tariff, | cheese | is very expensive. = Vì mức thuế quan mới, | phô mai | rất đắt.
+austerity ✂️ During the austerity, | the government | closed ten museums. = Trong thời kỳ thắt lưng buộc bụng, | chính phủ | đã đóng cửa mười bảo tàng.
+commodity ☕ Coffee | is | an important commodity. = Cà phê | là | một hàng hóa quan trọng.
+collateral 🏠 He used his apartment | as collateral | for the loan. = Ông ấy dùng căn hộ | làm tài sản thế chấp | cho khoản vay.
+surplus 📦 The city | had a budget surplus | for the first time. = Thành phố | có thặng dư ngân sách | lần đầu tiên.
+deficit 🕳️ This year | the deficit | is bigger than last year. = Năm nay | mức thâm hụt | lớn hơn năm ngoái.
+insolvent 💸 The bank | was insolvent, | so the government closed it. = Ngân hàng | mất khả năng thanh toán, | nên chính phủ đã đóng cửa nó.
+>
+Can you lend me some money? = Bạn cho mình mượn ít tiền được không?
+Not unless you have collateral. = Không, trừ khi bạn có tài sản thế chấp.
+You can keep my guitar, as long as you don't play it. = Bạn có thể giữ cây đàn của mình, miễn là bạn đừng chơi nó.
+Fine. I will take your brother too, in case you forget! = Được. Mình giữ luôn cả em trai bạn, phòng khi bạn quên!
+? Would you lend money to a friend? = Bạn có cho bạn bè mượn tiền không?
+I would lend money to a friend as long as it wasn't a very big amount. Unless my friend was insolvent, I wouldn't ask for any collateral.
+@ Tập đoàn nước chanh
+This summer is extremely hot, and Lan and Nam are selling lemon juice in front of the park. = Hè này nóng kinh khủng, và Lan với Nam bán nước chanh trước công viên.
+On Monday they have a monopoly, and every child in the street is their customer. = Thứ Hai, hai bạn giữ thế độc quyền, và đứa trẻ nào trên phố cũng là khách của họ.
+"As long as it is hot, we will have a surplus!" laughs Nam. = "Miễn là trời còn nóng, chúng ta sẽ có thặng dư!" Nam cười.
+On Tuesday Minh and Tom open another table, and their juice is cheaper. = Thứ Ba, Minh và Tom mở thêm một bàn khác, và nước của hai cậu rẻ hơn.
+"Unless we do something, we will be insolvent by Friday!" says Lan. = "Nếu mình không làm gì thì đến thứ Sáu là mất khả năng thanh toán!" Lan nói.
+She puts a tariff on ice, because the only fridge near the park is in her kitchen. = Cô bé đánh thuế quan lên nước đá, vì chiếc tủ lạnh duy nhất gần công viên nằm trong bếp nhà cô.
+On Wednesday it rains. There are no customers, just four wet friends and a surplus of lemons. = Thứ Tư trời mưa. Chẳng có khách nào, chỉ có bốn người bạn ướt sũng và một đống chanh dư.
+So they start a conglomerate: two of them make tea, two of them bake a cake, and they eat everything themselves. = Thế là họ lập một tập đoàn đa ngành: hai bạn pha trà, hai bạn nướng bánh, và cả nhóm tự ăn hết sạch.
+- Lan và Nam bán gì? | Nước chanh | Kem | Bánh mì | Trà
+- Vì sao Lan đánh thuế được lên nước đá? | Vì tủ lạnh nằm trong bếp nhà cô | Vì cô là cảnh sát | Vì đá rất đắt | Vì Minh đồng ý
+- Thứ Tư chuyện gì xảy ra? | Trời mưa và không có khách | Minh đóng cửa hàng | Tủ lạnh hỏng | Lan hết chanh
+mix
+You can't get a loan [unless] you have collateral. = Bạn không thể vay tiền trừ khi bạn có tài sản thế chấp. | as long as/in case/because | You can't get a loan if you don't have collateral
+We will buy it [as long as] the tariff is small. = Chúng tôi sẽ mua nó miễn là thuế quan thấp. | unless/in case/although | We will buy it provided that the tariff is small
+Keep some money at home [in case] the bank is insolvent. = Hãy giữ ít tiền ở nhà phòng khi ngân hàng mất khả năng thanh toán. | unless/as long as/although
+[Unless] the subsidy arrives, the farm will close. = Trừ khi có trợ cấp, nông trại sẽ đóng cửa. | As long as/In case/Because
+The conglomerate will launch it [provided] that the price is right. = Tập đoàn đa ngành sẽ ra mắt nó miễn là giá cả hợp lý. | unless/in case/although | The conglomerate will launch it as long as the price is right
+They won't have a monopoly [unless] they buy their competitor. = Họ sẽ không có sự độc quyền trừ khi họ mua lại đối thủ. | as long as/in case/because
+The deficit isn't dangerous [as long as] it is small. = Mức thâm hụt không nguy hiểm miễn là nó nhỏ. | unless/in case/although | The deficit isn't dangerous provided that it is small
+The city keeps a surplus [in case] there is a crisis. = Thành phố giữ một khoản thặng dư phòng khi có khủng hoảng. | unless/as long as/although
+Austerity won't work [unless] everyone agrees. = Chính sách thắt lưng buộc bụng sẽ không có hiệu quả trừ khi mọi người đồng ý. | as long as/in case/because
+talk
+Will the bank give us a loan? = Ngân hàng có cho chúng ta vay không?
+Not unless we have some collateral. = Không, trừ khi chúng ta có tài sản thế chấp.
+We have my old bike. = Mình có chiếc xe đạp cũ.
+Fine, as long as the wheels don't come off! = Được, miễn là bánh xe đừng rơi ra!
+
+# 144
+bureaucracy 🗄️ Because of the bureaucracy, | I waited nine weeks | for one stamp. = Vì bộ máy quan liêu, | tôi đã chờ chín tuần | để được một con dấu.
+coalition 🤝 The coalition | lost | the election. = Liên minh | đã thua | cuộc bầu cử.
+autocracy 👑 In an autocracy, | one man | writes every law. = Trong chế độ chuyên quyền, | một người | viết ra mọi luật lệ.
+referendum 🗳️ The referendum | will be | on Sunday. = Cuộc trưng cầu dân ý | sẽ diễn ra | vào Chủ nhật.
+constituency 🏘️ She knows | every street | in her constituency. = Bà ấy biết | mọi con phố | trong khu vực bầu cử của mình.
+lobbyist 💼 The lobbyist | invited the minister | to an expensive dinner. = Người vận động hành lang | đã mời bộ trưởng | một bữa tối đắt tiền.
+ideology 🧠 The two presidents | have | different ideologies. = Hai vị tổng thống | có | hệ tư tưởng khác nhau.
+rhetoric 🎤 His rhetoric | is strong, | but his plan is weak. = Thuật hùng biện của ông ấy | rất mạnh, | nhưng kế hoạch thì yếu.
+coup 🪖 The army | started the coup | at midnight. = Quân đội | bắt đầu cuộc đảo chính | lúc nửa đêm.
+impeach ⚖️ They wanted | to impeach the president | because of corruption. = Họ muốn | luận tội tổng thống | vì tham nhũng.
+>
+If you were the president, what would you do? = Nếu bạn là tổng thống, bạn sẽ làm gì?
+I would have a referendum on homework. = Mình sẽ mở cuộc trưng cầu dân ý về bài tập về nhà.
+And if people voted for more homework? = Thế nếu mọi người bỏ phiếu cho thêm bài tập?
+I would start an autocracy! = Mình sẽ lập chế độ chuyên quyền!
+? If you were the president, which law would you write first? = Nếu là tổng thống, bạn sẽ viết luật nào đầu tiên?
+If I were the president, I would first write a law to protect the forests. There would be less bureaucracy, and every school would have a big library.
+@ Cuộc đảo chính trước giờ ăn tối
+In Nam's family, his father always decides which channel they watch. = Trong nhà Nam, bố luôn là người quyết định cả nhà xem kênh nào.
+"This is an autocracy!" says his little sister. "If there were an election, you would lose!" = "Đây là chế độ chuyên quyền!" em gái cậu nói. "Nếu có bầu cử, bố sẽ thua cho xem!"
+The two children and their grandmother start a coalition. Their ideology is this: cartoons before dinner! = Hai đứa trẻ và bà lập một liên minh. Hệ tư tưởng của họ là: phim hoạt hình trước bữa tối!
+Nam is the lobbyist: he brings his mother a cup of tea and asks for her vote. = Nam là người vận động hành lang: cậu mang cho mẹ tách trà và xin lá phiếu của mẹ.
+On Saturday there is a referendum in the kitchen. Four people vote for cartoons, and one man votes for football. = Thứ Bảy, một cuộc trưng cầu dân ý diễn ra trong bếp. Bốn người bỏ phiếu cho phim hoạt hình, một người bỏ phiếu cho bóng đá.
+His father stands up. "If you impeached me," he says sadly, "who would cook dinner?" = Bố đứng dậy. "Nếu mọi người luận tội bố," bố buồn bã nói, "thì ai sẽ nấu bữa tối?"
+Everyone is very quiet. It is the best rhetoric of the year. = Cả nhà im phăng phắc. Đó là màn hùng biện hay nhất năm.
+That evening they watch football, and they all eat his delicious noodles. = Tối hôm đó, cả nhà xem bóng đá và cùng ăn món mì ngon tuyệt của bố.
+- Ai luôn quyết định xem kênh nào? | Bố của Nam | Mẹ của Nam | Bà | Em gái của Nam
+- Liên minh muốn xem gì? | Phim hoạt hình | Bóng đá | Tin tức | Ca nhạc
+- Vì sao cuối cùng cả nhà xem bóng đá? | Vì bố là người nấu bữa tối | Vì ti vi hỏng | Vì bà đổi ý | Vì hết phim hoạt hình
+mix
+If I [were] the president, I would stop the bureaucracy. = Nếu tôi là tổng thống, tôi sẽ chấm dứt bộ máy quan liêu. | am/be/will be | If I was the president, I would stop the bureaucracy
+If there [were] a referendum, we would vote. = Nếu có một cuộc trưng cầu dân ý, chúng tôi sẽ bỏ phiếu. | is/be/will be | If there was a referendum, we would vote
+They would [impeach] him if he broke the law. = Họ sẽ luận tội ông ấy nếu ông ấy phạm luật. | impeached/impeaches/impeaching
+If the coalition [had] a plan, people would vote for it. = Nếu liên minh có kế hoạch, mọi người sẽ bỏ phiếu cho họ. | has/have/having
+The army wouldn't start a coup if the king [were] kind. = Quân đội sẽ không làm đảo chính nếu nhà vua tốt bụng. | is/be/will be | The army wouldn't start a coup if the king was kind
+If his rhetoric [were] better, he would have more votes. = Nếu thuật hùng biện của ông ấy hay hơn, ông ấy sẽ có nhiều phiếu hơn. | is/be/has | If his rhetoric was better, he would have more votes
+What [would] you ask if you met a lobbyist? = Bạn sẽ hỏi gì nếu gặp một người vận động hành lang? | will/do/are
+If this weren't an autocracy, we [would] have an election. = Nếu đây không phải là chế độ chuyên quyền, chúng ta sẽ có bầu cử. | will/are/did | If this wasn't an autocracy, we would have an election
+He wouldn't lose his constituency if he [listened] to people. = Ông ấy sẽ không mất khu vực bầu cử nếu ông ấy lắng nghe mọi người. | listens/will listen/listening
+talk
+What would you do if you were the president? = Bạn sẽ làm gì nếu bạn là tổng thống?
+I would have a referendum on ice cream. = Mình sẽ mở cuộc trưng cầu dân ý về kem.
+And if the lobbyists didn't like it? = Thế nếu những người vận động hành lang không thích thì sao?
+If they didn't like it, I would give them chocolate! = Nếu họ không thích, mình sẽ cho họ sô-cô-la!
+
+# 145
+plaintiff 🙋 The plaintiff | brought his dog | to court. = Nguyên đơn | đã mang chó của mình | đến tòa.
+defendant 🧑‍⚖️ The defendant | wore | a very expensive suit. = Bị cáo | mặc | một bộ vest rất đắt tiền.
+jurisdiction 🗺️ This island | isn't | in our jurisdiction. = Hòn đảo này | không thuộc | quyền tài phán của chúng tôi.
+statute 📖 An ancient statute says | that you can't bring | a cow to the library. = Một đạo luật cổ ghi rằng | bạn không được mang | bò vào thư viện.
+subpoena 📩 The actor | received a subpoena | on his birthday. = Nam diễn viên | nhận trát hầu tòa | đúng ngày sinh nhật.
+perjury 🤥 The witness | went to prison | for perjury. = Nhân chứng | phải vào tù | vì tội khai man.
+infringement 🚫 Selling this movie | is | an infringement. = Bán bộ phim này | là | một sự vi phạm.
+clemency 🕊️ The queen | gave clemency | to the young thief. = Nữ hoàng | đã ban sự khoan hồng | cho tên trộm trẻ tuổi.
+indict 🔨 The prosecutor | will indict | the two businessmen. = Công tố viên | sẽ truy tố | hai doanh nhân đó.
+acquit 🆓 The jury | acquitted him | within ten minutes. = Bồi thẩm đoàn | tuyên ông ấy trắng án | trong vòng mười phút.
+>
+This time tomorrow, I will be sitting in court. = Giờ này ngày mai mình sẽ đang ngồi ở tòa.
+Are you the defendant? = Bạn là bị cáo à?
+No, I am on the jury. = Không, mình ở trong bồi thẩm đoàn.
+So you will be sleeping! = Vậy là bạn sẽ đang ngủ rồi!
+? What will you be doing this time tomorrow? = Giờ này ngày mai bạn sẽ đang làm gì?
+This time tomorrow, I will be taking a test at school. In the evening I will be having dinner with my uncle, who is a lawyer. He will be working on a new trial, so he may be late.
+@ Phiên tòa trong bếp
+The apple cake has been stolen, and there is a trial in Mai's kitchen. = Chiếc bánh táo bị lấy trộm, và một phiên tòa diễn ra trong bếp nhà Mai.
+The plaintiff is Mai's mother, and the defendant is Mimi the rabbit. = Nguyên đơn là mẹ của Mai, còn bị cáo là thỏ Mimi.
+"There is cake on the defendant's ears!" says Nam, the prosecutor. "We must indict this rabbit!" = "Trên tai bị cáo có bánh!" Nam, công tố viên, nói. "Chúng ta phải truy tố con thỏ này!"
+"It is an infringement of every statute in this kitchen!" shouts Tom from the jury. = "Đây là sự vi phạm mọi đạo luật trong căn bếp này!" Tom hét lên từ hàng ghế bồi thẩm.
+Minh, the lawyer, has sent a subpoena to Mai's father, who is very nervous. = Minh, luật sư, đã gửi trát hầu tòa cho bố của Mai, và bố đang rất lo lắng.
+"Rabbits can't open a fridge," says Minh. "Remember, perjury is a crime! Who opened it?" = "Thỏ đâu mở được tủ lạnh," Minh nói. "Xin nhớ khai man là phạm tội đấy ạ! Ai đã mở?"
+"I did," confesses Mai's father. "Mimi just helped me." = "Là bố," bố của Mai thú nhận. "Mimi chỉ giúp bố thôi."
+The jury acquits Mimi. This time tomorrow, Mai's father will be baking a new cake. = Bồi thẩm đoàn tuyên Mimi trắng án. Giờ này ngày mai, bố của Mai sẽ đang nướng một chiếc bánh mới.
+- Nguyên đơn là ai? | Mẹ của Mai | Nam | Mimi | Bố của Mai
+- Minh dùng lý lẽ nào để bảo vệ Mimi? | Thỏ không mở được tủ lạnh | Thỏ không ăn bánh | Mimi đang ngủ | Bánh chưa mất
+- Giờ này ngày mai bố của Mai sẽ làm gì? | Nướng một chiếc bánh mới | Đi làm | Đến tòa án | Mua tủ lạnh
+mix
+This time tomorrow, the jury will [be] reading the statute. = Giờ này ngày mai, bồi thẩm đoàn sẽ đang đọc đạo luật. | is/been/being
+The plaintiff will be [waiting] for you at nine. = Nguyên đơn sẽ đang chờ bạn lúc chín giờ. | wait/waited/waits
+We won't be [talking] to the defendant tonight. = Tối nay chúng tôi sẽ không nói chuyện với bị cáo. | talk/talked/talks
+[Will] you be using this subpoena? = Bạn sẽ dùng trát hầu tòa này chứ? | Do/Are/Have
+At noon, the prosecutor will be [indicting] the thief. = Đúng trưa, công tố viên sẽ đang truy tố tên trộm. | indict/indicted/indicts | The prosecutor will be indicting the thief at noon
+She will [be] asking the king for clemency this evening. = Tối nay cô ấy sẽ xin nhà vua ban sự khoan hồng. | is/been/being
+I will be [studying] this infringement all week. = Tôi sẽ nghiên cứu sự vi phạm này suốt cả tuần. | study/studied/studies
+They won't be [leaving] our jurisdiction on Friday. = Họ sẽ không rời khỏi khu vực thuộc quyền tài phán của chúng ta vào thứ Sáu. | leave/left/leaves
+This time next week, he will be [sitting] in prison for perjury. = Giờ này tuần sau, ông ta sẽ đang ngồi tù vì tội khai man. | sit/sat/sits
+talk
+What will you be doing at ten tomorrow? = Mười giờ ngày mai bạn sẽ đang làm gì?
+I will be talking to the defendant. = Mình sẽ đang nói chuyện với bị cáo.
+Will the jury be listening? = Bồi thẩm đoàn có nghe không?
+No, they will be eating breakfast! = Không, họ sẽ đang ăn sáng!
+
+# 146
+eloquent 🎤 The eloquent lawyer | persuaded | every judge. = Vị luật sư có tài hùng biện | đã thuyết phục | mọi thẩm phán.
+shrewd 🦊 The shrewd customer | got | two discounts. = Vị khách khôn ngoan | được | hai lần giảm giá.
+gullible 🪤 He is so gullible | that he bought | a ticket to the sun. = Anh ấy cả tin đến mức | đã mua | một tấm vé lên mặt trời.
+benevolent 😇 The benevolent queen | opened a hospital | for homeless people. = Nữ hoàng nhân từ | đã mở một bệnh viện | cho người vô gia cư.
+ruthless 🦈 The ruthless king | destroyed | ten villages. = Nhà vua tàn nhẫn | đã phá hủy | mười ngôi làng.
+pompous 🦚 The pompous actor | has a statue | of himself. = Nam diễn viên vênh váo | có một bức tượng | của chính mình.
+frugal 🫙 My frugal uncle | uses | every tea bag three times. = Ông chú tằn tiện của tôi | dùng | mỗi túi trà ba lần.
+diligent 📚 The diligent student | does her homework | before dinner. = Cô học sinh siêng năng | làm bài tập | trước bữa tối.
+eccentric 🎩 Our eccentric neighbor | walks his turtle | every morning. = Người hàng xóm lập dị của chúng tôi | dắt rùa đi dạo | mỗi sáng.
+stoic 🗿 The stoic soldier | didn't cry | during the operation. = Người lính kiên cường | không khóc | trong ca mổ.
+>
+Thanks to me, this bridge is ours! = Nhờ mình mà cây cầu này là của chúng ta!
+Did you buy a bridge? = Bạn mua một cây cầu á?
+Yes, from a very eloquent man at the station. = Ừ, từ một người đàn ông rất hùng biện ở nhà ga.
+You aren't shrewd. You are gullible! = Bạn đâu có khôn ngoan. Bạn cả tin thì có!
+? Who is the most diligent in your family? = Ai siêng năng nhất trong gia đình bạn?
+My mother is the most diligent in my family. Thanks to her, we always have a healthy breakfast, and because she is also frugal, we have enough money for our trips.
+@ Ông cụ đội mũ tím
+The apartment above Nam's is home to an eccentric old man. = Căn hộ phía trên nhà Nam là nhà của một ông cụ lập dị.
+He always wears a purple hat, and he walks his duck in the park every day. = Lúc nào ông cũng đội mũ tím, và ngày nào ông cũng dắt vịt đi dạo trong công viên.
+Because he is so frugal, everyone says that he has no money. = Vì ông quá tằn tiện, ai cũng bảo ông không có tiền.
+One day a pompous businessman wanted to buy their building and make it a hotel. = Một hôm, một doanh nhân vênh váo muốn mua tòa nhà của họ để làm khách sạn.
+He was ruthless: every tenant had to leave within a month. = Ông ta rất tàn nhẫn: mọi người thuê nhà phải dọn đi trong vòng một tháng.
+The old man put on his purple hat and went to the meeting with his duck. = Ông cụ đội chiếc mũ tím và dắt vịt đến cuộc họp.
+"I bought this building nine years ago," he said, "and it isn't for sale." = "Tôi đã mua tòa nhà này chín năm trước," ông nói, "và nó không bán."
+Thanks to the eccentric old man, everyone still has a home, and the duck has a new friend: Nam. = Nhờ ông cụ lập dị, mọi người vẫn còn nhà, còn chú vịt thì có một người bạn mới: Nam.
+- Ngày nào ông cụ cũng làm gì? | Dắt vịt đi dạo | Bán mũ | Câu cá | Quét cầu thang
+- Vì sao mọi người bảo ông không có tiền? | Vì ông tằn tiện | Vì ông ngủ ngoài trời | Vì ông hay đi vay | Vì ông không có nhà
+- Vì sao doanh nhân không mua được tòa nhà? | Vì ông cụ là chủ tòa nhà | Vì ông ta hết tiền | Vì thành phố cấm | Vì tòa nhà bị sập
+mix
+We won the trial [thanks to] our eloquent lawyer. = Chúng tôi thắng phiên tòa nhờ vị luật sư có tài hùng biện. | because/so/although | We won the trial because of our eloquent lawyer
+People don't like him [because of] his pompous rhetoric. = Mọi người không thích ông ấy vì lối hùng biện khoa trương. | because/so/although | People don't like him due to his pompous rhetoric
+He lost his money [because] he was gullible. = Anh ấy mất tiền vì anh ấy cả tin. | because of/due to/thanks to
+[Thanks to] a benevolent stranger, she found her passport. = Nhờ một người lạ nhân từ, cô ấy đã tìm được hộ chiếu. | Because/Although/So | She found her passport thanks to a benevolent stranger
+The city was destroyed [because of] a ruthless king. = Thành phố đã bị phá hủy vì một vị vua tàn nhẫn. | because/so/although | The city was destroyed due to a ruthless king
+She isn't worried [because] she is frugal. = Cô ấy không lo lắng vì cô ấy tằn tiện. | because of/due to/thanks to
+[Thanks to] his diligent students, the professor finished the book. = Nhờ những sinh viên siêng năng, giáo sư đã hoàn thành quyển sách. | Because/Although/So | The professor finished the book thanks to his diligent students
+I can't sleep [because of] my eccentric neighbor. = Tôi không ngủ được vì người hàng xóm lập dị. | because/so/although | I can't sleep due to my eccentric neighbor
+He didn't scream [because] he was stoic. = Ông ấy không la hét vì ông ấy kiên cường. | because of/due to/thanks to
+talk
+Why is your uncle so famous? = Sao chú của bạn nổi tiếng thế?
+Because of his eccentric hats. = Vì những chiếc mũ lập dị của chú.
+Does he sell them? = Chú có bán chúng không?
+Yes, and thanks to them he has bought a castle! = Có, và nhờ chúng chú đã mua được một lâu đài!
+
+# 147
+euphoria 🎉 There was euphoria | in the stadium | after the goal. = Có sự phấn khích tột độ | trong sân vận động | sau bàn thắng.
+melancholy 🍂 This song | is full | of melancholy. = Bài hát này | đầy | nỗi u sầu.
+nostalgia 📻 The old photo | gave her | a little nostalgia. = Tấm ảnh cũ | mang lại cho cô ấy | chút hoài niệm.
+remorse 😔 The thief | sent the ring back | because of remorse. = Tên trộm | đã gửi trả chiếc nhẫn | vì hối hận.
+despair 🕳️ After ten lost games, | the coach | was in despair. = Sau mười trận thua, | huấn luyện viên | rơi vào tuyệt vọng.
+contempt 😒 The cat | looked at my cooking | with contempt. = Con mèo | nhìn món tôi nấu | với vẻ khinh miệt.
+resentment 😤 There is still | resentment | between the two brothers. = Vẫn còn | sự oán giận | giữa hai anh em.
+anguish 💔 The mother | screamed | in anguish. = Người mẹ | la hét | trong nỗi đau đớn.
+awe 😲 We looked | at the waterfall | in awe. = Chúng tôi nhìn | thác nước | với sự thán phục.
+serenity 🧘 The monk | found serenity | in his garden. = Nhà sư | tìm thấy sự thanh thản | trong khu vườn của mình.
+>
+The more I listen to this song, the sadder I get. = Càng nghe bài hát này, mình càng buồn.
+Is it melancholy? = Là nỗi u sầu à?
+No, it is despair. You play the guitar very badly! = Không, là tuyệt vọng. Bạn chơi đàn ghi-ta dở quá!
+The more I play, the better I will be! = Càng chơi nhiều, mình sẽ càng giỏi!
+? Which song gives you nostalgia? = Bài hát nào làm bạn hoài niệm?
+An old song that my grandmother loved gives me nostalgia. The more I listen to it, the more I remember her kitchen and her warm soup. It is a sad song, but it also gives me serenity.
+@ Chiến lược im lặng
+Minh's football team has lost nine games, and the coach is in despair. = Đội bóng của Minh đã thua chín trận, và huấn luyện viên rơi vào tuyệt vọng.
+The more he shouts, the worse they play. = Ông càng hét, cả đội càng đá tệ.
+On Sunday he has a new strategy: he says nothing and eats a sandwich with serenity. = Chủ nhật, ông có chiến lược mới: không nói gì và thanh thản ăn bánh mì.
+The children look at him in awe. "Is he sick?" whispers Nam. = Bọn trẻ nhìn ông đầy kinh ngạc. "Thầy ốm à?" Nam thì thầm.
+The less he shouts, the better they play, and in the last minute Minh's shoe flies into the goal with the ball! = Ông càng ít hét, cả đội càng đá hay, và ở phút cuối cùng, chiếc giày của Minh bay vào gôn cùng quả bóng!
+There is euphoria. The players carry their coach across the field, and he cries. = Cả sân vỡ òa. Các cầu thủ khiêng huấn luyện viên chạy ngang sân, và ông bật khóc.
+"Are you crying because we won?" asks Minh. "No," says the coach, "because someone has sat on my sandwich!" = "Thầy khóc vì chúng em thắng ạ?" Minh hỏi. "Không," huấn luyện viên nói, "vì có đứa ngồi lên bánh mì của thầy rồi!"
+- Đội bóng của Minh đã thua mấy trận? | Chín trận | Hai trận | Năm trận | Mười trận
+- Chiến lược mới của huấn luyện viên là gì? | Không nói gì và ăn bánh mì | Hét to hơn | Đổi hết cầu thủ | Tập đến tối
+- Vì sao huấn luyện viên khóc? | Vì có người ngồi lên bánh mì của ông | Vì đội thua | Vì đau chân | Vì nhớ nhà
+mix
+The [more] I listen to this song, the more nostalgia I have. = Càng nghe bài hát này, tôi càng hoài niệm. | most/much/many
+The longer he waits, the [bigger] his despair is. = Anh ấy chờ càng lâu, nỗi tuyệt vọng càng lớn. | big/biggest/more big
+I am not angry. The [more] I learn, the less resentment I have. = Tôi không giận. Càng học hỏi nhiều, tôi càng ít oán giận. | most/much/many
+The more stars we saw, [the] more awe we had. = Càng nhìn thấy nhiều sao, chúng tôi càng thán phục. | a/as/than
+The smaller the village is, the [more] serenity I find. = Ngôi làng càng nhỏ, tôi càng thấy thanh thản. | most/much/many
+The longer he looks at the photo, the [stronger] his remorse is. = Càng nhìn tấm ảnh lâu, sự hối hận của anh ấy càng mạnh. | strong/strongest/more strong
+She doesn't shout. The [angrier] she is, the colder her contempt is. = Cô ấy không la hét. Cô ấy càng giận, sự khinh miệt càng lạnh lùng. | angry/angriest/more angry
+Don't wait. The longer you wait, the [worse] your anguish will be. = Đừng chờ nữa. Bạn chờ càng lâu, nỗi đau đớn sẽ càng tệ hơn. | bad/worst/badly
+The [better] they play, the more euphoria there is. = Họ chơi càng hay, sự phấn khích càng tột độ. | good/best/well
+talk
+Why are you so sad today? = Sao hôm nay bạn buồn thế?
+The more I look at this photo, the more nostalgia I have. = Càng nhìn tấm ảnh này, mình càng hoài niệm.
+Is that you in the photo? = Người trong ảnh là bạn à?
+No, it is my old bike! = Không, là chiếc xe đạp cũ của mình!
+
+# 148
+rustle 🍃 The trees | rustled | in the wind. = Cây cối | xào xạc | trong gió.
+murmur 🤫 The audience | murmured | when the light went out. = Khán giả | rì rầm | khi đèn tắt.
+roar 🦁 The lion | roared, | and everyone climbed a tree. = Con sư tử | gầm lên, | và mọi người trèo hết lên cây.
+sizzle 🥓 The meat | is sizzling | in the pan. = Thịt | đang kêu xèo xèo | trong chảo.
+clatter 🍽️ The plates | clattered | in the kitchen. = Bát đĩa | kêu loảng xoảng | trong bếp.
+creak 🚪 The old stairs | creak | when you walk on them. = Cầu thang cũ | kêu cót két | khi bạn bước lên.
+chirp 🐦 The birds | chirp | outside my window every morning. = Đàn chim | hót líu lo | ngoài cửa sổ phòng tôi mỗi sáng.
+hum 🎶 My father | hums | when he cooks. = Bố tôi | ngân nga | khi nấu ăn.
+shriek 😱 The guest | shrieked | when a mouse ran across the table. = Vị khách | thét lên | khi một con chuột chạy ngang bàn.
+thud 🪨 There was a thud, | and the cake | was on the floor. = Có tiếng rơi uỵch, | và chiếc bánh | đã nằm trên sàn.
+>
+Did the stairs creak? = Cầu thang vừa kêu cót két à?
+Yes, and there was another noise: a thud! = Ừ, và còn một tiếng động khác: một tiếng uỵch!
+Is it a thief? = Là trộm à?
+No, it is my other brother. He always comes home late! = Không, là ông anh kia của mình. Anh ấy lúc nào cũng về nhà muộn!
+? What noise do you like in the morning? = Buổi sáng bạn thích nghe âm thanh nào?
+I like it when the birds chirp outside my window. Another noise I love is eggs that are sizzling in the pan. The other noises in the morning, like my alarm, make me angry.
+@ Tiếng động lúc bốn giờ sáng
+Tom can't sleep. One of his windows is closed, but the other is open. = Tom không ngủ được. Một cửa sổ đã đóng, nhưng cái kia thì vẫn mở.
+The trees rustle, a door creaks, and something murmurs in the kitchen. = Cây cối xào xạc, một cánh cửa kêu cót két, và có gì đó rì rầm trong bếp.
+"It is a thief," he tells Lucky, "and there may be others!" = "Là trộm đấy," cậu bảo Lucky, "mà có khi còn mấy tên khác nữa!"
+There is a thud, and another, and a lot of plates clatter. = Một tiếng uỵch, rồi một tiếng nữa, và bát đĩa kêu loảng xoảng.
+Tom takes his guitar in one hand and his helmet in the other, and he opens the door. = Tom một tay cầm đàn, tay kia cầm mũ bảo hiểm, rồi mở cửa.
+Eggs are sizzling in the pan, and his father is humming. It is four in the morning, and his mother and father are making breakfast for their trip. = Trứng đang xèo xèo trong chảo, còn bố thì ngân nga. Lúc đó là bốn giờ sáng, và bố mẹ đang làm bữa sáng cho chuyến đi.
+When they look at Tom, they both shriek. "A thief with a guitar!" shouts his father. = Vừa nhìn thấy Tom, cả hai cùng thét lên. "Có trộm cầm đàn!" bố hét.
+Lucky doesn't shriek. He eats one of the eggs, and a minute later he eats the other. = Lucky chẳng thét gì cả. Nó ăn một quả trứng, và một phút sau ăn nốt quả kia.
+- Vì sao Tom không ngủ được? | Vì có nhiều tiếng động | Vì đói | Vì nóng | Vì sắp thi
+- Tom cầm theo những gì? | Cây đàn và mũ bảo hiểm | Cái chảo | Cái ô | Quả bóng
+- Ai đang ở trong bếp? | Bố mẹ của Tom | Tên trộm | Con mèo | Hàng xóm
+mix
+There are two birds. One chirps, and [the other] sleeps. = Có hai con chim. Một con hót líu lo, còn con kia ngủ. | other/others/the others
+I need [another] pan. This one doesn't sizzle. = Tôi cần một cái chảo khác. Cái này không kêu xèo xèo. | other/others/the others
+Some doors creak, and [others] don't. = Một số cánh cửa kêu cót két, còn số khác thì không. | other/another/the other
+There was [another] thud in the kitchen. = Lại có thêm một tiếng uỵch nữa trong bếp. | other/others/the others
+The [other] lion didn't roar. = Con sư tử kia không gầm. | others/another/every
+One plate clattered, but [the others] didn't. = Một cái đĩa kêu loảng xoảng, nhưng những cái còn lại thì không. | another/other/the another
+She hummed [another] song. = Cô ấy ngân nga một bài hát khác. | other/others/the others
+One child shrieked, and the [other] children laughed. = Một đứa trẻ thét lên, và những đứa trẻ khác bật cười. | others/another/every
+Do you like the murmur of this river or the [other] one? = Bạn thích tiếng rì rầm của con sông này hay con sông kia? | others/another/every
+talk
+Did you shriek? = Bạn vừa thét lên à?
+No, that was my other sister. = Không, đó là người chị kia của mình.
+And who is humming? = Thế ai đang ngân nga vậy?
+That is another guest. He always hums in the shower! = Đó là một vị khách khác. Ông ấy lúc nào cũng ngân nga khi tắm!
+
+# 149
+glow 🏮 The lanterns | glow | in the garden at night. = Những chiếc đèn lồng | phát sáng dịu | trong vườn vào ban đêm.
+glimmer 🌟 A small light | glimmered | across the lake. = Một đốm sáng nhỏ | le lói | bên kia hồ.
+flicker 🕯️ The candle | flickered | and went out. = Ngọn nến | bập bùng | rồi tắt.
+shimmer 🌊 The sea | shimmers | under the moon. = Mặt biển | lung linh | dưới ánh trăng.
+dazzle 🔆 The sun | dazzled | the driver. = Mặt trời | làm chói mắt | người tài xế.
+dim 🔅 The light in this room | is too dim | to read. = Ánh sáng trong phòng này | quá mờ | để đọc sách.
+radiant 😁 My grandmother | has | a radiant smile. = Bà tôi | có | một nụ cười rạng rỡ.
+luminous ⭐ These luminous stars | are made | of plastic. = Những ngôi sao dạ quang này | được làm | bằng nhựa.
+silhouette 👤 There was a silhouette | behind | the curtain. = Có một bóng đen in hình | phía sau | tấm rèm.
+eclipse 🌑 The eclipse | will start | at two o'clock. = Nhật thực | sẽ bắt đầu | lúc hai giờ.
+>
+Did you watch the eclipse? = Bạn có xem nhật thực không?
+No. When I woke up, it had already finished. = Không. Khi mình thức dậy thì nó đã kết thúc rồi.
+But it was at two o'clock in the afternoon! = Nhưng nó diễn ra lúc hai giờ chiều mà!
+I hadn't slept the night before! = Đêm hôm trước mình có ngủ đâu!
+? What had you done before you went to bed last night? = Tối qua trước khi đi ngủ, bạn đã làm những gì?
+Before I went to bed last night, I had done my homework and washed the plates. I had also turned off the lamp in the living room because its light was flickering.
+@ Bóng đen sau tấm rèm
+By the time Mai got home, the sun had gone, and the light in the living room was dim. = Khi Mai về đến nhà, mặt trời đã lặn, và ánh sáng trong phòng khách lờ mờ.
+A candle flickered on the table. Someone had put ten plates next to it. = Một ngọn nến bập bùng trên bàn. Ai đó đã đặt mười cái đĩa bên cạnh.
+"Mother?" she whispered, but there was no answer. = "Mẹ ơi?" cô bé thì thầm, nhưng không có tiếng trả lời.
+There was a silhouette behind the curtain. It was tall, and it had two long ears! = Sau tấm rèm có một bóng đen. Nó cao, và có hai cái tai dài!
+Mai had never been so scared. She picked up a pillow and shouted, "Who are you?" = Mai chưa bao giờ sợ đến thế. Cô bé vớ lấy cái gối và hét lên: "Ai đấy?"
+Lanterns glowed, luminous stars shimmered on the ceiling, and everyone shouted, "Happy birthday!" = Đèn lồng sáng lên, những ngôi sao dạ quang lung linh trên trần, và mọi người hét lên: "Chúc mừng sinh nhật!"
+Nam came out from behind the curtain with Mimi on his head. Mai had forgotten her birthday! = Nam bước ra từ sau tấm rèm, trên đầu là Mimi. Mai đã quên mất sinh nhật của mình!
+Her smile was so radiant that they didn't need the lamp. = Nụ cười của cô bé rạng rỡ đến mức cả nhà chẳng cần bật đèn.
+- Khi Mai về nhà, phòng khách thế nào? | Lờ mờ, chỉ có một ngọn nến | Sáng trưng | Đầy khói | Có nhiều người đang nhảy
+- Bóng đen có hai cái tai dài thật ra là ai? | Nam đội Mimi trên đầu | Một con ngựa | Tên trộm | Bố của Mai
+- Mai đã quên điều gì? | Sinh nhật của mình | Chìa khóa nhà | Bài tập | Tắt nến
+mix
+The eclipse had already [finished] when we arrived. = Nhật thực đã kết thúc khi chúng tôi đến. | finish/finishing/finishes
+Before that day, I [had] never met such a radiant woman. = Trước ngày đó, tôi chưa từng gặp người phụ nữ nào rạng rỡ đến thế. | was/did/am
+The candle had [flickered] all night before it went out. = Ngọn nến đã bập bùng suốt đêm trước khi tắt. | flicker/flickering/flickers
+He hadn't [turned] on the lamp, so the room was dim. = Anh ấy chưa bật đèn nên căn phòng mờ tối. | turn/turning/turns
+By the time the police came, the silhouette [had] left. = Khi cảnh sát đến, bóng đen đã rời đi. | has/was/did
+The stars glimmered after the clouds had [gone]. = Những vì sao le lói sau khi mây đã tan. | go/went/going
+The lake shimmered because it had [rained]. = Mặt hồ lung linh vì trời đã mưa. | rain/raining/rains
+She hadn't [bought] the luminous lamp when I called. = Khi tôi gọi, cô ấy vẫn chưa mua chiếc đèn dạ quang. | buy/buying/buys
+The lantern hadn't [glowed] before I repaired it. = Chiếc đèn lồng chưa từng phát sáng trước khi tôi sửa nó. | glow/glowing/glows
+talk
+Why was the room so dim? = Sao căn phòng tối mờ thế?
+The candle had flickered and gone out before I arrived. = Ngọn nến đã bập bùng rồi tắt trước khi mình đến.
+And who was the silhouette at the window? = Thế bóng đen ở cửa sổ là ai?
+It was me! I had lost my key! = Là mình! Mình đã làm mất chìa khóa!

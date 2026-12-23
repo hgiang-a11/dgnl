@@ -73,11 +73,14 @@
   add('n', 'biography, fable, tragedy, manuscript, metaphor, irony, archaeologist, excavation, artifact, fossil, ruins, relic, mummy, hieroglyph, inscription, dynasty, temple, monk, ritual, pilgrimage');
   add('n', 'heritage, myth, folklore, superstition, harbor, lighthouse, anchor, submarine, shipwreck, coral reef, seaweed, whale, tide, current, eruption, lava, mineral, crystal, sediment, erosion');
   add('n', 'canyon, plateau, peninsula, livestock, dairy, orchard, irrigation, fertilizer, pesticide, famine, plow, glimpse, crisis, explosion, siren, alarm, shelter, wreckage, casualty, hostage');
+  add('n', 'thesis, hypothesis, methodology, correlation, paradigm, discourse, citation, synthesis, ethics, morality, logic, virtue, dilemma, paradox, dogma, skepticism, enlightenment, monopoly, conglomerate, subsidy');
+  add('n', 'tariff, austerity, commodity, collateral, surplus, deficit, bureaucracy, coalition, autocracy, referendum, constituency, lobbyist, ideology, rhetoric, coup, plaintiff, defendant, jurisdiction, statute, subpoena');
+  add('n', 'perjury, infringement, clemency, euphoria, melancholy, nostalgia, remorse, despair, contempt, resentment, anguish, awe, serenity, thud, silhouette, eclipse');
   add('adj', 'big, small, new, heavy, light, full, empty, dirty, dry, wet, healthy, honest, lazy, shy, brave, polite, rude, patient, friendly, selfish');
   add('adj', 'generous, excited, worried, nervous, proud, surprised, disappointed, jealous, lonely, embarrassed, confused, spicy, sour, sweet, delicious, broken, swollen, fragile, suspicious, nuclear');
   add('adj', 'renewable, endangered, extinct, organic, academic, ancient, guilty, innocent, raw, ripe, bitter, rotten, accountable, credible, homeless, immune, chronic, contagious, sacred, tectonic');
   add('adj', 'fertile, ambitious, arrogant, stubborn, modest, optimistic, cynical, charismatic, cautious, impulsive, meticulous, enormous, tiny, transparent, shiny, rough, smooth, sharp, hollow, steep');
-  add('adj', 'narrow');
+  add('adj', 'narrow, empirical, existential, insolvent, eloquent, shrewd, gullible, benevolent, ruthless, pompous, frugal, diligent, eccentric, stoic, dim, radiant, luminous');
   add('v', 'cough, rest, turn, come, leave, arrive, drive, ride, fly, climb, follow, carry, stop, take, give, put, push, pull, throw, catch');
   add('v', 'hold, cut, touch, say, tell, talk, shout, laugh, cry, smile, whisper, invite, agree, camp, hire, apply, send, receive, reply, attach');
   add('v', 'search, download, upload, borrow, lend, withdraw, exchange, boil, fry, bake, mix, slice, stir, order, sweep, mop, fold, repair, burn, bleed');
@@ -85,7 +88,8 @@
   add('v', 'manufacture, inspect, deliver, recruit, resign, install, encrypt, analyze, diagnose, recover, digest, overcome, design, vote, confess, attack, defend, renovate, sew, grill');
   add('v', 'roast, steam, chop, peel, frown, yawn, sneeze, blink, nod, shrug, wave, bow, kneel, whistle, delegate, collaborate, restructure, persuade, contradict, refute');
   add('v', 'bribe, smuggle, worship, cultivate, stumble, crawl, leap, stroll, sprint, limp, wander, glide, tiptoe, gallop, glance, stare, gaze, mumble, stutter, scream');
-  add('v', 'giggle, gossip, scold, evacuate, collapse');
+  add('v', 'giggle, gossip, scold, evacuate, collapse, scrutinize, impeach, indict, acquit, rustle, murmur, roar, sizzle, clatter, creak, chirp, hum, shriek, glow, glimmer');
+  add('v', 'flicker, shimmer, dazzle');
   add('adv', 'straight');
   add('prep', 'near');
   add('pv', 'check in, check out');
