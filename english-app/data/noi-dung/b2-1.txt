@@ -1,0 +1,442 @@
+// B2, bài 86–93
+# 86
+company 🏢 The company | has offices | in nine cities. = Công ty | có văn phòng | ở chín thành phố.
+client 🤵 Each client | has | a different question. = Mỗi khách hàng | có | một câu hỏi khác nhau.
+contract 📑 Read every page | of the contract | before you say yes. = Hãy đọc từng trang | của bản hợp đồng | trước khi bạn đồng ý.
+budget 💰 The budget | for this year | is smaller than last year's. = Ngân sách | cho năm nay | ít hơn năm ngoái.
+profit 📈 The profit | of the three shops | is surprising. = Lợi nhuận | của ba cửa hàng | thật đáng ngạc nhiên.
+loss 📉 After a big loss, | the company | had to sell its building. = Sau một khoản lỗ lớn, | công ty | đã phải bán tòa nhà của mình.
+investment 🌱 His first investment | was | a small coffee shop. = Khoản đầu tư đầu tiên của ông ấy | là | một quán cà phê nhỏ.
+shareholder 🧑‍💼 A number of shareholders | want | a new director. = Một số cổ đông | muốn có | giám đốc mới.
+negotiate 🤝 She is good at | negotiating | with clients. = Cô ấy giỏi | thương lượng | với khách hàng.
+launch 🚀 They are going to launch | a new phone | next month. = Họ sắp ra mắt | một chiếc điện thoại mới | vào tháng tới.
+>
+The number of clients is getting smaller and smaller. = Số lượng khách hàng đang ngày một ít đi.
+Every client wants a cheaper price. = Khách hàng nào cũng muốn giá rẻ hơn.
+So what should the company do? = Vậy công ty nên làm gì đây?
+Let's sell cakes. Everyone loves cakes! = Mình chuyển sang bán bánh đi. Ai mà chẳng thích bánh!
+? Would you like to work for a big company or a small company? = Bạn muốn làm cho công ty lớn hay công ty nhỏ?
+I would like to work for a small company. Everyone there has an important job, and the boss knows your name.
+@ Công ty nước chanh
+Nam, Mai and Minh have launched a small company. They sell lemon juice in front of Nam's home. = Nam, Mai và Minh vừa mở một công ty nhỏ. Cả nhóm bán nước chanh trước nhà Nam.
+Each of them has an important job. Nam is the director, Mai talks to clients, and Minh cuts the lemons. = Mỗi người đều có một việc quan trọng. Nam là giám đốc, Mai nói chuyện với khách, còn Minh cắt chanh.
+The budget for lemons and sugar is very small: just six coins. = Ngân sách mua chanh và đường rất ít: chỉ sáu đồng xu.
+"I need a contract," says Minh. "Everyone who works has a salary!" = "Mình cần hợp đồng," Minh nói. "Ai đi làm cũng phải có lương chứ!"
+They negotiate for an hour. In the contract, Minh's salary is two glasses of juice every day. = Cả nhóm thương lượng suốt một tiếng. Theo hợp đồng, lương của Minh là hai ly nước chanh mỗi ngày.
+It is a hot afternoon, and the number of clients is surprising. = Chiều hôm đó trời nóng, và số khách đông đến bất ngờ.
+But at five o'clock there isn't any juice, and the profit is very small. = Nhưng đến năm giờ thì hết sạch nước chanh, mà lợi nhuận lại rất ít.
+"The contract says two glasses," says Minh with a full stomach, "but it doesn't say how big!" = "Hợp đồng ghi hai ly," Minh nói với cái bụng căng tròn, "nhưng đâu có ghi ly to cỡ nào!"
+- Công ty của ba bạn bán gì? | Nước chanh | Bánh ngọt | Kem | Cà phê
+- Lương của Minh là gì? | Hai ly nước chanh mỗi ngày | Sáu đồng xu | Một cái bánh | Một ngày nghỉ
+- Vì sao lợi nhuận rất ít? | Vì Minh uống quá nhiều | Vì không có khách | Vì chanh quá đắt | Vì trời mưa
+easy
+The color of these shoes [is] beautiful. = Màu của đôi giày này rất đẹp. | are/be/were
+Each student [has] a book. = Mỗi học sinh có một quyển sách. | have/are/having
+The boy with two dogs [is] my neighbor. = Cậu bé có hai con chó là hàng xóm của tôi. | are/be/were
+Everyone in my family [likes] music. = Mọi người trong gia đình tôi đều thích âm nhạc. | like/liking/are like
+The number of cars [is] surprising. = Số lượng ô tô thật đáng ngạc nhiên. | are/be/were
+A number of people [are] waiting outside. = Một số người đang chờ bên ngoài. | is/was/be
+Every room in the hotel [has] two beds. = Mỗi phòng trong khách sạn đều có hai cái giường. | have/are/having
+One of my friends [doesn't] eat meat. = Một trong những người bạn của tôi không ăn thịt. | don't/isn't/aren't
+The news [isn't] true. = Tin đó không đúng. | aren't/don't/not
+mix
+The profit of the two companies [is] small. = Lợi nhuận của hai công ty đều ít. | are/be/were
+A number of clients [are] waiting for the director. = Một số khách hàng đang chờ giám đốc. | is/was/be
+Each shareholder [has] a question. = Mỗi cổ đông có một câu hỏi. | have/are/having
+The number of contracts [is] bigger this year. = Năm nay số hợp đồng nhiều hơn. | are/be/were
+Every client [wants] to negotiate the price. = Khách hàng nào cũng muốn thương lượng giá. | want/wanting/are want
+The budget for these trips [isn't] big enough. = Ngân sách cho những chuyến đi này không đủ lớn. | aren't/don't/not
+One of the companies [is] launching a new car. = Một trong các công ty đang ra mắt một mẫu ô tô mới. | are/be/were
+The losses of last year [weren't] small. = Những khoản lỗ của năm ngoái không hề nhỏ. | wasn't/isn't/not
+One of our clients [doesn't] like the contract. = Một khách hàng của chúng tôi không thích bản hợp đồng. | don't/isn't/aren't
+talk
+How is the company this year? = Năm nay công ty thế nào?
+The number of clients is bigger, so everyone is happy. = Số khách hàng nhiều hơn nên ai cũng vui.
+And the profit of the two shops? = Còn lợi nhuận của hai cửa hàng?
+It isn't big yet because each shop is new. = Chưa nhiều, vì cửa hàng nào cũng mới mở.
+
+# 87
+agenda 📋 There are | five questions | on the agenda. = Có | năm câu hỏi | trong chương trình họp.
+conference 🎤 The conference | will be | in a hotel near the beach. = Hội nghị | sẽ diễn ra | ở một khách sạn gần biển.
+presentation 📽️ I suggest | that he finish | his presentation first. = Tôi đề nghị | anh ấy hoàn thành | bài thuyết trình trước.
+participant 🙋 Every participant | will receive | a small gift. = Mỗi người tham gia | sẽ nhận được | một món quà nhỏ.
+proposal 📄 The director | didn't like | our first proposal. = Giám đốc | không thích | bản đề xuất đầu tiên của chúng tôi.
+chart 📊 This chart | tells us | how much we sold last year. = Biểu đồ này | cho chúng ta biết | năm ngoái đã bán được bao nhiêu.
+discuss 💬 We need to discuss | the budget | before Friday. = Chúng ta cần thảo luận | về ngân sách | trước thứ Sáu.
+summarize 📝 Can you summarize | the meeting | in one page? = Bạn có thể tóm tắt | cuộc họp | trong một trang không?
+approve ✅ The boss | hasn't approved | the budget yet. = Sếp | vẫn chưa phê duyệt | ngân sách.
+postpone 📅 They postponed | the wedding | until next month. = Họ đã hoãn | đám cưới | sang tháng sau.
+>
+I suggest that we postpone the meeting. = Tôi đề nghị mình hoãn cuộc họp.
+Why? The agenda is very important. = Sao vậy? Chương trình họp rất quan trọng mà.
+My presentation isn't finished. My dog ate the charts! = Bài thuyết trình của tôi chưa xong. Con chó nhà tôi ăn mất mấy tờ biểu đồ rồi!
+So I recommend that your dog give the presentation! = Vậy tôi đề nghị để con chó của anh thuyết trình!
+? Your friend is always late for school. What do you suggest? = Bạn của bạn lúc nào cũng đi học muộn. Bạn khuyên gì?
+I suggest that he go to bed early. It is important that he be on time because his teacher is waiting.
+@ Cuộc họp gia đình
+On Sunday evening Lan's family had an important meeting. Her father wrote the agenda. = Tối Chủ nhật, gia đình Lan có một cuộc họp quan trọng. Bố viết chương trình họp.
+There were four participants and one proposal: "We need a dog." = Có bốn người tham gia và một đề xuất: "Nhà mình cần nuôi một con chó."
+Lan gave a long presentation with charts. "Look! Children who have dogs are happier!" = Lan trình bày rất dài, có cả biểu đồ. "Bố mẹ nhìn này! Trẻ em nuôi chó vui vẻ hơn!"
+"I suggest that we discuss it next year," said her father. = "Bố đề nghị để sang năm hãy thảo luận," bố nói.
+"I recommend that you look at page two," said Lan. "People who have dogs walk more and lose weight." = "Con đề nghị bố xem trang hai," Lan nói. "Người nuôi chó đi bộ nhiều hơn và giảm được cân."
+Her mother laughed. "I request that we approve the proposal now!" = Mẹ cười. "Mẹ đề nghị phê duyệt ngay bản đề xuất này!"
+"It is important that Lan get up early and walk the dog," said her father. = "Điều quan trọng là Lan phải dậy sớm dắt chó đi dạo," bố nói.
+The next morning at six o'clock, who was walking the dog in the rain? Her father! = Sáu giờ sáng hôm sau, ai đang dắt chó đi dạo dưới mưa? Là bố!
+- Lan đề xuất điều gì? | Nuôi một con chó | Đi du lịch | Mua nhà mới | Hoãn cuộc họp
+- Theo trang hai, nuôi chó có lợi gì? | Đi bộ nhiều và giảm cân | Ngủ ngon hơn | Tiết kiệm tiền | Học giỏi hơn
+- Cuối cùng ai dắt chó đi dạo? | Bố | Lan | Mẹ | Em trai Lan
+easy
+I suggest that he [wait] for us. = Tôi đề nghị anh ấy chờ chúng ta. | waits/waiting/waited
+The doctor recommended that she [drink] more water. = Bác sĩ khuyên cô ấy uống nhiều nước hơn. | drinks/drinking/drank
+It is important that he [be] on time. = Điều quan trọng là anh ấy phải đúng giờ. | is/being/was
+They insisted that we [eat] dinner with them. = Họ nhất định mời chúng tôi ăn tối cùng họ. | eating/ate/to eat
+I suggest that he not [drive] at night. = Tôi khuyên anh ấy đừng lái xe vào ban đêm. | drives/driving/drove
+He requested that the door [be] closed. = Anh ấy yêu cầu đóng cửa lại. | is/being/was
+I suggest [taking] a taxi. = Tôi đề nghị đi taxi. | take/to take/took
+It is important that everyone [know] the answer. = Điều quan trọng là ai cũng phải biết câu trả lời. | knows/knowing/knew
+mix
+I suggest that he [postpone] his presentation. = Tôi đề nghị anh ấy hoãn bài thuyết trình. | postpones/postponing/postponed
+She recommended that I [summarize] the article. = Cô ấy khuyên tôi tóm tắt bài báo. | summarizing/summarized/to summarize
+It is important that each participant [receive] the agenda. = Điều quan trọng là mỗi người tham gia phải nhận được chương trình họp. | receives/receiving/received
+He insisted that the boss [approve] the proposal. = Anh ấy nhất quyết đề nghị sếp phê duyệt bản đề xuất. | approves/approving/to approve
+I recommend that she [look] at the chart first. = Tôi khuyên cô ấy xem biểu đồ trước. | looks/looking/looked
+They requested that we [discuss] the budget. = Họ yêu cầu chúng tôi thảo luận về ngân sách. | discussing/discussed/to discuss
+I suggest [discussing] it after the conference. = Tôi đề nghị thảo luận việc này sau hội nghị. | discuss/to discuss/discussed
+It isn't important that he [be] at the conference. = Việc anh ấy có mặt ở hội nghị không quan trọng. | is/being/was
+I don't recommend that she [postpone] the meeting. = Tôi không khuyên cô ấy hoãn cuộc họp. | postpones/postponing/postponed
+talk
+What do you suggest? = Bạn đề nghị thế nào?
+I suggest that we postpone the conference. = Mình đề nghị hoãn hội nghị.
+Does the boss know? = Sếp biết chưa?
+Not yet. It is important that he approve it. = Chưa. Quan trọng là sếp phải đồng ý.
+
+# 88
+campaign 📣 The campaign | was | a big success. = Chiến dịch | là | một thành công lớn.
+consumer 🛍️ Young consumers | buy more products | on the internet. = Người tiêu dùng trẻ | mua nhiều sản phẩm hơn | trên mạng.
+slogan 💬 Our slogan | is short | and funny. = Khẩu hiệu của chúng tôi | ngắn gọn | và vui nhộn.
+logo 🔷 The logo | of the company | is a blue bird. = Biểu tượng | của công ty | là một con chim xanh.
+billboard 🪧 There is | a big billboard | above the station. = Có | một bảng quảng cáo lớn | phía trên nhà ga.
+leaflet 📄 He gave | leaflets | to people on the street. = Anh ấy phát | tờ rơi | cho mọi người trên phố.
+survey 📋 We asked | two questions | in the survey. = Chúng tôi đã hỏi | hai câu | trong cuộc khảo sát.
+trend 📈 Big shoes | are a trend | this summer. = Giày to | là xu hướng | mùa hè này.
+target 🎯 Teenagers | are the target | of this advertisement. = Thiếu niên | là mục tiêu | của quảng cáo này.
+sponsor 🤝 A bank | sponsored | the concert. = Một ngân hàng | đã tài trợ | cho buổi hòa nhạc.
+>
+The slogan is "Eat slowly, be happy". Do you like it? = Khẩu hiệu là "Ăn chậm, sống vui". Bạn có thích không?
+Yes, but our product is a fast car! = Có, nhưng sản phẩm của mình là xe tốc độ cao mà!
+That is the surprise! = Thế mới bất ngờ!
+The consumers will be confused, not surprised! = Người tiêu dùng sẽ thấy rối chứ không bất ngờ đâu!
+? Do you like the advertisements on your phone? = Bạn có thích quảng cáo trên điện thoại không?
+No, I don't. There are too many advertisements, and they are boring. But I like funny slogans and beautiful logos.
+@ Chiến dịch tìm thỏ
+Mimi, Mai's white rabbit, ran out of the garden last Monday. = Thứ Hai tuần trước, Mimi, con thỏ trắng của Mai, chạy ra khỏi vườn.
+Mai and Tom launched a big campaign to find her. = Mai và Tom mở một chiến dịch lớn để tìm nó.
+They wrote a slogan, "Small Rabbit, Big Love", and Tom's uncle gave them a billboard next to the road. = Hai bạn viết khẩu hiệu "Thỏ nhỏ, tình to", và chú của Tom cho mượn cả tấm bảng quảng cáo bên đường.
+They gave leaflets to every neighbor. The target was six streets. = Hai bạn phát tờ rơi cho từng nhà hàng xóm. Mục tiêu là sáu con phố.
+The leaflet had one question: "Is there a white rabbit in your garden?" = Tờ rơi chỉ có một câu hỏi: "Trong vườn nhà bạn có con thỏ trắng nào không?"
+The success was a surprise: nine people called, and they had nine white rabbits! = Thành công đến bất ngờ: chín người gọi tới, với chín con thỏ trắng!
+But Mimi wasn't one of them. = Nhưng Mimi không nằm trong số đó.
+That night Mai found her rabbit under the bed. She was eating the leaflets! = Tối hôm đó, Mai tìm thấy con thỏ dưới gầm giường. Nó đang gặm tờ rơi!
+- Mai và Tom mở chiến dịch để làm gì? | Tìm con thỏ Mimi | Bán thỏ | Quảng cáo cửa hàng | Giúp hàng xóm dọn vườn
+- Có bao nhiêu người gọi tới? | Chín | Sáu | Một | Hai
+- Thật ra Mimi ở đâu? | Dưới gầm giường | Trong vườn hàng xóm | Trên đường | Ở nhà chú của Tom
+easy
+He is a good [teacher]. = Anh ấy là một giáo viên giỏi. | teach/taught/teaches
+We need more [information]. = Chúng tôi cần thêm thông tin. | inform/informed/informs
+The [winner] of the race was very young. = Người thắng cuộc đua còn rất trẻ. | win/won/winning
+Her [success] was a surprise for everyone. = Thành công của cô ấy là một bất ngờ với mọi người. | succeed/successful/successfully
+I am waiting for the [arrival] of my uncle. = Tôi đang chờ chú tôi đến nơi. | arrive/arrived/arrives
+This [advertisement] is very funny. = Quảng cáo này rất buồn cười. | advertise/advertised/advertises
+The [driver] didn't stop at the traffic light. = Người tài xế đã không dừng ở đèn giao thông. | drive/drove/driven
+I need your [signature] on this page. = Tôi cần chữ ký của bạn ở trang này. | sign/signed/signs
+The [construction] of this tower took a year. = Việc xây dựng tòa tháp này mất một năm. | construct/constructed/constructs
+mix
+The [success] of our slogan was surprising. = Thành công của khẩu hiệu chúng tôi thật đáng ngạc nhiên. | succeed/successful/successfully
+The survey gave us a lot of [information]. = Cuộc khảo sát cho chúng tôi rất nhiều thông tin. | inform/informed/informs
+This [advertisement] is on every billboard. = Quảng cáo này có trên mọi bảng quảng cáo lớn. | advertise/advertised/advertises
+The [director] doesn't like the new logo. = Giám đốc không thích biểu tượng mới. | direct/directed/directly
+The [quality] of the product is important for consumers. = Chất lượng sản phẩm rất quan trọng với người tiêu dùng. | qualify/qualified/qualifies
+The bank sponsored the [construction] of a school. = Ngân hàng đã tài trợ việc xây dựng một ngôi trường. | construct/constructed/constructs
+Teenagers are the target of this [application]. = Thiếu niên là mục tiêu của ứng dụng này. | apply/applied/applies
+This trend isn't a [surprise]. = Xu hướng này không phải là điều bất ngờ. | surprised/surprising/surprisingly
+The campaign doesn't have a big [investment]. = Chiến dịch không có khoản đầu tư lớn. | invest/invested/invests
+talk
+How was the campaign? = Chiến dịch thế nào rồi?
+It was a success. The consumers love our slogan. = Thành công lắm. Người tiêu dùng mê khẩu hiệu của mình.
+And what did the survey say? = Thế khảo sát cho thấy gì?
+It said that the logo was too small. = Nó cho thấy biểu tượng quá nhỏ.
+
+# 89
+machinery ⚙️ The machinery | must be cleaned | every evening. = Máy móc | phải được lau sạch | mỗi tối.
+equipment 🧰 The new equipment | has been put | in the gym. = Thiết bị mới | đã được đặt | trong phòng tập.
+assembly line 🏭 The assembly line | has been stopped | for two hours. = Dây chuyền lắp ráp | đã bị dừng | hai tiếng rồi.
+raw material 🪵 Wood | is the raw material | for these chairs. = Gỗ | là nguyên liệu thô | để làm những chiếc ghế này.
+warehouse 🏬 The shoes | are in the warehouse | behind the factory. = Giày | nằm trong nhà kho | phía sau nhà máy.
+packaging 📦 The packaging | is made | of old newspapers. = Bao bì | được làm | từ báo cũ.
+defect 🔍 This phone | has a defect, | so it must be repaired. = Chiếc điện thoại này | có lỗi | nên phải được sửa.
+supply 🚛 Our farm | supplies milk | to ten schools. = Nông trại của chúng tôi | cung cấp sữa | cho mười trường học.
+manufacture 🚲 These bikes | are being manufactured | in the north. = Những chiếc xe đạp này | đang được sản xuất | ở miền bắc.
+inspect 🔎 Every plane | is inspected | before it flies. = Mỗi chiếc máy bay | đều được kiểm tra kỹ | trước khi bay.
+>
+Has the new equipment been inspected? = Thiết bị mới được kiểm tra chưa?
+Yes, it has been inspected three times. = Rồi, nó được kiểm tra ba lần rồi.
+So why is it being repaired now? = Vậy sao giờ nó lại đang được sửa?
+Because someone sat on it after lunch! = Vì có người ngồi lên nó sau bữa trưa!
+? What should be cleaned in your home every week? = Trong nhà bạn, thứ gì nên được dọn mỗi tuần?
+The bathroom should be cleaned every week, and the trash must be taken out every day. My bike has just been washed.
+@ Nhà máy sô-cô-la
+Tom's uncle works in a chocolate factory, and today Tom and Minh are there with him. = Chú của Tom làm ở nhà máy sô-cô-la, và hôm nay Tom với Minh đến đó cùng chú.
+"White coats must be worn, and your hands must be washed," says his uncle. = "Phải mặc áo trắng, và phải rửa tay sạch," chú nói.
+The raw material is being mixed by big machinery. = Nguyên liệu thô đang được những cỗ máy lớn trộn đều.
+On the assembly line, every chocolate is inspected by a woman with glasses. = Trên dây chuyền, từng viên sô-cô-la được một cô đeo kính kiểm tra kỹ.
+"And the chocolates with defects?" asks Minh. "They can't be sold," she says. "They are eaten by our guests." = "Thế còn mấy viên bị lỗi?" Minh hỏi. "Chúng không được bán," cô nói. "Chúng được để cho khách ăn."
+Minh sits next to her. "This one has a defect. This one too! And this one!" = Minh ngồi xuống cạnh cô. "Viên này bị lỗi. Viên này nữa! Cả viên này!"
+After ten minutes the assembly line had to be stopped. = Mười phút sau, dây chuyền phải dừng lại.
+There wasn't any chocolate on it! = Trên đó chẳng còn viên sô-cô-la nào!
+- Vào nhà máy phải làm gì? | Mặc áo trắng và rửa tay | Mua vé | Ăn sáng | Tắt điện thoại
+- Sô-cô-la bị lỗi được làm gì? | Để cho khách ăn | Vứt đi | Bán rẻ | Nấu lại
+- Vì sao dây chuyền phải dừng? | Vì Minh ăn hết sô-cô-la | Vì máy hỏng | Vì mất điện | Vì hết giờ làm
+easy
+The door must be [closed] at night. = Cửa phải được đóng vào ban đêm. | close/closes/closing
+The homework has [been] finished. = Bài tập về nhà đã được làm xong. | be/being/was
+The car is [being] washed now. = Bây giờ chiếc xe đang được rửa. | be/been/was
+This song will be [played] at the party. = Bài hát này sẽ được chơi ở bữa tiệc. | play/plays/to play
+The clothes should [be] washed by hand. = Quần áo nên được giặt bằng tay. | been/being/is
+The roof hasn't [been] repaired yet. = Mái nhà vẫn chưa được sửa. | be/being/was
+The meat can't be [left] outside. = Thịt không thể bị để bên ngoài. | leave/leaves/leaving
+The tickets have been [sold]. = Vé đã được bán hết. | sell/sells/selling
+A new bridge is being [built]. = Một cây cầu mới đang được xây. | build/builds/building
+mix
+The equipment must be [inspected] before lunch. = Thiết bị phải được kiểm tra trước bữa trưa. | inspect/inspects/inspecting
+The defect has [been] found. = Lỗi đã được tìm ra. | be/being/was
+New phones are [being] manufactured now. = Điện thoại mới hiện đang được sản xuất. | be/been/were
+The packaging should [be] recycled. = Bao bì nên được tái chế. | been/being/is
+The raw material will be [supplied] by a farm. = Nguyên liệu thô sẽ được một nông trại cung cấp. | supply/supplies/supplying
+The warehouse hasn't [been] cleaned yet. = Nhà kho vẫn chưa được dọn. | be/being/was
+The machinery can't be [stopped] now. = Bây giờ máy móc không thể bị dừng lại. | stop/stops/stopping
+The assembly line is [being] repaired. = Dây chuyền lắp ráp đang được sửa. | be/been/was
+Products with defects won't be [sold]. = Sản phẩm có lỗi sẽ không được bán. | sell/sells/selling
+talk
+Can the machinery be used today? = Hôm nay dùng máy được không?
+No, it must be inspected first. = Không, nó phải được kiểm tra trước.
+And the assembly line? = Còn dây chuyền lắp ráp?
+It has been repaired, but it hasn't been cleaned. = Nó được sửa rồi, nhưng chưa được lau dọn.
+
+# 90
+shipment 🚢 The shipment | will arrive | within a week. = Lô hàng | sẽ đến | trong vòng một tuần.
+container 🗳️ The container | was opened | by customs officers. = Thùng công-te-nơ | đã được mở | bởi nhân viên hải quan.
+courier 🛵 The courier | called me | during dinner. = Người giao hàng | đã gọi cho tôi | trong bữa tối.
+parcel 📦 The parcel | must be sent | by Friday. = Bưu kiện | phải được gửi | chậm nhất vào thứ Sáu.
+freight 🚂 This train | carries freight, | not passengers. = Đoàn tàu này | chở hàng hóa | chứ không chở khách.
+forklift 🚜 He drives | a forklift | in the warehouse. = Anh ấy lái | xe nâng | trong nhà kho.
+invoice 🧾 Please pay | the invoice | within ten days. = Vui lòng thanh toán | hóa đơn | trong vòng mười ngày.
+label 🏷️ Write your address | on the label. = Hãy viết địa chỉ của bạn | lên nhãn.
+deliver 🚚 They deliver pizza | until | ten o'clock. = Họ giao bánh pizza | đến | mười giờ.
+fragile 🏺 Be careful! | The glasses | are fragile. = Cẩn thận! | Mấy chiếc ly | dễ vỡ lắm.
+>
+Can you deliver this parcel by Friday? = Anh giao bưu kiện này chậm nhất thứ Sáu được không?
+Yes, we always deliver within three days. = Được, chúng tôi luôn giao trong vòng ba ngày.
+Please be careful with it. It is very fragile. = Làm ơn cẩn thận nhé. Nó rất dễ vỡ.
+Sorry! It was fragile! = Xin lỗi chị! Nó… từng dễ vỡ ạ!
+? What do you do during your summer vacation? = Trong kỳ nghỉ hè bạn làm gì?
+During my vacation I sleep until nine o'clock. I have to finish my homework by the last day, so I do it within a week.
+@ Bưu kiện dễ vỡ
+Lan's grandmother sent her a parcel for her birthday. = Bà gửi cho Lan một bưu kiện mừng sinh nhật.
+It had to arrive by Saturday, and there was a big label on it: "FRAGILE!" = Nó phải đến chậm nhất là thứ Bảy, và trên đó có dán nhãn to: "DỄ VỠ!"
+During the week Lan called the post office every day. "It will be delivered within two days," they said. = Suốt tuần, ngày nào Lan cũng gọi cho bưu điện. "Hàng sẽ được giao trong vòng hai ngày," họ nói.
+On Saturday she waited at the window until four o'clock. = Thứ Bảy, cô bé chờ bên cửa sổ đến tận bốn giờ.
+At last the courier arrived. He was walking very slowly with the parcel in his arms. = Cuối cùng người giao hàng cũng đến. Anh ôm bưu kiện, bước đi thật chậm.
+"Be careful!" he whispered. "It is so fragile that I didn't sleep last night!" = "Cẩn thận nhé!" anh thì thầm. "Nó dễ vỡ đến nỗi tối qua tôi không ngủ được!"
+Lan opened it. There were two pillows and a card. = Lan mở ra. Bên trong là hai cái gối và một tấm thiệp.
+"Now people are always careful with my parcels," her grandmother wrote. = "Dán nhãn thế thì ai cũng nhẹ tay với bưu kiện của bà," bà viết.
+- Bưu kiện phải đến chậm nhất khi nào? | Thứ Bảy | Thứ Hai | Thứ Sáu | Chủ nhật
+- Trong bưu kiện có gì? | Hai cái gối và tấm thiệp | Mấy chiếc ly | Một cái gương | Cái đồng hồ
+- Vì sao bà dán nhãn "dễ vỡ"? | Để mọi người nhẹ tay | Vì bên trong có ly | Vì bưu điện yêu cầu | Vì bà viết nhầm
+easy
+Please be at home [by] six o'clock. = Hãy về nhà chậm nhất lúc sáu giờ. | until/during/within
+The shop is open [until] nine o'clock. = Cửa hàng mở cửa đến chín giờ. | by/during/within
+I will answer you [within] two days. = Tôi sẽ trả lời bạn trong vòng hai ngày. | by/until/while
+Don't talk [during] the test. = Đừng nói chuyện trong giờ kiểm tra. | while/by/within
+We will wait [until] he comes. = Chúng tôi sẽ chờ cho đến khi anh ấy đến. | by/during/within
+He slept [during] the movie. = Anh ấy đã ngủ trong lúc xem phim. | while/by/within
+I have to finish this [by] Friday. = Tôi phải làm xong việc này chậm nhất vào thứ Sáu. | until/during/within
+He called [while] I was cooking. = Anh ấy gọi trong lúc tôi đang nấu ăn. | during/by/within
+mix
+The shipment must arrive [by] Monday. = Lô hàng phải tới chậm nhất vào thứ Hai. | until/during/within
+They will deliver your parcel [within] a week. = Họ sẽ giao bưu kiện của bạn trong vòng một tuần. | by/until/while
+The label came off [during] the trip. = Cái nhãn bị bong ra trong chuyến đi. | while/by/within
+You have to pay the invoice [by] tomorrow. = Bạn phải thanh toán hóa đơn chậm nhất vào ngày mai. | until/during/within
+The forklift can't be used [until] Monday. = Xe nâng không dùng được cho đến thứ Hai. | by/during/within
+Don't open the container [during] the storm. = Đừng mở thùng công-te-nơ trong lúc có bão. | while/by/within
+The courier waited [until] ten o'clock. = Người giao hàng đã chờ đến mười giờ. | by/during/within
+The fragile glasses broke [while] he was driving. = Mấy chiếc ly dễ vỡ bị vỡ trong lúc anh ấy lái xe. | during/by/within
+Freight trains don't stop [during] the night. = Tàu chở hàng không dừng trong đêm. | while/by/within
+talk
+When will my parcel arrive? = Khi nào bưu kiện của tôi đến?
+We will deliver it within two days. = Chúng tôi sẽ giao trong vòng hai ngày.
+But I need it by Friday! = Nhưng tôi cần nó chậm nhất vào thứ Sáu!
+The courier will be there by Thursday. = Người giao hàng sẽ tới chậm nhất vào thứ Năm.
+
+# 91
+candidate 🙋‍♂️ The candidate | answered every question | confidently. = Ứng viên | đã trả lời mọi câu hỏi | một cách tự tin.
+qualification 📜 She has | good qualifications | but little experience. = Cô ấy có | bằng cấp tốt | nhưng ít kinh nghiệm.
+intern 🧑‍💻 The intern | carefully read | every document. = Thực tập sinh | đã cẩn thận đọc | từng tài liệu.
+supervisor 🕵️ Our supervisor | is a careful | and patient woman. = Người giám sát của chúng tôi | là một phụ nữ cẩn thận | và kiên nhẫn.
+workload 🗂️ My workload | is extremely heavy | this month. = Khối lượng công việc của tôi | cực kỳ nặng | trong tháng này.
+overtime 🌙 He worked overtime | every day | last week. = Anh ấy đã làm thêm giờ | mỗi ngày | trong tuần trước.
+bonus 🎁 Everyone | will receive a bonus | at Christmas. = Mọi người | sẽ nhận được tiền thưởng | vào dịp Giáng sinh.
+pension 👵 My grandfather's pension | isn't big, | but he is happy. = Lương hưu của ông tôi | không nhiều | nhưng ông rất vui.
+recruit 📢 The hotel | is recruiting | ten new waiters. = Khách sạn | đang tuyển | mười nhân viên phục vụ mới.
+resign 👋 She resigned | because the workload | was too heavy. = Cô ấy đã từ chức | vì khối lượng công việc | quá nặng.
+>
+Do you work carefully? = Anh làm việc có cẩn thận không?
+Yes, I am an extremely careful worker. = Có, tôi là người làm việc cực kỳ cẩn thận.
+So why is there coffee on your resume? = Vậy sao sơ yếu lý lịch của anh lại dính cà phê?
+That is my signature! = Dạ, đó là chữ ký của tôi!
+? Are you a careful student? = Bạn có phải là học sinh cẩn thận không?
+Yes, I always read the questions carefully. But I write quickly, so there are a few mistakes in my homework.
+@ Thực tập sinh tóc trắng
+Last Monday a new intern arrived at the office where Nam's mother works. = Thứ Hai vừa rồi, một thực tập sinh mới đến văn phòng nơi mẹ Nam làm việc.
+He was an old man with white hair, and he spoke very politely. = Đó là một ông cụ tóc trắng, nói năng rất lịch sự.
+"He is older than my father!" whispered Nam's mother, but she taught him patiently. = "Ông ấy còn lớn tuổi hơn bố mình!" mẹ Nam thì thầm, nhưng mẹ vẫn kiên nhẫn chỉ việc cho ông.
+He carefully cleaned the tables, and he happily carried coffee to everyone. = Ông cẩn thận lau bàn và vui vẻ mang cà phê cho mọi người.
+Some employees talked to him rudely because he worked slowly. = Một số nhân viên nói chuyện thô lỗ với ông vì ông làm chậm.
+On Friday there was an important meeting. The supervisor opened the door nervously. = Thứ Sáu có một cuộc họp quan trọng. Người giám sát hồi hộp mở cửa.
+The intern was sitting in the boss's chair! "I am the new director," he said. = Ông thực tập sinh đang ngồi ở ghế của sếp! "Tôi là giám đốc mới," ông nói.
+Nam's mother received a big bonus, and the rude employees received a heavier workload! = Mẹ Nam được thưởng lớn, còn mấy nhân viên thô lỗ thì được giao thêm việc!
+- Thực tập sinh mới là người thế nào? | Một ông cụ tóc trắng lịch sự | Một chàng trai trẻ | Một cô gái nhút nhát | Một người thô lỗ
+- Ông cụ thật ra là ai? | Giám đốc mới | Khách hàng | Bố của Nam | Người dọn phòng
+- Vì sao mẹ Nam được thưởng? | Vì đã kiên nhẫn giúp ông | Vì làm nhanh nhất | Vì mang cà phê cho sếp | Vì làm thêm giờ
+easy
+He is a [careful] driver. = Anh ấy là một tài xế cẩn thận. | carefully/care/cares
+She drives [carefully]. = Cô ấy lái xe cẩn thận. | careful/care/cares
+They spoke [politely] to the old man. = Họ nói chuyện lịch sự với ông cụ. | polite/politeness/more polite
+This soup is [extremely] hot. = Món súp này cực kỳ nóng. | extreme/extremes/more extreme
+We need a [brave] man. = Chúng tôi cần một người đàn ông dũng cảm. | bravely/bravery/more bravely
+He answered the question [confidently]. = Anh ấy trả lời câu hỏi một cách tự tin. | confident/confidence/more confident
+It isn't an [expensive] hotel. = Đó không phải là khách sạn đắt tiền. | expensively/expense/expenses
+The children are playing [happily]. = Bọn trẻ đang chơi vui vẻ. | happy/happiness/happier
+Don't talk so [rudely]! = Đừng nói chuyện thô lỗ như vậy! | rude/rudeness/ruder
+mix
+The candidate answered [politely]. = Ứng viên đã trả lời lịch sự. | polite/politeness/more polite
+She is a [patient] supervisor. = Cô ấy là một người giám sát kiên nhẫn. | patiently/patience/more patiently
+His workload is [extremely] heavy. = Khối lượng công việc của anh ấy cực kỳ nặng. | extreme/extremes/more extreme
+The intern read the contract [carefully]. = Thực tập sinh đã đọc hợp đồng cẩn thận. | careful/care/cares
+She isn't [happy] with her bonus. = Cô ấy không hài lòng với tiền thưởng của mình. | happily/happiness/more happily
+They want to recruit an [honest] cashier. = Họ muốn tuyển một nhân viên thu ngân trung thực. | honestly/honesty/more honestly
+She smiled [sadly] when she resigned. = Cô ấy mỉm cười buồn bã khi từ chức. | sad/sadness/sadder
+He doesn't work overtime [happily]. = Anh ấy không vui vẻ gì khi làm thêm giờ. | happy/happiness/happier
+talk
+How was the new candidate? = Ứng viên mới thế nào?
+She answered the questions confidently. = Cô ấy trả lời các câu hỏi rất tự tin.
+Does she have any experience? = Cô ấy có kinh nghiệm không?
+No, but she has extremely good qualifications. = Không, nhưng cô ấy có bằng cấp cực kỳ tốt.
+
+# 92
+software 💿 This software | can find mistakes | in your homework. = Phần mềm này | có thể tìm lỗi | trong bài tập của bạn.
+hardware 🔧 The hardware | is new, | but the program is old. = Phần cứng | thì mới | nhưng chương trình lại cũ.
+database 🗄️ The names | of all our clients | are in this database. = Tên | của tất cả khách hàng | nằm trong cơ sở dữ liệu này.
+server 🖥️ The server | has been working | since last year. = Máy chủ | đã hoạt động liên tục | từ năm ngoái.
+device 📱 Please turn off | your devices | during the flight. = Vui lòng tắt | các thiết bị của bạn | trong chuyến bay.
+satellite 🛰️ The satellite | has been sending photos | for nine years. = Vệ tinh | đã liên tục gửi ảnh về | suốt chín năm.
+robot 🤖 A small robot | has been cleaning | our floor all morning. = Một con rô-bốt nhỏ | đã lau | sàn nhà chúng tôi suốt buổi sáng.
+sensor 🚨 The lamp | has a sensor, | so it turns on at night. = Cái đèn | có cảm biến | nên tự bật vào ban đêm.
+artificial intelligence 🧠 Artificial intelligence | is used | in a lot of hospitals. = Trí tuệ nhân tạo | được dùng | ở rất nhiều bệnh viện.
+install ⚙️ I have been installing | this software | for two hours. = Tôi đã cài đặt | phần mềm này | suốt hai tiếng rồi.
+>
+What have you been doing all day? = Cả ngày nay bạn làm gì vậy?
+I have been talking to my new robot. = Mình nói chuyện với con rô-bốt mới suốt.
+Is it smart? = Nó có thông minh không?
+Yes, it is. It has been asking me to rest since ten o'clock! = Có. Từ mười giờ đến giờ nó cứ bảo mình đi nghỉ!
+? How long have you been learning English? = Bạn học tiếng Anh được bao lâu rồi?
+I have been learning English for two years. I have been using this application every day, and my English is getting better.
+@ Con rô-bốt của bố
+Nam's father has been building a robot in the living room since last summer. = Bố Nam chế tạo rô-bốt trong phòng khách từ mùa hè năm ngoái.
+"It will cook, sweep and wash," he says proudly. "I have been installing its software all week." = "Nó sẽ biết nấu ăn, quét nhà và rửa bát," bố tự hào nói. "Cả tuần nay bố cài phần mềm cho nó."
+Nam's mother has been waiting patiently, but the kitchen is extremely dirty. = Mẹ Nam vẫn kiên nhẫn chờ, nhưng căn bếp thì bẩn kinh khủng.
+This evening his father turns on the robot. Its red eyes open slowly. = Tối nay, bố bật rô-bốt lên. Đôi mắt đỏ của nó từ từ mở ra.
+"Good evening. I have been sleeping for a long time. What should I do?" = "Chào buổi tối. Tôi đã ngủ rất lâu rồi. Tôi nên làm gì?"
+"Please wash the plates!" says Nam's mother. = "Làm ơn rửa bát đi!" mẹ Nam nói.
+The robot looks at the dirty kitchen for ten minutes. "Sorry, my battery is empty," it says, and it closes its eyes. = Con rô-bốt nhìn căn bếp bẩn suốt mười phút. "Xin lỗi, tôi hết pin rồi," nó nói rồi nhắm mắt lại.
+"It is just like your father!" laughs his mother. = "Y hệt bố con!" mẹ cười.
+- Bố chế tạo rô-bốt từ khi nào? | Từ mùa hè năm ngoái | Từ tuần trước | Từ sáng nay | Từ hai năm trước
+- Mẹ nhờ rô-bốt làm gì? | Rửa bát | Quét nhà | Nấu ăn | Giặt đồ
+- Rô-bốt trả lời thế nào? | Nói là hết pin | Nói là không biết làm | Làm ngay | Nhờ Nam làm hộ
+easy
+I have been [waiting] for an hour. = Tôi đã chờ suốt một tiếng rồi. | wait/waited/waits
+She has [been] working since Monday. = Cô ấy làm việc suốt từ thứ Hai. | be/being/was
+It has been [raining] all day. = Trời mưa suốt cả ngày nay. | rain/rained/rains
+They [have] been playing for two hours. = Họ chơi suốt hai tiếng rồi. | has/are/were
+How long have you been [learning] English? = Bạn học tiếng Anh được bao lâu rồi? | learn/learned/learns
+We have been walking [since] breakfast. = Chúng tôi đi bộ suốt từ bữa sáng. | for/in/ago
+He hasn't been [sleeping] well. = Dạo này anh ấy ngủ không ngon. | sleep/slept/sleeps
+The baby has been [crying] for ten minutes. = Em bé khóc suốt mười phút rồi. | cry/cried/cries
+mix
+I have been [installing] this software for an hour. = Tôi cài phần mềm này cả tiếng rồi. | install/installed/installs
+She [has] been using this device since Monday. = Cô ấy dùng thiết bị này suốt từ thứ Hai. | have/is/was
+The satellite has been [sending] photos for years. = Vệ tinh đã gửi ảnh về suốt nhiều năm. | send/sent/sends
+The robot has been [sweeping] the floor all morning. = Con rô-bốt quét nhà suốt buổi sáng. | sweep/swept/sweeps
+They have been building the database [for] a month. = Họ xây dựng cơ sở dữ liệu suốt một tháng rồi. | since/in/ago
+The server hasn't [been] working well. = Dạo này máy chủ hoạt động không tốt. | be/being/was
+We have been learning artificial intelligence [since] last year. = Chúng tôi học về trí tuệ nhân tạo từ năm ngoái. | for/in/ago
+The sensor has been [working] all night. = Cảm biến đã hoạt động suốt đêm. | work/worked/works
+How long have you been [repairing] the hardware? = Bạn sửa phần cứng được bao lâu rồi? | repair/repaired/repairs
+talk
+What have you been doing? = Nãy giờ bạn làm gì vậy?
+I have been installing new software. = Mình cài phần mềm mới.
+How long have you been doing that? = Bạn làm bao lâu rồi?
+I have been doing it since lunch! = Mình làm suốt từ bữa trưa!
+
+# 93
+hacker 🧑‍💻 A hacker | stole | the company's data. = Một tin tặc | đã đánh cắp | dữ liệu của công ty.
+virus 🦠 Don't open that file. | It might have | a virus. = Đừng mở tập tin đó. | Có thể nó có | vi-rút.
+firewall 🧱 The firewall | protects | our network. = Tường lửa | bảo vệ | mạng của chúng tôi.
+backup 💾 You should have a backup | in case | you lose your phone. = Bạn nên có bản sao lưu | phòng khi | bạn mất điện thoại.
+fingerprint 👆 I use | my fingerprint | to open my phone. = Tôi dùng | dấu vân tay | để mở điện thoại.
+privacy 🙈 Close the door, please. | I need | some privacy. = Làm ơn đóng cửa lại. | Tôi cần | chút riêng tư.
+threat ⚠️ Plastic | is a big threat | to the ocean. = Nhựa | là mối đe dọa lớn | với đại dương.
+access 🚪 You won't have access | unless | you have a password. = Bạn sẽ không vào được | trừ khi | bạn có mật khẩu.
+encrypt 🔒 Your messages | are encrypted, | so they are safe. = Tin nhắn của bạn | được mã hóa | nên chúng an toàn.
+suspicious 🤨 A suspicious man | was standing | outside the bank. = Một người đàn ông đáng ngờ | đã đứng | bên ngoài ngân hàng.
+>
+Can I use your computer? = Mình dùng máy tính của bạn được không?
+Yes, as long as you don't open suspicious links. = Được, miễn là bạn không mở đường dẫn đáng ngờ.
+What is the password? = Mật khẩu là gì?
+I won't tell you unless you buy me an ice cream! = Mình không nói đâu, trừ khi bạn mua kem cho mình!
+? Do you take an umbrella when you go out? = Khi ra ngoài bạn có mang ô không?
+Yes, I always take an umbrella in case it rains. But I don't use it unless the rain is heavy.
+@ Mật khẩu của Tom
+Tom has a new computer, and he is extremely careful with it. = Tom có máy tính mới và cậu cực kỳ cẩn thận với nó.
+"You can't use it unless you know the password," he tells his sister. = "Em không dùng được đâu, trừ khi em biết mật khẩu," cậu bảo em gái.
+He has installed a firewall, and he has a backup in case a hacker comes. = Cậu đã cài tường lửa và có cả bản sao lưu phòng khi tin tặc tấn công.
+But today there is a suspicious message on his screen: "Your sandwiches are delicious!" = Nhưng hôm nay có một tin nhắn đáng ngờ trên màn hình: "Bánh mì của anh ngon lắm!"
+"It is a hacker!" shouts Tom. "He was in my computer and in my kitchen!" = "Là tin tặc!" Tom hét. "Hắn vào cả máy tính lẫn nhà bếp của mình!"
+His sister laughs. "My hands aren't dirty, but yours are. Look at them!" = Em gái cậu cười. "Tay em đâu có bẩn, tay anh mới bẩn kìa. Anh nhìn đi!"
+Tom looks at his hand. The password is written on it! = Tom nhìn xuống bàn tay. Mật khẩu viết ngay trên đó!
+Now his sister can use the computer, as long as she doesn't eat his lunch. = Giờ em gái được dùng máy tính, miễn là không ăn mất bữa trưa của cậu.
+- Ai viết tin nhắn trên màn hình? | Em gái của Tom | Một tin tặc | Bố của Tom | Chính Tom
+- Tom để lộ mật khẩu thế nào? | Viết lên tay | Nói trong mơ | Gửi thư điện tử | Dán lên màn hình
+- Em gái được dùng máy tính với điều kiện gì? | Không ăn bữa trưa của Tom | Dọn phòng cho Tom | Trả tiền | Học bài trước
+easy
+I won't go [unless] you come too. = Tôi sẽ không đi trừ khi bạn cũng đi. | if/in case/as long as | I won't go if you don't come too
+You can borrow it [as long as] you are careful. = Bạn có thể mượn nó miễn là bạn cẩn thận. | unless/in case/although | You can borrow it provided that you are careful ; You can borrow it if you are careful
+Take an umbrella [in case] it rains. = Hãy mang ô phòng khi trời mưa. | unless/as long as/although
+We will be late [unless] we leave now. = Chúng ta sẽ muộn trừ khi đi ngay bây giờ. | if/in case/because | We will be late if we don't leave now
+You can play outside [as long as] it isn't raining. = Các con có thể chơi bên ngoài miễn là trời không mưa. | unless/in case/although | You can play outside provided that it isn't raining ; You can play outside if it isn't raining
+Write it in your notebook [in case] you lose your phone. = Hãy ghi nó vào vở phòng khi bạn mất điện thoại. | unless/as long as/although
+He doesn't eat breakfast unless he [is] hungry. = Anh ấy không ăn sáng trừ khi anh ấy đói. | will be/be/being | He doesn't eat breakfast if he isn't hungry
+You can go, [provided that] you call me. = Con có thể đi, miễn là con gọi cho mẹ. | unless/in case/although | You can go as long as you call me ; You can go if you call me
+mix
+You can't have access [unless] you have a password. = Bạn không thể truy cập trừ khi bạn có mật khẩu. | if/in case/as long as | You can't have access if you don't have a password
+You need a backup [in case] you have a virus. = Bạn cần bản sao lưu phòng khi bạn bị vi-rút. | unless/as long as/although
+My messages are safe [as long as] they are encrypted. = Tin nhắn của tôi an toàn miễn là chúng được mã hóa. | unless/in case/although | My messages are safe provided that they are encrypted ; My messages are safe if they are encrypted
+The firewall works well [unless] you turn it off. = Tường lửa hoạt động tốt trừ khi bạn tắt nó đi. | if/in case/because
+I won't use my fingerprint [unless] the device is safe. = Tôi sẽ không dùng dấu vân tay trừ khi thiết bị an toàn. | if/in case/because | I won't use my fingerprint if the device isn't safe
+Hackers aren't a threat [as long as] the firewall is on. = Tin tặc không phải là mối đe dọa miễn là tường lửa đang bật. | unless/in case/although | Hackers aren't a threat provided that the firewall is on ; Hackers aren't a threat if the firewall is on
+You can use my phone [as long as] I have some privacy. = Bạn có thể dùng điện thoại của tôi miễn là tôi có chút riêng tư. | unless/in case/although | You can use my phone provided that I have some privacy ; You can use my phone if I have some privacy
+The door won't open unless you [use] your fingerprint. = Cửa sẽ không mở trừ khi bạn dùng dấu vân tay. | will use/used/using | The door won't open if you don't use your fingerprint
+talk
+Is my data safe? = Dữ liệu của mình có an toàn không?
+Yes, as long as you have a firewall. = Có, miễn là bạn có tường lửa.
+And if I have a virus? = Thế nếu máy mình bị vi-rút?
+You need a backup in case you lose your data. = Bạn cần bản sao lưu phòng khi mất dữ liệu.
