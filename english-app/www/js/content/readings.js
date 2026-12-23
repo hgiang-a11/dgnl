@@ -3037,5 +3037,149 @@
       ['Thật ra tòa lâu đài bị làm sao?', 'Bị nắng làm tan chảy', 'Bị Nam ăn', 'Bị gió thổi bay', 'Bị mèo làm đổ'],
     ],
   });
+  R(158, {
+    title: 'Trang giấy bí ẩn',
+    text: [
+      ["In his grandmother's old recipe book, Nam found a brown page that no one could read.", 'Trong quyển sách công thức nấu ăn cũ của bà, Nam tìm thấy một trang giấy ố nâu mà không ai đọc nổi.'],
+      ['"It is an ancient document!" said Minh, and the four friends pondered it all afternoon.', '"Đây là tài liệu cổ!" Minh nói, và bốn người bạn ngẫm nghĩ về nó suốt buổi chiều.'],
+      ['Lan inferred from the brown color that it had come from a castle.', 'Từ màu nâu, Lan suy ra rằng nó đến từ một lâu đài.'],
+      ['Mai speculated that a queen had written it, and Tom envisaged a room full of jewelry.', 'Mai suy đoán rằng một nữ hoàng đã viết ra nó, còn Tom hình dung một căn phòng đầy trang sức.'],
+      ["At dusk they deciphered this: \"Be patient, and don't cry when you chop.\"", 'Lúc chạng vạng, các bạn giải mã được câu này: "Hãy kiên nhẫn, và đừng khóc khi thái."'],
+      ['"Chop? Was it a crime?" whispered Nam nervously.', '"Thái ấy à? Hay đây là một vụ án?" Nam lo lắng thì thầm.'],
+      ['His grandmother looked at the page and laughed. "It is my onion soup!"', 'Bà nhìn trang giấy rồi bật cười. "Là món súp hành của bà đấy!"'],
+      ['"If you had asked me first, you would have had soup for lunch!"', '"Nếu hỏi bà trước thì các cháu đã có súp ăn trưa rồi!"'],
+    ],
+    qs: [
+      ['Nam tìm thấy trang giấy ở đâu?', 'Trong sách công thức nấu ăn của bà', 'Trong lâu đài', 'Trong bảo tàng', 'Trong cặp của Minh'],
+      ['Tom hình dung ra điều gì?', 'Căn phòng đầy trang sức', 'Một nữ hoàng', 'Một vụ án', 'Một bát súp'],
+      ['Trang giấy đó thật ra là gì?', 'Công thức món súp hành', 'Bản đồ kho báu', 'Thư của nữ hoàng', 'Một bài thơ'],
+    ],
+  });
+  R(159, {
+    title: 'Bộ vest tiên phong',
+    text: [
+      ["For his aunt's wedding, Nam's mother has a suit made for him.", 'Để đi dự đám cưới của cô, mẹ đặt may cho Nam một bộ vest.'],
+      ["The tailor rambles on his vacation, his dog and his neighbor, and he doesn't look at his scissors.", 'Ông thợ may nói lan man về kỳ nghỉ, con chó và người hàng xóm, chẳng nhìn gì đến cây kéo.'],
+      ['On Saturday the suit arrives. One leg is long, and the other is very short.', 'Thứ Bảy, bộ vest được gửi đến. Một ống quần thì dài, ống kia thì ngắn cũn.'],
+      ['"It is avant-garde!" boasts the tailor. "Famous actors have their suits made like this!"', '"Kiểu tiên phong đấy!" ông thợ may khoe khoang. "Mấy diễn viên nổi tiếng toàn đặt may vest thế này!"'],
+      ["\"Please don't make me go,\" pleads Nam. \"Everyone will mock me!\"", '"Đừng bắt con đi mà," Nam van xin. "Mọi người sẽ chế nhạo con mất!"'],
+      ['His mother coaxes him out of his room, and they arrive late.', 'Mẹ dỗ dành mãi cậu mới ra khỏi phòng, và hai mẹ con đến muộn.'],
+      ['His father, his grandfather and both of his uncles are standing at the door. They have all had one leg of their suits cut!', 'Bố, ông và hai người chú đang đứng ở cửa. Ai cũng đã cho cắt ngắn một ống quần!'],
+      ['No one ridicules Nam that day, and the tailor boasts that it was his plan.', 'Hôm đó chẳng ai giễu cợt Nam, còn ông thợ may thì khoe rằng đó là kế hoạch của ông.'],
+    ],
+    qs: [
+      ['Bộ vest của Nam bị làm sao?', 'Một ống quần dài, một ống ngắn', 'Quá rộng', 'Bị rách', 'Sai màu'],
+      ['Vì sao Nam không muốn đi?', 'Vì sợ bị chế nhạo', 'Vì bị ốm', 'Vì phải học bài', 'Vì không thích cô'],
+      ['Bố, ông và các chú đã làm gì?', 'Cho cắt ngắn một ống quần giống Nam', 'Mắng ông thợ may', 'Mua vest mới cho Nam', 'Bỏ về trước'],
+    ],
+  });
+  R(160, {
+    title: 'Vật gia truyền của người ăn xin',
+    text: [
+      ['There was an extravagant king who had a mansion for every day of the week.', 'Ngày xưa có một vị vua phung phí, mỗi ngày trong tuần ở một dinh thự khác nhau.'],
+      ['His dinners were lavish, and his bed was made of jewelry.', 'Những bữa tối của ông rất xa hoa, còn giường thì làm bằng trang sức.'],
+      ["In spite of his fortune, he was always sad, and he couldn't sleep.", 'Dù có cả gia tài, lúc nào ông cũng buồn, và ông không ngủ được.'],
+      ['One cold night a destitute beggar came to the door and asked for a little soup.', 'Một đêm lạnh giá, một người ăn xin cơ cực đến gõ cửa xin chút súp.'],
+      ['"Despite the blizzard, you are smiling," said the king. "Why?"', '"Bão tuyết thế này mà ngươi vẫn mỉm cười," nhà vua nói. "Vì sao?"'],
+      ['"Because I have an heirloom from my mother," said the beggar, and he hummed an old song.', '"Vì tôi có một vật gia truyền của mẹ," người ăn xin nói rồi ngân nga một bài hát cổ.'],
+      ['The king listened, and for the first time in a year he slept until morning.', 'Nhà vua lắng nghe, và lần đầu tiên trong một năm, ông ngủ một mạch đến sáng.'],
+      ['Now the beggar has a warm room in the castle, and the thrifty king has just one mansion, one coat and nine old songs.', 'Giờ người ăn xin có một căn phòng ấm áp trong lâu đài, còn nhà vua tiết kiệm chỉ giữ một dinh thự, một chiếc áo khoác và chín bài hát cổ.'],
+    ],
+    qs: [
+      ['Lúc đầu nhà vua có bao nhiêu dinh thự?', 'Mỗi ngày trong tuần một cái', 'Một cái', 'Hai cái', 'Chín cái'],
+      ['"Vật gia truyền" của người ăn xin là gì?', 'Một bài hát cổ', 'Một chiếc nhẫn', 'Một chiếc áo khoác', 'Một bát súp'],
+      ['Sau khi nghe hát, nhà vua thế nào?', 'Ngủ một mạch đến sáng', 'Nổi giận', 'Bật khóc', 'Bỏ đi'],
+    ],
+  });
+  R(161, {
+    title: 'Điệp vụ sinh nhật',
+    text: [
+      ["For Minh's birthday, his friends have a delicious conspiracy.", 'Mừng sinh nhật Minh, các bạn cậu có một âm mưu ngon lành.'],
+      ['Lan is baking a cake, and Tom, the decoy, is playing tennis with Minh.', 'Lan nướng bánh, còn Tom, "mồi nhử", thì chơi quần vợt với Minh.'],
+      ["But Minh is careful. There is chocolate on Tom's shirt! \"Espionage!\" he whispers.", 'Nhưng Minh rất cẩn thận. Trên áo Tom dính sô-cô-la! "Có gián điệp!" cậu thì thầm.'],
+      ["He puts on a disguise, his grandmother's coat and a big hat, and he follows Tom home.", 'Cậu cải trang bằng áo khoác của bà và một chiếc mũ rộng vành, rồi theo Tom về nhà.'],
+      ["\"Don't betray us, Lucky!\" someone is saying behind the door. \"He can't know!\"", '"Đừng phản bội bọn mình nhé, Lucky!" có ai đó nói sau cánh cửa. "Không được để cậu ấy biết!"'],
+      ['Minh opens the door. "I know everything! Who are you deceiving?"', 'Minh mở cửa. "Tôi biết hết rồi! Các người đang lừa ai?"'],
+      ['"An impostor!" shouts Nam, and he throws the cake at the old woman.', '"Kẻ mạo danh!" Nam hét lên rồi ném cả chiếc bánh vào "bà cụ".'],
+      ['"It is a surprising, beautiful and very delicious birthday," laughs Minh, with cream on his ears.', '"Đúng là một sinh nhật bất ngờ, đẹp đẽ và rất ngon," Minh cười, hai tai dính đầy kem.'],
+    ],
+    qs: [
+      ['Vai của Tom trong âm mưu là gì?', 'Làm mồi nhử', 'Nướng bánh', 'Canh cửa', 'Mua quà'],
+      ['Minh cải trang thành ai?', 'Một bà cụ', 'Cảnh sát', 'Đầu bếp', 'Bác sĩ'],
+      ['Nam làm gì khi Minh mở cửa?', 'Ném bánh vào cậu', 'Bỏ chạy', 'Hát mừng sinh nhật', 'Trốn sau rèm'],
+    ],
+  });
+  R(162, {
+    title: 'Chiếc đồng hồ cát vĩnh cửu',
+    text: [
+      ["Nam's test is imminent, but he would rather watch cartoons than study.", 'Bài kiểm tra của Nam sắp đến, nhưng cậu thích xem phim hoạt hình hơn là học.'],
+      ['"You had better start," says his grandfather, and he gives him an ancient hourglass. "Study until it is empty."', '"Cháu nên bắt đầu đi thôi," ông nói rồi đưa cho cậu một chiếc đồng hồ cát cổ. "Học đến khi cát chảy hết nhé."'],
+      ['Nam opens his book, but his work is sporadic: one exercise, one sandwich, one exercise, one apple.', 'Nam mở sách, nhưng cậu học ngắt quãng: một bài tập, một cái bánh mì, một bài tập, một quả táo.'],
+      ["After an hour the hourglass isn't empty, and after two hours it still isn't empty. \"It is eternal!\" he cries.", 'Sau một tiếng, cát vẫn chưa chảy hết, và sau hai tiếng, cát vẫn chưa chảy hết. "Nó vĩnh cửu rồi!" cậu kêu lên.'],
+      ['When he has finished every exercise, he takes it to his grandfather. "This hourglass is broken," he says.', 'Khi làm xong hết bài tập, cậu mang nó đến cho ông. "Chiếc đồng hồ cát này hỏng rồi ạ," cậu nói.'],
+      ["His grandfather smiles. \"It isn't broken. Every time you went to the kitchen, I turned it.\"", 'Ông mỉm cười. "Nó không hỏng đâu. Cứ mỗi lần cháu vào bếp, ông lại lật nó."'],
+      ['The next morning Nam is the first student to finish the test.', 'Sáng hôm sau, Nam là học sinh đầu tiên làm xong bài kiểm tra.'],
+      ["\"My grandfather is older than a millennium,\" he tells his friends, \"but he isn't obsolete!\"", '"Ông tớ già hơn cả một thiên niên kỷ," cậu kể với các bạn, "nhưng ông không hề lỗi thời!"'],
+    ],
+    qs: [
+      ['Ông bảo Nam học đến khi nào?', 'Khi cát chảy hết', 'Khi trời tối', 'Khi mẹ về', 'Khi hết bánh mì'],
+      ['Vì sao đồng hồ cát mãi không chảy hết?', 'Vì ông lật nó mỗi lần Nam vào bếp', 'Vì nó bị hỏng', 'Vì cát bị ướt', 'Vì Nam làm rơi nó'],
+      ['Hôm sau Nam làm bài kiểm tra thế nào?', 'Xong đầu tiên', 'Bỏ trống', 'Đến muộn', 'Xong cuối cùng'],
+    ],
+  });
+  R(163, {
+    title: 'Miếng hổ phách của Lucky',
+    text: [
+      ['Next to the granite stairs, Lucky found a small yellow stone with an ant in it.', 'Bên cạnh bậc thang đá hoa cương, Lucky tìm thấy một viên đá nhỏ màu vàng, bên trong có một con kiến.'],
+      ['"It is amber!" shouted Tom. "This ant could have met an ancient queen!"', '"Là hổ phách!" Tom hét lên. "Con kiến này có khi đã từng gặp một nữ hoàng cổ đại!"'],
+      ['He put the gem in a velvet bag and took it to the museum.', 'Cậu cho viên đá quý vào túi nhung và mang đến bảo tàng.'],
+      ['He walked past marble statues, porcelain cups and old parchments, and he envisaged his name on a label.', 'Cậu đi qua những bức tượng cẩm thạch, tách sứ và những tấm giấy da cũ, và hình dung tên mình trên một tấm nhãn.'],
+      ['The curator looked at it under a microscope for a long time.', 'Người quản lý bảo tàng soi nó dưới kính hiển vi hồi lâu.'],
+      ['"You could have eaten it," she said. "It is cheese from last summer!"', '"Cháu đã có thể ăn nó đấy," cô nói. "Đây là phô mai từ hè năm ngoái!"'],
+      ['"I should have asked my dog first," mumbled Tom, and everyone laughed.', '"Đáng lẽ cháu nên hỏi con chó của cháu trước," Tom lầm bầm, và mọi người bật cười.'],
+      ['But now the cheese is next to the porcelain cups, and its label says: "Found by Lucky, a young archaeologist."', 'Nhưng giờ miếng phô mai nằm cạnh những chiếc tách sứ, và trên nhãn ghi: "Người tìm thấy: Lucky, nhà khảo cổ trẻ tuổi."'],
+    ],
+    qs: [
+      ['Tom nghĩ Lucky tìm thấy gì?', 'Hổ phách', 'Ngà voi', 'Cẩm thạch', 'Vàng'],
+      ['Viên đá màu vàng thật ra là gì?', 'Miếng phô mai cũ', 'Một miếng nhựa', 'Một viên sỏi', 'Một cái cúc áo'],
+      ['Theo tấm nhãn, ai là người tìm thấy nó?', 'Lucky', 'Tom', 'Người quản lý bảo tàng', 'Con kiến'],
+    ],
+  });
+  R(164, {
+    title: 'Tiếng vĩ cầm ở tầng trên',
+    text: [
+      ['Mai wishes she could play the violin like her aunt, a famous virtuoso.', 'Mai ước mình chơi vĩ cầm được như dì, một nghệ sĩ bậc thầy nổi tiếng.'],
+      ["At first she plays so badly that her neighbors can't endure it.", 'Lúc đầu cô bé chơi dở đến mức hàng xóm không chịu đựng nổi.'],
+      ['"I wish I had an apartment on the moon!" rants the old man next door.', '"Ước gì tôi có căn hộ trên mặt trăng!" ông cụ nhà bên giận dữ nói.'],
+      ["Mimi doesn't hesitate. She retaliates and eats the music!", 'Mimi chẳng do dự chút nào. Nó trả đũa bằng cách ăn luôn bản nhạc!'],
+      ['But Mai perseveres. She never procrastinates, and she plays every evening for an hour.', 'Nhưng Mai vẫn kiên trì. Cô bé không bao giờ trì hoãn, và tối nào cũng chơi một tiếng.'],
+      ['A year later the old man opens his window, sits next to it and listens until the last minute.', 'Một năm sau, ông cụ mở cửa sổ, ngồi xuống bên cạnh và lắng nghe đến phút cuối cùng.'],
+      ["\"I wish I hadn't shouted at you,\" he says, and his eyes are wet.", '"Ước gì hồi đó ông đã không quát cháu," ông nói, đôi mắt ướt đẫm.'],
+      ['"And I wish we both had an apartment on the moon," laughs Mai. "The concert would be beautiful there!"', '"Còn cháu thì ước cả hai ông cháu mình đều có căn hộ trên mặt trăng," Mai cười. "Hòa nhạc trên đó chắc tuyệt lắm!"'],
+    ],
+    qs: [
+      ['Lúc đầu hàng xóm thấy tiếng đàn của Mai thế nào?', 'Không chịu đựng nổi', 'Rất hay', 'Quá nhỏ', 'Buồn ngủ'],
+      ['Mimi "trả đũa" bằng cách nào?', 'Ăn bản nhạc', 'Cắn dây đàn', 'Bỏ nhà đi', 'Ngủ trên đàn'],
+      ['Một năm sau, ông cụ làm gì?', 'Mở cửa sổ ngồi nghe', 'Chuyển nhà', 'Mua đàn', 'Gọi cảnh sát'],
+    ],
+  });
+  R(165, {
+    title: 'Con bướm màu tím',
+    text: [
+      ['The four friends find a small green worm in the school garden, and they take it to their classroom.', 'Bốn người bạn tìm thấy một con sâu nhỏ màu xanh trong vườn trường và mang nó vào lớp.'],
+      ['Every day they give it fresh vegetables, and the vegetables dwindle very fast.', 'Ngày nào các bạn cũng cho nó ăn rau tươi, và rau cứ vơi đi rất nhanh.'],
+      ['One morning it stops eating and sleeps in a small brown bed.', 'Một buổi sáng, nó ngừng ăn và ngủ trong một "chiếc giường" nhỏ màu nâu.'],
+      ['"By the time it wakes up, it will have transformed," whispers Lan.', '"Đến lúc thức dậy, nó sẽ biến đổi hoàn toàn," Lan thì thầm.'],
+      ['One night the temperature plummets, so Nam puts his warm hat on it.', 'Một đêm nhiệt độ lao dốc, nên Nam lấy chiếc mũ ấm của mình ủ cho nó.'],
+      ["On the last day of school, a purple butterfly sits on Mai's hand. \"What a metamorphosis!\" says Minh.", 'Ngày cuối cùng của năm học, một con bướm màu tím đậu trên tay Mai. "Đúng là một cuộc lột xác!" Minh nói.'],
+      ['"And us?" asks Tom. "By next summer, we will have transformed too."', '"Thế còn bọn mình?" Tom hỏi. "Đến hè năm sau, bọn mình cũng sẽ khác đi nhiều."'],
+      ['"Yes," smiles Lan, "but we will still be friends, and Nam will still be hungry!"', '"Ừ," Lan mỉm cười, "nhưng bọn mình vẫn sẽ là bạn, và Nam thì vẫn sẽ đói bụng!"'],
+    ],
+    qs: [
+      ['Các bạn tìm thấy gì trong vườn trường?', 'Một con sâu nhỏ màu xanh', 'Một con bướm', 'Một quả trứng', 'Một con thỏ'],
+      ['Vì sao Nam ủ mũ cho nó?', 'Vì trời đột nhiên lạnh', 'Vì sợ nó trốn', 'Vì trời mưa', 'Vì mũ bị ướt'],
+      ['Theo Lan, đến hè năm sau điều gì vẫn không đổi?', 'Họ vẫn là bạn và Nam vẫn đói', 'Con sâu vẫn ngủ', 'Họ vẫn học lớp cũ', 'Khu vườn vẫn xanh'],
+    ],
+  });
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();

@@ -299,4 +299,140 @@
     review: true,
   });
 
+  L(158, 'Suy ngẫm', '🧩', 'g108', [
+    W('ponder', 'ngẫm nghĩ', '/ˈpɑːndər/', '🤔', 'She pondered the question all night.', 'Cô ấy ngẫm nghĩ câu hỏi đó suốt đêm.', ['She pondered', 'the question', 'all night.'], ['Cô ấy ngẫm nghĩ', 'câu hỏi đó', 'suốt đêm.']),
+    W('contemplate', 'suy ngẫm; dự tính', '/ˈkɑːntəmpleɪt/', '🌅', 'The monk contemplates life in his garden.', 'Nhà sư suy ngẫm về cuộc đời trong khu vườn của mình.', ['The monk', 'contemplates life', 'in his garden.'], ['Nhà sư', 'suy ngẫm về cuộc đời', 'trong khu vườn của mình.']),
+    W('grasp', 'nắm bắt, hiểu rõ', '/ɡræsp/', '✊', "The children couldn't grasp the theory.", 'Bọn trẻ không nắm bắt được lý thuyết đó.', ['The children', "couldn't grasp", 'the theory.'], ['Bọn trẻ', 'không nắm bắt được', 'lý thuyết đó.']),
+    W('discern', 'nhận ra, phân biệt', '/dɪˈsɜːrn/', '🌫️', 'I could discern a silhouette in the fog.', 'Tôi nhận ra được một bóng đen trong sương mù.', ['I could discern', 'a silhouette', 'in the fog.'], ['Tôi nhận ra được', 'một bóng đen', 'trong sương mù.']),
+    W('infer', 'suy ra', '/ɪnˈfɜːr/', '🔎', 'From his dirty shoes, the police inferred that he had crossed the garden.', 'Từ đôi giày bẩn, cảnh sát suy ra rằng ông ta đã băng qua khu vườn.', ['From his dirty shoes,', 'the police inferred', 'that he had crossed the garden.'], ['Từ đôi giày bẩn,', 'cảnh sát suy ra', 'rằng ông ta đã băng qua khu vườn.']),
+    W('speculate', 'suy đoán; đầu cơ', '/ˈspekjəleɪt/', '🔮', 'The newspapers are speculating on the election.', 'Báo chí đang suy đoán về cuộc bầu cử.', ['The newspapers', 'are speculating', 'on the election.'], ['Báo chí', 'đang suy đoán', 'về cuộc bầu cử.']),
+    W('envisage', 'hình dung', '/enˈvɪzɪdʒ/', '💭', "I can't envisage a summer without ice cream.", 'Tôi không hình dung nổi một mùa hè không có kem.', ["I can't envisage", 'a summer', 'without ice cream.'], ['Tôi không hình dung nổi', 'một mùa hè', 'không có kem.']),
+    W('fathom', 'thấu hiểu', '/ˈfæðəm/', '🤿', "I can't fathom why my cat hates Monday.", 'Tôi không thấu hiểu nổi vì sao con mèo của tôi ghét thứ Hai.', ["I can't fathom", 'why my cat', 'hates Monday.'], ['Tôi không thấu hiểu nổi', 'vì sao con mèo của tôi', 'ghét thứ Hai.']),
+    W('decipher', 'giải mã', '/dɪˈsaɪfər/', '🗝️', 'The archaeologist deciphered the ancient engraving.', 'Nhà khảo cổ đã giải mã bản khắc cổ.', ['The archaeologist', 'deciphered', 'the ancient engraving.'], ['Nhà khảo cổ', 'đã giải mã', 'bản khắc cổ.']),
+    W('rationalize', 'hợp lý hóa', '/ˈræʃənəlaɪz/', '🧮', 'He rationalized the expensive guitar: it was cheaper than a car.', 'Anh ấy hợp lý hóa cây đàn đắt tiền: nó rẻ hơn xe hơi mà.', ['He rationalized', 'the expensive guitar:', 'it was cheaper than a car.'], ['Anh ấy hợp lý hóa', 'cây đàn đắt tiền:', 'nó rẻ hơn xe hơi mà.']),
+  ], {
+    dialog: [['A', "Why didn't you come to dinner last night?", 'Sao tối qua bạn không đến ăn tối?'], ['B', "I couldn't decipher your message!", 'Mình không giải mã nổi tin nhắn của bạn!'], ['A', 'It was a photo of a plate and the moon!', 'Nó là ảnh cái đĩa và mặt trăng mà!'], ['B', 'If you had written the time, I would have been there!', 'Nếu bạn ghi giờ ra thì mình đã có mặt rồi!']],
+    ask: { q: 'If you had had more money last summer, what would you have done?', vi: 'Nếu hè năm ngoái có nhiều tiền hơn, bạn đã làm gì?', sample: 'If I had had more money last summer, I would have visited an island with my sister. I had envisaged a beautiful trip, but the tickets were too expensive. If they had been cheaper, we would have gone.' },
+    review: true,
+  });
+
+  L(159, 'Lời ăn tiếng nói', '📢', 'g109', [
+    W('boast', 'khoe khoang', '/boʊst/', '😤', 'My uncle boasts that he has caught a whale.', 'Chú tôi khoe khoang rằng chú đã bắt được cá voi.', ['My uncle', 'boasts that', 'he has caught a whale.'], ['Chú tôi', 'khoe khoang rằng', 'chú đã bắt được cá voi.']),
+    W('flatter', 'tâng bốc, nịnh', '/ˈflætər/', '💐', 'He flatters the chef to get more cake.', 'Anh ấy tâng bốc đầu bếp để được thêm bánh.', ['He flatters', 'the chef', 'to get more cake.'], ['Anh ấy tâng bốc', 'đầu bếp', 'để được thêm bánh.']),
+    W('mock', 'chế nhạo', '/mɑːk/', '😝', 'The other children mocked his green shoes.', 'Những đứa trẻ khác chế nhạo đôi giày xanh lá của cậu ấy.', ['The other children', 'mocked', 'his green shoes.'], ['Những đứa trẻ khác', 'chế nhạo', 'đôi giày xanh lá của cậu ấy.']),
+    W('ridicule', 'giễu cợt', '/ˈrɪdəkjuːl/', '🤣', 'The newspapers ridiculed the pompous minister.', 'Báo chí giễu cợt vị bộ trưởng vênh váo.', ['The newspapers', 'ridiculed', 'the pompous minister.'], ['Báo chí', 'giễu cợt', 'vị bộ trưởng vênh váo.']),
+    W('rant', 'nói năng giận dữ', '/rænt/', '🤬', 'My neighbor rants when a dog looks at his car.', 'Hàng xóm của tôi nói năng giận dữ khi có con chó nhìn xe ông ấy.', ['My neighbor', 'rants', 'when a dog looks at his car.'], ['Hàng xóm của tôi', 'nói năng giận dữ', 'khi có con chó nhìn xe ông ấy.']),
+    W('ramble', 'nói lan man', '/ˈræmbl/', '🥱', 'The professor rambled for two hours, and the students slept.', 'Giáo sư nói lan man suốt hai tiếng, còn sinh viên thì ngủ.', ['The professor', 'rambled for two hours,', 'and the students slept.'], ['Giáo sư', 'nói lan man suốt hai tiếng,', 'còn sinh viên thì ngủ.']),
+    W('plead', 'van xin; biện hộ', '/pliːd/', '🙏', 'The defendant pleaded for clemency.', 'Bị cáo van xin sự khoan hồng.', ['The defendant', 'pleaded', 'for clemency.'], ['Bị cáo', 'van xin', 'sự khoan hồng.']),
+    W('coax', 'dỗ dành, dụ', '/koʊks/', '🐈', 'She coaxed the cat out of the tree.', 'Cô ấy dỗ dành con mèo xuống khỏi cây.', ['She coaxed', 'the cat', 'out of the tree.'], ['Cô ấy dỗ dành', 'con mèo', 'xuống khỏi cây.']),
+    W('reprimand', 'khiển trách', '/ˈreprəmænd/', '☝️', 'The coach reprimanded the players because they were late.', 'Huấn luyện viên khiển trách các cầu thủ vì họ đến muộn.', ['The coach', 'reprimanded the players', 'because they were late.'], ['Huấn luyện viên', 'khiển trách các cầu thủ', 'vì họ đến muộn.']),
+    W('slander', 'vu khống', '/ˈslændər/', '🐍', 'They slandered the young teacher on the internet.', 'Họ vu khống cô giáo trẻ trên mạng.', ['They slandered', 'the young teacher', 'on the internet.'], ['Họ vu khống', 'cô giáo trẻ', 'trên mạng.']),
+  ], {
+    dialog: [['A', "I had my hair cut yesterday. Don't mock me!", 'Hôm qua mình đi cắt tóc. Đừng có chế nhạo mình nhé!'], ['B', 'I am not mocking you. It is a beautiful hat!', 'Mình có chế nhạo đâu. Cái mũ đẹp đấy!'], ['A', "It isn't a hat!", 'Đâu phải cái mũ!'], ['B', 'Sorry. Can you have it repaired?', 'Xin lỗi. Bạn đem nó đi sửa được không?']],
+    ask: { q: 'Have you had your bike repaired this year?', vi: 'Năm nay bạn có đem xe đạp đi sửa không?', sample: 'Yes, I had my bike repaired last month because the brakes were broken. I also had the wheels cleaned. My father boasts that he can repair everything, but I usually go to the shop.' },
+    review: true,
+  });
+
+  L(160, 'Giàu và nghèo', '💎', 'g110', [
+    W('fortune', 'vận may; gia tài', '/ˈfɔːrtʃn/', '💰', 'He made a fortune from old umbrellas.', 'Ông ấy kiếm được cả một gia tài từ những chiếc ô cũ.', ['He made', 'a fortune', 'from old umbrellas.'], ['Ông ấy kiếm được', 'cả một gia tài', 'từ những chiếc ô cũ.']),
+    W('mansion', 'dinh thự', '/ˈmænʃn/', '🏛️', 'The mansion has ten bedrooms and two elevators.', 'Dinh thự đó có mười phòng ngủ và hai thang máy.', ['The mansion', 'has ten bedrooms', 'and two elevators.'], ['Dinh thự đó', 'có mười phòng ngủ', 'và hai thang máy.']),
+    W('heirloom', 'vật gia truyền', '/ˈerluːm/', '⌚', 'This watch is a family heirloom from my grandfather.', 'Chiếc đồng hồ này là vật gia truyền do ông tôi để lại.', ['This watch', 'is a family heirloom', 'from my grandfather.'], ['Chiếc đồng hồ này', 'là vật gia truyền', 'do ông tôi để lại.']),
+    W('beggar', 'người ăn xin', '/ˈbeɡər/', '🥣', "The king wore a beggar's coat and walked through the market.", 'Nhà vua mặc áo khoác của người ăn xin và đi dạo qua khu chợ.', ['The king', "wore a beggar's coat", 'and walked through the market.'], ['Nhà vua', 'mặc áo khoác của người ăn xin', 'và đi dạo qua khu chợ.']),
+    W('affluent', 'giàu có', '/ˈæfluːənt/', '🛥️', 'In this affluent suburb, every dog has a chef.', 'Ở vùng ngoại ô giàu có này, con chó nào cũng có đầu bếp riêng.', ['In this affluent suburb,', 'every dog', 'has a chef.'], ['Ở vùng ngoại ô giàu có này,', 'con chó nào', 'cũng có đầu bếp riêng.']),
+    W('opulent', 'sang trọng, giàu sang', '/ˈɑːpjələnt/', '🏨', 'The opulent hotel has a piano in every room.', 'Khách sạn sang trọng đó có đàn dương cầm trong mỗi phòng.', ['The opulent hotel', 'has', 'a piano in every room.'], ['Khách sạn sang trọng đó', 'có', 'đàn dương cầm trong mỗi phòng.']),
+    W('lavish', 'xa hoa, hậu hĩnh', '/ˈlævɪʃ/', '🥂', 'They had a lavish wedding on a ship.', 'Họ đã tổ chức một đám cưới xa hoa trên tàu.', ['They had', 'a lavish wedding', 'on a ship.'], ['Họ đã tổ chức', 'một đám cưới xa hoa', 'trên tàu.']),
+    W('extravagant', 'phung phí', '/ekˈstrævəɡənt/', '💸', 'My extravagant aunt bought a necklace for her dog.', 'Bà cô phung phí của tôi đã mua một sợi dây chuyền cho chó cưng.', ['My extravagant aunt', 'bought a necklace', 'for her dog.'], ['Bà cô phung phí của tôi', 'đã mua một sợi dây chuyền', 'cho chó cưng.']),
+    W('destitute', 'cơ cực, túng thiếu', '/ˈdestətuːt/', '🥀', 'After the earthquake, many families were destitute.', 'Sau trận động đất, nhiều gia đình lâm vào cảnh cơ cực.', ['After the earthquake,', 'many families', 'were destitute.'], ['Sau trận động đất,', 'nhiều gia đình', 'lâm vào cảnh cơ cực.']),
+    W('thrifty', 'tiết kiệm', '/ˈθrɪfti/', '🐖', 'My thrifty grandmother repairs every old sock.', 'Người bà tiết kiệm của tôi vá lại từng chiếc tất cũ.', ['My thrifty grandmother', 'repairs', 'every old sock.'], ['Người bà tiết kiệm của tôi', 'vá lại', 'từng chiếc tất cũ.']),
+  ], {
+    dialog: [['A', 'Does your uncle have a mansion?', 'Chú của bạn có dinh thự à?'], ['B', 'Yes, but despite his fortune, he is very thrifty.', 'Ừ, nhưng dù có cả gia tài, chú vẫn rất tiết kiệm.'], ['A', 'How thrifty is he?', 'Chú tiết kiệm cỡ nào?'], ['B', 'Although there are ten bedrooms, we all sleep in one. He only turns on one lamp!', 'Mặc dù có mười phòng ngủ, cả nhà phải ngủ chung một phòng. Chú chỉ bật đúng một bóng đèn!']],
+    ask: { q: 'If you had a fortune, would you still be thrifty?', vi: 'Nếu có cả gia tài, bạn có còn tiết kiệm không?', sample: 'Yes, I would still be thrifty. Despite my fortune, I would ride my old bike to school. Although a mansion is beautiful, I would rather have a small apartment near my friends.' },
+    review: true,
+  });
+
+  L(161, 'Mưu mô', '🎭', 'g111', [
+    W('conspiracy', 'âm mưu', '/kənˈspɪrəsi/', '🕯️', "There is a conspiracy to steal the queen's cake.", 'Có một âm mưu đánh cắp chiếc bánh của nữ hoàng.', ['There is a conspiracy', 'to steal', "the queen's cake."], ['Có một âm mưu', 'đánh cắp', 'chiếc bánh của nữ hoàng.']),
+    W('espionage', 'hoạt động gián điệp', '/ˈespiənɑːdʒ/', '🕵️', 'The ambassador was arrested for espionage.', 'Vị đại sứ bị bắt vì hoạt động gián điệp.', ['The ambassador', 'was arrested', 'for espionage.'], ['Vị đại sứ', 'bị bắt', 'vì hoạt động gián điệp.']),
+    W('forgery', 'sự giả mạo', '/ˈfɔːrdʒəri/', '🖊️', 'This signature is a forgery.', 'Chữ ký này là sự giả mạo.', ['This signature', 'is', 'a forgery.'], ['Chữ ký này', 'là', 'sự giả mạo.']),
+    W('impostor', 'kẻ mạo danh', '/ɪmˈpɔːstər/', '🥸', 'The doctor was an impostor: he was a chef.', 'Vị bác sĩ đó là kẻ mạo danh: ông ta là đầu bếp.', ['The doctor', 'was an impostor:', 'he was a chef.'], ['Vị bác sĩ đó', 'là kẻ mạo danh:', 'ông ta là đầu bếp.']),
+    W('decoy', 'mồi nhử', '/dəˈkɔɪ/', '🦆', 'We used a chocolate cake as a decoy.', 'Chúng tôi dùng một chiếc bánh sô-cô-la làm mồi nhử.', ['We used', 'a chocolate cake', 'as a decoy.'], ['Chúng tôi dùng', 'một chiếc bánh sô-cô-la', 'làm mồi nhử.']),
+    W('disguise', 'sự cải trang', '/dɪsˈɡaɪz/', '🎭', "The king's disguise was an old hat and dirty shoes.", 'Đồ cải trang của nhà vua là một chiếc mũ cũ và đôi giày bẩn.', ["The king's disguise", 'was an old hat', 'and dirty shoes.'], ['Đồ cải trang của nhà vua', 'là một chiếc mũ cũ', 'và đôi giày bẩn.']),
+    W('deceive', 'lừa dối', '/dɪˈsiːv/', '🦊', 'The shrewd thief deceived the gullible soldier.', 'Tên trộm khôn ngoan đã lừa dối người lính cả tin.', ['The shrewd thief', 'deceived', 'the gullible soldier.'], ['Tên trộm khôn ngoan', 'đã lừa dối', 'người lính cả tin.']),
+    W('betray', 'phản bội', '/bɪˈtreɪ/', '💔', 'His brother betrayed him for the throne.', 'Em trai đã phản bội ông để giành ngai vàng.', ['His brother', 'betrayed him', 'for the throne.'], ['Em trai', 'đã phản bội ông', 'để giành ngai vàng.']),
+    W('blackmail', 'tống tiền', '/ˈblækmeɪl/', '📸', 'The thief blackmailed the affluent actor.', 'Tên trộm đã tống tiền nam diễn viên giàu có.', ['The thief', 'blackmailed', 'the affluent actor.'], ['Tên trộm', 'đã tống tiền', 'nam diễn viên giàu có.']),
+    W('sabotage', 'phá hoại ngầm', '/ˈsæbətɑːʒ/', '🔧', 'Someone sabotaged my alarm!', 'Ai đó đã phá hoại ngầm chuông báo thức của tôi!', ['Someone', 'sabotaged', 'my alarm!'], ['Ai đó', 'đã phá hoại ngầm', 'chuông báo thức của tôi!']),
+  ], {
+    dialog: [['A', 'Someone is sabotaging my diet!', 'Ai đó đang phá hoại ngầm chế độ ăn của mình!'], ['B', 'Who would do that?', 'Ai lại làm thế?'], ['A', 'There is a delicious cake on my desk every morning. It is a conspiracy!', 'Sáng nào trên bàn mình cũng có một chiếc bánh ngon lành. Đúng là âm mưu!'], ['B', 'It is from your grandmother.', 'Bà bạn gửi đấy.']],
+    ask: { q: 'Would you be good at espionage?', vi: 'Bạn có giỏi hoạt động gián điệp không?', sample: "No, I wouldn't be good at espionage because I can't deceive anyone. My face is always red when I say something that isn't true. However, I would love to wear a beautiful disguise!" },
+    review: true,
+  });
+
+  L(162, 'Thời gian', '⏳', 'g112', [
+    W('millennium', 'thiên niên kỷ', '/məˈleniəm/', '🌲', 'This tree is older than a millennium.', 'Cái cây này già hơn một thiên niên kỷ.', ['This tree', 'is older', 'than a millennium.'], ['Cái cây này', 'già hơn', 'một thiên niên kỷ.']),
+    W('hourglass', 'đồng hồ cát', '/ˈaʊərɡlæs/', '⏳', 'My grandmother uses an hourglass when she boils eggs.', 'Bà tôi dùng đồng hồ cát khi luộc trứng.', ['My grandmother', 'uses an hourglass', 'when she boils eggs.'], ['Bà tôi', 'dùng đồng hồ cát', 'khi luộc trứng.']),
+    W('precede', 'đi trước, xảy ra trước', '/prɪˈsiːd/', '⏮️', 'A small earthquake preceded the eruption.', 'Một trận động đất nhỏ xảy ra trước vụ phun trào.', ['A small earthquake', 'preceded', 'the eruption.'], ['Một trận động đất nhỏ', 'xảy ra trước', 'vụ phun trào.']),
+    W('eternal', 'vĩnh cửu', '/ɪˈtɜːrnəl/', '♾️', 'He promised her eternal love, but he forgot her name.', 'Anh ta hứa với cô ấy tình yêu vĩnh cửu, nhưng lại quên tên cô ấy.', ['He promised her', 'eternal love,', 'but he forgot her name.'], ['Anh ta hứa với cô ấy', 'tình yêu vĩnh cửu,', 'nhưng lại quên tên cô ấy.']),
+    W('perpetual', 'liên tục, mãi mãi', '/pərˈpetʃuːəl/', '🔁', 'There is a perpetual traffic jam on this bridge.', 'Có nạn kẹt xe liên tục trên cây cầu này.', ['There is', 'a perpetual traffic jam', 'on this bridge.'], ['Có', 'nạn kẹt xe liên tục', 'trên cây cầu này.']),
+    W('ephemeral', 'phù du, chóng tàn', '/ɪˈfemərəl/', '🌸', 'Snow is beautiful but ephemeral in this city.', 'Tuyết rất đẹp nhưng chóng tàn ở thành phố này.', ['Snow is beautiful', 'but ephemeral', 'in this city.'], ['Tuyết rất đẹp', 'nhưng chóng tàn', 'ở thành phố này.']),
+    W('imminent', 'sắp xảy ra', '/ˈɪmənənt/', '⛈️', 'The storm is imminent. Close the windows!', 'Cơn bão sắp xảy ra rồi. Đóng cửa sổ lại!', ['The storm', 'is imminent.', 'Close the windows!'], ['Cơn bão', 'sắp xảy ra rồi.', 'Đóng cửa sổ lại!']),
+    W('simultaneous', 'đồng thời', '/ˌsaɪməlˈteɪniəs/', '🌋', 'There were two simultaneous eruptions on the island.', 'Đã có hai vụ phun trào đồng thời trên đảo.', ['There were', 'two simultaneous eruptions', 'on the island.'], ['Đã có', 'hai vụ phun trào đồng thời', 'trên đảo.']),
+    W('sporadic', 'lác đác, không thường xuyên', '/spəˈrædɪk/', '🌦️', 'There will be sporadic rain this afternoon.', 'Sẽ có mưa lác đác chiều nay.', ['There will be', 'sporadic rain', 'this afternoon.'], ['Sẽ có', 'mưa lác đác', 'chiều nay.']),
+    W('obsolete', 'lỗi thời', '/ˌɑːbsəˈliːt/', '📟', 'My obsolete phone can only call my mother.', 'Chiếc điện thoại lỗi thời của tôi chỉ có thể gọi cho mẹ tôi.', ['My obsolete phone', 'can only', 'call my mother.'], ['Chiếc điện thoại lỗi thời của tôi', 'chỉ có thể', 'gọi cho mẹ tôi.']),
+  ], {
+    dialog: [['A', 'Would you rather have a phone or an hourglass?', 'Bạn thích có điện thoại hay đồng hồ cát hơn?'], ['B', 'I would rather have an hourglass. It never needs a battery.', 'Mình thích đồng hồ cát hơn. Nó chẳng bao giờ cần pin.'], ['A', 'But it is obsolete!', 'Nhưng nó lỗi thời rồi!'], ['B', 'You had better look at your phone. It is off again!', 'Bạn nên xem lại điện thoại của mình đi. Nó lại tắt rồi kìa!']],
+    ask: { q: 'Would you rather visit the past or the next millennium?', vi: 'Bạn thích đến thăm quá khứ hay thiên niên kỷ tới hơn?', sample: 'I would rather visit the past because I prefer castles to robots. I would like to meet my grandfather when he was a young student. However, I had better bring a warm coat and my phone!' },
+    review: true,
+  });
+
+  L(163, 'Chất liệu quý', '🪙', 'g113', [
+    W('marble', 'cẩm thạch; viên bi', '/ˈmɑːrbl/', '🗿', 'The statue is made of white marble.', 'Bức tượng được làm bằng cẩm thạch trắng.', ['The statue', 'is made', 'of white marble.'], ['Bức tượng', 'được làm', 'bằng cẩm thạch trắng.']),
+    W('granite', 'đá hoa cương', '/ˈɡrænət/', '🪨', 'The ancient temple was built of granite.', 'Ngôi đền cổ được xây bằng đá hoa cương.', ['The ancient temple', 'was built', 'of granite.'], ['Ngôi đền cổ', 'được xây', 'bằng đá hoa cương.']),
+    W('ivory', 'ngà voi', '/ˈaɪvəri/', '🐘', 'Buying ivory is a crime because elephants are endangered.', 'Mua ngà voi là phạm tội vì voi đang có nguy cơ tuyệt chủng.', ['Buying ivory', 'is a crime', 'because elephants are endangered.'], ['Mua ngà voi', 'là phạm tội', 'vì voi đang có nguy cơ tuyệt chủng.']),
+    W('porcelain', 'đồ sứ', '/ˈpɔːrsələn/', '🏺', 'The cat sat in the porcelain bowl.', 'Con mèo ngồi trong chiếc bát sứ.', ['The cat', 'sat', 'in the porcelain bowl.'], ['Con mèo', 'ngồi', 'trong chiếc bát sứ.']),
+    W('velvet', 'nhung', '/ˈvelvət/', '🧥', 'The pompous singer wore a purple velvet coat.', 'Chàng ca sĩ vênh váo mặc một chiếc áo khoác nhung màu tím.', ['The pompous singer', 'wore', 'a purple velvet coat.'], ['Chàng ca sĩ vênh váo', 'mặc', 'một chiếc áo khoác nhung màu tím.']),
+    W('amber', 'hổ phách', '/ˈæmbər/', '🦟', 'There is an ancient mosquito in this amber.', 'Có một con muỗi cổ đại trong miếng hổ phách này.', ['There is', 'an ancient mosquito', 'in this amber.'], ['Có', 'một con muỗi cổ đại', 'trong miếng hổ phách này.']),
+    W('gem', 'đá quý', '/dʒem/', '💎', 'She kept the gem in a bowl of rice.', 'Cô ấy cất viên đá quý trong một bát cơm.', ['She kept', 'the gem', 'in a bowl of rice.'], ['Cô ấy cất', 'viên đá quý', 'trong một bát cơm.']),
+    W('alloy', 'hợp kim', '/ˈælɔɪ/', '🔩', 'This strong alloy is used in planes.', 'Hợp kim bền chắc này được dùng trong máy bay.', ['This strong alloy', 'is used', 'in planes.'], ['Hợp kim bền chắc này', 'được dùng', 'trong máy bay.']),
+    W('parchment', 'giấy da', '/ˈpɑːrtʃmənt/', '📜', 'The ancient law was written on parchment.', 'Đạo luật cổ được viết trên giấy da.', ['The ancient law', 'was written', 'on parchment.'], ['Đạo luật cổ', 'được viết', 'trên giấy da.']),
+    W('rust', 'gỉ sét', '/rʌst/', '🚲', 'There is a lot of rust on my old bike.', 'Có rất nhiều gỉ sét trên chiếc xe đạp cũ của tôi.', ['There is', 'a lot of rust', 'on my old bike.'], ['Có', 'rất nhiều gỉ sét', 'trên chiếc xe đạp cũ của tôi.']),
+  ], {
+    dialog: [['A', "You shouldn't have washed the velvet coat!", 'Đáng lẽ bạn không nên giặt chiếc áo khoác nhung!'], ['B', 'It was dirty.', 'Nó bẩn mà.'], ['A', 'You could have asked me first.', 'Bạn đã có thể hỏi mình trước chứ.'], ['B', 'Sorry. It is a beautiful coat for your cat now!', 'Xin lỗi nhé. Giờ nó thành chiếc áo khoác rất đẹp cho con mèo của bạn!']],
+    ask: { q: 'What should you have done last week?', vi: 'Tuần trước đáng lẽ bạn nên làm gì?', sample: "Last week I should have cleaned the rust off my bike. I could have repaired the brakes too, but I watched football with my friends. I shouldn't have waited because now the wheels don't turn!" },
+    review: true,
+  });
+
+  L(164, 'Ứng xử', '🧭', 'g114', [
+    W('procrastinate', 'trì hoãn, chần chừ', '/prəˈkræstəneɪt/', '🛋️', 'I will stop procrastinating tomorrow.', 'Tôi sẽ ngừng trì hoãn từ ngày mai.', ['I will stop', 'procrastinating', 'tomorrow.'], ['Tôi sẽ ngừng', 'trì hoãn', 'từ ngày mai.']),
+    W('hesitate', 'do dự', '/ˈhezəteɪt/', '🚪', 'The cat hesitated at the open door.', 'Con mèo do dự trước cánh cửa mở.', ['The cat', 'hesitated', 'at the open door.'], ['Con mèo', 'do dự', 'trước cánh cửa mở.']),
+    W('persevere', 'kiên trì', '/pərsəˈvɪr/', '🧗', 'The scientist persevered for ten years and found the vaccine.', 'Nhà khoa học đã kiên trì suốt mười năm và tìm ra vắc-xin.', ['The scientist persevered', 'for ten years', 'and found the vaccine.'], ['Nhà khoa học đã kiên trì', 'suốt mười năm', 'và tìm ra vắc-xin.']),
+    W('endure', 'chịu đựng', '/ɪnˈdʊr/', '🥶', 'We endured nine hours on a cold bus.', 'Chúng tôi đã chịu đựng chín tiếng trên chiếc xe buýt lạnh cóng.', ['We endured', 'nine hours', 'on a cold bus.'], ['Chúng tôi đã chịu đựng', 'chín tiếng', 'trên chiếc xe buýt lạnh cóng.']),
+    W('comply', 'tuân thủ', '/kəmˈplaɪ/', '👮', 'Every passenger must comply with the law.', 'Mọi hành khách phải tuân thủ luật pháp.', ['Every passenger', 'must comply', 'with the law.'], ['Mọi hành khách', 'phải tuân thủ', 'luật pháp.']),
+    W('defy', 'thách thức, chống lại', '/dɪˈfaɪ/', '😼', 'The cat defied me and slept on my pillow.', 'Con mèo chống lại tôi và ngủ trên gối của tôi.', ['The cat', 'defied me', 'and slept on my pillow.'], ['Con mèo', 'chống lại tôi', 'và ngủ trên gối của tôi.']),
+    W('retaliate', 'trả đũa', '/rɪˈtælieɪt/', '🥊', 'I stole his sandwich, so he retaliated and ate my cake.', 'Tôi lấy trộm bánh mì của cậu ấy, nên cậu ấy trả đũa và ăn bánh ngọt của tôi.', ['I stole his sandwich,', 'so he retaliated', 'and ate my cake.'], ['Tôi lấy trộm bánh mì của cậu ấy,', 'nên cậu ấy trả đũa', 'và ăn bánh ngọt của tôi.']),
+    W('meddle', 'can thiệp, xen vào', '/ˈmedl/', '👃', 'My neighbor meddles in everything.', 'Hàng xóm của tôi xen vào mọi chuyện.', ['My neighbor', 'meddles', 'in everything.'], ['Hàng xóm của tôi', 'xen vào', 'mọi chuyện.']),
+    W('squander', 'phung phí', '/ˈskwɑːndər/', '🎩', 'He squandered his fortune on hats.', 'Ông ấy phung phí cả gia tài vào những chiếc mũ.', ['He squandered', 'his fortune', 'on hats.'], ['Ông ấy phung phí', 'cả gia tài', 'vào những chiếc mũ.']),
+    W('relinquish', 'từ bỏ, nhường lại', '/rɪˈlɪŋkwɪʃ/', '👑', 'The king relinquished the throne to his daughter.', 'Nhà vua nhường lại ngai vàng cho con gái.', ['The king', 'relinquished the throne', 'to his daughter.'], ['Nhà vua', 'nhường lại ngai vàng', 'cho con gái.']),
+  ], {
+    dialog: [['A', "I wish I hadn't procrastinated!", 'Ước gì mình đã không trì hoãn!'], ['B', 'When is your test?', 'Khi nào bạn kiểm tra?'], ['A', 'In ten minutes. I wish I had one more day!', 'Mười phút nữa. Ước gì mình có thêm một ngày!'], ['B', 'You would just squander it too!', 'Có thêm thì bạn cũng phung phí nốt thôi!']],
+    ask: { q: 'What do you wish you had learned last year?', vi: 'Bạn ước mình đã học được gì vào năm ngoái?', sample: "I wish I had learned to swim last year. I hesitated because the water was cold, and I procrastinated all summer. This year I will persevere, and I won't squander my time." },
+    review: true,
+  });
+
+  L(165, 'Biến đổi', '🦋', 'g115', [
+    W('metamorphosis', 'sự biến thái, lột xác', '/ˌmetəˈmɔːrfəsəs/', '🦋', 'The metamorphosis of a butterfly takes two weeks.', 'Sự lột xác của con bướm mất hai tuần.', ['The metamorphosis', 'of a butterfly', 'takes two weeks.'], ['Sự lột xác', 'của con bướm', 'mất hai tuần.']),
+    W('transition', 'sự chuyển tiếp', '/trænˈzɪʃn/', '🌗', 'The transition from school to work takes time.', 'Sự chuyển tiếp từ trường học sang công việc cần có thời gian.', ['The transition', 'from school to work', 'takes time.'], ['Sự chuyển tiếp', 'từ trường học sang công việc', 'cần có thời gian.']),
+    W('transform', 'biến đổi', '/trænsˈfɔːrm/', '✨', 'The new library has transformed our village.', 'Thư viện mới đã biến đổi ngôi làng của chúng tôi.', ['The new library', 'has transformed', 'our village.'], ['Thư viện mới', 'đã biến đổi', 'ngôi làng của chúng tôi.']),
+    W('accelerate', 'tăng tốc', '/ækˈseləreɪt/', '🏎️', 'The car accelerated, and my hat flew off.', 'Chiếc xe tăng tốc, và mũ của tôi bay mất.', ['The car accelerated,', 'and my hat', 'flew off.'], ['Chiếc xe tăng tốc,', 'và mũ của tôi', 'bay mất.']),
+    W('escalate', 'leo thang', '/ˈeskəleɪt/', '🎂', 'The argument escalated when he threw the cake.', 'Cuộc cãi vã leo thang khi anh ấy ném cái bánh.', ['The argument', 'escalated', 'when he threw the cake.'], ['Cuộc cãi vã', 'leo thang', 'khi anh ấy ném cái bánh.']),
+    W('surge', 'tăng vọt', '/sɜːrdʒ/', '📈', 'The price of ice cream surges in summer.', 'Giá kem tăng vọt vào mùa hè.', ['The price', 'of ice cream', 'surges in summer.'], ['Giá', 'kem', 'tăng vọt vào mùa hè.']),
+    W('fluctuate', 'dao động', '/ˈflʌktʃəweɪt/', '⚖️', 'My weight fluctuates after every holiday.', 'Cân nặng của tôi dao động sau mỗi kỳ nghỉ lễ.', ['My weight', 'fluctuates', 'after every holiday.'], ['Cân nặng của tôi', 'dao động', 'sau mỗi kỳ nghỉ lễ.']),
+    W('dwindle', 'giảm dần', '/ˈdwɪndl/', '🍫', 'The chocolate in the fridge is dwindling.', 'Sô-cô-la trong tủ lạnh đang giảm dần.', ['The chocolate', 'in the fridge', 'is dwindling.'], ['Sô-cô-la', 'trong tủ lạnh', 'đang giảm dần.']),
+    W('plummet', 'lao dốc', '/ˈplʌmət/', '📉', 'The temperature plummeted at midnight.', 'Nhiệt độ lao dốc lúc nửa đêm.', ['The temperature', 'plummeted', 'at midnight.'], ['Nhiệt độ', 'lao dốc', 'lúc nửa đêm.']),
+    W('stagnant', 'trì trệ, tù đọng', '/ˈstæɡnənt/', '🦟', 'Mosquitoes love stagnant water.', 'Muỗi rất thích nước tù đọng.', ['Mosquitoes', 'love', 'stagnant water.'], ['Muỗi', 'rất thích', 'nước tù đọng.']),
+  ], {
+    dialog: [['A', 'By Friday, I will have finished this book!', 'Đến thứ Sáu, mình sẽ đọc xong quyển sách này!'], ['B', 'And your English will have transformed.', 'Và tiếng Anh của bạn sẽ khác hẳn.'], ['A', 'What will you have done by Friday?', 'Thế đến thứ Sáu bạn sẽ làm xong việc gì?'], ['B', 'I will have eaten all the chocolate in the fridge. It is dwindling!', 'Mình sẽ ăn hết sô-cô-la trong tủ lạnh. Nó đang giảm dần đấy!']],
+    ask: { q: 'What will you have done by this time next year?', vi: 'Đến giờ này năm sau, bạn sẽ hoàn thành được những gì?', sample: "By this time next year, I will have learned to swim, and I will have read ten books in English. My English will have transformed, and I won't have stopped learning!" },
+    review: true,
+  });
+
 })();

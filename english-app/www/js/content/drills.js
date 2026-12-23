@@ -4397,6 +4397,166 @@
         ['B', 'So it must have been the wind!', 'Vậy chắc hẳn là do gió rồi!'],
       ],
     },
+    // 158. Suy ngẫm (ôn g108)
+    'C2-158': {
+      mix: [
+        ['If I had [pondered] the question, I would have answered better.', 'Nếu tôi ngẫm nghĩ kỹ câu hỏi thì tôi đã trả lời tốt hơn.', 'ponder/pondering/ponders'],
+        ["If he [had] grasped the theory, he wouldn't have needed our help.", 'Nếu nắm bắt được lý thuyết thì cậu ấy đã không cần chúng tôi giúp.', 'has/have/was'],
+        ['We would have [deciphered] the engraving if we had had more time.', 'Chúng tôi đã giải mã được bản khắc nếu chúng tôi có nhiều thời gian hơn.', 'decipher/deciphering/deciphers'],
+        ["If she hadn't worn a red coat, I [wouldn't] have discerned her.", 'Nếu cô ấy không mặc áo khoác đỏ, tôi đã không nhận ra cô ấy.', "won't/don't/didn't"],
+        ['If the ticket had been cheaper, we would [have] contemplated a trip.', 'Nếu vé rẻ hơn, chúng tôi đã dự tính một chuyến đi.', 'has/be/had'],
+        ["If the newspapers hadn't [speculated], people wouldn't have been worried.", 'Nếu báo chí không suy đoán, mọi người đã không lo lắng.', 'speculate/speculating/speculates'],
+        ['What would you have [inferred] if you had found this ring?', 'Bạn sẽ suy ra điều gì nếu bạn tìm thấy chiếc nhẫn này?', 'infer/inferring/infers'],
+        ['If they had envisaged the blizzard, they [would] have bought warm coats.', 'Nếu họ hình dung được trận bão tuyết, họ đã mua áo khoác ấm.', 'will/are/did'],
+        ["He wouldn't have rationalized it if it had [been] cheap.", 'Anh ấy đã không phải hợp lý hóa nó nếu nó rẻ.', 'be/being/was'],
+      ],
+      talk: [
+        ['A', 'Why did you buy another guitar?', 'Sao bạn lại mua thêm một cây đàn?'],
+        ['B', "If I hadn't bought it, my brother would have bought it.", 'Nếu mình không mua thì anh mình đã mua mất rồi.'],
+        ['A', 'Are you rationalizing it?', 'Bạn đang hợp lý hóa chuyện đó đấy à?'],
+        ['B', "Yes. If I hadn't rationalized it, I wouldn't have bought it!", 'Ừ. Nếu không tự hợp lý hóa thì mình đã chẳng mua!'],
+      ],
+    },
+    // 159. Lời ăn tiếng nói (ôn g109)
+    'C2-159': {
+      mix: [
+        ['He had his hair [cut], and everyone mocked him.', 'Anh ấy đi cắt tóc, và mọi người chế nhạo anh ấy.', 'cutting/to cut/cuts'],
+        ['She boasts that she has her car [washed] every day.', 'Cô ấy khoe khoang rằng ngày nào cô ấy cũng cho người rửa xe.', 'wash/washing/washes'],
+        ["Don't rant. You should have your brakes [checked].", 'Đừng nói năng giận dữ nữa. Bạn nên đem xe đi kiểm tra phanh.', 'check/checking/checks'],
+        ['The queen [had] the man who slandered her arrested.', 'Nữ hoàng cho người bắt kẻ đã vu khống bà.', 'was/did/has been'],
+        ["She reprimanded me because I hadn't had the window [repaired].", 'Cô ấy khiển trách tôi vì tôi chưa nhờ người sửa cửa sổ.', 'repair/repairing/repairs'],
+        ["People ridiculed her when she had her cat's photo [taken].", 'Mọi người giễu cợt cô ấy khi cô ấy đem mèo đi chụp ảnh.', 'take/took/taking'],
+        ['I am [having] my kitchen repaired, and my neighbor is ranting.', 'Tôi đang thuê người sửa bếp, và hàng xóm của tôi đang nói năng giận dữ.', 'have/has/had'],
+        ['I coaxed my grandfather to [get] his eyes checked.', 'Tôi dỗ dành ông tôi đi khám mắt.', 'got/gets/getting', ['I coaxed my grandfather to have his eyes checked']],
+        ['They pleaded with us to have the elevator [repaired].', 'Họ van xin chúng tôi thuê người sửa thang máy.', 'repair/repairing/repairs'],
+      ],
+      talk: [
+        ['A', 'Did you repair the roof by yourself?', 'Bạn tự sửa mái nhà à?'],
+        ['B', 'No, I had it repaired by my uncle.', 'Không, mình nhờ chú mình sửa.'],
+        ['A', 'Can he repair everything?', 'Chú ấy cái gì cũng sửa được à?'],
+        ['B', 'He boasted, and now I must have the stairs repaired too!', 'Chú khoe thế, mà giờ mình phải thuê người sửa luôn cả cầu thang!'],
+      ],
+    },
+    // 160. Giàu và nghèo (ôn g110)
+    'C2-160': {
+      mix: [
+        ['[Despite] his fortune, he is very frugal.', 'Dù có cả gia tài, ông ấy rất tằn tiện.', 'Although/Because/So', ['In spite of his fortune, he is very frugal', 'Although he has a fortune, he is very frugal']],
+        ["[Although] the mansion is opulent, it isn't comfortable.", 'Mặc dù dinh thự sang trọng, nó không thoải mái.', 'Despite/In spite of/Because of'],
+        ['The beggar was happy [despite] the rain.', 'Người ăn xin vẫn vui bất chấp cơn mưa.', 'although/because/so', ['The beggar was happy in spite of the rain']],
+        ['In spite [of] being destitute, she helped her neighbors.', 'Dù cơ cực, bà ấy vẫn giúp đỡ hàng xóm.', 'in/to/from', ['Despite being destitute, she helped her neighbors', 'Although she was destitute, she helped her neighbors']],
+        ['He is thrifty [although] he is affluent.', 'Ông ấy tiết kiệm mặc dù ông ấy giàu có.', 'despite/in spite of/because of'],
+        ['They had a lavish wedding [in spite of] the crisis.', 'Họ đã tổ chức một đám cưới xa hoa bất chấp cuộc khủng hoảng.', 'although/because/so', ['They had a lavish wedding despite the crisis']],
+        ["She won't sell the heirloom [despite] being destitute.", 'Bà ấy không chịu bán vật gia truyền dù đang cơ cực.', 'although/because/so', ["She won't sell the heirloom in spite of being destitute"]],
+        ["[Although] we are thrifty, we don't have a fortune.", 'Mặc dù chúng tôi tiết kiệm, chúng tôi không có gia tài.', 'Despite/In spite of/Because of'],
+        ['[Despite] the extravagant price, she bought the necklace.', 'Bất chấp cái giá phung phí, cô ấy vẫn mua sợi dây chuyền.', 'Although/Because/So', ['In spite of the extravagant price, she bought the necklace']],
+      ],
+      talk: [
+        ['A', 'Is your aunt affluent?', 'Cô của bạn giàu có không?'],
+        ['B', 'Yes, but despite her fortune, she is very thrifty.', 'Có, nhưng dù có cả gia tài, cô vẫn rất tiết kiệm.'],
+        ['A', 'Is her mansion opulent?', 'Dinh thự của cô có sang trọng không?'],
+        ['B', 'No. Although it has ten rooms, it has just one chair!', 'Không. Mặc dù có mười phòng, nó chỉ có đúng một cái ghế!'],
+      ],
+    },
+    // 161. Mưu mô (ôn g111)
+    'C2-161': {
+      mix: [
+        ['His disguise was very [beautiful].', 'Đồ cải trang của anh ấy rất đẹp.', 'beauty/beautifully/beauties'],
+        ['Espionage is a [dangerous] job.', 'Hoạt động gián điệp là một công việc nguy hiểm.', 'danger/dangerously/dangers'],
+        ['Be [careful]. He is an impostor.', 'Hãy cẩn thận. Hắn là kẻ mạo danh.', 'care/carefully/careless'],
+        ["The forgery wasn't [expensive].", 'Đồ giả mạo đó không đắt.', 'expense/expensively/expenses'],
+        ["The man who betrayed us isn't a [professional] lawyer.", 'Người đã phản bội chúng tôi không phải là luật sư chuyên nghiệp.', 'profession/professionally/professions'],
+        ['The decoy was [useless]. No one looked at it.', 'Mồi nhử đó vô dụng. Không ai nhìn nó.', 'use/useful/uselessly'],
+        ["They couldn't deceive the [famous] police officer.", 'Họ đã không thể lừa dối viên cảnh sát nổi tiếng.', 'fame/famously/fames'],
+        ['He sabotaged my [comfortable] chair.', 'Anh ta đã phá hoại ngầm chiếc ghế thoải mái của tôi.', 'comfort/comfortably/comforts'],
+        ["It isn't an [affordable] conspiracy. The cake was lavish!", 'Đó không phải là một âm mưu vừa túi tiền. Chiếc bánh quá xa hoa!', 'afford/affordably/affords'],
+      ],
+      talk: [
+        ['A', 'Is this portrait a forgery?', 'Bức chân dung này là đồ giả mạo à?'],
+        ['B', 'Yes, but it is a beautiful forgery.', 'Ừ, nhưng là đồ giả đẹp.'],
+        ['A', 'Did they deceive you?', 'Họ lừa bạn à?'],
+        ['B', 'No. It was affordable, and I am a careful customer!', 'Không. Nó vừa túi tiền, và mình là khách hàng cẩn thận mà!'],
+      ],
+    },
+    // 162. Thời gian (ôn g112)
+    'C2-162': {
+      mix: [
+        ['I [would rather] have an hourglass than an alarm.', 'Tôi thích có đồng hồ cát hơn là chuông báo thức.', 'prefer/had better/prefers'],
+        ['You [had better] leave now. The storm is imminent.', 'Tốt hơn hết bạn nên đi ngay. Cơn bão sắp xảy ra rồi.', 'would rather/prefer/has better'],
+        ['She prefers ephemeral snow [to] perpetual rain.', 'Cô ấy thích tuyết chóng tàn hơn mưa liên tục.', 'than/for/from'],
+        ['He would rather [repair] an obsolete phone than buy a new one.', 'Anh ấy thích sửa chiếc điện thoại lỗi thời hơn là mua cái mới.', 'repairing/repaired/to repair'],
+        ['We had better [not] wait. The eruption is imminent.', 'Tốt hơn hết chúng ta không nên chờ. Vụ phun trào sắp xảy ra rồi.', "don't/no/doesn't"],
+        ['They would rather not [have] two simultaneous meetings.', 'Họ không muốn có hai cuộc họp đồng thời.', 'having/to have/had'],
+        ['I [prefer] sporadic rain to eternal summer.', 'Tôi thích mưa lác đác hơn mùa hè vĩnh cửu.', 'would rather/had better/prefers'],
+        ['It is obsolete. You had better [buy] a new one.', 'Nó lỗi thời rồi. Tốt hơn hết bạn nên mua cái mới.', 'buying/to buy/bought'],
+        ["I don't like the cold. I would rather have eternal summer [than] snow.", 'Tôi không thích lạnh. Tôi thà có mùa hè vĩnh cửu còn hơn có tuyết.', 'to/from/for'],
+      ],
+      talk: [
+        ['A', 'The test is imminent. Are you studying?', 'Bài kiểm tra sắp đến rồi. Bạn đang học à?'],
+        ['B', 'No, I would rather sleep.', 'Không, mình thích ngủ hơn.'],
+        ['A', 'You had better open your book!', 'Tốt hơn hết bạn nên mở sách ra!'],
+        ['B', 'I would rather look at this hourglass!', 'Mình thích ngắm chiếc đồng hồ cát này hơn!'],
+      ],
+    },
+    // 163. Chất liệu quý (ôn g113)
+    'C2-163': {
+      mix: [
+        ['You [should] have cleaned the rust off your bike.', 'Đáng lẽ bạn nên cạo sạch gỉ sét trên xe đạp của bạn.', 'must/will/would'],
+        ["She shouldn't have [washed] the velvet curtain.", 'Đáng lẽ cô ấy không nên giặt tấm rèm nhung.', 'wash/washing/washes'],
+        ['He could [have] sold the gem for a fortune.', 'Anh ấy đã có thể bán viên đá quý được cả gia tài.', 'has/had/be'],
+        ["We shouldn't have [bought] the ivory.", 'Đáng lẽ chúng tôi không nên mua ngà voi.', 'buy/buying/buys'],
+        ['They should have [kept] the parchment in a dry room.', 'Đáng lẽ họ nên giữ tấm giấy da trong một căn phòng khô ráo.', 'keep/keeping/keeps'],
+        ['You [could] have used granite, but you used marble.', 'Bạn đã có thể dùng đá hoa cương, nhưng bạn lại dùng cẩm thạch.', 'can/will/must'],
+        ['I should have [carried] the porcelain bowl carefully.', 'Đáng lẽ tôi nên mang chiếc bát sứ cẩn thận.', 'carry/carrying/carries'],
+        ['The engineers should [have] used a stronger alloy.', 'Đáng lẽ các kỹ sư nên dùng một hợp kim bền chắc hơn.', 'has/had/be'],
+        ["He [shouldn't] have touched the amber.", 'Đáng lẽ anh ấy không nên chạm vào miếng hổ phách.', "can't/won't/doesn't"],
+      ],
+      talk: [
+        ['A', 'Where is my favorite bowl?', 'Cái bát yêu thích của mình đâu rồi?'],
+        ['B', 'The porcelain smashed. I should have worn gloves.', 'Đồ sứ vỡ rồi. Đáng lẽ mình nên đeo găng tay.'],
+        ['A', 'You could have washed the pan first!', 'Bạn đã có thể rửa cái chảo trước mà!'],
+        ['B', "I did. I shouldn't have used so much soap!", 'Mình rửa rồi. Đáng lẽ mình không nên dùng nhiều xà phòng thế!'],
+      ],
+    },
+    // 164. Ứng xử (ôn g114)
+    'C2-164': {
+      mix: [
+        ["I wish I [hadn't] procrastinated all summer.", 'Ước gì tôi đã không trì hoãn suốt cả mùa hè.', "didn't/haven't/don't"],
+        ['She wishes she [could] persevere like you.', 'Cô ấy ước mình có thể kiên trì như bạn.', 'can/will/may'],
+        ["I wish he [didn't] meddle in everything.", 'Ước gì anh ấy đừng xen vào mọi chuyện.', "doesn't/don't/isn't"],
+        ["He wishes he hadn't [squandered] his fortune.", 'Ông ấy ước mình đã không phung phí gia tài.', 'squander/squandering/squanders'],
+        ['We wish we [had] complied with the law.', 'Chúng tôi ước mình đã tuân thủ luật pháp.', 'have/has/did'],
+        ["If only I hadn't [hesitated]!", 'Giá mà tôi đã không do dự!', 'hesitate/hesitating/hesitates', ["I wish I hadn't hesitated"]],
+        ['I am not brave. I wish I [were] brave and could defy them.', 'Tôi không dũng cảm. Ước gì tôi dũng cảm và có thể chống lại họ.', 'am/be/are', ['I am not brave. I wish I was brave and could defy them']],
+        ["The king wishes he hadn't [relinquished] the throne.", 'Nhà vua ước mình đã không từ bỏ ngai vàng.', 'relinquish/relinquishing/relinquishes'],
+        ["They wish they [didn't] have to endure this noise.", 'Họ ước mình không phải chịu đựng tiếng ồn này.', "don't/aren't/haven't"],
+      ],
+      talk: [
+        ['A', 'Why are you so sad?', 'Sao bạn buồn thế?'],
+        ['B', "I wish I hadn't squandered my money on this hat.", 'Ước gì mình đã không phung phí tiền vào cái mũ này.'],
+        ['A', "Don't procrastinate. Send it back today!", 'Đừng trì hoãn. Gửi trả nó ngay hôm nay đi!'],
+        ['B', 'I wish I could, but my dog has eaten half of it!', 'Mình cũng ước gì làm được, nhưng con chó ăn mất nửa cái rồi!'],
+      ],
+    },
+    // 165. Biến đổi (ôn g115)
+    'C2-165': {
+      mix: [
+        ['By next week, the worm will have [transformed] into a butterfly.', 'Đến tuần sau, con sâu sẽ biến đổi thành bướm.', 'transform/transforming/transforms'],
+        ['By noon, the temperature will [have] plummeted.', 'Đến trưa, nhiệt độ sẽ lao dốc.', 'has/had/be'],
+        ['The chocolate will have [dwindled] by tonight.', 'Đến tối nay, sô-cô-la sẽ vơi dần.', 'dwindle/dwindling/dwindles'],
+        ['Prices will have [surged] by Monday.', 'Đến thứ Hai, giá cả sẽ tăng vọt.', 'surge/surging/surges'],
+        ["The metamorphosis won't have [finished] by Friday.", 'Đến thứ Sáu, sự lột xác vẫn chưa kết thúc.', 'finish/finishing/finishes'],
+        ['Will they [have] cleaned the stagnant lake by tomorrow?', 'Đến ngày mai họ sẽ dọn sạch cái hồ tù đọng chứ?', 'has/had/be'],
+        ['We [will] have finished the transition by next year.', 'Đến năm sau chúng tôi sẽ hoàn thành sự chuyển tiếp.', 'are/did/do'],
+        ['By the time you [read] this, my weight will have fluctuated again.', 'Khi bạn đọc dòng này, cân nặng của tôi sẽ lại dao động.', 'will read/reading/to read'],
+        ["I won't have [left] by the time the argument escalates.", 'Tôi vẫn chưa rời đi khi cuộc cãi vã leo thang.', 'leave/leaving/leaves'],
+      ],
+      talk: [
+        ['A', 'Will you have baked the cake by noon?', 'Đến trưa bạn nướng xong bánh chứ?'],
+        ['B', 'Yes, but the chocolate will have dwindled.', 'Rồi, nhưng sô-cô-la sẽ vơi đi.'],
+        ['A', 'Why?', 'Vì sao?'],
+        ['B', 'Because by noon I will have eaten half of it!', 'Vì đến trưa mình sẽ ăn mất một nửa rồi!'],
+      ],
+    },
   });
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();

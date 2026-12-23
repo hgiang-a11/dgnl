@@ -1,0 +1,368 @@
+// C2, bài 158–165 (bài 165 là bài cuối của cả khóa học)
+# 158
+ponder 🤔 She pondered | the question | all night. = Cô ấy ngẫm nghĩ | câu hỏi đó | suốt đêm.
+contemplate 🌅 The monk | contemplates life | in his garden. = Nhà sư | suy ngẫm về cuộc đời | trong khu vườn của mình.
+grasp ✊ The children | couldn't grasp | the theory. = Bọn trẻ | không nắm bắt được | lý thuyết đó.
+discern 🌫️ I could discern | a silhouette | in the fog. = Tôi nhận ra được | một bóng đen | trong sương mù.
+infer 🔎 From his dirty shoes, | the police inferred | that he had crossed the garden. = Từ đôi giày bẩn, | cảnh sát suy ra | rằng ông ta đã băng qua khu vườn.
+speculate 🔮 The newspapers | are speculating | on the election. = Báo chí | đang suy đoán | về cuộc bầu cử.
+envisage 💭 I can't envisage | a summer | without ice cream. = Tôi không hình dung nổi | một mùa hè | không có kem.
+fathom 🤿 I can't fathom | why my cat | hates Monday. = Tôi không thấu hiểu nổi | vì sao con mèo của tôi | ghét thứ Hai.
+decipher 🗝️ The archaeologist | deciphered | the ancient engraving. = Nhà khảo cổ | đã giải mã | bản khắc cổ.
+rationalize 🧮 He rationalized | the expensive guitar: | it was cheaper than a car. = Anh ấy hợp lý hóa | cây đàn đắt tiền: | nó rẻ hơn xe hơi mà.
+>
+Why didn't you come to dinner last night? = Sao tối qua bạn không đến ăn tối?
+I couldn't decipher your message! = Mình không giải mã nổi tin nhắn của bạn!
+It was a photo of a plate and the moon! = Nó là ảnh cái đĩa và mặt trăng mà!
+If you had written the time, I would have been there! = Nếu bạn ghi giờ ra thì mình đã có mặt rồi!
+? If you had had more money last summer, what would you have done? = Nếu hè năm ngoái có nhiều tiền hơn, bạn đã làm gì?
+If I had had more money last summer, I would have visited an island with my sister. I had envisaged a beautiful trip, but the tickets were too expensive. If they had been cheaper, we would have gone.
+@ Trang giấy bí ẩn
+In his grandmother's old recipe book, Nam found a brown page that no one could read. = Trong quyển sách công thức nấu ăn cũ của bà, Nam tìm thấy một trang giấy ố nâu mà không ai đọc nổi.
+"It is an ancient document!" said Minh, and the four friends pondered it all afternoon. = "Đây là tài liệu cổ!" Minh nói, và bốn người bạn ngẫm nghĩ về nó suốt buổi chiều.
+Lan inferred from the brown color that it had come from a castle. = Từ màu nâu, Lan suy ra rằng nó đến từ một lâu đài.
+Mai speculated that a queen had written it, and Tom envisaged a room full of jewelry. = Mai suy đoán rằng một nữ hoàng đã viết ra nó, còn Tom hình dung một căn phòng đầy trang sức.
+At dusk they deciphered this: "Be patient, and don't cry when you chop." = Lúc chạng vạng, các bạn giải mã được câu này: "Hãy kiên nhẫn, và đừng khóc khi thái."
+"Chop? Was it a crime?" whispered Nam nervously. = "Thái ấy à? Hay đây là một vụ án?" Nam lo lắng thì thầm.
+His grandmother looked at the page and laughed. "It is my onion soup!" = Bà nhìn trang giấy rồi bật cười. "Là món súp hành của bà đấy!"
+"If you had asked me first, you would have had soup for lunch!" = "Nếu hỏi bà trước thì các cháu đã có súp ăn trưa rồi!"
+- Nam tìm thấy trang giấy ở đâu? | Trong sách công thức nấu ăn của bà | Trong lâu đài | Trong bảo tàng | Trong cặp của Minh
+- Tom hình dung ra điều gì? | Căn phòng đầy trang sức | Một nữ hoàng | Một vụ án | Một bát súp
+- Trang giấy đó thật ra là gì? | Công thức món súp hành | Bản đồ kho báu | Thư của nữ hoàng | Một bài thơ
+mix
+If I had [pondered] the question, I would have answered better. = Nếu tôi ngẫm nghĩ kỹ câu hỏi thì tôi đã trả lời tốt hơn. | ponder/pondering/ponders
+If he [had] grasped the theory, he wouldn't have needed our help. = Nếu nắm bắt được lý thuyết thì cậu ấy đã không cần chúng tôi giúp. | has/have/was
+We would have [deciphered] the engraving if we had had more time. = Chúng tôi đã giải mã được bản khắc nếu chúng tôi có nhiều thời gian hơn. | decipher/deciphering/deciphers
+If she hadn't worn a red coat, I [wouldn't] have discerned her. = Nếu cô ấy không mặc áo khoác đỏ, tôi đã không nhận ra cô ấy. | won't/don't/didn't
+If the ticket had been cheaper, we would [have] contemplated a trip. = Nếu vé rẻ hơn, chúng tôi đã dự tính một chuyến đi. | has/be/had
+If the newspapers hadn't [speculated], people wouldn't have been worried. = Nếu báo chí không suy đoán, mọi người đã không lo lắng. | speculate/speculating/speculates
+What would you have [inferred] if you had found this ring? = Bạn sẽ suy ra điều gì nếu bạn tìm thấy chiếc nhẫn này? | infer/inferring/infers
+If they had envisaged the blizzard, they [would] have bought warm coats. = Nếu họ hình dung được trận bão tuyết, họ đã mua áo khoác ấm. | will/are/did
+He wouldn't have rationalized it if it had [been] cheap. = Anh ấy đã không phải hợp lý hóa nó nếu nó rẻ. | be/being/was
+talk
+Why did you buy another guitar? = Sao bạn lại mua thêm một cây đàn?
+If I hadn't bought it, my brother would have bought it. = Nếu mình không mua thì anh mình đã mua mất rồi.
+Are you rationalizing it? = Bạn đang hợp lý hóa chuyện đó đấy à?
+Yes. If I hadn't rationalized it, I wouldn't have bought it! = Ừ. Nếu không tự hợp lý hóa thì mình đã chẳng mua!
+
+# 159
+boast 😤 My uncle | boasts that | he has caught a whale. = Chú tôi | khoe khoang rằng | chú đã bắt được cá voi.
+flatter 💐 He flatters | the chef | to get more cake. = Anh ấy tâng bốc | đầu bếp | để được thêm bánh.
+mock 😝 The other children | mocked | his green shoes. = Những đứa trẻ khác | chế nhạo | đôi giày xanh lá của cậu ấy.
+ridicule 🤣 The newspapers | ridiculed | the pompous minister. = Báo chí | giễu cợt | vị bộ trưởng vênh váo.
+rant 🤬 My neighbor | rants | when a dog looks at his car. = Hàng xóm của tôi | nói năng giận dữ | khi có con chó nhìn xe ông ấy.
+ramble 🥱 The professor | rambled for two hours, | and the students slept. = Giáo sư | nói lan man suốt hai tiếng, | còn sinh viên thì ngủ.
+plead 🙏 The defendant | pleaded | for clemency. = Bị cáo | van xin | sự khoan hồng.
+coax 🐈 She coaxed | the cat | out of the tree. = Cô ấy dỗ dành | con mèo | xuống khỏi cây.
+reprimand ☝️ The coach | reprimanded the players | because they were late. = Huấn luyện viên | khiển trách các cầu thủ | vì họ đến muộn.
+slander 🐍 They slandered | the young teacher | on the internet. = Họ vu khống | cô giáo trẻ | trên mạng.
+>
+I had my hair cut yesterday. Don't mock me! = Hôm qua mình đi cắt tóc. Đừng có chế nhạo mình nhé!
+I am not mocking you. It is a beautiful hat! = Mình có chế nhạo đâu. Cái mũ đẹp đấy!
+It isn't a hat! = Đâu phải cái mũ!
+Sorry. Can you have it repaired? = Xin lỗi. Bạn đem nó đi sửa được không?
+? Have you had your bike repaired this year? = Năm nay bạn có đem xe đạp đi sửa không?
+Yes, I had my bike repaired last month because the brakes were broken. I also had the wheels cleaned. My father boasts that he can repair everything, but I usually go to the shop.
+@ Bộ vest tiên phong
+For his aunt's wedding, Nam's mother has a suit made for him. = Để đi dự đám cưới của cô, mẹ đặt may cho Nam một bộ vest.
+The tailor rambles on his vacation, his dog and his neighbor, and he doesn't look at his scissors. = Ông thợ may nói lan man về kỳ nghỉ, con chó và người hàng xóm, chẳng nhìn gì đến cây kéo.
+On Saturday the suit arrives. One leg is long, and the other is very short. = Thứ Bảy, bộ vest được gửi đến. Một ống quần thì dài, ống kia thì ngắn cũn.
+"It is avant-garde!" boasts the tailor. "Famous actors have their suits made like this!" = "Kiểu tiên phong đấy!" ông thợ may khoe khoang. "Mấy diễn viên nổi tiếng toàn đặt may vest thế này!"
+"Please don't make me go," pleads Nam. "Everyone will mock me!" = "Đừng bắt con đi mà," Nam van xin. "Mọi người sẽ chế nhạo con mất!"
+His mother coaxes him out of his room, and they arrive late. = Mẹ dỗ dành mãi cậu mới ra khỏi phòng, và hai mẹ con đến muộn.
+His father, his grandfather and both of his uncles are standing at the door. They have all had one leg of their suits cut! = Bố, ông và hai người chú đang đứng ở cửa. Ai cũng đã cho cắt ngắn một ống quần!
+No one ridicules Nam that day, and the tailor boasts that it was his plan. = Hôm đó chẳng ai giễu cợt Nam, còn ông thợ may thì khoe rằng đó là kế hoạch của ông.
+- Bộ vest của Nam bị làm sao? | Một ống quần dài, một ống ngắn | Quá rộng | Bị rách | Sai màu
+- Vì sao Nam không muốn đi? | Vì sợ bị chế nhạo | Vì bị ốm | Vì phải học bài | Vì không thích cô
+- Bố, ông và các chú đã làm gì? | Cho cắt ngắn một ống quần giống Nam | Mắng ông thợ may | Mua vest mới cho Nam | Bỏ về trước
+mix
+He had his hair [cut], and everyone mocked him. = Anh ấy đi cắt tóc, và mọi người chế nhạo anh ấy. | cutting/to cut/cuts
+She boasts that she has her car [washed] every day. = Cô ấy khoe khoang rằng ngày nào cô ấy cũng cho người rửa xe. | wash/washing/washes
+Don't rant. You should have your brakes [checked]. = Đừng nói năng giận dữ nữa. Bạn nên đem xe đi kiểm tra phanh. | check/checking/checks
+The queen [had] the man who slandered her arrested. = Nữ hoàng cho người bắt kẻ đã vu khống bà. | was/did/has been
+She reprimanded me because I hadn't had the window [repaired]. = Cô ấy khiển trách tôi vì tôi chưa nhờ người sửa cửa sổ. | repair/repairing/repairs
+People ridiculed her when she had her cat's photo [taken]. = Mọi người giễu cợt cô ấy khi cô ấy đem mèo đi chụp ảnh. | take/took/taking
+I am [having] my kitchen repaired, and my neighbor is ranting. = Tôi đang thuê người sửa bếp, và hàng xóm của tôi đang nói năng giận dữ. | have/has/had
+I coaxed my grandfather to [get] his eyes checked. = Tôi dỗ dành ông tôi đi khám mắt. | got/gets/getting | I coaxed my grandfather to have his eyes checked
+They pleaded with us to have the elevator [repaired]. = Họ van xin chúng tôi thuê người sửa thang máy. | repair/repairing/repairs
+talk
+Did you repair the roof by yourself? = Bạn tự sửa mái nhà à?
+No, I had it repaired by my uncle. = Không, mình nhờ chú mình sửa.
+Can he repair everything? = Chú ấy cái gì cũng sửa được à?
+He boasted, and now I must have the stairs repaired too! = Chú khoe thế, mà giờ mình phải thuê người sửa luôn cả cầu thang!
+
+# 160
+fortune 💰 He made | a fortune | from old umbrellas. = Ông ấy kiếm được | cả một gia tài | từ những chiếc ô cũ.
+mansion 🏛️ The mansion | has ten bedrooms | and two elevators. = Dinh thự đó | có mười phòng ngủ | và hai thang máy.
+heirloom ⌚ This watch | is a family heirloom | from my grandfather. = Chiếc đồng hồ này | là vật gia truyền | do ông tôi để lại.
+beggar 🥣 The king | wore a beggar's coat | and walked through the market. = Nhà vua | mặc áo khoác của người ăn xin | và đi dạo qua khu chợ.
+affluent 🛥️ In this affluent suburb, | every dog | has a chef. = Ở vùng ngoại ô giàu có này, | con chó nào | cũng có đầu bếp riêng.
+opulent 🏨 The opulent hotel | has | a piano in every room. = Khách sạn sang trọng đó | có | đàn dương cầm trong mỗi phòng.
+lavish 🥂 They had | a lavish wedding | on a ship. = Họ đã tổ chức | một đám cưới xa hoa | trên tàu.
+extravagant 💸 My extravagant aunt | bought a necklace | for her dog. = Bà cô phung phí của tôi | đã mua một sợi dây chuyền | cho chó cưng.
+destitute 🥀 After the earthquake, | many families | were destitute. = Sau trận động đất, | nhiều gia đình | lâm vào cảnh cơ cực.
+thrifty 🐖 My thrifty grandmother | repairs | every old sock. = Người bà tiết kiệm của tôi | vá lại | từng chiếc tất cũ.
+>
+Does your uncle have a mansion? = Chú của bạn có dinh thự à?
+Yes, but despite his fortune, he is very thrifty. = Ừ, nhưng dù có cả gia tài, chú vẫn rất tiết kiệm.
+How thrifty is he? = Chú tiết kiệm cỡ nào?
+Although there are ten bedrooms, we all sleep in one. He only turns on one lamp! = Mặc dù có mười phòng ngủ, cả nhà phải ngủ chung một phòng. Chú chỉ bật đúng một bóng đèn!
+? If you had a fortune, would you still be thrifty? = Nếu có cả gia tài, bạn có còn tiết kiệm không?
+Yes, I would still be thrifty. Despite my fortune, I would ride my old bike to school. Although a mansion is beautiful, I would rather have a small apartment near my friends.
+@ Vật gia truyền của người ăn xin
+There was an extravagant king who had a mansion for every day of the week. = Ngày xưa có một vị vua phung phí, mỗi ngày trong tuần ở một dinh thự khác nhau.
+His dinners were lavish, and his bed was made of jewelry. = Những bữa tối của ông rất xa hoa, còn giường thì làm bằng trang sức.
+In spite of his fortune, he was always sad, and he couldn't sleep. = Dù có cả gia tài, lúc nào ông cũng buồn, và ông không ngủ được.
+One cold night a destitute beggar came to the door and asked for a little soup. = Một đêm lạnh giá, một người ăn xin cơ cực đến gõ cửa xin chút súp.
+"Despite the blizzard, you are smiling," said the king. "Why?" = "Bão tuyết thế này mà ngươi vẫn mỉm cười," nhà vua nói. "Vì sao?"
+"Because I have an heirloom from my mother," said the beggar, and he hummed an old song. = "Vì tôi có một vật gia truyền của mẹ," người ăn xin nói rồi ngân nga một bài hát cổ.
+The king listened, and for the first time in a year he slept until morning. = Nhà vua lắng nghe, và lần đầu tiên trong một năm, ông ngủ một mạch đến sáng.
+Now the beggar has a warm room in the castle, and the thrifty king has just one mansion, one coat and nine old songs. = Giờ người ăn xin có một căn phòng ấm áp trong lâu đài, còn nhà vua tiết kiệm chỉ giữ một dinh thự, một chiếc áo khoác và chín bài hát cổ.
+- Lúc đầu nhà vua có bao nhiêu dinh thự? | Mỗi ngày trong tuần một cái | Một cái | Hai cái | Chín cái
+- "Vật gia truyền" của người ăn xin là gì? | Một bài hát cổ | Một chiếc nhẫn | Một chiếc áo khoác | Một bát súp
+- Sau khi nghe hát, nhà vua thế nào? | Ngủ một mạch đến sáng | Nổi giận | Bật khóc | Bỏ đi
+mix
+[Despite] his fortune, he is very frugal. = Dù có cả gia tài, ông ấy rất tằn tiện. | Although/Because/So | In spite of his fortune, he is very frugal ; Although he has a fortune, he is very frugal
+[Although] the mansion is opulent, it isn't comfortable. = Mặc dù dinh thự sang trọng, nó không thoải mái. | Despite/In spite of/Because of
+The beggar was happy [despite] the rain. = Người ăn xin vẫn vui bất chấp cơn mưa. | although/because/so | The beggar was happy in spite of the rain
+In spite [of] being destitute, she helped her neighbors. = Dù cơ cực, bà ấy vẫn giúp đỡ hàng xóm. | in/to/from | Despite being destitute, she helped her neighbors ; Although she was destitute, she helped her neighbors
+He is thrifty [although] he is affluent. = Ông ấy tiết kiệm mặc dù ông ấy giàu có. | despite/in spite of/because of
+They had a lavish wedding [in spite of] the crisis. = Họ đã tổ chức một đám cưới xa hoa bất chấp cuộc khủng hoảng. | although/because/so | They had a lavish wedding despite the crisis
+She won't sell the heirloom [despite] being destitute. = Bà ấy không chịu bán vật gia truyền dù đang cơ cực. | although/because/so | She won't sell the heirloom in spite of being destitute
+[Although] we are thrifty, we don't have a fortune. = Mặc dù chúng tôi tiết kiệm, chúng tôi không có gia tài. | Despite/In spite of/Because of
+[Despite] the extravagant price, she bought the necklace. = Bất chấp cái giá phung phí, cô ấy vẫn mua sợi dây chuyền. | Although/Because/So | In spite of the extravagant price, she bought the necklace
+talk
+Is your aunt affluent? = Cô của bạn giàu có không?
+Yes, but despite her fortune, she is very thrifty. = Có, nhưng dù có cả gia tài, cô vẫn rất tiết kiệm.
+Is her mansion opulent? = Dinh thự của cô có sang trọng không?
+No. Although it has ten rooms, it has just one chair! = Không. Mặc dù có mười phòng, nó chỉ có đúng một cái ghế!
+
+# 161
+conspiracy 🕯️ There is a conspiracy | to steal | the queen's cake. = Có một âm mưu | đánh cắp | chiếc bánh của nữ hoàng.
+espionage 🕵️ The ambassador | was arrested | for espionage. = Vị đại sứ | bị bắt | vì hoạt động gián điệp.
+forgery 🖊️ This signature | is | a forgery. = Chữ ký này | là | sự giả mạo.
+impostor 🥸 The doctor | was an impostor: | he was a chef. = Vị bác sĩ đó | là kẻ mạo danh: | ông ta là đầu bếp.
+decoy 🦆 We used | a chocolate cake | as a decoy. = Chúng tôi dùng | một chiếc bánh sô-cô-la | làm mồi nhử.
+disguise 🎭 The king's disguise | was an old hat | and dirty shoes. = Đồ cải trang của nhà vua | là một chiếc mũ cũ | và đôi giày bẩn.
+deceive 🦊 The shrewd thief | deceived | the gullible soldier. = Tên trộm khôn ngoan | đã lừa dối | người lính cả tin.
+betray 💔 His brother | betrayed him | for the throne. = Em trai | đã phản bội ông | để giành ngai vàng.
+blackmail 📸 The thief | blackmailed | the affluent actor. = Tên trộm | đã tống tiền | nam diễn viên giàu có.
+sabotage 🔧 Someone | sabotaged | my alarm! = Ai đó | đã phá hoại ngầm | chuông báo thức của tôi!
+>
+Someone is sabotaging my diet! = Ai đó đang phá hoại ngầm chế độ ăn của mình!
+Who would do that? = Ai lại làm thế?
+There is a delicious cake on my desk every morning. It is a conspiracy! = Sáng nào trên bàn mình cũng có một chiếc bánh ngon lành. Đúng là âm mưu!
+It is from your grandmother. = Bà bạn gửi đấy.
+? Would you be good at espionage? = Bạn có giỏi hoạt động gián điệp không?
+No, I wouldn't be good at espionage because I can't deceive anyone. My face is always red when I say something that isn't true. However, I would love to wear a beautiful disguise!
+@ Điệp vụ sinh nhật
+For Minh's birthday, his friends have a delicious conspiracy. = Mừng sinh nhật Minh, các bạn cậu có một âm mưu ngon lành.
+Lan is baking a cake, and Tom, the decoy, is playing tennis with Minh. = Lan nướng bánh, còn Tom, "mồi nhử", thì chơi quần vợt với Minh.
+But Minh is careful. There is chocolate on Tom's shirt! "Espionage!" he whispers. = Nhưng Minh rất cẩn thận. Trên áo Tom dính sô-cô-la! "Có gián điệp!" cậu thì thầm.
+He puts on a disguise, his grandmother's coat and a big hat, and he follows Tom home. = Cậu cải trang bằng áo khoác của bà và một chiếc mũ rộng vành, rồi theo Tom về nhà.
+"Don't betray us, Lucky!" someone is saying behind the door. "He can't know!" = "Đừng phản bội bọn mình nhé, Lucky!" có ai đó nói sau cánh cửa. "Không được để cậu ấy biết!"
+Minh opens the door. "I know everything! Who are you deceiving?" = Minh mở cửa. "Tôi biết hết rồi! Các người đang lừa ai?"
+"An impostor!" shouts Nam, and he throws the cake at the old woman. = "Kẻ mạo danh!" Nam hét lên rồi ném cả chiếc bánh vào "bà cụ".
+"It is a surprising, beautiful and very delicious birthday," laughs Minh, with cream on his ears. = "Đúng là một sinh nhật bất ngờ, đẹp đẽ và rất ngon," Minh cười, hai tai dính đầy kem.
+- Vai của Tom trong âm mưu là gì? | Làm mồi nhử | Nướng bánh | Canh cửa | Mua quà
+- Minh cải trang thành ai? | Một bà cụ | Cảnh sát | Đầu bếp | Bác sĩ
+- Nam làm gì khi Minh mở cửa? | Ném bánh vào cậu | Bỏ chạy | Hát mừng sinh nhật | Trốn sau rèm
+mix
+His disguise was very [beautiful]. = Đồ cải trang của anh ấy rất đẹp. | beauty/beautifully/beauties
+Espionage is a [dangerous] job. = Hoạt động gián điệp là một công việc nguy hiểm. | danger/dangerously/dangers
+Be [careful]. He is an impostor. = Hãy cẩn thận. Hắn là kẻ mạo danh. | care/carefully/careless
+The forgery wasn't [expensive]. = Đồ giả mạo đó không đắt. | expense/expensively/expenses
+The man who betrayed us isn't a [professional] lawyer. = Người đã phản bội chúng tôi không phải là luật sư chuyên nghiệp. | profession/professionally/professions
+The decoy was [useless]. No one looked at it. = Mồi nhử đó vô dụng. Không ai nhìn nó. | use/useful/uselessly
+They couldn't deceive the [famous] police officer. = Họ đã không thể lừa dối viên cảnh sát nổi tiếng. | fame/famously/fames
+He sabotaged my [comfortable] chair. = Anh ta đã phá hoại ngầm chiếc ghế thoải mái của tôi. | comfort/comfortably/comforts
+It isn't an [affordable] conspiracy. The cake was lavish! = Đó không phải là một âm mưu vừa túi tiền. Chiếc bánh quá xa hoa! | afford/affordably/affords
+talk
+Is this portrait a forgery? = Bức chân dung này là đồ giả mạo à?
+Yes, but it is a beautiful forgery. = Ừ, nhưng là đồ giả đẹp.
+Did they deceive you? = Họ lừa bạn à?
+No. It was affordable, and I am a careful customer! = Không. Nó vừa túi tiền, và mình là khách hàng cẩn thận mà!
+
+# 162
+millennium 🌲 This tree | is older | than a millennium. = Cái cây này | già hơn | một thiên niên kỷ.
+hourglass ⏳ My grandmother | uses an hourglass | when she boils eggs. = Bà tôi | dùng đồng hồ cát | khi luộc trứng.
+precede ⏮️ A small earthquake | preceded | the eruption. = Một trận động đất nhỏ | xảy ra trước | vụ phun trào.
+eternal ♾️ He promised her | eternal love, | but he forgot her name. = Anh ta hứa với cô ấy | tình yêu vĩnh cửu, | nhưng lại quên tên cô ấy.
+perpetual 🔁 There is | a perpetual traffic jam | on this bridge. = Có | nạn kẹt xe liên tục | trên cây cầu này.
+ephemeral 🌸 Snow is beautiful | but ephemeral | in this city. = Tuyết rất đẹp | nhưng chóng tàn | ở thành phố này.
+imminent ⛈️ The storm | is imminent. | Close the windows! = Cơn bão | sắp xảy ra rồi. | Đóng cửa sổ lại!
+simultaneous 🌋 There were | two simultaneous eruptions | on the island. = Đã có | hai vụ phun trào đồng thời | trên đảo.
+sporadic 🌦️ There will be | sporadic rain | this afternoon. = Sẽ có | mưa lác đác | chiều nay.
+obsolete 📟 My obsolete phone | can only | call my mother. = Chiếc điện thoại lỗi thời của tôi | chỉ có thể | gọi cho mẹ tôi.
+>
+Would you rather have a phone or an hourglass? = Bạn thích có điện thoại hay đồng hồ cát hơn?
+I would rather have an hourglass. It never needs a battery. = Mình thích đồng hồ cát hơn. Nó chẳng bao giờ cần pin.
+But it is obsolete! = Nhưng nó lỗi thời rồi!
+You had better look at your phone. It is off again! = Bạn nên xem lại điện thoại của mình đi. Nó lại tắt rồi kìa!
+? Would you rather visit the past or the next millennium? = Bạn thích đến thăm quá khứ hay thiên niên kỷ tới hơn?
+I would rather visit the past because I prefer castles to robots. I would like to meet my grandfather when he was a young student. However, I had better bring a warm coat and my phone!
+@ Chiếc đồng hồ cát vĩnh cửu
+Nam's test is imminent, but he would rather watch cartoons than study. = Bài kiểm tra của Nam sắp đến, nhưng cậu thích xem phim hoạt hình hơn là học.
+"You had better start," says his grandfather, and he gives him an ancient hourglass. "Study until it is empty." = "Cháu nên bắt đầu đi thôi," ông nói rồi đưa cho cậu một chiếc đồng hồ cát cổ. "Học đến khi cát chảy hết nhé."
+Nam opens his book, but his work is sporadic: one exercise, one sandwich, one exercise, one apple. = Nam mở sách, nhưng cậu học ngắt quãng: một bài tập, một cái bánh mì, một bài tập, một quả táo.
+After an hour the hourglass isn't empty, and after two hours it still isn't empty. "It is eternal!" he cries. = Sau một tiếng, cát vẫn chưa chảy hết, và sau hai tiếng, cát vẫn chưa chảy hết. "Nó vĩnh cửu rồi!" cậu kêu lên.
+When he has finished every exercise, he takes it to his grandfather. "This hourglass is broken," he says. = Khi làm xong hết bài tập, cậu mang nó đến cho ông. "Chiếc đồng hồ cát này hỏng rồi ạ," cậu nói.
+His grandfather smiles. "It isn't broken. Every time you went to the kitchen, I turned it." = Ông mỉm cười. "Nó không hỏng đâu. Cứ mỗi lần cháu vào bếp, ông lại lật nó."
+The next morning Nam is the first student to finish the test. = Sáng hôm sau, Nam là học sinh đầu tiên làm xong bài kiểm tra.
+"My grandfather is older than a millennium," he tells his friends, "but he isn't obsolete!" = "Ông tớ già hơn cả một thiên niên kỷ," cậu kể với các bạn, "nhưng ông không hề lỗi thời!"
+- Ông bảo Nam học đến khi nào? | Khi cát chảy hết | Khi trời tối | Khi mẹ về | Khi hết bánh mì
+- Vì sao đồng hồ cát mãi không chảy hết? | Vì ông lật nó mỗi lần Nam vào bếp | Vì nó bị hỏng | Vì cát bị ướt | Vì Nam làm rơi nó
+- Hôm sau Nam làm bài kiểm tra thế nào? | Xong đầu tiên | Bỏ trống | Đến muộn | Xong cuối cùng
+mix
+I [would rather] have an hourglass than an alarm. = Tôi thích có đồng hồ cát hơn là chuông báo thức. | prefer/had better/prefers
+You [had better] leave now. The storm is imminent. = Tốt hơn hết bạn nên đi ngay. Cơn bão sắp xảy ra rồi. | would rather/prefer/has better
+She prefers ephemeral snow [to] perpetual rain. = Cô ấy thích tuyết chóng tàn hơn mưa liên tục. | than/for/from
+He would rather [repair] an obsolete phone than buy a new one. = Anh ấy thích sửa chiếc điện thoại lỗi thời hơn là mua cái mới. | repairing/repaired/to repair
+We had better [not] wait. The eruption is imminent. = Tốt hơn hết chúng ta không nên chờ. Vụ phun trào sắp xảy ra rồi. | don't/no/doesn't
+They would rather not [have] two simultaneous meetings. = Họ không muốn có hai cuộc họp đồng thời. | having/to have/had
+I [prefer] sporadic rain to eternal summer. = Tôi thích mưa lác đác hơn mùa hè vĩnh cửu. | would rather/had better/prefers
+It is obsolete. You had better [buy] a new one. = Nó lỗi thời rồi. Tốt hơn hết bạn nên mua cái mới. | buying/to buy/bought
+I don't like the cold. I would rather have eternal summer [than] snow. = Tôi không thích lạnh. Tôi thà có mùa hè vĩnh cửu còn hơn có tuyết. | to/from/for
+talk
+The test is imminent. Are you studying? = Bài kiểm tra sắp đến rồi. Bạn đang học à?
+No, I would rather sleep. = Không, mình thích ngủ hơn.
+You had better open your book! = Tốt hơn hết bạn nên mở sách ra!
+I would rather look at this hourglass! = Mình thích ngắm chiếc đồng hồ cát này hơn!
+
+# 163
+marble 🗿 The statue | is made | of white marble. = Bức tượng | được làm | bằng cẩm thạch trắng.
+granite 🪨 The ancient temple | was built | of granite. = Ngôi đền cổ | được xây | bằng đá hoa cương.
+ivory 🐘 Buying ivory | is a crime | because elephants are endangered. = Mua ngà voi | là phạm tội | vì voi đang có nguy cơ tuyệt chủng.
+porcelain 🏺 The cat | sat | in the porcelain bowl. = Con mèo | ngồi | trong chiếc bát sứ.
+velvet 🧥 The pompous singer | wore | a purple velvet coat. = Chàng ca sĩ vênh váo | mặc | một chiếc áo khoác nhung màu tím.
+amber 🦟 There is | an ancient mosquito | in this amber. = Có | một con muỗi cổ đại | trong miếng hổ phách này.
+gem 💎 She kept | the gem | in a bowl of rice. = Cô ấy cất | viên đá quý | trong một bát cơm.
+alloy 🔩 This strong alloy | is used | in planes. = Hợp kim bền chắc này | được dùng | trong máy bay.
+parchment 📜 The ancient law | was written | on parchment. = Đạo luật cổ | được viết | trên giấy da.
+rust 🚲 There is | a lot of rust | on my old bike. = Có | rất nhiều gỉ sét | trên chiếc xe đạp cũ của tôi.
+>
+You shouldn't have washed the velvet coat! = Đáng lẽ bạn không nên giặt chiếc áo khoác nhung!
+It was dirty. = Nó bẩn mà.
+You could have asked me first. = Bạn đã có thể hỏi mình trước chứ.
+Sorry. It is a beautiful coat for your cat now! = Xin lỗi nhé. Giờ nó thành chiếc áo khoác rất đẹp cho con mèo của bạn!
+? What should you have done last week? = Tuần trước đáng lẽ bạn nên làm gì?
+Last week I should have cleaned the rust off my bike. I could have repaired the brakes too, but I watched football with my friends. I shouldn't have waited because now the wheels don't turn!
+@ Miếng hổ phách của Lucky
+Next to the granite stairs, Lucky found a small yellow stone with an ant in it. = Bên cạnh bậc thang đá hoa cương, Lucky tìm thấy một viên đá nhỏ màu vàng, bên trong có một con kiến.
+"It is amber!" shouted Tom. "This ant could have met an ancient queen!" = "Là hổ phách!" Tom hét lên. "Con kiến này có khi đã từng gặp một nữ hoàng cổ đại!"
+He put the gem in a velvet bag and took it to the museum. = Cậu cho viên đá quý vào túi nhung và mang đến bảo tàng.
+He walked past marble statues, porcelain cups and old parchments, and he envisaged his name on a label. = Cậu đi qua những bức tượng cẩm thạch, tách sứ và những tấm giấy da cũ, và hình dung tên mình trên một tấm nhãn.
+The curator looked at it under a microscope for a long time. = Người quản lý bảo tàng soi nó dưới kính hiển vi hồi lâu.
+"You could have eaten it," she said. "It is cheese from last summer!" = "Cháu đã có thể ăn nó đấy," cô nói. "Đây là phô mai từ hè năm ngoái!"
+"I should have asked my dog first," mumbled Tom, and everyone laughed. = "Đáng lẽ cháu nên hỏi con chó của cháu trước," Tom lầm bầm, và mọi người bật cười.
+But now the cheese is next to the porcelain cups, and its label says: "Found by Lucky, a young archaeologist." = Nhưng giờ miếng phô mai nằm cạnh những chiếc tách sứ, và trên nhãn ghi: "Người tìm thấy: Lucky, nhà khảo cổ trẻ tuổi."
+- Tom nghĩ Lucky tìm thấy gì? | Hổ phách | Ngà voi | Cẩm thạch | Vàng
+- Viên đá màu vàng thật ra là gì? | Miếng phô mai cũ | Một miếng nhựa | Một viên sỏi | Một cái cúc áo
+- Theo tấm nhãn, ai là người tìm thấy nó? | Lucky | Tom | Người quản lý bảo tàng | Con kiến
+mix
+You [should] have cleaned the rust off your bike. = Đáng lẽ bạn nên cạo sạch gỉ sét trên xe đạp của bạn. | must/will/would
+She shouldn't have [washed] the velvet curtain. = Đáng lẽ cô ấy không nên giặt tấm rèm nhung. | wash/washing/washes
+He could [have] sold the gem for a fortune. = Anh ấy đã có thể bán viên đá quý được cả gia tài. | has/had/be
+We shouldn't have [bought] the ivory. = Đáng lẽ chúng tôi không nên mua ngà voi. | buy/buying/buys
+They should have [kept] the parchment in a dry room. = Đáng lẽ họ nên giữ tấm giấy da trong một căn phòng khô ráo. | keep/keeping/keeps
+You [could] have used granite, but you used marble. = Bạn đã có thể dùng đá hoa cương, nhưng bạn lại dùng cẩm thạch. | can/will/must
+I should have [carried] the porcelain bowl carefully. = Đáng lẽ tôi nên mang chiếc bát sứ cẩn thận. | carry/carrying/carries
+The engineers should [have] used a stronger alloy. = Đáng lẽ các kỹ sư nên dùng một hợp kim bền chắc hơn. | has/had/be
+He [shouldn't] have touched the amber. = Đáng lẽ anh ấy không nên chạm vào miếng hổ phách. | can't/won't/doesn't
+talk
+Where is my favorite bowl? = Cái bát yêu thích của mình đâu rồi?
+The porcelain smashed. I should have worn gloves. = Đồ sứ vỡ rồi. Đáng lẽ mình nên đeo găng tay.
+You could have washed the pan first! = Bạn đã có thể rửa cái chảo trước mà!
+I did. I shouldn't have used so much soap! = Mình rửa rồi. Đáng lẽ mình không nên dùng nhiều xà phòng thế!
+
+# 164
+procrastinate 🛋️ I will stop | procrastinating | tomorrow. = Tôi sẽ ngừng | trì hoãn | từ ngày mai.
+hesitate 🚪 The cat | hesitated | at the open door. = Con mèo | do dự | trước cánh cửa mở.
+persevere 🧗 The scientist persevered | for ten years | and found the vaccine. = Nhà khoa học đã kiên trì | suốt mười năm | và tìm ra vắc-xin.
+endure 🥶 We endured | nine hours | on a cold bus. = Chúng tôi đã chịu đựng | chín tiếng | trên chiếc xe buýt lạnh cóng.
+comply 👮 Every passenger | must comply | with the law. = Mọi hành khách | phải tuân thủ | luật pháp.
+defy 😼 The cat | defied me | and slept on my pillow. = Con mèo | chống lại tôi | và ngủ trên gối của tôi.
+retaliate 🥊 I stole his sandwich, | so he retaliated | and ate my cake. = Tôi lấy trộm bánh mì của cậu ấy, | nên cậu ấy trả đũa | và ăn bánh ngọt của tôi.
+meddle 👃 My neighbor | meddles | in everything. = Hàng xóm của tôi | xen vào | mọi chuyện.
+squander 🎩 He squandered | his fortune | on hats. = Ông ấy phung phí | cả gia tài | vào những chiếc mũ.
+relinquish 👑 The king | relinquished the throne | to his daughter. = Nhà vua | nhường lại ngai vàng | cho con gái.
+>
+I wish I hadn't procrastinated! = Ước gì mình đã không trì hoãn!
+When is your test? = Khi nào bạn kiểm tra?
+In ten minutes. I wish I had one more day! = Mười phút nữa. Ước gì mình có thêm một ngày!
+You would just squander it too! = Có thêm thì bạn cũng phung phí nốt thôi!
+? What do you wish you had learned last year? = Bạn ước mình đã học được gì vào năm ngoái?
+I wish I had learned to swim last year. I hesitated because the water was cold, and I procrastinated all summer. This year I will persevere, and I won't squander my time.
+@ Tiếng vĩ cầm ở tầng trên
+Mai wishes she could play the violin like her aunt, a famous virtuoso. = Mai ước mình chơi vĩ cầm được như dì, một nghệ sĩ bậc thầy nổi tiếng.
+At first she plays so badly that her neighbors can't endure it. = Lúc đầu cô bé chơi dở đến mức hàng xóm không chịu đựng nổi.
+"I wish I had an apartment on the moon!" rants the old man next door. = "Ước gì tôi có căn hộ trên mặt trăng!" ông cụ nhà bên giận dữ nói.
+Mimi doesn't hesitate. She retaliates and eats the music! = Mimi chẳng do dự chút nào. Nó trả đũa bằng cách ăn luôn bản nhạc!
+But Mai perseveres. She never procrastinates, and she plays every evening for an hour. = Nhưng Mai vẫn kiên trì. Cô bé không bao giờ trì hoãn, và tối nào cũng chơi một tiếng.
+A year later the old man opens his window, sits next to it and listens until the last minute. = Một năm sau, ông cụ mở cửa sổ, ngồi xuống bên cạnh và lắng nghe đến phút cuối cùng.
+"I wish I hadn't shouted at you," he says, and his eyes are wet. = "Ước gì hồi đó ông đã không quát cháu," ông nói, đôi mắt ướt đẫm.
+"And I wish we both had an apartment on the moon," laughs Mai. "The concert would be beautiful there!" = "Còn cháu thì ước cả hai ông cháu mình đều có căn hộ trên mặt trăng," Mai cười. "Hòa nhạc trên đó chắc tuyệt lắm!"
+- Lúc đầu hàng xóm thấy tiếng đàn của Mai thế nào? | Không chịu đựng nổi | Rất hay | Quá nhỏ | Buồn ngủ
+- Mimi "trả đũa" bằng cách nào? | Ăn bản nhạc | Cắn dây đàn | Bỏ nhà đi | Ngủ trên đàn
+- Một năm sau, ông cụ làm gì? | Mở cửa sổ ngồi nghe | Chuyển nhà | Mua đàn | Gọi cảnh sát
+mix
+I wish I [hadn't] procrastinated all summer. = Ước gì tôi đã không trì hoãn suốt cả mùa hè. | didn't/haven't/don't
+She wishes she [could] persevere like you. = Cô ấy ước mình có thể kiên trì như bạn. | can/will/may
+I wish he [didn't] meddle in everything. = Ước gì anh ấy đừng xen vào mọi chuyện. | doesn't/don't/isn't
+He wishes he hadn't [squandered] his fortune. = Ông ấy ước mình đã không phung phí gia tài. | squander/squandering/squanders
+We wish we [had] complied with the law. = Chúng tôi ước mình đã tuân thủ luật pháp. | have/has/did
+If only I hadn't [hesitated]! = Giá mà tôi đã không do dự! | hesitate/hesitating/hesitates | I wish I hadn't hesitated
+I am not brave. I wish I [were] brave and could defy them. = Tôi không dũng cảm. Ước gì tôi dũng cảm và có thể chống lại họ. | am/be/are | I am not brave. I wish I was brave and could defy them
+The king wishes he hadn't [relinquished] the throne. = Nhà vua ước mình đã không từ bỏ ngai vàng. | relinquish/relinquishing/relinquishes
+They wish they [didn't] have to endure this noise. = Họ ước mình không phải chịu đựng tiếng ồn này. | don't/aren't/haven't
+talk
+Why are you so sad? = Sao bạn buồn thế?
+I wish I hadn't squandered my money on this hat. = Ước gì mình đã không phung phí tiền vào cái mũ này.
+Don't procrastinate. Send it back today! = Đừng trì hoãn. Gửi trả nó ngay hôm nay đi!
+I wish I could, but my dog has eaten half of it! = Mình cũng ước gì làm được, nhưng con chó ăn mất nửa cái rồi!
+
+# 165
+metamorphosis 🦋 The metamorphosis | of a butterfly | takes two weeks. = Sự lột xác | của con bướm | mất hai tuần.
+transition 🌗 The transition | from school to work | takes time. = Sự chuyển tiếp | từ trường học sang công việc | cần có thời gian.
+transform ✨ The new library | has transformed | our village. = Thư viện mới | đã biến đổi | ngôi làng của chúng tôi.
+accelerate 🏎️ The car accelerated, | and my hat | flew off. = Chiếc xe tăng tốc, | và mũ của tôi | bay mất.
+escalate 🎂 The argument | escalated | when he threw the cake. = Cuộc cãi vã | leo thang | khi anh ấy ném cái bánh.
+surge 📈 The price | of ice cream | surges in summer. = Giá | kem | tăng vọt vào mùa hè.
+fluctuate ⚖️ My weight | fluctuates | after every holiday. = Cân nặng của tôi | dao động | sau mỗi kỳ nghỉ lễ.
+dwindle 🍫 The chocolate | in the fridge | is dwindling. = Sô-cô-la | trong tủ lạnh | đang giảm dần.
+plummet 📉 The temperature | plummeted | at midnight. = Nhiệt độ | lao dốc | lúc nửa đêm.
+stagnant 🦟 Mosquitoes | love | stagnant water. = Muỗi | rất thích | nước tù đọng.
+>
+By Friday, I will have finished this book! = Đến thứ Sáu, mình sẽ đọc xong quyển sách này!
+And your English will have transformed. = Và tiếng Anh của bạn sẽ khác hẳn.
+What will you have done by Friday? = Thế đến thứ Sáu bạn sẽ làm xong việc gì?
+I will have eaten all the chocolate in the fridge. It is dwindling! = Mình sẽ ăn hết sô-cô-la trong tủ lạnh. Nó đang giảm dần đấy!
+? What will you have done by this time next year? = Đến giờ này năm sau, bạn sẽ hoàn thành được những gì?
+By this time next year, I will have learned to swim, and I will have read ten books in English. My English will have transformed, and I won't have stopped learning!
+@ Con bướm màu tím
+The four friends find a small green worm in the school garden, and they take it to their classroom. = Bốn người bạn tìm thấy một con sâu nhỏ màu xanh trong vườn trường và mang nó vào lớp.
+Every day they give it fresh vegetables, and the vegetables dwindle very fast. = Ngày nào các bạn cũng cho nó ăn rau tươi, và rau cứ vơi đi rất nhanh.
+One morning it stops eating and sleeps in a small brown bed. = Một buổi sáng, nó ngừng ăn và ngủ trong một "chiếc giường" nhỏ màu nâu.
+"By the time it wakes up, it will have transformed," whispers Lan. = "Đến lúc thức dậy, nó sẽ biến đổi hoàn toàn," Lan thì thầm.
+One night the temperature plummets, so Nam puts his warm hat on it. = Một đêm nhiệt độ lao dốc, nên Nam lấy chiếc mũ ấm của mình ủ cho nó.
+On the last day of school, a purple butterfly sits on Mai's hand. "What a metamorphosis!" says Minh. = Ngày cuối cùng của năm học, một con bướm màu tím đậu trên tay Mai. "Đúng là một cuộc lột xác!" Minh nói.
+"And us?" asks Tom. "By next summer, we will have transformed too." = "Thế còn bọn mình?" Tom hỏi. "Đến hè năm sau, bọn mình cũng sẽ khác đi nhiều."
+"Yes," smiles Lan, "but we will still be friends, and Nam will still be hungry!" = "Ừ," Lan mỉm cười, "nhưng bọn mình vẫn sẽ là bạn, và Nam thì vẫn sẽ đói bụng!"
+- Các bạn tìm thấy gì trong vườn trường? | Một con sâu nhỏ màu xanh | Một con bướm | Một quả trứng | Một con thỏ
+- Vì sao Nam ủ mũ cho nó? | Vì trời đột nhiên lạnh | Vì sợ nó trốn | Vì trời mưa | Vì mũ bị ướt
+- Theo Lan, đến hè năm sau điều gì vẫn không đổi? | Họ vẫn là bạn và Nam vẫn đói | Con sâu vẫn ngủ | Họ vẫn học lớp cũ | Khu vườn vẫn xanh
+mix
+By next week, the worm will have [transformed] into a butterfly. = Đến tuần sau, con sâu sẽ biến đổi thành bướm. | transform/transforming/transforms
+By noon, the temperature will [have] plummeted. = Đến trưa, nhiệt độ sẽ lao dốc. | has/had/be
+The chocolate will have [dwindled] by tonight. = Đến tối nay, sô-cô-la sẽ vơi dần. | dwindle/dwindling/dwindles
+Prices will have [surged] by Monday. = Đến thứ Hai, giá cả sẽ tăng vọt. | surge/surging/surges
+The metamorphosis won't have [finished] by Friday. = Đến thứ Sáu, sự lột xác vẫn chưa kết thúc. | finish/finishing/finishes
+Will they [have] cleaned the stagnant lake by tomorrow? = Đến ngày mai họ sẽ dọn sạch cái hồ tù đọng chứ? | has/had/be
+We [will] have finished the transition by next year. = Đến năm sau chúng tôi sẽ hoàn thành sự chuyển tiếp. | are/did/do
+By the time you [read] this, my weight will have fluctuated again. = Khi bạn đọc dòng này, cân nặng của tôi sẽ lại dao động. | will read/reading/to read
+I won't have [left] by the time the argument escalates. = Tôi vẫn chưa rời đi khi cuộc cãi vã leo thang. | leave/leaving/leaves
+talk
+Will you have baked the cake by noon? = Đến trưa bạn nướng xong bánh chứ?
+Yes, but the chocolate will have dwindled. = Rồi, nhưng sô-cô-la sẽ vơi đi.
+Why? = Vì sao?
+Because by noon I will have eaten half of it! = Vì đến trưa mình sẽ ăn mất một nửa rồi!
