@@ -59,6 +59,8 @@ function known(t, set, n) {
   return c.some((x) => set.has(x));
 }
 
+// Dạng phủ định viết liền của cấu trúc mới, được dùng từ bài dạy cấu trúc đó
+const NEGATIVE = [[60, ["haven't", "hasn't"]], [81, ["wouldn't", "couldn't"]], [99, ["hadn't"]]];
 const cache = new Map();
 function allowedUpTo(n) {
   if (!cache.has(n)) cache.set(n, collect(n));
@@ -71,6 +73,7 @@ function collect(n) {
     (l.extra || []).forEach((t) => set.add(t.toLowerCase()));
   });
   C.grammar.filter((g) => g.lessonNo <= n).forEach((g) => g.allow.forEach((t) => tokens(t).forEach((x) => set.add(x))));
+  NEGATIVE.filter(([no]) => no <= n).forEach(([, list]) => list.forEach((t) => set.add(t)));
   return set;
 }
 function checkScope(text, n, where, more) {
@@ -211,6 +214,7 @@ C.lessons.forEach((les) => {
     if (i >= 5 || !en || OWN_WORDS.has(n)) return;
     const early = allowedUpTo(n - 1);
     g.allow.concat(les.extra || [], D.more || []).forEach((t) => tokens(t).forEach((x) => early.add(x)));
+    NEGATIVE.forEach(([no, list]) => { if (no === n) list.forEach((t) => early.add(t)); });
     const own = tokens(en).filter((t) => !known(t, early, n));
     if (own.length) err(`${g.id} easy ${i + 1}: 5 câu đầu chỉ dùng từ của các bài trước, câu này có: ${own.join(', ')} — "${en}"`);
   });

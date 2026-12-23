@@ -1,0 +1,384 @@
+// B1, bài 79–85
+# 79
+farm 🏡 My uncle | works on a farm | although he doesn't like animals. = Chú tôi | làm việc ở nông trại | mặc dù chú không thích động vật.
+barn 🏚️ The cows | sleep | in the barn. = Mấy con bò | ngủ | trong nhà kho.
+sheep 🐑 There are | ten sheep | on the hill. = Có | mười con cừu | trên đồi.
+goat 🐐 The goat | ate | my hat! = Con dê | đã ăn | cái mũ của tôi!
+tractor 🚜 Although the tractor is old, | it works well. = Mặc dù máy kéo đã cũ, | nó vẫn chạy tốt.
+crop 🌽 The rain | was good | for the crops. = Cơn mưa | rất tốt | cho cây trồng.
+harvest 🌾 Everyone | helps the farmers | at harvest time. = Mọi người | đều giúp nông dân | vào vụ thu hoạch.
+seed 🌱 Birds | are eating | the seeds in the garden. = Chim | đang ăn | hạt giống trong vườn.
+soil 🪴 The soil | is too dry | this summer. = Đất trồng | quá khô | vào mùa hè này.
+fence 🚧 He is repairing | the fence | next to the road. = Ông ấy đang sửa | hàng rào | cạnh con đường.
+>
+Although it is early, your grandfather is already working. = Dù còn sớm mà ông bạn đã làm việc rồi.
+Yes, he loves his farm although he is always tired. = Ừ, ông yêu nông trại lắm, dù lúc nào cũng mệt.
+And what do you do at harvest time? = Thế đến vụ thu hoạch bạn làm gì?
+I help too, although the goats always eat my sandwiches! = Mình cũng giúp, dù mấy con dê toàn ăn mất bánh mì của mình!
+? Would you like to work on a farm? = Bạn có muốn làm việc ở nông trại không?
+Yes, I would, although it is hard work. I like sheep and goats, but I am scared of cows.
+@ Con dê thông minh
+Tom's uncle has a small farm with three cows, nine sheep and one goat. = Chú của Tom có một nông trại nhỏ với ba con bò, chín con cừu và một con dê.
+Although the goat is small, it is the smartest animal on the farm. = Dù nhỏ, con dê lại là con vật thông minh nhất nông trại.
+The fence is tall, but every morning the goat is in the corn field. = Hàng rào cao, nhưng sáng nào con dê cũng ở trong ruộng ngô.
+Tom's uncle closed the barn door with a rope. The goat ate the rope. = Chú của Tom buộc cửa nhà kho bằng dây thừng. Con dê ăn luôn sợi dây thừng.
+Although he was angry, he laughed. = Dù tức giận, chú vẫn bật cười.
+This year there was a drought, and the soil was very dry. = Năm nay hạn hán, đất rất khô.
+But one day the goat found water behind the hill! = Nhưng một hôm, con dê tìm thấy nước ở sau đồi!
+The crops survived, and now there is a small door for the goat in the fence. = Cây trồng sống sót, và giờ trên hàng rào có một cánh cửa nhỏ dành riêng cho con dê.
+- Sáng nào con dê cũng ở đâu? | Trong ruộng ngô | Trong nhà kho | Trên đồi | Trong bếp
+- Con dê đã làm gì với sợi dây thừng? | Ăn mất | Giấu đi | Kéo đứt | Mang về nhà
+- Con dê đã giúp nông trại thế nào? | Tìm thấy nước | Đuổi chim | Kéo máy cày | Gọi hàng xóm
+easy
+[Although] it was cold, we swam. = Mặc dù trời lạnh, chúng tôi vẫn bơi. | Because/But/So | Though it was cold, we swam ; It was cold, but we swam
+He is kind [although] he doesn't smile. = Ông ấy tốt bụng mặc dù không cười. | because/so/if | He is kind though he doesn't smile ; He is kind, but he doesn't smile
+It was late, [but] they went out. = Trời đã muộn nhưng họ vẫn ra ngoài. | although/because/so
+[Although] she is young, she can drive. = Mặc dù còn trẻ, cô ấy đã biết lái xe. | Because/But/So | Though she is young, she can drive
+I bought it [although] it was expensive. = Tôi đã mua nó mặc dù nó đắt. | because/so/if | I bought it though it was expensive
+We lost the game, [but] we were happy. = Chúng tôi thua trận nhưng vẫn vui. | although/because/so
+[Although] he is not tall, he plays basketball well. = Mặc dù không cao, anh ấy chơi bóng rổ giỏi. | Because/But/So | Though he is not tall, he plays basketball well
+She went to school [although] she was sick. = Cô ấy vẫn đi học mặc dù bị ốm. | because/so/if | She went to school though she was sick
+mix
+[Although] the soil was dry, the crops were good. = Mặc dù đất khô, cây trồng vẫn tốt. | Because/But/So | Though the soil was dry, the crops were good
+The sheep is small, [but] it runs fast. = Con cừu nhỏ nhưng chạy nhanh. | although/because/so
+She works on a farm [although] she is scared of cows. = Cô ấy làm việc ở nông trại mặc dù sợ bò. | because/so/if | She works on a farm though she is scared of cows
+[Although] the tractor is new, it doesn't work. = Mặc dù máy kéo còn mới, nó không chạy. | Because/But/So | Though the tractor is new, it doesn't work
+The harvest was good [although] it didn't rain. = Vụ thu hoạch vẫn tốt mặc dù trời không mưa. | because/so/if | The harvest was good though it didn't rain
+The fence is old, [but] it isn't broken. = Hàng rào cũ nhưng không bị gãy. | although/because/so
+The horse sleeps outside [although] there is a barn. = Con ngựa ngủ bên ngoài mặc dù có nhà kho. | because/so/if | The horse sleeps outside though there is a barn
+[Although] I bought good seeds, the birds ate them. = Mặc dù tôi mua hạt giống tốt, lũ chim đã ăn hết chúng. | Because/But/So | Though I bought good seeds, the birds ate them
+talk
+Is it hard to work on a farm? = Làm việc ở nông trại có vất vả không?
+Yes, but I love the farm although I am tired. = Có, nhưng mình yêu nông trại dù mình mệt.
+Are you scared of the goats? = Bạn có sợ mấy con dê không?
+No, although one goat ate my hat! = Không, dù có con đã ăn mất mũ của mình!
+
+# 80
+building 🏢 My office | is in that | white building. = Văn phòng của tôi | ở trong | tòa nhà màu trắng kia.
+apartment 🏬 They have just bought | an apartment | near the park. = Họ vừa mua | một căn hộ | gần công viên.
+skyscraper 🏙️ The company built | this skyscraper | ten years ago. = Công ty đã xây | tòa nhà chọc trời này | mười năm trước.
+tower 🗼 We climbed | the tower | last summer. = Chúng tôi đã leo lên | tòa tháp | hè năm ngoái.
+construction 🚧 The construction | of the bridge | took five years. = Việc xây dựng | cây cầu | mất năm năm.
+crane 🏗️ The crane | is carrying | a lot of bricks. = Cần cẩu | đang chở | rất nhiều gạch.
+brick 🧱 My grandfather's home | was built | with red bricks. = Nhà của ông tôi | được xây | bằng gạch đỏ.
+cement 🪣 Mix the cement | with water. = Hãy trộn xi măng | với nước.
+wood 🪵 This table | is made | of wood. = Cái bàn này | được làm | bằng gỗ.
+stone 🪨 The boy threw | a stone | into the lake. = Cậu bé đã ném | một hòn đá | xuống hồ.
+>
+Have you ever climbed that tower? = Bạn đã bao giờ leo lên tòa tháp kia chưa?
+Yes, I climbed it last year. = Rồi, mình leo năm ngoái.
+How long did it take? = Mất bao lâu?
+One minute. I took the elevator! = Một phút. Mình đi thang máy mà!
+? Have you ever been to a very tall building? = Bạn đã bao giờ lên một tòa nhà rất cao chưa?
+Yes, I have. I went to a tower last summer. I have never been in a skyscraper, but I want to go.
+@ Căn nhà trên cây
+Nam's father works for a construction company. He has built ten buildings and two bridges. = Bố Nam làm ở công ty xây dựng. Bố đã xây mười tòa nhà và hai cây cầu.
+Last year he built a skyscraper with a very big crane. = Năm ngoái, bố xây một tòa nhà chọc trời bằng chiếc cần cẩu khổng lồ.
+"Have you ever built a home in a tree?" Nam asked last Sunday. = "Bố đã bao giờ xây nhà trên cây chưa?" Nam hỏi hôm Chủ nhật vừa rồi.
+"No, I haven't," said his father with a big smile. = "Chưa," bố nói với nụ cười thật tươi.
+They bought wood and nails, and they worked all afternoon. = Hai bố con mua gỗ và đinh, rồi làm suốt cả buổi chiều.
+It is smaller than a skyscraper, but Nam has slept in it every night since Sunday. = Nó nhỏ hơn tòa nhà chọc trời, nhưng từ Chủ nhật đến giờ đêm nào Nam cũng ngủ ở đó.
+Last night it rained, and his father climbed up with an umbrella. = Tối qua trời mưa, và bố trèo lên với một cái ô.
+"I have built a lot of towers," he said, "but I have never built anything better." = "Bố đã xây rất nhiều tòa tháp," bố nói, "nhưng chưa bao giờ xây được cái gì tuyệt hơn cái này."
+- Bố của Nam làm ở đâu? | Công ty xây dựng | Bệnh viện | Trường học | Nông trại
+- Chủ nhật hai bố con đã xây gì? | Nhà trên cây | Cây cầu | Tòa tháp | Hàng rào
+- Tối qua bố trèo lên với cái gì? | Cái ô | Cái đèn | Cái búa | Cái chăn
+easy
+I [bought] this phone last week. = Tôi mua chiếc điện thoại này tuần trước. | have bought/buy/has bought
+She [has written] two books. = Cô ấy đã viết hai quyển sách. | have written/write/writing
+They [went] to the beach yesterday. = Hôm qua họ đã đi biển. | have gone/go/has gone
+I [have had] this car for five years. = Tôi có chiếc xe này được năm năm rồi. | has had/having/am having
+He [called] me ten minutes ago. = Anh ấy gọi cho tôi mười phút trước. | has called/calls/have called
+[Have] you ever met her? = Bạn đã bao giờ gặp cô ấy chưa? | Did/Do/Are
+When [did] you buy it? = Bạn mua nó khi nào? | have/has/were
+We haven't [finished] yet. = Chúng tôi vẫn chưa xong. | finish/finishes/finishing
+He didn't [come] yesterday. = Hôm qua anh ấy không đến. | came/comes/has come
+mix
+They [built] this tower ten years ago. = Họ đã xây tòa tháp này mười năm trước. | have built/build/has built
+The company [has built] five skyscrapers. = Công ty đã xây năm tòa nhà chọc trời. | have built/build/building
+We [bought] this apartment last month. = Chúng tôi mua căn hộ này tháng trước. | have bought/buy/has bought
+I have never [been] to that building. = Tôi chưa bao giờ đến tòa nhà đó. | be/was/went
+The construction [has] taken two years. = Việc xây dựng đã mất hai năm rồi. | have/did/is
+He [hasn't] bought the bricks yet. = Ông ấy vẫn chưa mua gạch. | didn't/isn't/haven't
+The crane [stopped] working yesterday. = Hôm qua cần cẩu ngừng hoạt động. | has stopped/stops/have stopped
+They didn't [use] cement last time. = Lần trước họ không dùng xi măng. | used/uses/have used
+Have you ever [made] a chair of wood? = Bạn đã bao giờ làm ghế bằng gỗ chưa? | make/makes/making
+talk
+Have you found an apartment yet? = Bạn tìm được căn hộ chưa?
+Yes, I have. I found one last week. = Rồi. Mình tìm được tuần trước.
+Is it in a new building? = Ở tòa nhà mới à?
+No, they built that building ten years ago. = Không, họ xây tòa nhà đó mười năm trước rồi.
+
+# 81
+newspaper 📰 My grandfather | reads the newspaper | every morning. = Ông tôi | đọc báo | mỗi sáng.
+magazine 📖 She said | that she wanted | a new magazine. = Cô ấy nói | rằng cô ấy muốn mua | một tờ tạp chí mới.
+article 📄 He told me | that the article | was too long. = Anh ấy nói với tôi | rằng bài báo | quá dài.
+headline 🗞️ The headline | was so funny | that we laughed. = Tiêu đề bài báo | buồn cười đến nỗi | chúng tôi bật cười.
+journalist 🖊️ The journalist | asked the singer | a hard question. = Nhà báo | đã hỏi ca sĩ | một câu hỏi khó.
+reporter 🎤 The reporter said | that the road was closed. = Phóng viên nói | rằng con đường đã bị chặn.
+channel 📺 This channel | has a lot of | good cartoons. = Kênh này | có nhiều | phim hoạt hình hay.
+audience 👏 The audience | laughed and shouted | for an hour. = Khán giả | cười và hò reo | suốt một tiếng.
+advertisement 📢 I don't like | the advertisements | on this channel. = Tôi không thích | quảng cáo | trên kênh này.
+broadcast 📡 The game | was broadcast | on three channels. = Trận đấu | được phát sóng | trên ba kênh.
+>
+Nam said that he would be in the newspaper! = Nam nói rằng cậu ấy sẽ được lên báo đấy!
+Is that true? = Thật không?
+Yes. He told me that the article was on page six. = Thật. Cậu ấy bảo mình bài báo ở trang sáu.
+Look! It is an advertisement for his lost cat! = Nhìn này! Là mẩu quảng cáo tìm con mèo bị lạc của cậu ấy!
+? What did your friend tell you yesterday? = Hôm qua bạn của bạn kể gì với bạn?
+My friend told me that she was tired. She said that she would go to bed early.
+@ Con hổ trong công viên
+Yesterday there was a big headline in the newspaper: "There Is a Tiger in Our Park!" = Hôm qua, trên báo có một tiêu đề lớn: "Có hổ trong công viên!"
+A man told a journalist that the tiger was orange and very big. = Một người đàn ông nói với nhà báo rằng con hổ màu cam và rất to.
+A woman told a reporter that it could climb trees. = Một phụ nữ kể với phóng viên rằng nó biết trèo cây.
+A boy said that the tiger was eating his sandwich! = Một cậu bé nói rằng con hổ đang ăn bánh mì của cậu!
+The news was broadcast on every channel, and the park was closed. = Tin này được phát sóng trên mọi kênh, và công viên bị đóng cửa.
+The police found the tiger behind a tree. It was sleeping in the sun. = Cảnh sát tìm thấy con hổ sau một gốc cây. Nó đang ngủ dưới nắng.
+"That is my cat!" said a little girl. "I told him that he ate too much!" = "Mèo của cháu mà!" một bé gái nói. "Cháu đã bảo là nó ăn nhiều quá rồi!"
+Today there is a new headline: "The Biggest Cat in the City!" = Hôm nay có tiêu đề mới: "Con mèo to nhất thành phố!"
+- Theo người phụ nữ, "con hổ" biết làm gì? | Trèo cây | Bơi | Nói chuyện | Mở cửa
+- "Con hổ" thật ra là gì? | Một con mèo rất to | Một con chó | Một người mặc đồ hóa trang | Một con sư tử
+- Vì sao công viên bị đóng cửa? | Vì có tin là có hổ | Vì trời mưa to | Vì đang xây dựng | Vì có cuộc đua
+easy
+He said that he [was] tired. = Anh ấy nói rằng anh ấy mệt. | were/be/being
+She told me that she [would] come. = Cô ấy nói với tôi rằng cô ấy sẽ đến. | was/is/did
+They [said] they could help. = Họ nói họ có thể giúp. | told/talked/asked
+My father [told] me that dinner was late. = Bố nói với tôi rằng bữa tối bị muộn. | said/talked/spoke
+He said that he [didn't] like tea. = Anh ấy nói rằng anh ấy không thích trà. | wasn't/weren't/not
+The teacher told us that the test [was] hard. = Cô giáo nói với chúng tôi rằng bài kiểm tra khó. | were/be/did
+She said that she [could] swim. = Cô ấy nói rằng cô ấy biết bơi. | was/is/did
+I [didn't] say that it was true. = Tôi đâu có nói rằng điều đó là thật. | wasn't/weren't/haven't
+mix
+The reporter [said] the news was true. = Phóng viên nói tin đó là thật. | told/talked/asked
+She told me that the article [was] funny. = Cô ấy nói với tôi rằng bài báo rất buồn cười. | were/be/did
+The journalist said that he [would] call me. = Nhà báo nói rằng anh ấy sẽ gọi cho tôi. | was/is/did
+He [told] us that the channel was new. = Anh ấy nói với chúng tôi rằng kênh đó mới. | said/talked/spoke
+My mother said that she [didn't] like that magazine. = Mẹ tôi nói rằng mẹ không thích tờ tạp chí đó. | wasn't/weren't/not
+They didn't [tell] me that it was an advertisement. = Họ không nói với tôi rằng đó là quảng cáo. | say/told/said
+The audience said that the concert [was] too short. = Khán giả nói rằng buổi hòa nhạc quá ngắn. | were/be/did
+He said that he [couldn't] find the newspaper. = Anh ấy nói rằng anh ấy không tìm thấy tờ báo. | wasn't/isn't/weren't
+talk
+What did the reporter say? = Phóng viên nói gì vậy?
+She told the audience that it would rain. = Cô ấy nói với khán giả rằng trời sẽ mưa.
+Is it true? = Có thật không?
+Yes, the newspaper said that too. = Thật, báo cũng nói thế.
+
+# 82
+actor 🎭 The actor | is very funny, | isn't he? = Nam diễn viên đó | rất buồn cười, | phải không?
+actress 💃 The actress | wore a long red dress | at the party. = Nữ diễn viên | mặc một chiếc váy đỏ dài | ở bữa tiệc.
+director 🎬 The director | told the actors | to cry. = Đạo diễn | bảo các diễn viên | khóc.
+scene 🎞️ The last scene | was so sad | that I cried. = Cảnh cuối | buồn đến nỗi | tôi khóc.
+comedy 😂 You like comedies, | don't you? = Bạn thích phim hài, | đúng không?
+novel 📖 She has read | this novel | three times. = Cô ấy đã đọc | quyển tiểu thuyết này | ba lần.
+author ✍️ The author | wrote his first book | in a small room. = Tác giả | đã viết cuốn sách đầu tiên | trong một căn phòng nhỏ.
+character 🧙 My favorite character | in the movie | is the old teacher. = Nhân vật tôi thích nhất | trong phim | là ông thầy già.
+hero 🦸 The hero | rescued the village, | didn't he? = Người anh hùng | đã giải cứu ngôi làng, | phải không?
+poem 📜 He wrote | a poem | for his wife. = Ông ấy đã viết | một bài thơ | cho vợ.
+>
+This comedy is funny, isn't it? = Phim hài này buồn cười nhỉ?
+Yes, it is. But you aren't laughing, are you? = Ừ. Nhưng bạn có cười đâu?
+I can't laugh. I have a toothache! = Mình không cười nổi. Mình đang đau răng!
+You didn't go to the dentist, did you? = Bạn vẫn chưa đi nha sĩ, đúng không?
+? You like movies, don't you? = Bạn thích xem phim, đúng không?
+Yes, I do. I like comedies because they are funny. My favorite actor is very tall, and he is always the hero.
+@ Vai diễn đầu tiên của Minh
+There is a new movie at Minh's school, and Minh is an actor in it! = Trường Minh có một bộ phim mới, và Minh là diễn viên trong đó!
+"You are the hero, aren't you?" asks his mother. = "Con đóng vai anh hùng, phải không?" mẹ hỏi.
+"No, I am not. Nam is the hero, and Mai is the actress in the long dress." = "Không ạ. Nam là anh hùng, còn Mai là nữ diễn viên mặc váy dài."
+"But you have an important character, don't you?" asks his father. = "Nhưng nhân vật của con quan trọng, đúng không?" bố hỏi.
+"Yes! I am in every scene. The director said that I was very good!" = "Vâng! Cảnh nào cũng có con. Đạo diễn bảo con diễn rất tốt!"
+On Saturday the family goes to watch the movie. = Thứ Bảy, cả nhà đi xem phim.
+In the first scene, Nam is standing next to a big green tree. The tree is smiling! = Ở cảnh đầu tiên, Nam đứng cạnh một cái cây to màu xanh. Cái cây đang cười!
+"That is our son, isn't it?" whispers his father. It is the best tree in the movie! = "Con trai mình đấy, phải không?" bố thì thầm. Đúng là cái cây đỉnh nhất phim!
+- Ai đóng vai anh hùng? | Nam | Minh | Tom | Mai
+- Minh đóng vai gì? | Cái cây | Cảnh sát | Anh hùng | Đạo diễn
+- Gia đình xem phim vào ngày nào? | Thứ Bảy | Chủ nhật | Thứ Sáu | Thứ Hai
+easy
+It is cold, [isn't it]? = Trời lạnh, phải không? | is it/doesn't it/wasn't it
+You like coffee, [don't you]? = Bạn thích cà phê, đúng không? | do you/aren't you/didn't you
+She didn't call, [did she]? = Cô ấy đã không gọi, phải không? | didn't she/does she/was she
+He can swim, [can't he]? = Anh ấy biết bơi, đúng không? | can he/doesn't he/isn't he
+They aren't at home, [are they]? = Họ không có ở nhà, phải không? | aren't they/do they/were they
+You were late, [weren't you]? = Bạn đã đến muộn, phải không? | were you/didn't you/aren't you
+We don't have time, [do we]? = Chúng ta không có thời gian, phải không? | don't we/are we/did we
+Your brother plays tennis, [doesn't he]? = Em trai bạn chơi quần vợt, đúng không? | does he/isn't he/don't he
+mix
+The novel is good, [isn't it]? = Quyển tiểu thuyết hay, phải không? | is it/doesn't it/wasn't it
+She likes comedies, [doesn't she]? = Cô ấy thích phim hài, đúng không? | does she/isn't she/don't she
+The director wasn't angry, [was he]? = Đạo diễn đã không tức giận, phải không? | wasn't he/did he/is he
+The actress can dance, [can't she]? = Nữ diễn viên biết nhảy, đúng không? | can she/isn't she/doesn't she
+You haven't read this poem, [have you]? = Bạn chưa đọc bài thơ này, phải không? | haven't you/do you/did you
+The hero was brave, [wasn't he]? = Người anh hùng đã rất dũng cảm, phải không? | was he/didn't he/isn't he
+The last scene wasn't long, [was it]? = Cảnh cuối đã không dài, phải không? | wasn't it/did it/is it
+That author writes well, [doesn't he]? = Tác giả đó viết hay, đúng không? | does he/isn't he/don't he
+These characters are funny, [aren't they]? = Những nhân vật này buồn cười, phải không? | are they/don't they/isn't it
+talk
+You like movies, don't you? = Bạn thích xem phim, đúng không?
+Yes, I do. This comedy is good, isn't it? = Có. Phim hài này hay nhỉ?
+Yes, but the hero isn't very smart, is he? = Ừ, nhưng anh hùng không thông minh lắm nhỉ?
+No, he isn't, but the actress is! = Không, nhưng nữ diễn viên thì có!
+
+# 83
+law 📜 Everyone | has to follow | the law. = Mọi người | phải tuân theo | luật pháp.
+crime 🔎 The police | are looking for | a witness to the crime. = Cảnh sát | đang tìm | nhân chứng của vụ phạm tội.
+thief 🦹 The thief | might be | in this building. = Tên trộm | có thể đang ở | trong tòa nhà này.
+steal 🫳 Someone | stole my bike | last night. = Ai đó | đã lấy trộm xe đạp của tôi | tối qua.
+arrest 🚔 The man | was arrested | at the airport. = Người đàn ông | đã bị bắt | ở sân bay.
+police station 🏢 The police station | is next to | the post office. = Đồn cảnh sát | ở cạnh | bưu điện.
+prison ⛓️ He was | in prison | for two years. = Ông ta đã ở | trong tù | hai năm.
+judge 👩‍⚖️ The judge | asked him | to tell her everything. = Thẩm phán | yêu cầu anh ta | kể hết mọi chuyện.
+witness 👁️ The witness | might remember | the thief's face. = Nhân chứng | có thể nhớ | mặt tên trộm.
+victim 😢 The victim | was taken | to the hospital. = Nạn nhân | đã được đưa | đến bệnh viện.
+>
+Someone stole my sandwich! = Ai đó đã lấy trộm bánh mì của mình!
+It might be Tom. He is always hungry. = Có thể là Tom đấy. Cậu ấy lúc nào cũng đói.
+Or it could be Lucky. Look at his mouth! = Hoặc có thể là Lucky. Nhìn miệng nó kìa!
+Call the police! We have found the thief! = Gọi cảnh sát đi! Tìm ra tên trộm rồi!
+? What might you do this weekend? = Cuối tuần này có thể bạn sẽ làm gì?
+I might go to the beach with my family. It may rain, so we could watch a movie at home too.
+@ Tên trộm trong vườn
+At two o'clock last night, someone was walking in Mai's garden. = Hai giờ đêm qua, có ai đó đi lại trong vườn nhà Mai.
+"It might be a thief," whispered her brother. "He may have a knife!" = "Có thể là trộm đấy," anh trai thì thầm. "Có khi hắn có dao!"
+"It could be a cat," said Mai, but her hands were cold. = "Có thể chỉ là mèo thôi," Mai nói, nhưng tay cô bé lạnh ngắt.
+Their father took a broom, and their mother called the police station. = Bố cầm cây chổi, còn mẹ gọi cho đồn cảnh sát.
+The kitchen door opened slowly. "Stop!" shouted their father. = Cửa bếp từ từ mở ra. "Đứng lại!" bố hét.
+It was their grandfather! He was in his pajamas, and there was a cake in his hand. = Là ông nội! Ông mặc đồ ngủ, tay cầm một cái bánh.
+"You might arrest me," he said, "but this cake is delicious!" = "Bắt ông thì bắt," ông nói, "nhưng bánh này ngon lắm!"
+Everyone sat at the table and helped him finish it. = Cả nhà ngồi vào bàn và giúp ông ăn cho hết.
+- Anh trai Mai nghĩ đó là ai? | Tên trộm | Con mèo | Hàng xóm | Cảnh sát
+- Mẹ gọi cho ai? | Đồn cảnh sát | Bệnh viện | Ông nội | Hàng xóm
+- Người trong vườn thật ra là ai? | Ông nội | Tên trộm | Bố | Hàng xóm
+easy
+It [might] rain tomorrow. = Ngày mai trời có thể mưa. | is/does/has | It may rain tomorrow ; It could rain tomorrow
+She may [be] at home. = Có thể cô ấy đang ở nhà. | is/being/to be | She might be at home ; She could be at home
+He might [know] the answer. = Có thể anh ấy biết câu trả lời. | knows/knowing/to know | He may know the answer ; He could know the answer
+They [might not] come today. = Hôm nay có thể họ sẽ không đến. | not might/don't might/might don't | They may not come today
+She isn't at home. She [might] be at school. = Cô ấy không có ở nhà. Có thể cô ấy ở trường. | is/does/has | She isn't at home. She may be at school ; She isn't at home. She could be at school
+That could [be] my bag. = Đó có thể là túi của tôi. | is/being/to be | That might be my bag ; That may be my bag
+I don't know. He [may] be busy. = Tôi không biết. Có thể anh ấy bận. | is/does/has | I don't know. He might be busy ; I don't know. He could be busy
+It [may not] be true. = Điều đó có thể không đúng. | not may/doesn't may/may doesn't | It might not be true
+mix
+The thief [might] be in that room. = Tên trộm có thể đang ở trong phòng đó. | is/does/has | The thief may be in that room ; The thief could be in that room
+The witness may [remember] everything. = Nhân chứng có thể nhớ hết mọi thứ. | remembers/remembering/to remember | The witness might remember everything ; The witness could remember everything
+He isn't honest. He might [go] to prison. = Anh ta không trung thực. Anh ta có thể phải vào tù. | goes/going/to go | He isn't honest. He may go to prison ; He isn't honest. He could go to prison
+The victim [might not] know his name. = Nạn nhân có thể không biết tên hắn. | not might/don't might/might don't | The victim may not know his name
+Someone could [steal] your bike. = Ai đó có thể lấy trộm xe đạp của bạn. | steals/stealing/to steal | Someone might steal your bike ; Someone may steal your bike
+The police may [arrest] that man. = Cảnh sát có thể bắt người đàn ông đó. | arrests/arresting/to arrest | The police might arrest that man ; The police could arrest that man
+I don't know the judge. She [may] be kind. = Tôi không biết vị thẩm phán. Có thể bà ấy tốt bụng. | is/does/has | I don't know the judge. She might be kind ; I don't know the judge. She could be kind
+It might [be] a crime. = Đó có thể là một tội ác. | is/being/to be | It may be a crime ; It could be a crime
+They aren't at home. They [might] be at the police station. = Họ không có ở nhà. Có thể họ đang ở đồn cảnh sát. | are/do/have | They aren't at home. They may be at the police station ; They aren't at home. They could be at the police station
+talk
+Who stole the money? = Ai đã lấy trộm tiền?
+I don't know. The thief might be a waiter. = Mình không biết. Tên trộm có thể là một người phục vụ.
+Is there a witness? = Có nhân chứng không?
+Yes, but he may not remember everything. = Có, nhưng có thể ông ấy không nhớ hết mọi thứ.
+
+# 84
+university 🎓 This university | is famous for | its library. = Trường đại học này | nổi tiếng về | thư viện.
+campus 🏫 The campus | is so big | that students ride bikes. = Khuôn viên trường | rộng đến nỗi | sinh viên phải đi xe đạp.
+dormitory 🛏️ Four students | sleep in one room | in the dormitory. = Bốn sinh viên | ngủ chung một phòng | trong ký túc xá.
+professor 👨‍🏫 The professor | is good at | teaching history. = Vị giáo sư | rất giỏi | dạy môn lịch sử.
+lecture 🗣️ He slept | in the history lecture | yesterday. = Cậu ấy đã ngủ | trong bài giảng lịch sử | hôm qua.
+semester 🗓️ We have | five subjects | this semester. = Chúng tôi có | năm môn học | trong học kỳ này.
+assignment 📝 I have to finish | two assignments | before Friday. = Tôi phải làm xong | hai bài tập | trước thứ Sáu.
+degree 📜 She has | a degree | in chemistry. = Cô ấy có | bằng đại học | ngành hóa học.
+scholarship 🏅 He is proud of | his scholarship. = Anh ấy tự hào về | học bổng của mình.
+graduate 👩‍🎓 My sister | will graduate | next summer. = Chị tôi | sẽ tốt nghiệp | vào mùa hè tới.
+>
+Are you interested in history? = Bạn có hứng thú với lịch sử không?
+Yes, but I am not good at it. = Có, nhưng mình không giỏi môn đó.
+You can study with me. I am very good at history. = Bạn học cùng mình đi. Mình giỏi sử lắm.
+But you slept in the last lecture! = Nhưng buổi giảng trước bạn ngủ suốt mà!
+? What are you good at? = Bạn giỏi về cái gì?
+I am good at English, and I am interested in art. I am not good at math, but I am not afraid of it.
+@ Bức thư từ ký túc xá
+Lan's brother is in his first semester at university. Yesterday he sent an email to his mother. = Anh của Lan đang học học kỳ đầu tiên ở trường đại học. Hôm qua anh gửi thư cho mẹ.
+"The campus is beautiful, and the university is famous for its science lectures." = "Khuôn viên trường rất đẹp, và trường nổi tiếng về các bài giảng khoa học."
+"My professor is interested in snakes, and she takes them to every lecture!" = "Giáo sư của con rất mê rắn, và buổi giảng nào cô cũng mang rắn theo!"
+"I am not afraid of assignments, but I am afraid of snakes." = "Con không sợ bài tập, nhưng con sợ rắn."
+"The dormitory is different from our home. Four boys sleep in one small room." = "Ký túc xá khác với nhà mình. Bốn đứa con trai ngủ chung một phòng nhỏ."
+"I am very good at cooking noodles now. I have eaten them for two weeks!" = "Giờ con nấu mì giỏi lắm. Con ăn mì suốt hai tuần nay rồi!"
+His mother was proud of him, but she was worried too. = Mẹ rất tự hào về anh, nhưng cũng lo lắng.
+The next day she sent him a suitcase. It was full of rice, meat and vegetables! = Hôm sau, mẹ gửi cho anh một chiếc va li. Bên trong đầy gạo, thịt và rau!
+- Trường của anh Lan nổi tiếng về gì? | Các bài giảng khoa học | Đội bóng | Thư viện | Món mì
+- Anh của Lan sợ gì? | Rắn | Bài tập | Giáo sư | Các bạn cùng phòng
+- Vì sao mẹ gửi thịt và rau cho anh? | Vì anh ăn mì suốt hai tuần | Vì anh bị ốm | Vì sắp đến lễ | Vì anh nhờ gửi
+easy
+She is good [at] math. = Cô ấy giỏi toán. | of/to/on
+I am afraid [of] snakes. = Tôi sợ rắn. | at/in/for
+Are you interested [in] music? = Bạn có hứng thú với âm nhạc không? | at/of/for
+He is proud [of] his son. = Ông ấy tự hào về con trai. | at/in/for
+This city is famous [for] its beaches. = Thành phố này nổi tiếng về những bãi biển. | of/at/in
+My phone is different [from] yours. = Điện thoại của tôi khác với điện thoại của bạn. | of/at/in | My phone is different from your phone
+I am not good at [cooking]. = Tôi không giỏi nấu ăn. | cook/to cook/cooked
+They are interested in [buying] our car. = Họ quan tâm đến việc mua xe của chúng tôi. | buy/to buy/bought
+mix
+This professor is famous [for] his lectures. = Vị giáo sư này nổi tiếng về các bài giảng. | of/at/in
+I am interested [in] your university. = Tôi quan tâm đến trường đại học của bạn. | at/of/for
+He is proud [of] his degree. = Anh ấy tự hào về tấm bằng của mình. | at/in/for
+Our dormitory is different [from] yours. = Ký túc xá của chúng tôi khác với ký túc xá của bạn. | of/at/in | Our dormitory is different from your dormitory
+She isn't afraid [of] long assignments. = Cô ấy không sợ bài tập dài. | at/in/for
+He is good at [finding] scholarships. = Anh ấy giỏi tìm học bổng. | find/to find/found
+This semester is different [from] the last semester. = Học kỳ này khác với học kỳ trước. | of/at/in
+They are proud [of] the students who graduated. = Họ tự hào về những sinh viên đã tốt nghiệp. | at/in/for
+The campus is famous [for] its old trees. = Khuôn viên trường nổi tiếng với những cây cổ thụ. | of/at/in
+talk
+Which university are you interested in? = Bạn quan tâm đến trường đại học nào?
+I am interested in the university near the lake. = Mình quan tâm đến trường đại học gần hồ.
+Are you good at English? = Bạn có giỏi tiếng Anh không?
+Yes, and I am proud of my scholarship! = Có, và mình tự hào về học bổng của mình!
+
+# 85
+circle ⭕ The children | are sitting | in a circle. = Bọn trẻ | đang ngồi | thành một vòng tròn.
+square 🟦 If you fold a square, | you get | a rectangle. = Nếu bạn gấp đôi hình vuông, | bạn được | một hình chữ nhật.
+triangle 🔺 The roof | looks like | a triangle. = Mái nhà | trông giống | hình tam giác.
+rectangle 📃 Our classroom | is | a big rectangle. = Lớp học của chúng tôi | là | một hình chữ nhật lớn.
+length 📏 What is | the length | of this road? = Con đường này | có chiều dài | là bao nhiêu?
+height 🗼 The height | of this tower | is surprising. = Chiều cao | của tòa tháp này | thật đáng ngạc nhiên.
+distance 🛣️ The distance | between the two cities | isn't long. = Khoảng cách | giữa hai thành phố | không xa.
+speed 🏎️ If you drive | at this speed, | you use a lot of gas. = Nếu bạn lái xe | với tốc độ này, | bạn sẽ tốn rất nhiều xăng.
+amount 🧂 Put | a small amount of salt | in the soup. = Hãy cho | một lượng muối nhỏ | vào món súp.
+half 🌗 She ate | half of the cake | by herself. = Cô ấy đã ăn | một nửa cái bánh | một mình.
+>
+What do you get if you heat ice? = Nếu đun nóng nước đá thì em được gì?
+If I heat ice, I get water. = Nếu đun nóng nước đá thì em được nước ạ.
+Very good! And if you cut a cake in half? = Giỏi lắm! Thế nếu cắt đôi cái bánh?
+If I cut a cake, my brother eats the bigger half! = Nếu em cắt bánh thì anh em ăn mất nửa to hơn ạ!
+? What do you do if you can't sleep? = Nếu không ngủ được thì bạn làm gì?
+If I can't sleep, I drink warm milk and read a book. If I read for ten minutes, I get very tired.
+@ Giờ toán của Minh
+"If you cut a square in half, you get two triangles," says the teacher. = "Nếu cắt chéo hình vuông làm đôi, em được hai hình tam giác," cô giáo nói.
+Minh takes a knife and cuts his square cheese sandwich. "It is true!" = Minh lấy dao cắt chiếc bánh mì phô mai hình vuông. "Đúng thật!"
+He eats one half very quickly. = Cậu ăn vèo một nửa.
+"If you cut a triangle in half, you get two smaller triangles," says the teacher. = "Nếu cắt đôi hình tam giác, em được hai hình tam giác nhỏ hơn," cô nói.
+Minh cuts his triangle and eats half of it. = Minh cắt hình tam giác của mình rồi ăn một nửa.
+He keeps cutting and eating, cutting and eating. = Cậu cứ cắt rồi ăn, cắt rồi ăn.
+"Minh, how many triangles do you have now?" the teacher asks. = "Minh, giờ em có bao nhiêu hình tam giác?" cô hỏi.
+"I don't have any! If I learn math, I always get hungry!" = "Dạ không còn cái nào! Cứ học toán là em lại đói ạ!"
+- Cắt đôi hình vuông thì Minh được gì? | Hai hình tam giác | Hai hình tròn | Bốn hình vuông | Một hình tròn
+- Minh dùng gì để cắt thử? | Chiếc bánh mì phô mai | Tờ giấy | Quyển vở | Quả táo
+- Vì sao cuối cùng Minh không còn hình nào? | Vì đã ăn hết | Vì làm rơi | Vì cho bạn | Vì cô giáo thu lại
+easy
+If you heat ice, it [melts]. = Nếu bạn đun nóng nước đá, nó tan ra. | melt/melted/melting
+If you don't [drink] water, you get thirsty. = Nếu không uống nước, bạn sẽ thấy khát. | drank/drinking/drinks
+If it rains, the grass [gets] wet. = Nếu trời mưa, cỏ bị ướt. | get/getting/got
+My baby brother cries if he [is] hungry. = Em trai tôi khóc nếu nó đói. | are/be/being
+If you [mix] red and white, you get pink. = Nếu trộn đỏ với trắng, bạn được màu hồng. | mixed/mixes/mixing
+I get tired if I [don't] sleep well. = Tôi bị mệt nếu ngủ không ngon. | won't/aren't/not
+If she drinks coffee, she [can't] sleep. = Nếu uống cà phê, cô ấy không ngủ được. | isn't/not/don't
+Butter melts if it [gets] hot. = Bơ chảy ra nếu bị nóng. | get/got/getting
+mix
+If you fold a square, you [get] a triangle. = Nếu gấp chéo hình vuông, bạn được một hình tam giác. | gets/got/getting
+If the speed [is] fast, the time is short. = Nếu tốc độ nhanh, thời gian sẽ ngắn. | are/be/being
+If you stand in a circle, everyone [can] talk. = Nếu các bạn đứng thành vòng tròn, ai cũng nói chuyện được. | is/does/are
+If you [don't] know the length, use a ruler. = Nếu bạn không biết chiều dài, hãy dùng thước kẻ. | won't/aren't/doesn't
+I get tired if the distance [is] long. = Tôi bị mệt nếu khoảng cách xa. | are/be/being
+If you eat half of it, it [isn't] a circle. = Nếu bạn ăn một nửa thì nó không còn là hình tròn. | aren't/not/don't
+If the amount of salt [is] small, you don't get thirsty. = Nếu lượng muối ít, bạn không bị khát. | are/be/being
+If you cut a rectangle, you [get] two triangles. = Nếu cắt chéo hình chữ nhật, bạn được hai hình tam giác. | gets/got/getting
+If I look at the tower's height, I [get] scared. = Nếu nhìn chiều cao của tòa tháp, tôi thấy sợ. | gets/got/getting
+talk
+What do you get if you cut a square? = Nếu cắt chéo hình vuông thì bạn được gì?
+If I cut it in half, I get two triangles. = Nếu cắt đôi, mình được hai hình tam giác.
+And if you cut a cake? = Thế nếu cắt bánh?
+If I cut a cake, I eat half of it! = Nếu cắt bánh thì mình ăn luôn một nửa!

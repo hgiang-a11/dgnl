@@ -1,0 +1,389 @@
+// B1, bài 64–70
+# 64
+account 🏦 I want to open | a bank account. = Tôi muốn mở | một tài khoản ngân hàng.
+credit card 💳 She paid | with her credit card. = Cô ấy đã trả tiền | bằng thẻ tín dụng.
+coin 🪙 There is | an old coin | in my pocket. = Có | một đồng xu cũ | trong túi áo của tôi.
+bill 🧾 He promised to pay | the phone bill | today. = Anh ấy hứa sẽ trả | hóa đơn điện thoại | hôm nay.
+loan 🏠 They need | a loan | to buy a new home. = Họ cần | một khoản vay | để mua nhà mới.
+savings 🐷 She put | her savings | in the bank. = Cô ấy đã gửi | tiền tiết kiệm | vào ngân hàng.
+borrow 🤲 Can I borrow | your umbrella, | please? = Tôi mượn | cái ô của bạn | được không?
+lend 🤝 My friend | agreed to lend me | some money. = Bạn tôi | đã đồng ý cho tôi vay | một ít tiền.
+withdraw 🏧 You can withdraw money | at this bank | on Sunday. = Bạn có thể rút tiền | ở ngân hàng này | vào Chủ nhật.
+exchange 💱 We need to exchange | some money | at the airport. = Chúng tôi cần đổi | một ít tiền | ở sân bay.
+>
+Can I borrow some money? I want to buy a car. = Mình vay ít tiền được không? Mình muốn mua ô tô.
+A car? How much do you need? = Ô tô á? Bạn cần bao nhiêu?
+Five coins. It is a very small car for my baby brother. = Năm đồng xu. Chiếc xe bé xíu cho em trai mình thôi.
+I promise to lend you six! = Mình hứa cho bạn mượn hẳn sáu đồng!
+? What do you plan to buy? = Bạn dự định mua gì?
+I plan to buy a new bike. I hope to find a cheap bike because I don't want to borrow money.
+@ Con heo đất của Mai
+Mai has a small pink pig. It isn't an animal. It is her bank! = Mai có một con heo nhỏ màu hồng. Nó không phải con vật. Nó là ngân hàng của cô bé!
+Every week she puts some coins into it because she plans to buy a guitar. = Tuần nào cô bé cũng bỏ vài đồng xu vào đó vì dự định mua một cây ghi-ta.
+Today Minh wants to borrow some money. "I promise to pay you tomorrow!" = Hôm nay Minh muốn mượn ít tiền. "Mình hứa mai trả bạn!"
+Mai decides to lend him three coins. = Mai quyết định cho cậu mượn ba đồng xu.
+One month later, Minh hasn't paid her yet. "Sorry! I need to find my wallet!" = Một tháng sau, Minh vẫn chưa trả. "Xin lỗi! Mình phải tìm ví đã!"
+On Saturday he comes with three coins and a very big bag. = Thứ Bảy, cậu đến với ba đồng xu và một cái túi rất to.
+In the bag there is a guitar! "It was my brother's, and he wants to give it to you." = Trong túi là một cây ghi-ta! "Đàn của anh mình đấy, anh muốn tặng bạn."
+Mai is very happy. Now she plans to buy a drum for Minh! = Mai vui lắm. Giờ cô bé lại dự định mua một cái trống cho Minh!
+- Mai để dành tiền để mua gì? | Ghi-ta | Trống | Xe đạp | Con heo
+- Minh mượn mấy đồng xu? | Ba | Hai | Năm | Mười
+- Trong cái túi to có gì? | Cây ghi-ta cũ của anh Minh | Cái trống | Rất nhiều tiền xu | Con heo màu hồng
+easy
+I want [to buy] a new phone. = Tôi muốn mua một chiếc điện thoại mới. | buy/buying/to buying
+She decided [to learn] the piano. = Cô ấy đã quyết định học dương cầm. | learn/learning/to learning
+We are planning [to travel] next month. = Chúng tôi đang dự định đi du lịch tháng sau. | travel/traveling/to traveling
+He [hopes] to be a doctor. = Cậu ấy hy vọng sẽ làm bác sĩ. | hope/hoping/is hope
+They agreed [to help] us. = Họ đã đồng ý giúp chúng tôi. | help/helping/to helping
+You don't need [to wait]. = Bạn không cần chờ đâu. | wait/waiting/to waiting
+I decided [not to go] to the party. = Tôi đã quyết định không đi dự tiệc. | not going/don't go/no go
+He promised [to call] me tomorrow. = Anh ấy hứa mai sẽ gọi cho tôi. | call/calling/to calling
+Does she want [to eat] now? = Bây giờ cô ấy có muốn ăn không? | eat/eating/to eating
+mix
+I want [to open] an account. = Tôi muốn mở một tài khoản. | open/opening/to opening
+She decided [to borrow] some money. = Cô ấy đã quyết định vay một ít tiền. | borrow/borrowing/to borrowing
+He agreed [to lend] me his car. = Anh ấy đã đồng ý cho tôi mượn xe. | lend/lending/to lending | He agreed to lend his car to me
+We need [to exchange] some money. = Chúng tôi cần đổi một ít tiền. | exchange/exchanging/to exchanging
+They [hope] to have a loan next week. = Họ hy vọng tuần sau sẽ vay được tiền. | hopes/hoping/are hope
+You don't need [to pay] the bill today. = Hôm nay bạn không cần trả hóa đơn. | pay/paying/to paying
+She promised not [to use] her credit card. = Cô ấy hứa không dùng thẻ tín dụng. | use/using/to using
+I am planning [to withdraw] my savings. = Tôi đang dự định rút tiền tiết kiệm. | withdraw/withdrawing/to withdrawing
+He doesn't want [to sell] his old coins. = Ông ấy không muốn bán mấy đồng xu cũ. | sell/selling/to selling
+talk
+Why are you at the bank? = Sao bạn lại ở ngân hàng?
+I want to open an account. = Mình muốn mở tài khoản.
+Do you need a loan too? = Bạn cũng cần vay tiền à?
+No, I don't want to borrow money. = Không, mình không muốn vay tiền.
+
+# 65
+customer 🙋‍♀️ The customers | are waiting | in front of the shop. = Khách hàng | đang chờ | trước cửa hàng.
+cashier 💁 The cashier | smiled | and gave me a receipt. = Cô thu ngân | mỉm cười | rồi đưa tôi biên lai.
+shopping cart 🛒 Her shopping cart | is so full | that she can't push it. = Xe đẩy của cô ấy | đầy đến nỗi | cô ấy không đẩy nổi.
+receipt 🧾 I can't find | the receipt | for this shirt. = Tôi không tìm thấy | biên lai | của chiếc áo này.
+discount 🏷️ Students | can have | a small discount. = Sinh viên | được | giảm giá một chút.
+refund 💵 He took the shoes | back to the shop | for a refund. = Anh ấy mang đôi giày | trở lại cửa hàng | để lấy lại tiền.
+sale 🛍️ There is | a big sale | at the shoe shop. = Đang có | đợt giảm giá lớn | ở cửa hàng giày.
+brand 👟 My father | always buys | this brand of coffee. = Bố tôi | luôn mua | cà phê hiệu này.
+quality 💎 The shirt was | such good quality | that I bought two. = Chất lượng chiếc áo | tốt đến nỗi | tôi mua hai cái.
+barcode 🔳 The cashier | can't find | the barcode. = Cô thu ngân | không tìm thấy | mã vạch.
+>
+The sale was so good that I bought ten shirts! = Đợt giảm giá hời đến nỗi mình mua mười cái áo!
+Ten? Do you need ten shirts? = Mười cái á? Bạn cần tới mười cái áo sao?
+No, but it was such a big discount! = Không, nhưng giảm giá nhiều quá mà!
+They are so small that your cat can wear them! = Chúng nhỏ đến nỗi con mèo nhà bạn mặc vừa!
+? Do you like shopping at a sale? = Bạn có thích mua sắm lúc giảm giá không?
+Yes, I do. Last month a jacket was so cheap that I bought two. But I always ask for the receipt.
+@ Em gái không có mã vạch
+There is such a big sale at the market that everyone in the city is there. = Chợ giảm giá lớn đến nỗi cả thành phố đều có mặt.
+Nam's mother takes a shopping cart, and his little sister sits in it. = Mẹ Nam lấy một chiếc xe đẩy, và em gái cậu ngồi vào trong.
+The market is so busy that Nam can't find his mother. = Chợ đông đến nỗi Nam không tìm thấy mẹ.
+He looks for her between the shirts, behind the shoes and under a table. = Cậu tìm mẹ giữa mấy hàng áo, sau kệ giày và cả dưới gầm bàn.
+His mother is paying. Her cart is so full that the cashier is tired. = Mẹ đang trả tiền. Xe đẩy đầy đến nỗi cô thu ngân phát mệt.
+"Shirts, milk, a lamp... and a little girl? I can't find her barcode!" = "Áo, sữa, đèn… và một bé gái? Tôi không tìm thấy mã vạch của bé này!"
+Everyone laughs. "She isn't for sale!" says Nam's mother. = Mọi người cười ồ. "Bé này không bán đâu ạ!" mẹ Nam nói.
+"Can we have a refund for her?" Nam asks. = "Mình trả em lại để lấy tiền được không ạ?" Nam hỏi.
+- Vì sao Nam không tìm thấy mẹ? | Vì chợ quá đông | Vì mẹ đã về nhà | Vì trời tối | Vì mẹ ở cửa hàng khác
+- Ai ngồi trong xe đẩy? | Em gái của Nam | Nam | Con chó | Mẹ của Nam
+- Cô thu ngân không tìm thấy thứ gì? | Mã vạch của em bé | Biên lai | Cái đèn | Hộp sữa
+easy
+I was [so] tired that I went to bed early. = Tôi mệt đến nỗi đi ngủ sớm. | such/very/too
+It was [such] a good song that everyone danced. = Bài hát hay đến nỗi ai cũng nhảy. | so/very/too
+The soup is so hot [that] I can't eat it. = Món súp nóng đến nỗi tôi không ăn được. | than/what/which | The soup is so hot I can't eat it
+He is [such] a kind man that everyone loves him. = Ông ấy là người tốt bụng đến nỗi ai cũng yêu quý. | so/very/too
+She is [so] busy that she can't eat lunch. = Cô ấy bận đến nỗi không ăn trưa được. | such/very/too
+It was [such] a long lesson that he slept. = Giờ học dài đến nỗi cậu ấy ngủ luôn. | so/very/too
+The dog is [so] big that I am scared. = Con chó to đến nỗi tôi sợ. | such/very/too
+They were [such] expensive shoes that I didn't buy them. = Đôi giày đắt đến nỗi tôi không mua. | so/very/too
+mix
+The discount was [so] big that I bought two. = Giảm giá nhiều đến nỗi tôi mua hai cái. | such/very/too
+It is [such] a good brand that everyone wants it. = Đó là thương hiệu tốt đến nỗi ai cũng muốn mua. | so/very/too
+The customer was so angry [that] he shouted. = Khách hàng tức giận đến nỗi hét lên. | than/what/which | The customer was so angry he shouted
+The sale was [so] good that the shop was full. = Đợt giảm giá hời đến nỗi cửa hàng chật kín. | such/very/too
+It was [such] good quality that I bought three. = Chất lượng tốt đến nỗi tôi mua ba cái. | so/very/too
+My shopping cart is [so] heavy that I can't push it. = Xe đẩy của tôi nặng đến nỗi tôi không đẩy nổi. | such/very/too
+He is [such] a friendly cashier that we like him. = Anh thu ngân thân thiện đến nỗi chúng tôi rất quý. | so/very/too
+The barcode is so small [that] I can't read it. = Mã vạch nhỏ đến nỗi tôi không đọc được. | than/what/which | The barcode is so small I can't read it
+She was [so] late that she didn't take the receipt. = Cô ấy muộn đến nỗi không lấy biên lai. | such/very/too
+talk
+Why did you buy five bags? = Sao bạn mua tận năm cái túi vậy?
+It was such a big discount that I bought five. = Giảm giá nhiều đến nỗi mình mua năm cái.
+But they are too small for your books! = Nhưng chúng quá nhỏ so với sách của bạn!
+You are right. I will ask for a refund. = Bạn nói đúng. Mình sẽ đi trả để lấy lại tiền.
+
+# 66
+recipe 📖 My grandmother's recipe | is written | in an old notebook. = Công thức của bà tôi | được ghi | trong một quyển vở cũ.
+ingredient 🥕 The ingredients | are cut | and put in a bowl. = Nguyên liệu | được cắt ra | rồi cho vào bát.
+flour 🌾 The flour | is mixed | with eggs and milk. = Bột mì | được trộn | với trứng và sữa.
+pan 🥘 Put some butter | in the pan. = Hãy cho một ít bơ | vào chảo.
+boil ♨️ The potatoes | are boiled | for ten minutes. = Khoai tây | được luộc | trong mười phút.
+fry 🍤 He fried | an egg | for his daughter. = Anh ấy đã chiên | một quả trứng | cho con gái.
+bake 🥧 This bread | is baked | every morning. = Bánh mì này | được nướng | vào mỗi sáng.
+mix 🥣 Mix the flour | with some sugar. = Hãy trộn bột mì | với một ít đường.
+slice 🔪 Can you slice | the carrots, | please? = Bạn thái lát | cà rốt | giúp tôi được không?
+stir 🥄 Stir the soup | with a big spoon. = Hãy khuấy món súp | bằng một cái muỗng to.
+>
+How is this cake made? = Cái bánh này được làm thế nào vậy?
+Flour is mixed with eggs, milk and sugar. = Bột mì được trộn với trứng, sữa và đường.
+And is it baked or fried? = Rồi nướng hay chiên?
+I don't know. I bought it at the shop! = Mình không biết. Mình mua ở cửa hàng mà!
+? What is cooked in your kitchen every day? = Ngày nào nhà bạn cũng nấu món gì?
+Rice and soup are cooked every day. The vegetables are washed by me, and the meat is sliced by my father.
+@ Món phở của bà
+In Minh's family, noodles are always made by his grandmother. = Ở nhà Minh, món phở lúc nào cũng do bà nấu.
+Every Sunday the beef is washed, and the onions are sliced. = Chủ nhật nào cũng vậy, thịt bò được rửa sạch, hành tây được thái lát.
+The soup is boiled for five hours and stirred with a long spoon. = Nước dùng được ninh suốt năm tiếng và khuấy bằng một cái muỗng dài.
+"What is the most important ingredient?" Minh asks. "It is not written in the recipe," she whispers. = "Nguyên liệu quan trọng nhất là gì ạ?" Minh hỏi. "Nó không được ghi trong công thức đâu," bà thì thầm.
+Today she is at the market, so Minh decides to cook. = Hôm nay bà đi chợ nên Minh quyết định nấu.
+The ingredients are fresh, and every page of the recipe is followed. = Nguyên liệu tươi ngon, và trang công thức nào cũng được làm theo.
+But his soup isn't as good as his grandmother's! = Nhưng nước dùng của cậu không ngon bằng của bà!
+She comes home and smiles. "Noodles aren't made in ten minutes. They are made with time and love!" = Bà về nhà và mỉm cười. "Phở không nấu trong mười phút được đâu. Phở được nấu bằng thời gian và tình thương!"
+- Nước dùng của bà được ninh trong bao lâu? | Năm tiếng | Mười phút | Một tiếng | Hai ngày
+- Vì sao hôm nay Minh tự nấu? | Vì bà đi chợ | Vì bà bị ốm | Vì mẹ bảo cậu nấu | Vì hôm nay là sinh nhật bà
+- Điều gì không được ghi trong công thức? | Thời gian và tình thương | Muối | Hành tây | Thịt bò
+easy
+English is [spoken] in this shop. = Tiếng Anh được dùng ở cửa hàng này. | speak/spoke/speaking
+This room is [cleaned] every day. = Căn phòng này được dọn mỗi ngày. | clean/cleans/cleaning
+The cakes [are] made by my mother. = Mấy cái bánh đó do mẹ tôi làm. | is/do/have
+Milk is [sold] at the market. = Sữa được bán ở chợ. | sell/sells/selling
+The windows are not [opened] at night. = Cửa sổ không được mở vào ban đêm. | open/opens/opening | The windows are not open at night
+Is this hat [made] by hand? = Cái mũ này được làm bằng tay à? | make/makes/making
+These songs [are] loved by children. = Những bài hát này được trẻ em yêu thích. | is/do/have
+It is [written] in English. = Nó được viết bằng tiếng Anh. | write/wrote/writing
+This car is not [used] now. = Chiếc xe này bây giờ không được dùng nữa. | use/uses/using
+mix
+The flour is [mixed] with sugar. = Bột mì được trộn với đường. | mix/mixes/mixing
+The potatoes are not [boiled] in this recipe. = Trong công thức này, khoai tây không được luộc. | boil/boils/boiling
+The cakes are [baked] in a big oven. = Bánh được nướng trong cái lò lớn. | bake/bakes/baking
+The fish is [fried] in a hot pan. = Cá được chiên trong chảo nóng. | fry/fries/frying
+The tomatoes [are] sliced with a small knife. = Cà chua được thái lát bằng con dao nhỏ. | is/do/have
+The soup is [stirred] with a big spoon. = Món súp được khuấy bằng cái muỗng to. | stir/stirs/stirring
+The ingredients are [washed] and put in a bowl. = Nguyên liệu được rửa sạch rồi cho vào bát. | wash/washes/washing
+It is [made] with flour and eggs. = Nó được làm từ bột mì và trứng. | make/makes/making
+The recipe is not [written] in English. = Công thức không được viết bằng tiếng Anh. | write/wrote/writing
+talk
+How is this soup made? = Món súp này được nấu thế nào vậy?
+The vegetables are sliced and boiled with beef. = Rau củ được thái lát rồi nấu với thịt bò.
+Is it stirred a lot? = Có phải khuấy nhiều không?
+No, but it is boiled for two hours. = Không, nhưng phải ninh hai tiếng.
+
+# 67
+menu 📋 Can I look at | the menu, | please? = Cho tôi xem | thực đơn | được không?
+order 📝 We ordered | two pizzas | and a salad. = Chúng tôi đã gọi | hai cái bánh pizza | và một đĩa rau trộn.
+chef 👨‍🍳 The chef | enjoys cooking | for children. = Người đầu bếp | thích nấu ăn | cho trẻ em.
+dessert 🍮 I had | ice cream | for dessert. = Tôi đã ăn | kem | để tráng miệng.
+tip 💵 They left | a small tip | for the waiter. = Họ để lại | một ít tiền boa | cho người phục vụ.
+napkin 🧻 Clean your mouth | with a napkin. = Hãy lau miệng | bằng khăn ăn.
+spicy 🌶️ This soup | is too spicy | for me. = Món súp này | quá cay | so với tôi.
+sour 🍋 The lemon | is so sour | that the baby is crying. = Quả chanh | chua đến nỗi | em bé khóc.
+sweet 🍬 My grandfather | avoids drinking | sweet tea. = Ông tôi | tránh uống | trà ngọt.
+delicious 😋 The noodles | are delicious | and cheap. = Món phở | vừa ngon | vừa rẻ.
+>
+Do you mind waiting for ten minutes? = Anh chờ mười phút được không ạ?
+No, I don't. I enjoy reading the menu. = Được chứ. Tôi thích đọc thực đơn mà.
+Would you like to order now? = Bây giờ anh gọi món chưa ạ?
+Not yet! It is so long that I haven't finished reading it! = Chưa! Nó dài đến nỗi tôi vẫn chưa đọc xong!
+? What do you enjoy eating? = Bạn thích ăn món gì?
+I enjoy eating spicy noodles and sweet fruit. I avoid eating sour soup.
+@ Nhà hàng của Tom
+Tom enjoys cooking, and today his family is eating at Tom's Restaurant. It is his kitchen! = Tom thích nấu ăn, và hôm nay cả nhà ăn ở Nhà hàng Tom. Thật ra đó là căn bếp nhà cậu!
+His sister is the waiter. "Do you mind waiting? The chef is busy." = Em gái cậu làm phục vụ. "Quý khách chờ một chút nhé? Đầu bếp đang bận."
+On the menu there is spicy soup, sour salad and chicken. = Trong thực đơn có súp cay, rau trộn chua và gà.
+"I avoid eating spicy soup," says his mother, so she orders the chicken. = "Mẹ tránh ăn súp cay," mẹ nói, nên mẹ gọi món gà.
+The soup is so spicy that his father keeps drinking water. = Món súp cay đến nỗi bố cứ uống nước liên tục.
+And the chicken is as sweet as a cake! Tom put sugar on it, not salt. = Còn món gà thì ngọt như bánh! Tom đã rắc đường chứ không phải muối.
+But they keep smiling because Tom worked very hard. = Nhưng cả nhà vẫn mỉm cười vì Tom đã rất cố gắng.
+Tom's father leaves a big tip: a ticket for a cooking lesson! = Bố để lại một khoản "tiền boa" lớn: tấm vé học nấu ăn!
+- Nhà hàng của Tom ở đâu? | Trong bếp nhà Tom | Ở chợ | Trong khách sạn | Ở trường
+- Vì sao món gà lại ngọt? | Vì Tom rắc đường thay vì muối | Vì Tom cho thêm bánh | Vì gà nấu với trái cây | Vì mẹ thích ăn ngọt
+- Bố để lại gì cho Tom? | Vé học nấu ăn | Tiền | Thực đơn mới | Cái chảo
+easy
+I enjoy [swimming] in the sea. = Tôi thích bơi ở biển. | swim/to swim/swims
+Have you finished [eating]? = Bạn ăn xong chưa? | eat/to eat/eaten
+Do you mind [opening] the window? = Bạn mở cửa sổ giúp tôi được không? | open/to open/opens
+She avoids [drinking] coffee at night. = Cô ấy tránh uống cà phê vào ban đêm. | drink/to drink/drinks
+He kept [talking] in the library. = Anh ấy cứ nói chuyện trong thư viện. | talk/to talk/talks
+She left without [saying] goodbye. = Cô ấy đi mà không chào tạm biệt. | say/to say/said
+We don't enjoy [waiting] for buses. = Chúng tôi không thích chờ xe buýt. | wait/to wait/waits
+They haven't finished [cleaning] the kitchen. = Họ chưa dọn bếp xong. | clean/to clean/cleans
+mix
+We enjoy [eating] spicy noodles. = Chúng tôi thích ăn mì cay. | eat/to eat/eats
+They went home without [leaving] a tip. = Họ ra về mà không để lại tiền boa. | leave/to leave/left
+Do you mind [ordering] for me? = Bạn gọi món giúp tôi được không? | order/to order/orders
+I haven't finished [reading] the menu. = Tôi chưa đọc xong thực đơn. | read/to read/reads
+The chef enjoys [cooking] sweet desserts. = Người đầu bếp thích nấu món tráng miệng ngọt. | cook/to cook/cooks
+She doesn't mind [eating] sour fruit. = Cô ấy không ngại ăn trái cây chua. | eat/to eat/eats
+My father avoids [eating] sweet cakes. = Bố tôi tránh ăn bánh ngọt. | eat/to eat/eaten
+The soup is so delicious that he keeps [eating]. = Món súp ngon đến nỗi anh ấy cứ ăn mãi. | eat/to eat/eaten
+Don't eat noodles without [using] a napkin. = Đừng ăn mì mà không dùng khăn ăn. | use/to use/uses
+talk
+Do you enjoy eating spicy soup? = Bạn có thích ăn súp cay không?
+Yes, but I avoid eating sour soup. = Có, nhưng mình tránh ăn súp chua.
+Do you mind waiting for the chef? = Bạn chờ đầu bếp một chút được không?
+No, I don't. I enjoy looking at the menu. = Được chứ. Mình thích xem thực đơn mà.
+
+# 68
+flight 🛫 Our flight | leaves | at nine o'clock. = Chuyến bay của chúng tôi | khởi hành | lúc chín giờ.
+boarding pass 🎫 Hold your boarding pass | in your hand. = Hãy cầm thẻ lên máy bay | trên tay.
+gate 🚪 Wait | at gate five | until I arrive. = Hãy chờ | ở cổng số năm | cho đến khi tôi tới.
+luggage 🧳 Their luggage | is too heavy. = Hành lý của họ | quá nặng.
+customs 🛃 The customs officer | looked into | my bag. = Nhân viên hải quan | đã nhìn vào | túi của tôi.
+runway 🛬 The plane | is waiting | on the runway. = Máy bay | đang chờ | trên đường băng.
+departure 🕒 We have to arrive | two hours | before departure. = Chúng ta phải đến | hai tiếng | trước giờ khởi hành.
+arrival 🙌 After his arrival, | he called | his wife. = Sau khi đến nơi, | anh ấy đã gọi | cho vợ.
+delay ⏱️ There is | a three-hour delay, | so we have to wait. = Chuyến bay | trễ ba tiếng | nên chúng tôi phải chờ.
+seat belt 💺 Please wear | your seat belt | until the plane stops. = Vui lòng đeo | dây an toàn | cho đến khi máy bay dừng.
+>
+I will call you when I arrive. = Đến nơi mình sẽ gọi cho bạn.
+Do you have your boarding pass and your passport? = Bạn có thẻ lên máy bay với hộ chiếu chưa?
+Yes, they are in my suitcase. = Có, trong va li của mình.
+But your suitcase is already on the plane! = Nhưng va li của bạn lên máy bay mất rồi!
+? What will you do when you arrive home? = Về đến nhà bạn sẽ làm gì?
+I will wash my hands when I arrive home. After I eat dinner, I will do my homework.
+@ Chuyến bay đầu tiên của bà
+Lan's grandmother has never been on a plane. Today she is flying to the south with Lan. = Bà của Lan chưa bao giờ đi máy bay. Hôm nay bà bay vào miền nam cùng Lan.
+"Hold your boarding pass until we go through the gate," says Lan. = "Bà cầm thẻ lên máy bay cho đến khi mình qua cổng nhé," Lan nói.
+There is a delay, so they wait for two hours, and her grandmother talks to everyone. = Chuyến bay bị trễ nên hai bà cháu chờ hai tiếng, và bà bắt chuyện với tất cả mọi người.
+On the plane she holds Lan's hand. "Will you tell me when we are in the sky?" = Trên máy bay, bà nắm tay Lan. "Khi nào lên tới trời thì bảo bà nhé?"
+The plane goes fast on the runway, and her grandmother closes her eyes. = Máy bay chạy nhanh trên đường băng, và bà nhắm mắt lại.
+"I won't open them until we arrive!" = "Bà sẽ không mở mắt cho đến khi tới nơi đâu!"
+After ten minutes she opens one eye. "Look! The clouds are under us!" = Mười phút sau, bà hé một mắt. "Nhìn kìa! Mây ở dưới mình kìa!"
+When they arrive, her grandmother asks, "When is the next flight?" = Khi đến nơi, bà hỏi: "Bao giờ có chuyến bay tiếp theo hả cháu?"
+- Hai bà cháu phải chờ bao lâu? | Hai tiếng | Mười phút | Hai ngày | Một tiếng
+- Khi máy bay chạy trên đường băng, bà làm gì? | Nhắm mắt | Hát | Ngủ | Chụp ảnh
+- Cuối cùng bà thấy đi máy bay thế nào? | Rất thích, muốn bay tiếp | Rất sợ, không đi nữa | Chán và buồn ngủ | Quá đắt tiền
+easy
+I will call you when I [arrive]. = Tôi sẽ gọi cho bạn khi tôi đến nơi. | will arrive/arrived/arriving
+Wash your hands [before] you eat. = Hãy rửa tay trước khi bạn ăn. | after/until/but
+We will wait until the rain [stops]. = Chúng tôi sẽ chờ cho đến khi mưa tạnh. | will stop/stop/stopping
+She will help you [after] she finishes lunch. = Cô ấy sẽ giúp bạn sau khi cô ấy ăn trưa xong. | before/until/but
+When he [comes], we will eat. = Khi anh ấy đến, chúng ta sẽ ăn. | will come/come/coming
+I will not sleep until you [call] me. = Tôi sẽ không ngủ cho đến khi bạn gọi cho tôi. | will call/calls/calling
+Turn off the lamp [before] you go to bed. = Hãy tắt đèn trước khi bạn đi ngủ. | after/until/but
+I will tell you as soon as I [know]. = Tôi sẽ nói với bạn ngay khi tôi biết. | will know/knows/knowing
+They will buy a car when they [have] enough money. = Họ sẽ mua ô tô khi họ có đủ tiền. | will have/has/having
+mix
+We will call you when our flight [arrives]. = Chúng tôi sẽ gọi cho bạn khi chuyến bay của chúng tôi đến. | will arrive/arrive/arriving
+We will eat before we [go] to the gate. = Chúng ta sẽ ăn trước khi chúng ta ra cổng. | will go/goes/going
+Wait until your luggage [comes]. = Hãy chờ cho đến khi hành lý của bạn ra. | will come/come/coming
+Don't open your seat belt [until] the plane stops. = Đừng mở dây an toàn cho đến khi máy bay dừng. | after/because/so
+Take your boarding pass [before] you go through customs. = Hãy cầm thẻ lên máy bay trước khi bạn qua hải quan. | after/until/but
+They will clean the runway [before] the plane arrives. = Họ sẽ dọn đường băng trước khi máy bay đến. | after/until/but
+She will not call us until she [goes] through customs. = Cô ấy sẽ không gọi cho chúng tôi cho đến khi cô ấy qua hải quan. | will go/go/going
+There is a delay. I will read until they [call] us. = Chuyến bay bị trễ. Tôi sẽ đọc sách cho đến khi họ gọi chúng ta. | will call/calls/calling
+We will be happy when our flight [leaves]. = Chúng tôi sẽ vui khi chuyến bay của chúng tôi khởi hành. | will leave/leave/leaving
+talk
+Where will you wait for me? = Bạn sẽ chờ mình ở đâu?
+I will wait at the gate until you come. = Mình sẽ chờ ở cổng cho đến khi bạn tới.
+And what will you do after the flight? = Thế sau chuyến bay bạn sẽ làm gì?
+I will call you when I have my luggage. = Lấy được hành lý mình sẽ gọi cho bạn.
+
+# 69
+reception 🛎️ There isn't | anyone | at the reception desk. = Không có | ai | ở quầy lễ tân.
+lobby 🛋️ Do you know | where the lobby is? = Bạn có biết | sảnh ở đâu không?
+elevator 🛗 The elevator | has stopped, | so we took the stairs. = Thang máy | đã ngừng chạy | nên chúng tôi đi cầu thang bộ.
+suite 👑 The suite | has two bathrooms | and a big living room. = Phòng hạng sang | có hai phòng tắm | và một phòng khách lớn.
+housekeeper 🧹 The housekeeper | cleans our room | every morning. = Nhân viên dọn phòng | dọn phòng chúng tôi | mỗi sáng.
+blanket 🛏️ It is cold. | Could we have | a blanket? = Trời lạnh quá. | Cho chúng tôi xin | một cái chăn được không?
+pillow 💤 This pillow | is as hard as | a book. = Cái gối này | cứng như | quyển sách.
+view 🌅 Our room | has a beautiful view | of the sea. = Phòng chúng tôi | có quang cảnh đẹp | nhìn ra biển.
+check in 🗝️ We checked in | at three o'clock. = Chúng tôi đã nhận phòng | lúc ba giờ.
+check out 👋 Could you tell me | when we have to check out? = Cô cho tôi hỏi | khi nào chúng tôi phải trả phòng?
+>
+Could you tell me what time breakfast is? = Cô cho tôi hỏi bữa sáng lúc mấy giờ?
+It is at seven o'clock, in the lobby. = Lúc bảy giờ, ở sảnh ạ.
+And do you know where my wife is? = Thế cô có biết vợ tôi ở đâu không?
+Yes, she checked out an hour ago! = Có ạ, chị ấy trả phòng cách đây một tiếng rồi!
+? Could you tell me where the post office is? = Bạn cho mình hỏi bưu điện ở đâu được không?
+Yes, it is next to the museum. Do you know where the museum is? I can go with you.
+@ Tiếng nhạc trong phòng tắm
+Nam's family checks in at a big hotel near the sea. = Gia đình Nam nhận phòng ở một khách sạn lớn gần biển.
+"Could you tell me where our room is?" his father asks at reception. "It is on floor ten." = "Cô cho tôi hỏi phòng chúng tôi ở đâu?" bố hỏi ở quầy lễ tân. "Ở tầng mười ạ."
+The elevator is full, so they climb the stairs with four suitcases! = Thang máy đầy người nên cả nhà leo cầu thang bộ với bốn cái va li!
+The room has big pillows, warm blankets and a beautiful view of the beach. = Phòng có gối to, chăn ấm và khung cảnh bãi biển tuyệt đẹp.
+At night Nam can't sleep. "Do you know who is playing music in our bathroom?" he whispers. = Ban đêm Nam không ngủ được. "Bố có biết ai đang bật nhạc trong phòng tắm mình không?" cậu thì thầm.
+His father opens the door. There is a phone between the towels! = Bố mở cửa. Có một chiếc điện thoại nằm giữa mấy cái khăn tắm!
+In the morning the housekeeper comes. "Do you know where my phone is?" = Buổi sáng, cô dọn phòng đến. "Nhà mình có biết điện thoại của tôi ở đâu không ạ?"
+"Yes," says Nam. "It played music for me until three o'clock!" = "Dạ có," Nam nói. "Nó bật nhạc cho cháu nghe tới tận ba giờ sáng!"
+- Vì sao cả nhà phải leo cầu thang bộ? | Vì thang máy đầy người | Vì thang máy bị hỏng | Vì phòng ở tầng hai | Vì bố thích đi bộ
+- Thứ gì phát ra tiếng nhạc trong phòng tắm? | Điện thoại của cô dọn phòng | Máy tính của bố | Đồng hồ của Nam | Vòi nước
+- Vì sao Nam không ngủ được? | Vì nhạc kêu tới ba giờ sáng | Vì trời quá nóng | Vì gối quá cứng | Vì cậu đói bụng
+easy
+Do you know where [he is]? = Bạn có biết anh ấy ở đâu không? | is he/he are/does he
+Could you tell me what time [it is]? = Bạn cho tôi hỏi mấy giờ rồi? | is it/it are/does it
+I don't know [what] her name is. = Tôi không biết tên cô ấy là gì. | who/where/when
+Do you know what time the bank [opens]? = Bạn có biết mấy giờ ngân hàng mở cửa không? | open/does open/opening
+I want to know [if] she is at home. = Tôi muốn biết cô ấy có ở nhà không. | what/does/who
+Could you tell me where the station [is]? = Bạn cho tôi hỏi nhà ga ở đâu? | are/does/do
+Do you know why she [is crying]? = Bạn có biết vì sao cô ấy đang khóc không? | crying/does cry/are crying
+I don't know if they [like] coffee. = Tôi không biết họ có thích cà phê không. | likes/are like/liking
+Do you know [who] that man is? = Bạn có biết người đàn ông đó là ai không? | what/where/when
+mix
+Could you tell me where [the lobby is]? = Bạn cho tôi hỏi sảnh ở đâu? | is the lobby/the lobby are/does the lobby
+Do you know where [the elevator is]? = Bạn có biết thang máy ở đâu không? | is the elevator/the elevator are/does the elevator
+Could you tell me what time [we check out]? = Bạn cho tôi hỏi mấy giờ chúng tôi trả phòng? | do we check out/we checks out/we checking out
+I want to know [if] the suite has a view. = Tôi muốn biết phòng hạng sang có cảnh đẹp không. | what/does/who
+Do you know if the housekeeper [is] in our room? = Bạn có biết cô dọn phòng có ở trong phòng mình không? | are/does/do
+I don't know where [my pillow is]. = Tôi không biết gối của tôi ở đâu. | is my pillow/my pillow are/does my pillow
+Do you know how [we can] check in? = Bạn có biết chúng ta nhận phòng thế nào không? | can we/we are/do we can
+She is asking [if] we need a blanket. = Cô ấy đang hỏi chúng ta có cần chăn không. | what/does/who
+I don't know [who] is at reception. = Tôi không biết ai đang ở quầy lễ tân. | what/where/when
+talk
+Good evening! Have you checked in yet? = Chào buổi tối! Anh đã nhận phòng chưa ạ?
+No. Do you know where the reception desk is? = Chưa. Cô có biết quầy lễ tân ở đâu không?
+It is in the lobby, next to the elevator. = Ở sảnh, cạnh thang máy ạ.
+And could you tell me what time breakfast is? = Cô cho tôi hỏi thêm bữa sáng lúc mấy giờ?
+
+# 70
+broom 🧹 The broom | is behind | the kitchen door. = Cái chổi | ở sau | cửa bếp.
+vacuum cleaner 🌀 Our cat | is scared of | the vacuum cleaner. = Con mèo nhà tôi | sợ | máy hút bụi.
+washing machine 🧺 The washing machine | was working | all night. = Máy giặt | đã chạy | suốt cả đêm.
+laundry 👚 My mother | was doing | the laundry at that time. = Lúc đó | mẹ tôi | đang giặt đồ.
+iron 🔥 Don't touch | the iron! | It is very hot. = Đừng chạm vào | bàn ủi! | Nó nóng lắm.
+trash 🗑️ Please take out | the trash. = Làm ơn mang | rác đi đổ.
+sweep 🍂 He was sweeping | the garden | at seven o'clock. = Lúc bảy giờ | anh ấy đang quét | khu vườn.
+mop 🪣 She mops | the kitchen floor | every day. = Ngày nào | cô ấy cũng lau | sàn bếp.
+fold 👕 Can you fold | these shirts, | please? = Bạn gấp | mấy chiếc áo này | giúp tôi nhé?
+repair 🔧 My father | was repairing | the roof yesterday afternoon. = Chiều hôm qua | bố tôi | sửa mái nhà.
+>
+What were you doing at eight o'clock last night? = Tám giờ tối qua bạn đang làm gì?
+I was sweeping the floor. And you? = Mình đang quét nhà. Còn bạn?
+I was watching a movie. My brother was doing the laundry. = Mình đang xem phim. Anh mình thì đang giặt đồ.
+You are so lazy that your brother does all the work! = Bạn lười đến nỗi anh bạn phải làm hết mọi việc!
+? What were you doing at seven o'clock last night? = Bảy giờ tối qua bạn đang làm gì?
+I was having dinner with my family. My father was talking, and my sister was laughing.
+@ Ai đã ăn cái bánh?
+At three o'clock yesterday, someone ate grandmother's cake. = Ba giờ chiều hôm qua, có ai đó đã ăn mất cái bánh của bà.
+"What were you doing at three o'clock?" she asks everyone. = "Lúc ba giờ mọi người đang làm gì?" bà hỏi cả nhà.
+"I was repairing my bike in the garden," says Nam. His hands are very dirty. = "Cháu đang sửa xe đạp ngoài vườn," Nam nói. Tay cậu lấm lem.
+"I was folding the laundry," says his mother. There are ten shirts on the bed. = "Con đang gấp quần áo," mẹ nói. Trên giường có mười cái áo.
+"I was sweeping the stairs," says his sister with a broom in her hand. = "Cháu đang quét cầu thang," em gái nói, tay cầm cây chổi.
+His father doesn't say anything, but there is sugar on his tie! = Bố chẳng nói gì, nhưng trên cà vạt của bố có dính đường!
+"I was working," he says. "And I was eating," he whispers. = "Con đang làm việc," bố nói. "Và đang ăn," bố thì thầm.
+Now his father is mopping all the floors, and his grandmother is baking a new cake. = Giờ thì bố đang lau tất cả các sàn nhà, còn bà đang nướng một chiếc bánh mới.
+- Lúc ba giờ Nam đang làm gì? | Sửa xe đạp | Gấp quần áo | Quét cầu thang | Ăn bánh
+- Điều gì làm lộ ra người ăn bánh? | Đường dính trên cà vạt | Bàn tay lấm lem | Cây chổi | Mười cái áo trên giường
+- Cuối cùng bố phải làm gì? | Lau sàn nhà | Nướng bánh | Gấp quần áo | Sửa xe đạp
+easy
+I was [sleeping] at ten o'clock. = Lúc mười giờ tôi đang ngủ. | sleep/slept/sleeps
+They [were] playing football at that time. = Lúc đó họ đang chơi bóng đá. | was/are/did
+She [was] cooking at six o'clock. = Lúc sáu giờ cô ấy đang nấu ăn. | were/is/did
+What were you [doing] at that time? = Lúc đó bạn đang làm gì? | do/did/done
+It [was] raining all day yesterday. = Hôm qua trời mưa suốt cả ngày. | were/is/did
+We were not [watching] the movie. = Lúc đó chúng tôi không xem phim. | watch/watched/watches
+Were they [waiting] for the bus? = Lúc đó họ đang chờ xe buýt à? | wait/waited/waits
+He wasn't [listening] to me. = Lúc đó cậu ấy không nghe tôi nói. | listen/listened/listens
+mix
+She was [folding] the laundry at seven o'clock. = Lúc bảy giờ cô ấy đang gấp quần áo. | fold/folded/folds
+My father was [repairing] the washing machine. = Lúc đó bố tôi đang sửa máy giặt. | repair/repaired/repairs
+I [was] sweeping the floor at that time. = Lúc đó tôi đang quét nhà. | were/am/did
+They were [mopping] the stairs all morning. = Họ lau cầu thang suốt cả buổi sáng. | mop/mopped/mops
+The boys [were] taking out the trash. = Lúc đó mấy cậu bé đang mang rác đi đổ. | was/are/did
+He wasn't [using] the iron yesterday evening. = Tối hôm qua anh ấy không dùng bàn ủi. | use/used/uses
+What [were] you doing with my broom? = Lúc đó bạn làm gì với cây chổi của tôi vậy? | was/are/did
+The vacuum cleaner was not [working] yesterday. = Hôm qua máy hút bụi không chạy. | work/worked/works
+We weren't [doing] the laundry at that time. = Lúc đó chúng tôi không giặt đồ. | do/did/done
+talk
+What were you doing all morning? = Suốt buổi sáng bạn làm gì vậy?
+I was sweeping and mopping the floor. = Mình quét và lau nhà.
+And your brother? = Còn anh bạn?
+He was repairing the vacuum cleaner. = Anh ấy sửa máy hút bụi.

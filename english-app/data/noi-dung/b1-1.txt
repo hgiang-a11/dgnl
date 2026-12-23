@@ -1,0 +1,441 @@
+// B1, bài 56–63
+# 56
+honest 😇 My father | is | an honest man. = Bố tôi | là | một người trung thực.
+lazy 🦥 The cat | is too lazy | to catch mice. = Con mèo | quá lười | để bắt chuột.
+shy 🙈 Lan is shy, | so she doesn't | talk a lot. = Lan nhút nhát | nên cô bé | không nói nhiều.
+brave 🦸 The brave girl | didn't cry | at the dentist. = Cô bé dũng cảm | không khóc | ở chỗ nha sĩ.
+polite 🙇 It is polite | to say "please". = Nói "làm ơn" | là lịch sự.
+rude 😤 It is rude | to shout | at a waiter. = Quát | người phục vụ | là thô lỗ.
+patient ⏳ Our teacher | is always patient | with us. = Cô giáo | luôn kiên nhẫn | với chúng tôi.
+friendly 👋 My neighbors | are very friendly. = Hàng xóm của tôi | rất thân thiện.
+selfish 😒 Don't be selfish! | Give your brother | some cake. = Đừng ích kỷ! | Cho em con | ít bánh đi.
+generous 🤲 My grandfather | is generous | with his money. = Ông tôi | rất hào phóng | về tiền bạc.
+>
+Why didn't you say hello to Mai? = Sao bạn không chào Mai?
+It is hard for me to talk first. I am too shy. = Mình khó mở lời trước lắm. Mình nhát quá.
+But it is important to be friendly! = Nhưng thân thiện là điều quan trọng mà!
+I know. Tomorrow I will be brave and say hello. = Mình biết. Mai mình sẽ dũng cảm chào bạn ấy.
+? Is it important to be polite? = Lịch sự có quan trọng không?
+Yes, it is important to be polite. It is good to say "thank you", and it is rude to shout.
+@ Cô bạn mới
+There is a new girl in Nam's classroom. She sits next to the window, and she never talks. = Lớp Nam có một bạn gái mới. Cô bé ngồi cạnh cửa sổ và chẳng bao giờ nói chuyện.
+It is hard to be friendly to her because she doesn't smile. = Khó mà thân thiện với cô bé vì cô bé không cười.
+"She is rude," Tom whispers. "It is polite to say hello!" = "Bạn ấy bất lịch sự," Tom thì thầm. "Chào hỏi mới là lịch sự chứ!"
+But Nam is patient. He smiles at her every morning. = Nhưng Nam kiên nhẫn. Sáng nào cậu cũng mỉm cười với cô bé.
+On Friday she doesn't have any lunch, so Nam gives her his sandwich. = Thứ Sáu cô bé không có bữa trưa nên Nam cho cô bé cái bánh mì kẹp của mình.
+"It is very generous of you," she says. "I am not rude. I am shy." = "Bạn hào phóng quá," cô bé nói. "Mình không bất lịch sự đâu. Mình nhát thôi."
+On Monday the girl gives Nam a big chocolate cake, and she smiles at everyone. = Thứ Hai, cô bé tặng Nam một chiếc bánh sô-cô-la to và mỉm cười với mọi người.
+Tom wants some cake too, but it is hard for him to say sorry! = Tom cũng muốn ăn bánh, nhưng cậu khó mở lời xin lỗi quá!
+- Vì sao cô bạn mới không nói chuyện? | Vì cô bé nhút nhát | Vì cô bé thô lỗ | Vì cô bé bị ốm | Vì cô bé giận Nam
+- Thứ Sáu Nam cho cô bé thứ gì? | Bánh mì kẹp | Bánh sô-cô-la | Quyển sách | Tấm thiệp
+- Tom thấy khó làm việc gì? | Nói lời xin lỗi | Ăn hết bánh | Dậy sớm | Làm bài tập
+easy
+It is hard [to learn] math. = Học toán thì khó. | learn/to learning/for learn
+It is important [to drink] water. = Uống nước là việc quan trọng. | drink/to drinking/for drink
+It is good [for] children to walk to school. = Trẻ em đi bộ đến trường thì tốt. | to/at/with
+It isn't expensive [to eat] there. = Ăn ở đó không đắt. | eat/to eating/for eat
+It is nice [to meet] you. = Rất vui được gặp bạn. | meet/to meeting/for meet
+It is too late [to call] her now. = Bây giờ gọi cho cô ấy thì muộn quá rồi. | call/to calling/for call
+Is it hard [to ride] a bike? = Đi xe đạp có khó không? | ride/to riding/for ride
+It is hard [for] me to get up early. = Dậy sớm đối với tôi rất khó. | to/at/with
+mix
+It is polite [to say] good morning. = Chào buổi sáng là lịch sự. | say/to saying/for say
+It is rude [to whisper] in the classroom. = Thì thầm trong lớp là bất lịch sự. | whisper/to whispering/for whisper
+It is important [to be] patient with children. = Kiên nhẫn với trẻ em là điều quan trọng. | be/to being/for be
+It isn't hard [to be] friendly. = Thân thiện không khó. | be/to being/for be
+It is selfish not [to help] your mother. = Không giúp mẹ là ích kỷ. | help/to helping/for help
+It is hard [for] shy people to talk first. = Người nhút nhát khó mà nói trước. | to/at/with
+It is generous of you [to pay] for us. = Bạn trả tiền cho chúng tôi thật hào phóng. | pay/to paying/for pay
+It was brave of her [to climb] the wall. = Cô ấy trèo lên bức tường thật dũng cảm. | climb/to climbing/for climb
+He is too lazy [to clean] his room. = Cậu ấy quá lười để dọn phòng. | clean/to cleaning/for clean
+talk
+Do you know the new boy? = Bạn có biết cậu bạn mới không?
+Yes, but it is hard to talk to him. = Có, nhưng khó nói chuyện với cậu ấy lắm.
+Is he rude? = Cậu ấy thô lỗ à?
+No, he is shy. It is important to be patient. = Không, cậu ấy nhát thôi. Quan trọng là phải kiên nhẫn.
+
+# 57
+excited 🤩 The children | are excited | because it is Christmas. = Bọn trẻ | háo hức | vì là lễ Giáng sinh.
+worried 😟 My mother | is worried | because I am late. = Mẹ tôi | lo lắng | vì tôi về muộn.
+nervous 😬 I am always | nervous | in an exam. = Tôi luôn | hồi hộp | trong phòng thi.
+proud 😌 My father | is proud | of me. = Bố tôi | tự hào | về tôi.
+surprised 😲 We were | surprised | by the news. = Chúng tôi đã | ngạc nhiên | vì tin đó.
+disappointed 😞 He is disappointed | because our team | played badly. = Anh ấy thất vọng | vì đội chúng tôi | chơi dở.
+jealous 😾 My dog | is jealous | of the new cat. = Con chó của tôi | ghen tị | với con mèo mới.
+lonely 🧍 The old man | is lonely, | so he has a dog. = Ông cụ | cô đơn | nên ông nuôi một con chó.
+embarrassed 😳 I was embarrassed | because I didn't know | her name. = Tôi ngượng | vì tôi không biết | tên cô ấy.
+confused 😕 The tourist | is confused | by the map. = Vị khách du lịch | bối rối | vì tấm bản đồ.
+>
+You look worried. Is it the exam? = Trông bạn lo lắng thế. Vì kỳ thi à?
+Yes, I am very nervous. The last test was confusing. = Ừ, mình hồi hộp lắm. Bài kiểm tra lần trước rối quá.
+I have some exciting news. There isn't an exam today! = Mình có tin vui đây. Hôm nay không thi!
+Now I am surprised, and I am very happy! = Bất ngờ quá, mà mình vui lắm!
+? When are you nervous? = Khi nào bạn thấy hồi hộp?
+I am nervous in an exam. I am excited at Christmas, and I am bored in long lessons.
+@ Trận đấu của Nam
+Nam is excited. Today his team has a big football game. = Nam háo hức. Hôm nay đội cậu có một trận bóng đá lớn.
+His father, his mother and his grandmother are at the stadium. They are very proud of him. = Bố, mẹ và bà đều có mặt ở sân vận động. Cả nhà rất tự hào về cậu.
+But Nam is nervous too. The players on the red team are tall and fast. = Nhưng Nam cũng hồi hộp. Các cầu thủ đội áo đỏ vừa cao vừa nhanh.
+The first hour is boring. There are no goals, and his grandmother is tired. = Một tiếng đầu thật chán. Không có bàn thắng nào, và bà thì mệt.
+But the last ten minutes are exciting! Nam runs fast and puts the ball in the goal! = Nhưng mười phút cuối thì hấp dẫn! Nam chạy thật nhanh và đưa bóng vào khung thành!
+Everyone shouts, and his father jumps on his chair. = Mọi người hò reo, còn bố nhảy cả lên ghế.
+The chair isn't strong enough. Now his father is on the floor, and he is very embarrassed! = Cái ghế không đủ chắc. Giờ bố ngồi bệt dưới sàn, ngượng đỏ mặt!
+The family goes home, tired but happy. It was the most exciting game of the year. = Cả nhà ra về, mệt nhưng vui. Đó là trận đấu hấp dẫn nhất trong năm.
+- Vì sao một tiếng đầu lại chán? | Vì không có bàn thắng nào | Vì trời mưa | Vì Nam không chơi | Vì sân vận động vắng
+- Ai ghi bàn? | Nam | Tom | Minh | Bố của Nam
+- Vì sao bố ngượng? | Vì ghế gãy và bố ngã | Vì bố ngủ quên | Vì bố đến muộn | Vì đội của Nam chơi dở
+easy
+I am [bored]. Let's go to the park. = Tôi chán quá. Mình ra công viên đi. | boring/bore/bores
+This movie is [boring]. = Bộ phim này chán. | bored/bore/bores
+The game was [exciting]. = Trận đấu rất hấp dẫn. | excited/excite/excites
+My mother is [tired] today. = Hôm nay mẹ tôi mệt. | tiring/tire/tires
+The news was [surprising]. = Tin đó thật đáng ngạc nhiên. | surprised/surprise/surprises
+It is a [tiring] job. = Đó là một công việc mệt nhọc. | tired/tire/tires
+The map is [confusing]. = Tấm bản đồ gây khó hiểu. | confused/confuse/confuses
+We aren't [bored] in art lessons. = Chúng tôi không thấy chán trong giờ mỹ thuật. | boring/bore/bores
+The concert wasn't [boring]. = Buổi hòa nhạc không chán. | bored/bore/bores
+mix
+I am [excited]! We are going to the beach. = Tôi háo hức quá! Chúng tôi sắp đi biển. | exciting/excite/excites
+She was [surprised] by the gift. = Cô ấy ngạc nhiên vì món quà. | surprising/surprise/surprises
+He is [confused] by the homework. = Cậu ấy bối rối vì bài tập về nhà. | confusing/confuse/confuses
+They are [worried] because he isn't at home. = Họ lo lắng vì anh ấy không có ở nhà. | worrying/worry/worries
+We are [disappointed] because the concert was short. = Chúng tôi thất vọng vì buổi hòa nhạc ngắn quá. | disappointing/disappoint/disappoints
+The exam was [confusing], so I was nervous. = Đề thi rối quá nên tôi hồi hộp. | confused/confuse/confuses
+I was [embarrassed] because I was late. = Tôi ngượng vì đến muộn. | embarrassing/embarrass/embarrasses
+The trip was [tiring], but I am proud of us. = Chuyến đi mệt, nhưng tôi tự hào về chúng tôi. | tired/tire/tires
+She is lonely, and her job is [boring]. = Cô ấy cô đơn, và công việc của cô ấy thì chán. | bored/bore/bores
+talk
+Why are you nervous? = Sao bạn hồi hộp vậy?
+I have an exam, and the subject is confusing. = Mình sắp thi, mà môn này rối lắm.
+Don't be worried. You always study hard. = Đừng lo. Bạn luôn học chăm mà.
+Thank you. Now I am excited, not nervous! = Cảm ơn bạn. Giờ mình háo hức chứ không hồi hộp nữa!
+
+# 58
+relationship 🤝 She has | a good relationship | with her neighbors. = Cô ấy có | mối quan hệ tốt | với hàng xóm.
+couple 👫 The old couple | next to us | has three dogs. = Cặp vợ chồng già | cạnh nhà tôi | nuôi ba con chó.
+husband 🤵 Her husband | is a pilot | who works at night. = Chồng cô ấy | là phi công | làm việc ban đêm.
+wife 👰 His wife | bought him | a new suit. = Vợ anh ấy | đã mua cho anh ấy | một bộ vest mới.
+cousin 🧑 I have a cousin | who plays | the violin. = Tôi có một người anh họ | biết chơi | vĩ cầm.
+uncle 🧔 My uncle | has a truck | that is very old. = Chú tôi | có một chiếc xe tải | rất cũ.
+aunt 👩 My aunt | gave me | a postcard. = Dì tôi | đã tặng tôi | một tấm bưu thiếp.
+nephew 👦 Her nephew | wants to be | a police officer. = Cháu trai của cô ấy | muốn làm | cảnh sát.
+niece 👧 My niece | is the girl | in the yellow dress. = Cháu gái tôi | là cô bé | mặc váy vàng.
+relative 👪 A lot of relatives | came | to the wedding. = Rất nhiều họ hàng | đã đến | đám cưới.
+>
+Who is the woman that is talking to your mother? = Người phụ nữ đang nói chuyện với mẹ bạn là ai vậy?
+She is my aunt. The man who is eating cake is her husband. = Đó là dì mình. Người đàn ông đang ăn bánh là chồng dì.
+And the girl with the balloon? = Còn cô bé cầm bóng bay?
+She is my cousin. She took the balloon that I wanted! = Đó là em họ mình. Nó lấy mất quả bóng bay mình thích!
+? Do you have a relative who is funny? = Bạn có người họ hàng nào vui tính không?
+Yes, I have an uncle who is very funny. He has a hat that is bigger than his head!
+@ Tấm ảnh gia đình
+Lan is looking at a photo which is on her grandmother's wall. = Lan đang ngắm một tấm ảnh treo trên tường nhà bà.
+There are ten people in it, and Lan doesn't know everyone. = Trong ảnh có mười người, và Lan không biết hết mọi người.
+"The boy who is holding a cat is your uncle," says her grandmother. = "Cậu bé đang bế con mèo là chú của cháu đấy," bà nói.
+"And the woman who is wearing a big hat?" "That is my aunt. Her hats were as big as umbrellas!" = "Còn người phụ nữ đội mũ to ạ?" "Đó là dì của bà. Mũ của dì to như cái ô!"
+"Who is the girl that is crying?" Her grandmother laughs. "That is your mother!" = "Cô bé đang khóc là ai ạ?" Bà cười. "Là mẹ cháu đấy!"
+"Why did she cry?" "Because her cousin ate the cake that was for her birthday." = "Sao mẹ lại khóc ạ?" "Vì người anh họ ăn mất chiếc bánh dành cho sinh nhật mẹ cháu."
+Now the cousin who ate the cake is a dentist. = Bây giờ, người anh họ đã ăn chiếc bánh ấy là nha sĩ.
+He always tells Lan, "Don't eat too much cake!" = Lúc nào bác ấy cũng bảo Lan: "Đừng ăn nhiều bánh ngọt quá nhé!"
+- Tấm ảnh ở đâu? | Trên tường nhà bà | Trong ví của Lan | Trong quyển sách | Trên bàn của mẹ
+- Cô bé đang khóc trong ảnh là ai? | Mẹ của Lan | Lan | Dì của bà | Chị họ của Lan
+- Vì sao cô bé khóc? | Vì người anh họ ăn mất bánh | Vì lạc con mèo | Vì sợ máy ảnh | Vì bị đau răng
+easy
+The man [who] teaches me is kind. = Người đàn ông dạy tôi rất tốt bụng. | which/where/what | The man that teaches me is kind
+This is the book [which] I bought. = Đây là quyển sách tôi đã mua. | who/where/what | This is the book that I bought ; This is the book I bought
+I know a girl [who] can play the piano. = Tôi biết một cô bé biết chơi dương cầm. | which/where/what | I know a girl that can play the piano
+The dog [that] followed me is black. = Con chó đi theo tôi màu đen. | what/where/it | The dog which followed me is black
+She has a car [that] is very old. = Cô ấy có một chiếc ô tô rất cũ. | who/what/it | She has a car which is very old
+The boy [who] is crying is my brother. = Cậu bé đang khóc là em trai tôi. | which/what/he | The boy that is crying is my brother
+It is the movie [that] everyone likes. = Đó là bộ phim ai cũng thích. | who/what/where | It is the movie which everyone likes ; It is the movie everyone likes
+The shop [which] sells shoes is near the bank. = Cửa hàng bán giày ở gần ngân hàng. | who/what/where | The shop that sells shoes is near the bank
+mix
+My uncle is the man [who] is holding the dog. = Chú tôi là người đàn ông đang bế con chó. | which/what/where | My uncle is the man that is holding the dog
+I have a cousin [who] works at the airport. = Tôi có một người anh họ làm việc ở sân bay. | which/what/where | I have a cousin that works at the airport
+It is the ring [that] her husband gave her. = Đó là chiếc nhẫn chồng cô ấy đã tặng cô ấy. | who/what/where | It is the ring which her husband gave her ; It is the ring her husband gave her
+She has a nephew [who] is a soldier. = Cô ấy có một người cháu trai là lính. | which/what/he | She has a nephew that is a soldier
+The couple [who] bought our home is friendly. = Cặp vợ chồng mua nhà chúng tôi rất thân thiện. | which/what/where | The couple that bought our home is friendly
+My aunt has a bag [that] isn't heavy. = Dì tôi có một cái túi không nặng. | who/what/it | My aunt has a bag which isn't heavy
+His wife is the woman [who] is wearing glasses. = Vợ anh ấy là người phụ nữ đang đeo kính. | which/what/where | His wife is the woman that is wearing glasses
+My niece wants the balloon [that] is red. = Cháu gái tôi muốn quả bóng bay màu đỏ. | who/what/it | My niece wants the balloon which is red
+These are relatives [who] I don't know. = Đây là những người họ hàng tôi không biết. | which/what/where | These are relatives that I don't know ; These are relatives I don't know
+talk
+Who is the man that is dancing? = Người đàn ông đang nhảy là ai vậy?
+He is my uncle who works at the airport. = Đó là chú mình, chú làm việc ở sân bay.
+And the woman with the red scarf? = Còn người phụ nữ quàng khăn đỏ?
+She is his wife. She is very friendly. = Đó là vợ chú. Cô ấy rất thân thiện.
+
+# 59
+birth 👶 The baby's birth | was a happy day | for us. = Ngày em bé ra đời | là một ngày vui | với chúng tôi.
+childhood 🧸 In my childhood, | I used to | climb trees. = Hồi tuổi thơ, | tôi thường | trèo cây.
+teenager 🧑‍🎤 Teenagers | often talk | on their phones. = Thiếu niên | hay nói chuyện | qua điện thoại.
+youth 🏃 In his youth, | my grandfather | used to be a soldier. = Thời trẻ, | ông tôi | từng là lính.
+marriage 💒 They have | a long and happy | marriage. = Họ có | một cuộc hôn nhân | dài lâu và hạnh phúc.
+divorce 💔 Their divorce | was very hard | for the children. = Việc ly hôn của họ | rất khó khăn | với bọn trẻ.
+retirement 🪴 My father | wants to travel | in his retirement. = Bố tôi | muốn đi du lịch | khi nghỉ hưu.
+generation 👨‍👩‍👧 There are | three generations | in our home. = Có | ba thế hệ | trong nhà chúng tôi.
+funeral 🕯️ Everyone | wore black | at the funeral. = Mọi người | đều mặc đồ đen | ở đám tang.
+death 🕊️ The dog's death | was very sad | for the family. = Cái chết của chú chó | khiến cả nhà | rất buồn.
+>
+Grandfather, did you use to have a phone? = Ông ơi, ngày xưa ông có điện thoại không ạ?
+No, we used to walk to our friends' homes. = Không, ngày xưa các ông hay đi bộ đến nhà bạn.
+Was it boring? = Có chán không ạ?
+No! My generation used to talk and laugh a lot. = Không đâu! Thế hệ của ông hay trò chuyện và cười nhiều lắm.
+? What did you use to do in your childhood? = Hồi nhỏ bạn hay làm gì?
+I used to play with my cousins. We used to swim in the river every summer.
+@ Tấm bưu thiếp của ông
+My grandfather and grandmother have a long and happy marriage. = Ông bà tôi có một cuộc hôn nhân dài lâu và hạnh phúc.
+In his youth, my grandfather used to be a soldier, and he used to ride a motorbike. = Thời trẻ, ông tôi từng là lính, và ông hay đi xe máy.
+My grandmother used to work in a post office. She was shy and very beautiful. = Bà tôi từng làm việc ở bưu điện. Bà nhút nhát và rất đẹp.
+Every day he used to go to the post office and buy a postcard. = Ngày nào ông cũng đến bưu điện mua một tấm bưu thiếp.
+"Why do you buy a postcard every day?" "Because I want to talk to you!" = "Sao ngày nào anh cũng mua bưu thiếp vậy?" "Vì anh muốn nói chuyện với em!"
+In my mother's childhood, they used to have a small garden and ten ducks. = Hồi mẹ tôi còn nhỏ, ông bà từng có một khu vườn nhỏ và mười con vịt.
+Now they don't work, but their retirement is never boring. = Giờ ông bà không làm việc nữa, nhưng tuổi hưu của ông bà chẳng bao giờ buồn chán.
+And every year, on her birthday, my grandfather gives my grandmother a postcard. = Và năm nào cũng vậy, vào sinh nhật bà, ông lại tặng bà một tấm bưu thiếp.
+- Thời trẻ ông từng làm gì? | Đi lính | Lái máy bay | Làm ở bưu điện | Làm nông dân
+- Vì sao ngày nào ông cũng mua bưu thiếp? | Vì muốn nói chuyện với bà | Vì thích sưu tầm | Vì phải gửi cho mẹ | Vì bưu thiếp rất rẻ
+- Vào sinh nhật bà, ông tặng gì? | Một tấm bưu thiếp | Một bông hoa | Một chiếc nhẫn | Một con vịt
+easy
+I [used to] play football. = Trước đây tôi hay chơi bóng đá. | use to/used/am used to
+She didn't [use to] like milk. = Trước đây cô ấy không thích sữa. | used to/uses to/using to
+My father used to [be] a driver. = Bố tôi từng là tài xế. | was/been/being
+There [used to] be a church there. = Trước đây ở đó có một nhà thờ. | use to/used/is used to
+We used to [walk] to school. = Trước đây chúng tôi thường đi bộ đến trường. | walked/walks/walking
+Did you [use to] have a dog? = Trước đây bạn có nuôi chó không? | used to/uses to/using to
+He [used to] work at night, but now he doesn't. = Trước đây anh ấy làm việc ban đêm, nhưng giờ thì không. | use to/used/is used to
+They didn't use to [have] a car. = Trước đây họ không có ô tô. | had/has/having
+mix
+In my childhood, I [used to] be very shy. = Hồi nhỏ, tôi từng rất nhút nhát. | use to/used/am used to
+My grandmother [used to] be a singer in her youth. = Thời trẻ, bà tôi từng là ca sĩ. | use to/used/is used to
+She didn't use to [talk] to teenagers. = Trước đây cô ấy không nói chuyện với thiếu niên. | talked/talks/talking
+Their marriage [used to] be happy. = Cuộc hôn nhân của họ từng rất hạnh phúc. | use to/used/is used to
+Did your generation [use to] write postcards? = Thế hệ của bạn trước đây có hay viết bưu thiếp không? | used to/uses to/using to
+He didn't use to [cook], but he cooks in his retirement. = Trước đây ông ấy không nấu ăn, nhưng nghỉ hưu rồi thì ông nấu. | cooked/cooks/cooking
+Teenagers [used to] play on this street. = Trước đây thiếu niên hay chơi ở phố này. | use to/used/are used to
+At funerals, people [used to] wear white. = Trước đây trong đám tang người ta mặc đồ trắng. | use to/used/are used to
+We didn't use to [have] photos of my childhood. = Trước đây chúng tôi không có ảnh tuổi thơ của tôi. | had/has/having
+talk
+Did you use to play with your cousins? = Hồi trước bạn có hay chơi với anh em họ không?
+Yes, we used to ride bikes in our childhood. = Có, hồi nhỏ bọn mình hay đạp xe.
+And now? = Còn bây giờ?
+Now we are teenagers. We play computer games. = Giờ bọn mình là thiếu niên rồi. Bọn mình chơi trò chơi máy tính.
+
+# 60
+office 🏢 Everyone | has left | the office. = Mọi người | đã rời | văn phòng.
+desk 🪑 There are | three cups of coffee | on his desk. = Có | ba tách cà phê | trên bàn làm việc của anh ấy.
+meeting 👥 The meeting | was long | and boring. = Cuộc họp | vừa dài | vừa chán.
+boss 🧑‍💼 My boss | has changed | the schedule. = Sếp tôi | đã đổi | lịch trình.
+colleague 🙋 My colleagues | have bought me | a cake. = Các đồng nghiệp | đã mua cho tôi | một cái bánh.
+document 📃 I have read | the document, | but I don't understand it. = Tôi đã đọc | tài liệu | nhưng tôi không hiểu nó.
+file 📁 She has put | the file | on your desk. = Cô ấy đã đặt | tập hồ sơ | lên bàn của bạn.
+schedule 🗓️ My schedule | is full | this week. = Tuần này | lịch trình của tôi | kín rồi.
+deadline ⏰ The deadline | is tomorrow, | so we have to work hard. = Hạn chót | là ngày mai | nên chúng tôi phải làm việc chăm chỉ.
+photocopier 🖨️ Someone | has put coffee | on the photocopier! = Ai đó | đã để cà phê | lên máy photocopy!
+>
+Have you finished the document? = Bạn làm xong tài liệu chưa?
+No, I haven't. The boss has changed the deadline. = Chưa. Sếp đổi hạn chót rồi.
+Good! When is it now? = Tốt quá! Giờ là khi nào?
+It is in ten minutes! = Mười phút nữa!
+? Have you done your homework today? = Hôm nay bạn đã làm bài tập về nhà chưa?
+Yes, I have. I have written two pages, and I have read an English book.
+@ Tập hồ sơ biến mất
+It is nine o'clock, and Nam's mother is at her desk. = Chín giờ, mẹ của Nam đang ngồi ở bàn làm việc.
+She has had two cups of coffee and one long meeting. = Mẹ đã uống hai tách cà phê và họp một cuộc họp dài.
+The boss has changed the schedule, so the deadline is today! = Sếp đã đổi lịch trình nên hạn chót là hôm nay!
+She has finished the document, but she can't find the file. = Mẹ đã làm xong tài liệu, nhưng không tìm thấy tập hồ sơ đâu.
+Her colleagues have looked on the photocopier, on the floor and behind the computers. = Các đồng nghiệp đã tìm trên máy photocopy, dưới sàn và sau máy tính.
+Nam's mother opens her lunch bag. The sandwich isn't there, but the file is! = Mẹ Nam mở túi đựng bữa trưa. Bánh mì kẹp không có, nhưng tập hồ sơ thì có!
+She has put the sandwich on the boss's desk! = Thì ra mẹ đã đặt cái bánh mì kẹp lên bàn của sếp!
+"Thank you," says the boss. "I have eaten your document. It was very good!" = "Cảm ơn chị," sếp nói. "Tôi ăn hết tài liệu của chị rồi. Ngon lắm!"
+- Vì sao mọi người phải tìm gấp? | Vì hạn chót là hôm nay | Vì văn phòng sắp đóng cửa | Vì sếp đang giận | Vì trời sắp mưa
+- Tập hồ sơ ở đâu? | Trong túi đựng bữa trưa | Trên máy photocopy | Dưới sàn | Sau máy tính
+- Sếp đã ăn gì? | Bánh mì kẹp | Bánh ngọt | Mì | Cơm
+easy
+I have [finished] my homework. = Tôi đã làm xong bài tập về nhà. | finish/finishes/finishing
+She [has] washed the plates. = Cô ấy đã rửa đĩa. | have/is/does
+They have [gone] home. = Họ đã về nhà. | go/went/going
+We [haven't] eaten lunch. = Chúng tôi chưa ăn trưa. | hasn't/didn't/aren't
+He has [written] two pages. = Anh ấy đã viết hai trang. | write/wrote/writing
+[Have] you found your key? = Bạn đã tìm thấy chìa khóa chưa? | Has/Are/Is
+The guests have [arrived]. = Khách đã đến. | arrive/arrives/arriving
+My mother has [bought] a new oven. = Mẹ tôi đã mua một cái lò nướng mới. | buy/buys/buying
+I [have] lost my wallet. = Tôi đã làm mất ví. | has/am/do
+mix
+She has [changed] the deadline. = Cô ấy đã đổi hạn chót. | change/changes/changing
+My colleague has [sent] the file. = Đồng nghiệp của tôi đã gửi tập hồ sơ. | send/sends/sending
+I [haven't] read the document. = Tôi chưa đọc tài liệu. | hasn't/am not/aren't
+The boss [has] left the office. = Sếp đã rời văn phòng. | have/is/does
+They haven't [finished] the meeting. = Họ chưa họp xong. | finish/finishes/finishing
+Who has [taken] the file on my desk? = Ai đã lấy tập hồ sơ trên bàn tôi? | take/took/taking
+We have [found] a new office. = Chúng tôi đã tìm được văn phòng mới. | find/finds/finding
+The photocopier [has] stopped. = Máy photocopy đã ngừng chạy. | have/is/does
+[Have] you read the new schedule? = Bạn đã đọc lịch trình mới chưa? | Has/Are/Is
+talk
+Have you finished the file? = Bạn làm xong tập hồ sơ chưa?
+Yes, I have. I have put it on your desk. = Rồi. Mình đặt nó trên bàn bạn rồi.
+And the meeting? = Còn cuộc họp?
+The boss has changed the schedule. It is tomorrow. = Sếp đổi lịch rồi. Ngày mai mới họp.
+
+# 61
+resume 📄 I have sent | my resume | to five offices. = Tôi đã gửi | sơ yếu lý lịch | đến năm văn phòng.
+interview 🎙️ She has | a job interview | tomorrow morning. = Sáng mai | cô ấy có | cuộc phỏng vấn xin việc.
+salary 💰 The salary is good, | but the job | is boring. = Tiền lương thì tốt | nhưng công việc | lại chán.
+experience 🧗 He has | ten years of | experience. = Anh ấy có | mười năm | kinh nghiệm.
+skill 🛠️ Computer skills | are important | for this job. = Kỹ năng máy tính | rất quan trọng | với công việc này.
+employee 👷 The employees | have been in the meeting | for three hours. = Các nhân viên | đã họp | suốt ba tiếng.
+employer 🤵 Her employer | is friendly | but very busy. = Chủ của cô ấy | thân thiện | nhưng rất bận.
+hire 🤝 The hotel | is going to hire | two cooks. = Khách sạn | sắp tuyển | hai đầu bếp.
+apply 📨 I have applied | for a job | at the museum. = Tôi đã nộp đơn | xin việc | ở bảo tàng.
+promotion 📈 She is happy | because she has had | a promotion. = Cô ấy vui | vì vừa được | thăng chức.
+>
+How long have you worked at the hotel? = Bạn làm ở khách sạn bao lâu rồi?
+I have worked there for two years. = Mình làm ở đó được hai năm rồi.
+Have you had a promotion? = Bạn được thăng chức chưa?
+No, I haven't. So I have applied for a new job! = Chưa. Nên mình đã nộp đơn xin việc mới rồi!
+? How long have you studied English? = Bạn học tiếng Anh được bao lâu rồi?
+I have studied English for one year. I have been at my school since last summer.
+@ Buổi phỏng vấn
+Minh's uncle has been a driver for ten years, but he wants a new job. = Chú của Minh làm tài xế được mười năm, nhưng chú muốn đổi việc.
+Last week he applied for a job at a big hotel, and today he has an interview. = Tuần trước chú nộp đơn vào một khách sạn lớn, và hôm nay chú đi phỏng vấn.
+He has been in the office since eight o'clock. He is very nervous. = Chú có mặt ở văn phòng từ tám giờ. Chú hồi hộp lắm.
+"What skills do you have?" the employer asks. = "Anh có kỹ năng gì?" bà chủ hỏi.
+"I drive well, I am patient, and I can cook noodles." = "Tôi lái xe giỏi, tôi kiên nhẫn, và tôi biết nấu phở."
+The employer smiles. "We don't want a driver. We want a cook!" = Bà chủ mỉm cười. "Chúng tôi không cần tài xế. Chúng tôi cần đầu bếp!"
+Minh's uncle cooks beef noodles in the hotel kitchen, and everyone eats two bowls. = Chú của Minh nấu phở bò trong bếp khách sạn, và ai cũng ăn hai bát.
+He has been a cook for three weeks now, and the employees always come early for lunch! = Giờ chú làm đầu bếp được ba tuần rồi, và nhân viên lúc nào cũng xuống ăn trưa sớm!
+- Chú của Minh làm tài xế bao lâu rồi? | Mười năm | Hai năm | Ba tuần | Tám tháng
+- Khách sạn cần tuyển ai? | Đầu bếp | Tài xế | Thư ký | Bồi bàn
+- Chú đã nấu món gì? | Phở bò | Cơm gà | Bánh ngọt | Súp rau
+easy
+I have known her [for] five years. = Tôi quen cô ấy được năm năm rồi. | since/at/ago
+He has been sick [since] Monday. = Anh ấy bị ốm từ thứ Hai. | for/in/ago
+We have [been] friends for a long time. = Chúng tôi là bạn từ lâu rồi. | are/were/being
+She has had this car [since] last year. = Cô ấy có chiếc xe này từ năm ngoái. | for/in/ago
+It has rained [for] three hours. = Trời mưa suốt ba tiếng rồi. | since/at/ago
+I [have] studied English since last summer. = Tôi học tiếng Anh từ hè năm ngoái. | am/has/do
+How long [have] you had this phone? = Bạn dùng chiếc điện thoại này bao lâu rồi? | do/are/has
+My brother has been at home [since] breakfast. = Em trai tôi ở nhà từ bữa sáng. | for/in/ago
+mix
+He has [worked] for this employer since last year. = Anh ấy làm cho ông chủ này từ năm ngoái. | work/works/working
+She has been an employee [for] six months. = Cô ấy là nhân viên được sáu tháng rồi. | since/at/ago
+They have [been] in the interview for an hour. = Họ phỏng vấn được một tiếng rồi. | are/were/being
+We haven't hired anyone [since] last month. = Chúng tôi chưa tuyển ai từ tháng trước. | for/in/ago
+He hasn't had a promotion [for] three years. = Ba năm rồi anh ấy chưa được thăng chức. | since/at/ago
+I have [applied] for ten jobs since last week. = Từ tuần trước tôi đã nộp đơn xin mười việc. | apply/applies/applying
+My resume has been on his desk [since] Monday. = Sơ yếu lý lịch của tôi nằm trên bàn ông ấy từ thứ Hai. | for/in/ago
+How long [has] she been your employer? = Cô ấy là chủ của bạn bao lâu rồi? | have/is/does
+talk
+How long have you been an employee there? = Bạn làm nhân viên ở đó bao lâu rồi?
+I have worked there since last summer. = Mình làm ở đó từ hè năm ngoái.
+Is the salary good? = Lương có tốt không?
+No, so I have applied for a new job. = Không, nên mình đã nộp đơn xin việc mới.
+
+# 62
+email 📧 I have just sent | you | an email. = Tôi vừa gửi | cho bạn | một thư điện tử.
+message 💬 There are | six new messages | on my phone. = Có | sáu tin nhắn mới | trên điện thoại của tôi.
+envelope ✉️ She put | the photo | in an envelope. = Cô ấy đã cho | tấm ảnh | vào phong bì.
+stamp 📮 My grandfather | has | a lot of old stamps. = Ông tôi | có | rất nhiều tem cũ.
+address 🏠 Write | your address | on the envelope. = Hãy viết | địa chỉ của bạn | lên phong bì.
+signature ✍️ Your signature | isn't on | this page. = Chữ ký của bạn | không có | trên trang này.
+send 📤 Can you send me | the photos | of the party? = Bạn gửi cho tôi | mấy tấm ảnh | bữa tiệc được không?
+receive 📥 Have you ever | received | a postcard? = Bạn đã bao giờ | nhận được | bưu thiếp chưa?
+reply 🔁 He hasn't | replied to my message | yet. = Anh ấy | vẫn chưa | trả lời tin nhắn của tôi.
+attach 📎 I have attached | my resume | to this email. = Tôi đã đính kèm | sơ yếu lý lịch | vào thư này.
+>
+Have you received my email yet? = Bạn đã nhận được thư của mình chưa?
+Yes, I have just read it, but there isn't a photo. = Rồi, mình vừa đọc xong, nhưng không có ảnh nào.
+But I have already attached it! = Nhưng mình đính kèm rồi mà!
+No, you attached your homework! = Không, bạn đính kèm bài tập về nhà mà!
+? Have you ever written a postcard? = Bạn đã bao giờ viết bưu thiếp chưa?
+Yes, I have. I have just sent a postcard to my cousin, but he hasn't replied yet.
+@ Tấm thiệp đi lạc
+Lan has just written a card to her grandmother. = Lan vừa viết một tấm thiệp cho bà.
+She has put it in a blue envelope with a beautiful stamp. = Cô bé đã cho nó vào chiếc phong bì xanh và dán một con tem thật đẹp.
+Her grandmother has never used email, so she always waits for Lan's cards. = Bà chưa bao giờ dùng thư điện tử nên lúc nào bà cũng mong thiệp của Lan.
+One week later, her grandmother calls. "Have you sent the card yet?" "Yes, I have already sent it!" = Một tuần sau, bà gọi điện. "Cháu gửi thiệp chưa?" "Cháu gửi rồi ạ!"
+They wait and wait, but the card hasn't arrived. = Hai bà cháu chờ mãi mà thiệp vẫn chưa đến.
+Today Lan has received a blue envelope. There isn't an address on it! = Hôm nay Lan nhận được một chiếc phong bì xanh. Trên đó không có địa chỉ!
+It is her card! She didn't write her grandmother's address. = Là tấm thiệp của cô bé! Cô bé đã không viết địa chỉ của bà.
+Lan takes the bus to her grandmother's home. "This is the best card," says her grandmother, "because you came with it!" = Lan đi xe buýt đến nhà bà. "Đây là tấm thiệp tuyệt nhất," bà nói, "vì cháu đến cùng với nó!"
+- Vì sao tấm thiệp không đến nơi? | Vì không ghi địa chỉ | Vì không dán tem | Vì phong bì bị rách | Vì bưu điện đóng cửa
+- Bà chưa bao giờ dùng thứ gì? | Thư điện tử | Điện thoại | Tem | Xe buýt
+- Cuối cùng Lan làm gì? | Mang thiệp đến nhà bà | Gửi thiệp lần nữa | Gọi cho bưu điện | Viết thư điện tử
+easy
+I have [just] eaten lunch. = Tôi vừa ăn trưa xong. | yet/ever/ago
+She has [already] gone to school. = Cô ấy đã đi học rồi. | yet/ever/ago
+We haven't watched that movie [yet]. = Chúng tôi vẫn chưa xem bộ phim đó. | already/just/never
+Have you [ever] ridden a horse? = Bạn đã bao giờ cưỡi ngựa chưa? | yet/ago/now
+He has [never] been to the sea. = Anh ấy chưa bao giờ ra biển. | ever/yet/ago
+Has the train left [yet]? = Tàu đã chạy chưa? | just/ever/never
+They have [already] cleaned the kitchen. = Họ đã dọn bếp xong rồi. | yet/ever/ago
+I have [never] touched a snake. = Tôi chưa bao giờ chạm vào rắn. | ever/yet/ago
+mix
+She has [just] received an email. = Cô ấy vừa nhận được một thư điện tử. | yet/ever/ago
+He hasn't replied [yet]. = Anh ấy vẫn chưa trả lời. | already/just/never
+I have [already] sent the message. = Tôi đã gửi tin nhắn rồi. | yet/ever/ago
+Have you [ever] bought a stamp? = Bạn đã bao giờ mua tem chưa? | yet/ago/now
+They have [never] received a postcard. = Họ chưa bao giờ nhận được bưu thiếp. | ever/yet/ago
+Have you written the address [yet]? = Bạn đã viết địa chỉ chưa? | just/ever/never
+I have [just] attached the photos. = Tôi vừa đính kèm mấy tấm ảnh. | yet/ever/ago
+Your signature isn't on it [yet]. = Trên đó vẫn chưa có chữ ký của bạn. | just/ever/never
+She hasn't put a stamp on the envelope [yet]. = Cô ấy vẫn chưa dán tem lên phong bì. | already/just/never
+talk
+Have you sent the email yet? = Bạn gửi thư điện tử chưa?
+Yes, I have already sent it. = Rồi, mình gửi rồi.
+But I haven't received it! = Nhưng mình chưa nhận được!
+Sorry, I have just sent it to my aunt! = Xin lỗi, mình vừa gửi cho dì mình mất rồi!
+
+# 63
+internet 🌐 There isn't | any internet | on this island. = Không có | mạng internet | trên hòn đảo này.
+network 🕸️ Our school | has | a new computer network. = Trường chúng tôi | có | một mạng máy tính mới.
+application 📲 This application | can find | a hotel quickly. = Ứng dụng này | có thể tìm | khách sạn rất nhanh.
+video 🎞️ We watched | a funny video | of a cat. = Chúng tôi đã xem | một đoạn phim vui | về một con mèo.
+link 🔗 Don't open | this link! | I don't know it. = Đừng mở | đường dẫn này! | Tôi không biết nó là gì.
+charger 🔌 My battery is empty, | and I have lost | my charger. = Pin của tôi hết rồi | mà tôi lại làm mất | cục sạc.
+notification 🔔 Please turn off | the notifications | on your phone. = Làm ơn tắt | thông báo | trên điện thoại của bạn.
+search 🔍 She searched | for her glasses | for an hour. = Cô ấy đã tìm kiếm | cặp kính | suốt một tiếng.
+download ⬇️ I have already | downloaded | the song. = Tôi đã | tải xuống | bài hát đó rồi.
+upload ⬆️ He has just uploaded | a video | of his dog. = Cậu ấy vừa tải lên | một đoạn phim | về con chó của mình.
+>
+I can't log in. What is the password? = Mình không đăng nhập được. Mật khẩu là gì vậy?
+Look it up in my notebook. = Tra trong vở của mình ấy.
+I can't find the network. Is it on? = Mình không tìm thấy mạng. Nó có bật không?
+Sorry! I turned it off last night. = Xin lỗi! Tối qua mình tắt nó rồi.
+? Do you turn off your phone at night? = Ban đêm bạn có tắt điện thoại không?
+Yes, I turn it off at ten o'clock. I don't like notifications at night.
+@ Tên trộm bánh mì
+Last night Tom turned on his camera and put it in the living room. = Tối qua Tom bật máy quay rồi đặt nó trong phòng khách.
+He wanted to find out who eats his sandwiches at night. = Cậu muốn tìm ra ai ăn bánh mì của cậu vào ban đêm.
+In the morning he turned on his computer, logged in and watched the video. = Buổi sáng, cậu bật máy tính, đăng nhập và xem đoạn phim.
+At two o'clock, someone opened the kitchen door. It was Lucky! = Lúc hai giờ, có ai đó mở cửa bếp. Là Lucky!
+Lucky turned on the lamp, opened the fridge and took a sandwich. = Lucky bật đèn, mở tủ lạnh và lấy một cái bánh mì kẹp.
+He ate it on the couch, and he turned the lamp off too! = Nó ăn trên ghế sofa, xong còn tắt cả đèn nữa!
+Tom laughed and uploaded the video. Many people have already downloaded it. = Tom cười rồi tải đoạn phim lên mạng. Đã có nhiều người tải nó về.
+Now Lucky has a lot of friends on the internet, and Tom puts his sandwiches above the fridge. = Giờ Lucky có rất nhiều bạn trên mạng, còn Tom thì cất bánh mì lên nóc tủ lạnh.
+- Tom muốn tìm ra điều gì? | Ai ăn bánh mì ban đêm | Ai lấy máy quay | Ai tắt mạng | Ai mở cửa sổ
+- Lucky ăn bánh ở đâu? | Trên ghế sofa | Trong bếp | Dưới bàn | Trong vườn
+- Tom làm gì với đoạn phim? | Tải lên mạng | Xóa đi | Gửi cho mẹ | Bán lấy tiền
+easy
+Please [turn on] the lamp. = Làm ơn bật đèn lên. | turn in/turn at/turn by
+It is late. [Turn off] the computer. = Muộn rồi. Tắt máy tính đi. | Turn of/Turn at/Turn by
+I want to find [out] her name. = Tôi muốn tìm ra tên cô ấy. | off/at/by
+You can look it [up] in the dictionary. = Bạn có thể tra nó trong từ điển. | off/at/by
+The lamp is on. Turn [it off], please. = Đèn đang bật. Làm ơn tắt nó đi. | off it/it of/it at
+I can't log [in]. I lost my password. = Tôi không đăng nhập được. Tôi mất mật khẩu rồi. | up/at/by
+She [turned] on the music. = Cô ấy đã bật nhạc. | turn/turns/turning
+These phones are on. Turn [them off]. = Mấy cái điện thoại này đang bật. Tắt chúng đi. | off them/them of/them at
+mix
+Turn [off] the notifications, please. = Làm ơn tắt thông báo đi. | of/at/by
+Log [in] and download the file. = Hãy đăng nhập và tải tập tin xuống. | up/at/by
+The internet is on. Don't turn [it off]. = Mạng đang bật. Đừng tắt nó. | off it/it of/it at
+I [looked up] the address on the internet. = Tôi đã tra địa chỉ trên mạng. | looked by/look up/looked of
+I want to find [out] who uploaded this video. = Tôi muốn tìm ra ai đã tải đoạn phim này lên. | off/at/by
+This application is old. Turn [it off]. = Ứng dụng này cũ rồi. Tắt nó đi. | off it/it of/it at
+We can't log [in] to the network. = Chúng tôi không đăng nhập vào mạng được. | up/at/by
+I searched, but I didn't find [out] his name. = Tôi đã tìm nhưng không tìm ra tên anh ấy. | off/at/by
+Where is the charger? Turn [on] the lamp. = Cục sạc đâu rồi? Bật đèn lên đi. | in/at/by
+talk
+Can you turn on the computer, please? = Bạn bật máy tính giúp mình được không?
+Yes, but I can't log in. = Được, nhưng mình không đăng nhập được.
+Look up the password in my notebook. = Tra mật khẩu trong vở của mình nhé.
+Good! Now we can watch the video. = Được rồi! Giờ mình xem phim được rồi.

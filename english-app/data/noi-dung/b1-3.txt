@@ -1,0 +1,442 @@
+// B1, bài 71–78
+# 71
+shelf 📚 There are | a lot of old books | on the shelf. = Có | rất nhiều sách cũ | trên kệ.
+drawer 🗄️ My socks | are in | the first drawer. = Tất của tôi | ở trong | ngăn kéo đầu tiên.
+curtain 🪟 Please close | the curtains. | The sun is too hot. = Làm ơn kéo | rèm lại. | Nắng nóng quá.
+carpet 🧶 It took us | an hour | to clean the carpet. = Chúng tôi mất | một tiếng | để giặt tấm thảm.
+cabinet 🚪 The plates | are in | the kitchen cabinet. = Đĩa | ở trong | tủ bếp.
+armchair 🛋️ My grandfather | is sleeping | in his armchair. = Ông tôi | đang ngủ | trên ghế bành.
+wardrobe 👗 Her wardrobe | is full of | black dresses. = Tủ quần áo của cô ấy | đầy | váy đen.
+ceiling 🏠 There is | a spider | on the ceiling! = Có | một con nhện | trên trần nhà!
+fan 🌬️ It is hot. | Please turn on | the fan. = Trời nóng quá. | Làm ơn bật | quạt lên.
+light bulb 💡 It takes five minutes | to put in | a new light bulb. = Mất năm phút | để lắp | một cái bóng đèn mới.
+>
+How long does it take to clean your room? = Bạn dọn phòng mất bao lâu?
+It takes me five minutes. = Mình mất năm phút.
+Five minutes? But your room is so dirty! = Năm phút á? Phòng bạn bừa bộn thế cơ mà!
+I put it all into the wardrobe! = Mình nhét hết vào tủ quần áo!
+? How long does it take you to clean your room? = Bạn mất bao lâu để dọn phòng?
+It takes me one hour to clean my room. I clean the shelves and the carpet, and I fold my clothes.
+@ Cái bóng đèn
+The light bulb in Tom's bedroom doesn't work. "It takes two minutes," says his father. = Bóng đèn trong phòng ngủ của Tom không sáng. "Hai phút là xong," bố nói.
+It takes him ten minutes to find a new light bulb. It is in the sock drawer! = Bố mất mười phút để tìm bóng đèn mới. Nó nằm trong ngăn kéo đựng tất!
+He isn't tall enough to touch the ceiling, so he stands on the armchair. = Bố không đủ cao để với tới trần nhà nên đứng lên ghế bành.
+He holds the curtain with one hand. Now the curtain is on the floor! = Một tay bố bám vào rèm. Thế là rèm rơi luôn xuống sàn!
+He puts his coffee on the shelf, and Lucky jumps on it. = Bố đặt cà phê lên kệ, và Lucky nhảy lên đó.
+It takes him two hours to clean the carpet. = Bố mất hai tiếng để giặt sạch tấm thảm.
+At nine o'clock Tom comes in and turns on the lamp. = Chín giờ, Tom bước vào và bật đèn.
+"Look, Father! The old light bulb is fine. It was just off!" = "Bố nhìn này! Bóng cũ vẫn tốt. Chỉ là chưa bật thôi!"
+- Bóng đèn mới nằm ở đâu? | Trong ngăn kéo đựng tất | Trên kệ | Trong tủ quần áo | Dưới tấm thảm
+- Bố mất bao lâu để giặt tấm thảm? | Hai tiếng | Hai phút | Mười phút | Chín tiếng
+- Thật ra bóng đèn cũ thế nào? | Vẫn tốt, chỉ là chưa bật | Bị cháy | Bị vỡ | Bị mất
+easy
+It [takes] ten minutes to walk to school. = Đi bộ đến trường mất mười phút. | take/taking/is take
+How long does it [take] to cook rice? = Nấu cơm mất bao lâu? | takes/took/taking
+It took me two hours [to read] this book. = Tôi mất hai tiếng để đọc quyển sách này. | read/reading/to reading
+It doesn't [take] long to learn this song. = Học bài hát này không mất nhiều thời gian. | takes/took/taking
+It [took] her an hour to clean the kitchen yesterday. = Hôm qua cô ấy mất một tiếng để dọn bếp. | takes/take/taking
+It takes him a week [to write] a song. = Anh ấy mất một tuần để viết một bài hát. | write/writing/to writing
+How long did it [take] you to learn English? = Bạn mất bao lâu để học tiếng Anh? | took/takes/taking
+It will [take] a lot of time. = Việc đó sẽ mất nhiều thời gian. | takes/took/taking
+mix
+It takes two hours [to wash] the curtains. = Giặt rèm cửa mất hai tiếng. | wash/washing/to washing
+It took him ten minutes [to repair] the fan. = Anh ấy mất mười phút để sửa cái quạt. | repair/repairing/to repairing
+How long does it [take] to clean the ceiling? = Lau trần nhà mất bao lâu? | takes/took/taking
+It doesn't [take] long to put in a light bulb. = Lắp bóng đèn không mất nhiều thời gian. | takes/took/taking
+It [took] her all day to clean the cabinets yesterday. = Hôm qua cô ấy mất cả ngày để lau mấy cái tủ. | takes/take/taking
+It took us an hour [to push] the wardrobe. = Chúng tôi mất một tiếng để đẩy cái tủ quần áo. | push/pushing/to pushing
+It won't [take] long to clean this drawer. = Dọn ngăn kéo này sẽ không mất nhiều thời gian. | takes/took/taking
+How long did it take [to repair] the shelf? = Sửa cái kệ mất bao lâu? | repair/repairing/repaired
+It will [take] two people to carry the armchair. = Sẽ cần hai người để khiêng cái ghế bành. | takes/took/taking
+talk
+How long does it take to clean your bedroom? = Bạn dọn phòng ngủ mất bao lâu?
+It takes me an hour to clean the carpet. = Riêng giặt thảm mình đã mất một tiếng.
+And the wardrobe? = Còn tủ quần áo?
+It took me two days last month! = Tháng trước mình mất hẳn hai ngày!
+
+# 72
+hammer 🔨 This hammer | is too heavy | for a child. = Cái búa này | quá nặng | với trẻ con.
+nail 📌 Put the nail | into the wall, | please. = Hãy đóng cây đinh | vào tường | giúp tôi.
+screwdriver 🪛 I need | a small screwdriver | to repair my glasses. = Tôi cần | một cái tua vít nhỏ | để sửa kính.
+saw 🪚 Be careful | with the saw! = Hãy cẩn thận | với cái cưa!
+ladder 🪜 He is standing | on the ladder | to clean the window. = Anh ấy đang đứng | trên thang | để lau cửa sổ.
+rope 🪢 They pulled | the car | with a rope. = Họ đã kéo | chiếc ô tô | bằng một sợi dây thừng.
+scissors ✂️ Don't play | with the scissors! | You will cut yourself. = Đừng nghịch | kéo! | Con sẽ bị đứt tay đấy.
+glue 🧴 There is | glue | on my fingers! = Có | keo dán | dính trên ngón tay tôi!
+needle 🪡 My grandmother | can't find | her needle. = Bà tôi | không tìm thấy | cây kim.
+tape ➰ I used tape | to repair | the old book. = Tôi đã dùng băng dính | để sửa | quyển sách cũ.
+>
+Did you repair this chair yourself? = Bạn tự sửa cái ghế này à?
+Yes, I repaired it by myself, with glue and nails. = Ừ, mình tự sửa một mình, bằng keo và đinh.
+Very good! Can I sit on it? = Giỏi quá! Mình ngồi lên được không?
+No! Be careful! You can look at it, but don't touch it! = Đừng! Cẩn thận! Bạn ngắm thì được, đừng chạm vào!
+? What can you do by yourself? = Bạn có thể tự mình làm việc gì?
+I can cook rice and wash my clothes by myself. I can repair my bike myself, but I need a screwdriver.
+@ Ngôi nhà mới của Lucky
+Last Saturday Tom made a small home for Lucky by himself. = Thứ Bảy vừa rồi, Tom tự tay làm một ngôi nhà nhỏ cho Lucky.
+"Do you need help?" asked his father. "No, thank you. I can do it myself!" = "Con có cần giúp không?" bố hỏi. "Không ạ, con cảm ơn. Con tự làm được!"
+He took a saw, a hammer and ten nails. "Be careful! Don't cut yourself!" said his mother. = Cậu lấy cái cưa, cái búa và mười cây đinh. "Cẩn thận! Đừng để đứt tay!" mẹ nói.
+He climbed the ladder to find the glue, and he sat on the screwdriver. = Cậu trèo lên thang để tìm keo, rồi lại ngồi trúng cái tua vít.
+It took him six hours, but he was very proud of himself. = Cậu mất sáu tiếng, nhưng rất tự hào về bản thân.
+Lucky looked at his new home, but he didn't go in. The door was too small! = Lucky ngắm ngôi nhà mới nhưng không vào. Cửa bé quá!
+Now three cats sleep in it every night. = Giờ thì đêm nào cũng có ba con mèo ngủ trong đó.
+And Lucky? He found himself a better bed. It is Tom's bed! = Còn Lucky? Nó tự tìm được một chiếc giường tốt hơn. Đó là giường của Tom!
+- Tom làm ngôi nhà trong bao lâu? | Sáu tiếng | Mười phút | Hai ngày | Một tiếng
+- Vì sao Lucky không vào nhà mới? | Vì cửa quá nhỏ | Vì có mèo bên trong | Vì nhà có mùi keo | Vì nó sợ cái cưa
+- Cuối cùng Lucky ngủ ở đâu? | Trên giường của Tom | Trong nhà mới | Ngoài vườn | Dưới cái thang
+easy
+I cut [myself] with a knife. = Tôi bị con dao làm đứt tay. | me/my/mine
+She is looking at [herself] in the mirror. = Cô ấy đang ngắm mình trong gương. | her/hers/she
+He made this cake by [himself]. = Anh ấy tự làm cái bánh này một mình. | him/his/he
+Be careful! Don't cut [yourself]. = Cẩn thận! Đừng để bị đứt tay. | you/your/yours
+They cleaned the classroom by [themselves]. = Họ đã tự dọn lớp học. | them/their/theirs
+I learned to swim by [myself]. = Tôi đã tự học bơi. | me/my/mine
+My sister taught [herself] English. = Chị tôi đã tự học tiếng Anh. | her/hers/she
+The children can wash [themselves]. = Bọn trẻ có thể tự tắm rửa. | them/their/theirs
+He isn't talking to you. He is talking to [himself]. = Anh ấy không nói với bạn. Anh ấy đang nói với chính mình. | him/his/he
+mix
+She climbed the ladder by [herself]. = Cô ấy đã tự trèo thang một mình. | her/hers/she
+Be careful! Don't cut [yourself] with the saw. = Cẩn thận! Đừng để cái cưa làm đứt tay. | you/your/yours
+I put the nails into the wall [myself]. = Tôi đã tự đóng đinh vào tường. | me/my/mine
+He doesn't have a screwdriver, so he can't repair it [himself]. = Anh ấy không có tua vít nên không tự sửa nó được. | him/his/he
+My grandmother cut [herself] with the scissors. = Bà tôi bị cái kéo làm đứt tay. | her/hers/she
+They made this table by [themselves] with glue. = Họ đã tự làm cái bàn này bằng keo dán. | them/their/theirs
+You can do it by [yourself]. You just need tape. = Bạn có thể tự làm. Bạn chỉ cần băng dính. | you/your/yours
+She is teaching [herself] to use a needle. = Cô ấy đang tự học dùng kim. | her/hers/she
+The boys pulled [themselves] up with a rope. = Mấy cậu bé đã tự kéo mình lên bằng dây thừng. | them/their/theirs
+talk
+Did you repair the shelf yourself? = Bạn tự sửa cái kệ à?
+Yes, I did it by myself with a hammer. = Ừ, mình tự làm bằng búa.
+Be careful! Don't cut yourself with that saw! = Cẩn thận! Đừng để cái cưa đó làm đứt tay!
+Don't be worried. I am very careful. = Đừng lo. Mình cẩn thận lắm.
+
+# 73
+ambulance 🚑 The ambulance | arrived | in five minutes. = Xe cứu thương | đã đến | trong năm phút.
+emergency 🆘 In an emergency, | don't use | the elevator. = Khi có tình huống khẩn cấp, | đừng dùng | thang máy.
+surgeon 🧑‍⚕️ The surgeon | told him | to rest for a week. = Bác sĩ phẫu thuật | bảo anh ấy | nghỉ ngơi một tuần.
+operation 🏥 The operation | took | four hours. = Ca phẫu thuật | kéo dài | bốn tiếng.
+wheelchair 🧑‍🦽 She pushed | her grandfather's wheelchair | into the garden. = Cô ấy đẩy | xe lăn của ông | ra vườn.
+injection 💉 My little brother | is scared of | injections. = Em trai tôi | sợ | tiêm.
+bandage 🩹 The nurse put | a bandage | on his arm. = Y tá đã quấn | băng | lên tay anh ấy.
+prescription 📝 The doctor | wrote me | a prescription. = Bác sĩ | đã viết cho tôi | một đơn thuốc.
+pharmacy 🏪 The pharmacy | is next to | the hospital. = Hiệu thuốc | ở cạnh | bệnh viện.
+pill 💊 He told me | to take two pills | before lunch. = Ông ấy bảo tôi | uống hai viên thuốc | trước bữa trưa.
+>
+What did the doctor tell you to do? = Bác sĩ bảo bạn làm gì?
+She told me to take one pill and sleep a lot. = Cô ấy bảo mình uống một viên thuốc và ngủ nhiều.
+Why are you in the classroom now? = Thế sao giờ bạn lại ở trong lớp?
+I always sleep well in math lessons! = Trong giờ toán lúc nào mình chẳng ngủ ngon!
+? What did your teacher ask you to do yesterday? = Hôm qua thầy cô bảo bạn làm gì?
+My teacher asked us to read two pages. She told us not to talk in the library.
+@ Mũi tiêm của Minh
+Minh had a fever, so his mother took him to the hospital. = Minh bị sốt nên mẹ đưa cậu đến bệnh viện.
+The doctor asked him to open his mouth. "You need an injection," she said. = Bác sĩ bảo cậu há miệng ra. "Cháu cần tiêm một mũi," cô nói.
+Minh told his mother to wait outside. "I am very brave," he said. = Minh bảo mẹ chờ bên ngoài. "Con dũng cảm lắm," cậu nói.
+The nurse asked him not to look at the needle, so he closed his eyes. = Cô y tá bảo cậu đừng nhìn cây kim nên cậu nhắm mắt lại.
+He shouted so much that his mother came in. = Cậu hét to đến nỗi mẹ phải chạy vào.
+"But I haven't touched you yet!" said the nurse. = "Nhưng cô đã chạm vào cháu đâu!" cô y tá nói.
+One minute later he had a small bandage with a lion on it. = Một phút sau, cậu có một miếng băng nhỏ in hình sư tử.
+The next day he told everyone at school, "The needle was very big, and I didn't cry!" = Hôm sau cậu kể với cả lớp: "Cây kim to lắm nhé, mà mình chẳng khóc chút nào!"
+- Vì sao Minh đến bệnh viện? | Vì bị sốt | Vì bị gãy chân | Vì đau răng | Vì đi thăm bà
+- Cô y tá dặn Minh điều gì? | Đừng nhìn cây kim | Đừng khóc | Chờ bên ngoài | Uống nhiều nước
+- Khi Minh hét lên, cô y tá đã tiêm chưa? | Chưa | Rồi | Đang tiêm | Đã tiêm hai mũi
+easy
+My mother told me [to clean] my room. = Mẹ bảo tôi dọn phòng. | clean/cleaning/to cleaning
+He asked us [to wait]. = Anh ấy nhờ chúng tôi chờ. | wait/waiting/to waiting
+The teacher told them [not to talk]. = Cô giáo bảo họ đừng nói chuyện. | not talk/not talking/don't talk
+She asked me [to open] the window. = Cô ấy nhờ tôi mở cửa sổ. | open/opening/to opening
+I didn't tell you [to buy] it. = Tôi đâu có bảo bạn mua nó. | buy/buying/to buying
+His father [told] him to go to bed. = Bố bảo cậu ấy đi ngủ. | said/talked/spoke
+They asked her not [to shout]. = Họ nhờ cô ấy đừng hét. | shout/shouting/to shouting
+I [asked] him to help us. = Tôi đã nhờ anh ấy giúp chúng tôi. | said/talked/spoke
+Don't ask me [to lend] you money. = Đừng nhờ tôi cho bạn vay tiền. | lend/lending/to lending
+mix
+The doctor told me [to take] the pills. = Bác sĩ bảo tôi uống mấy viên thuốc. | take/taking/to taking
+She asked me [to go] to the pharmacy. = Cô ấy nhờ tôi đi đến hiệu thuốc. | go/going/to going
+The surgeon told him [not to eat] before the operation. = Bác sĩ phẫu thuật dặn anh ấy không ăn trước ca mổ. | not eat/don't eat/not eating
+He asked the nurse [to push] the wheelchair. = Ông ấy nhờ cô y tá đẩy xe lăn. | push/pushing/to pushing
+The nurse told her not [to touch] the bandage. = Y tá dặn cô ấy không chạm vào băng. | touch/touching/to touching
+I didn't ask you [to call] an ambulance. = Tôi đâu có nhờ bạn gọi xe cứu thương. | call/calling/to calling
+She told him [not to be] scared of injections. = Cô ấy bảo cậu bé đừng sợ tiêm. | not be/don't be/not being
+The doctor didn't tell me [to read] the prescription. = Bác sĩ không bảo tôi đọc đơn thuốc. | read/reading/to reading
+It is an emergency. Tell the doctor [to come]! = Đây là ca khẩn cấp. Hãy bảo bác sĩ đến! | come/coming/to coming
+talk
+What did the doctor tell you to do? = Bác sĩ bảo bạn làm gì?
+He told me to take three pills a day. = Ông ấy bảo mình uống ba viên thuốc mỗi ngày.
+Did he give you an injection? = Ông ấy có tiêm cho bạn không?
+Yes, and he told me not to cry! = Có, và ông ấy bảo mình đừng khóc!
+
+# 74
+accident 💥 The accident | happened | while he was driving home. = Vụ tai nạn | xảy ra | khi anh ấy đang lái xe về nhà.
+injury 🤕 He has | a knee injury, | so he can't play. = Anh ấy bị | chấn thương đầu gối | nên không chơi được.
+blood 🩸 There was | some blood | on his shirt. = Có | một ít máu | trên áo anh ấy.
+wound 🩹 The nurse | is cleaning | the wound. = Y tá | đang rửa | vết thương.
+bruise 🟣 She has | a big bruise | on her arm. = Cô ấy có | một vết bầm lớn | trên cánh tay.
+crutch 🩼 He walked | with crutches | for a month. = Anh ấy phải đi | bằng nạng | suốt một tháng.
+burn 🔥 I burned | my finger | while I was cooking. = Tôi bị bỏng | ngón tay | khi đang nấu ăn.
+bleed 🤧 His nose | was bleeding | after the game. = Mũi cậu ấy | bị chảy máu | sau trận đấu.
+broken 💔 Don't sit | on that chair. | It is broken. = Đừng ngồi | lên cái ghế đó. | Nó bị gãy rồi.
+swollen 🦶 My foot | is swollen, | so I can't wear my shoe. = Bàn chân tôi | bị sưng | nên tôi không đi giày được.
+>
+What happened to your leg? = Chân bạn bị sao thế?
+I was riding my bike when I saw a beautiful girl. = Mình đang đạp xe thì thấy một cô gái xinh đẹp.
+And what happened? = Rồi chuyện gì xảy ra?
+I was looking at her when a tree stopped me! = Mình đang mải nhìn thì một cái cây chặn mình lại!
+? Have you ever had an accident? = Bạn đã bao giờ bị tai nạn chưa?
+Yes, I have. I was playing football when I broke my arm. I was very brave at the hospital.
+@ Cái chân gãy của Nam
+Nam is in bed with a broken leg. There are two crutches next to him. = Nam nằm trên giường với một cái chân gãy. Bên cạnh là hai cái nạng.
+"What happened?" asks Lan. "Was it an accident?" = "Chuyện gì vậy?" Lan hỏi. "Tai nạn à?"
+"I was climbing a mountain when I met a bear!" says Nam. = "Mình đang leo núi thì gặp một con gấu!" Nam nói.
+"While I was running, the bear was running behind me. It was as big as a truck!" = "Trong khi mình chạy thì con gấu chạy ngay phía sau. Nó to như xe tải!"
+"And the bruise on your face?" "That was the bear's hand!" = "Còn vết bầm trên mặt?" "Bàn tay con gấu đấy!"
+Nam's mother came in while they were talking. = Mẹ Nam bước vào trong khi hai bạn đang nói chuyện.
+"He was jumping on his bed when it broke," she said. = "Nó đang nhảy trên giường thì giường gãy," mẹ nói.
+Lan laughed and wrote a card for him: "Be careful! There are bears in your bedroom!" = Lan cười rồi viết cho cậu một tấm thiệp: "Cẩn thận nhé! Trong phòng ngủ của bạn có gấu đấy!"
+- Nam kể rằng cậu gặp con gì? | Con gấu | Con hổ | Con rắn | Con cá sấu
+- Thật ra Nam bị gãy chân khi đang làm gì? | Nhảy trên giường | Leo núi | Đi xe đạp | Chơi bóng đá
+- Ai kể cho Lan nghe sự thật? | Mẹ của Nam | Bố của Nam | Bác sĩ | Tom
+easy
+I was sleeping when you [called]. = Tôi đang ngủ thì bạn gọi. | call/calls/were calling
+He arrived while I [was cooking]. = Anh ấy đến trong khi tôi đang nấu ăn. | cook/cooks/am cooking
+They [were walking] home when it rained. = Họ đang đi bộ về nhà thì trời mưa. | walk/walks/are walking
+[While] I was reading, my brother was playing. = Trong khi tôi đọc sách thì em trai tôi chơi. | Until/So/But
+She was eating when he [came] home. = Cô ấy đang ăn thì anh ấy về nhà. | come/comes/was coming
+What were you doing when it [happened]? = Bạn đang làm gì khi chuyện đó xảy ra? | happen/happens/was happening
+He broke the window while he [was playing] football. = Cậu ấy làm vỡ cửa sổ khi đang chơi bóng đá. | play/plays/is playing
+I was not listening when she [asked] me. = Tôi không nghe khi cô ấy hỏi tôi. | ask/asks/was asking
+The dog wasn't sleeping when we [opened] the door. = Con chó không ngủ khi chúng tôi mở cửa. | open/opens/were opening
+mix
+He was driving when the accident [happened]. = Anh ấy đang lái xe thì tai nạn xảy ra. | happen/happens/was happening
+She burned her hand while she [was cooking]. = Cô ấy bị bỏng tay khi đang nấu ăn. | cook/cooks/is cooking
+I was cleaning the wound when you [called]. = Tôi đang rửa vết thương thì bạn gọi. | call/calls/were calling
+He had an injury while he [was playing] tennis. = Anh ấy bị chấn thương khi đang chơi quần vợt. | play/plays/is playing
+I wasn't looking when I [touched] the broken glass. = Tôi không nhìn khi chạm vào chiếc ly vỡ. | touch/touches/was touching
+When she [arrived], my foot was swollen. = Khi cô ấy đến, bàn chân tôi đang bị sưng. | arrive/arrives/was arriving
+He wasn't using his crutches when I [met] him. = Khi tôi gặp, anh ấy không dùng nạng. | meet/meets/was meeting
+There was blood on the floor when we [came] in. = Khi chúng tôi bước vào, có máu trên sàn nhà. | come/comes/were coming
+She didn't cry when the nurse [touched] the bruise. = Cô bé không khóc khi y tá chạm vào vết bầm. | touch/touches/was touching
+talk
+What happened to your arm? = Tay bạn bị sao thế?
+I was cooking when I burned it. = Mình đang nấu ăn thì bị bỏng.
+And the bruise on your leg? = Còn vết bầm ở chân?
+I was running when I had an accident. = Mình đang chạy thì gặp tai nạn.
+
+# 75
+gym 🏋️ She goes | to the gym | after work. = Cô ấy đến | phòng tập | sau giờ làm.
+yoga 🧘 My grandmother | does yoga | to sleep well. = Bà tôi | tập yoga | để ngủ ngon.
+coach 📣 The coach told us | to run | for ten minutes. = Huấn luyện viên bảo chúng tôi | chạy | trong mười phút.
+muscle 💪 He goes to the gym | to build | strong muscles. = Anh ấy đến phòng tập | để rèn | cơ bắp khỏe mạnh.
+weight ⚖️ She walks to work | to lose | weight. = Cô ấy đi bộ đi làm | để giảm | cân.
+diet 🥗 There is | a lot of fruit | in his diet. = Có | rất nhiều trái cây | trong chế độ ăn của anh ấy.
+energy ⚡ Eat breakfast | so that you have | enough energy. = Hãy ăn sáng | để có | đủ năng lượng.
+jog 🏃 They jog | in the park | every morning. = Họ chạy bộ | trong công viên | mỗi sáng.
+stretch 🤸 Stretch your legs | before you run. = Hãy giãn cơ chân | trước khi chạy.
+sweat 💦 We were sweating | after the game. = Chúng tôi đổ mồ hôi | sau trận đấu.
+>
+Why are you going to the gym? = Sao bạn lại đi phòng tập?
+To build muscle and lose weight. = Để tăng cơ và giảm cân.
+But why are you carrying a pizza? = Nhưng sao bạn lại mang theo bánh pizza?
+I need it so that I have enough energy! = Mình cần nó để có đủ năng lượng chứ!
+? What do you do to be healthy? = Bạn làm gì để khỏe mạnh?
+I jog every morning to be healthy. I eat a lot of vegetables so that I have more energy.
+@ Bố đi tập
+Nam's father wanted to lose weight, so he went to the gym. = Bố Nam muốn giảm cân nên đến phòng tập.
+He bought new shoes and a red T-shirt in order to look strong. = Bố mua giày mới và áo thun đỏ để trông cho khỏe khoắn.
+The coach told him to stretch his arms and legs first. = Huấn luyện viên bảo bố giãn cơ tay chân trước đã.
+After two minutes he was sweating. "I need to rest so that I have more energy." = Sau hai phút bố đã đổ mồ hôi. "Tôi cần nghỉ một chút để có thêm năng lượng."
+He rested for an hour and talked to everyone in the gym. = Bố nghỉ cả tiếng và trò chuyện với mọi người trong phòng tập.
+At home he eats salad for dinner so that he can have cake for dessert! = Ở nhà, bữa tối bố ăn rau trộn để được ăn bánh ngọt tráng miệng!
+One month later he hasn't lost any weight, but he has ten new friends. = Một tháng sau, bố chẳng giảm được cân nào, nhưng có thêm mười người bạn mới.
+"I don't go to the gym to build muscle," he laughs. "I go to meet my friends!" = "Bố đâu có đến phòng tập để tăng cơ," bố cười. "Bố đến để gặp bạn bè!"
+- Lúc đầu bố đến phòng tập để làm gì? | Để giảm cân | Để gặp bạn | Để học bơi | Để mua giày
+- Bố ăn rau trộn vào bữa tối để làm gì? | Để được ăn bánh tráng miệng | Để ngủ ngon | Để tăng cơ | Để mẹ vui
+- Một tháng sau, bố có thêm gì? | Mười người bạn mới | Nhiều cơ bắp | Đôi giày mới | Một huấn luyện viên mới
+easy
+I went to the shop [to buy] milk. = Tôi đến cửa hàng để mua sữa. | buy/for buy/to buying
+She learns English in order [to travel]. = Cô ấy học tiếng Anh để đi du lịch. | travel/traveling/to traveling
+He speaks slowly so [that] we can understand. = Anh ấy nói chậm để chúng tôi hiểu được. | than/what/to
+We got up early [to catch] the train. = Chúng tôi dậy sớm để bắt chuyến tàu. | catch/for catch/to catching
+I will call her so that she [can] help us. = Tôi sẽ gọi cho cô ấy để cô ấy giúp chúng ta. | to/is/does
+He is working hard in order [to buy] a car. = Anh ấy đang làm việc chăm chỉ để mua ô tô. | buy/buying/to buying
+They came [to meet] my family. = Họ đã đến để gặp gia đình tôi. | meet/for meet/to meeting
+Close the door so [that] the dog doesn't go out. = Đóng cửa lại để con chó không ra ngoài. | than/what/to
+mix
+I go to the gym [to lose] weight. = Tôi đến phòng tập để giảm cân. | lose/for lose/to losing
+She does yoga in order [to sleep] well. = Cô ấy tập yoga để ngủ ngon. | sleep/sleeping/to sleeping
+He jogs every morning so [that] he has energy. = Sáng nào anh ấy cũng chạy bộ để có năng lượng. | than/what/to
+Stretch first so that you [don't] have an injury. = Hãy giãn cơ trước để không bị chấn thương. | not/aren't/doesn't
+He is eating more meat in order [to build] muscle. = Anh ấy đang ăn nhiều thịt hơn để tăng cơ. | build/building/to building
+The coach shouted so [that] we didn't stop. = Huấn luyện viên hét lên để chúng tôi không dừng lại. | than/what/to
+I am not jogging [to lose] weight. = Tôi chạy bộ không phải để giảm cân. | lose/for lose/to losing
+He has a healthy diet in order [to have] more energy. = Anh ấy ăn uống lành mạnh để có nhiều năng lượng hơn. | have/having/to having
+talk
+Why do you jog every morning? = Sao sáng nào bạn cũng chạy bộ?
+I jog to lose weight and have more energy. = Mình chạy để giảm cân và có nhiều năng lượng hơn.
+Do you go to the gym too? = Bạn có đến phòng tập không?
+Yes, I go to the gym to do yoga. = Có, mình đến phòng tập để tập yoga.
+
+# 76
+environment 🌍 We have to protect | the environment | for our children. = Chúng ta phải bảo vệ | môi trường | vì con cháu mình.
+pollution 🏭 There is | too much pollution | in this city. = Có | quá nhiều ô nhiễm | ở thành phố này.
+nature 🌿 He enjoys | walking in nature | on weekends. = Anh ấy thích | đi bộ giữa thiên nhiên | vào cuối tuần.
+planet 🪐 If we don't help, | the planet | will be hotter. = Nếu chúng ta không chung tay, | hành tinh | sẽ nóng hơn.
+plastic 🥤 Don't throw | plastic bottles | into the sea. = Đừng ném | chai nhựa | xuống biển.
+waste 🚮 The factory | puts its waste | into the river. = Nhà máy | đổ chất thải | xuống sông.
+smoke 💨 There is | black smoke | in the sky. = Có | khói đen | trên bầu trời.
+litter 🚯 If you litter, | you will have to | pay money. = Nếu bạn xả rác, | bạn sẽ phải | nộp tiền.
+recycle ♻️ We recycle | old bottles | at school. = Chúng tôi tái chế | chai cũ | ở trường.
+protect 🛡️ Wear a helmet | to protect | your head. = Hãy đội mũ bảo hiểm | để bảo vệ | đầu của bạn.
+>
+If you throw that bottle, I will be angry. = Bạn mà vứt cái chai đó là mình giận đấy.
+If I don't throw it, what will I do with it? = Nếu không vứt thì mình làm gì với nó?
+We can recycle it and protect the planet. = Mình có thể tái chế nó và bảo vệ hành tinh.
+Good! If I find ten bottles, will you buy me an ice cream? = Hay đấy! Nếu mình tìm được mười cái chai, bạn mua kem cho mình nhé?
+? What will you do if it rains tomorrow? = Nếu mai trời mưa bạn sẽ làm gì?
+If it rains tomorrow, I will read a book at home. If it doesn't rain, I will pick up plastic bottles with my friends.
+@ Bãi biển sạch
+On Saturday Mai and her friends go to the beach. There is a lot of plastic on it. = Thứ Bảy, Mai và các bạn ra bãi biển. Ở đó có rất nhiều rác nhựa.
+"If we work as a team, the beach will be clean today," says Mai. = "Nếu mình làm cùng nhau, hôm nay bãi biển sẽ sạch," Mai nói.
+"If I pick up waste, my hands will be dirty," says Minh. He sits under an umbrella. = "Nếu nhặt rác, tay mình sẽ bẩn," Minh nói. Cậu ngồi dưới ô.
+Lan finds six bottles, Nam finds two old boots, and Tom finds a chair! = Lan nhặt được sáu cái chai, Nam nhặt được đôi ủng cũ, còn Tom nhặt được cả một cái ghế!
+A small turtle is coming out of the sea. There is a plastic bag on its head. = Một chú rùa nhỏ đang bò từ biển lên. Trên đầu nó có một cái túi nhựa.
+Minh jumps up and runs to it. He takes off the bag, and the turtle goes back into the sea. = Minh bật dậy chạy tới. Cậu gỡ cái túi ra, và chú rùa trở về biển.
+"If we don't protect nature, the animals won't have a home," says Minh. = "Nếu mình không bảo vệ thiên nhiên, các con vật sẽ không còn nhà nữa," Minh nói.
+Now his hands are the dirtiest hands on the beach, and he is proud of them! = Giờ tay cậu bẩn nhất bãi biển, và cậu tự hào về điều đó!
+- Lúc đầu vì sao Minh không nhặt rác? | Vì sợ bẩn tay | Vì bị mệt | Vì trời nắng | Vì bận chơi bóng
+- Con vật nào cần giúp? | Chú rùa | Con cá | Con chim | Con cua
+- Tom nhặt được gì? | Một cái ghế | Đôi ủng cũ | Sáu cái chai | Cái ô
+easy
+If it rains, we [will go] home. = Nếu trời mưa, chúng ta sẽ về nhà. | went/going/goes
+I will help you if I [have] time. = Tôi sẽ giúp bạn nếu tôi có thời gian. | will have/had/having
+If you [don't] eat, you will be hungry. = Nếu bạn không ăn, bạn sẽ đói. | won't/aren't/not
+She will be angry if we [are] late. = Cô ấy sẽ giận nếu chúng ta đến muộn. | will be/were/being
+If he calls me, I [will] tell him. = Nếu anh ấy gọi cho tôi, tôi sẽ nói với anh ấy. | did/am/was
+You can borrow it if you [want]. = Bạn có thể mượn nó nếu bạn muốn. | will want/wanted/wanting
+What will you do if she [says] no? = Bạn sẽ làm gì nếu cô ấy nói không? | will say/say/saying
+If you don't sleep, you [will be] tired. = Nếu bạn không ngủ, bạn sẽ mệt. | were/be/being
+mix
+If we [recycle], there will be less waste. = Nếu chúng ta tái chế, sẽ có ít rác thải hơn. | will recycle/recycled/recycling
+If we [protect] nature, our planet will be healthy. = Nếu chúng ta bảo vệ thiên nhiên, hành tinh của chúng ta sẽ khỏe mạnh. | will protect/protected/protecting
+If you [litter], they will be angry. = Nếu bạn xả rác, họ sẽ giận. | will litter/littered/littering
+I won't buy it if it [is] plastic. = Tôi sẽ không mua nó nếu nó bằng nhựa. | will be/was/be
+If people drive less, there [will be] less pollution. = Nếu mọi người lái xe ít hơn, sẽ có ít ô nhiễm hơn. | were/be/being
+If we don't help, the environment [won't] be clean. = Nếu chúng ta không chung tay, môi trường sẽ không sạch. | doesn't/isn't/didn't
+If there is smoke in the room, I [will] call you. = Nếu trong phòng có khói, tôi sẽ gọi bạn. | did/am/was
+The river will be dirty if they [throw] waste into it. = Dòng sông sẽ bẩn nếu họ ném rác thải xuống đó. | will throw/threw/throwing
+talk
+Why do you recycle these bottles? = Sao bạn lại tái chế mấy cái chai này?
+If we recycle plastic, there will be less waste. = Nếu mình tái chế nhựa, sẽ có ít rác thải hơn.
+And if people litter? = Thế nếu mọi người xả rác thì sao?
+The sea will be dirty, and I will be sad. = Biển sẽ bẩn, và mình sẽ buồn.
+
+# 77
+disaster 🆘 After the disaster, | everyone helped | the village. = Sau thảm họa, | mọi người đã cùng giúp | ngôi làng.
+earthquake 🏚️ The old church | was destroyed | by an earthquake. = Nhà thờ cổ | đã bị phá hủy | bởi một trận động đất.
+flood 🌊 The road | was closed | after the flood. = Con đường | đã bị chặn | sau trận lũ.
+tornado 🌪️ The roof | was taken | by the tornado. = Mái nhà | đã bị cuốn đi | bởi cơn lốc xoáy.
+drought 🏜️ There wasn't | any rice | after the drought. = Không còn | chút gạo nào | sau đợt hạn hán.
+volcano 🌋 Smoke | is coming out | of the volcano. = Khói | đang bốc ra | từ núi lửa.
+landslide ⛰️ The school | was closed | because there was a landslide. = Trường học | đã phải đóng cửa | vì có sạt lở đất.
+tsunami 🏝️ People climbed the mountain | before | the tsunami came. = Mọi người đã leo lên núi | trước khi | sóng thần ập đến.
+rescue 🛟 Ten people | were rescued | by the soldiers. = Mười người | đã được cứu | nhờ những người lính.
+survive 🌱 The dog | survived the flood | on a roof. = Chú chó | đã sống sót qua trận lũ | trên một mái nhà.
+>
+Was anyone rescued last night? = Tối qua có ai được cứu không?
+Yes, ten people were rescued by firefighters. = Có, mười người đã được lính cứu hỏa cứu.
+And the small dog? = Còn chú chó nhỏ?
+It was found on a roof. It is fine now! = Nó được tìm thấy trên mái nhà. Giờ nó ổn rồi!
+? Was your home cleaned yesterday? = Hôm qua nhà bạn có được dọn không?
+Yes, it was cleaned by my brother and me. The floor was mopped, and the windows were washed.
+@ Chú chó trên mái nhà
+Last summer there was a big flood in a small village. = Mùa hè năm ngoái, có một trận lũ lớn ở một ngôi làng nhỏ.
+The bridge was destroyed, and the roads were closed. = Cây cầu bị phá hủy, và các con đường bị chặn.
+The people were taken by boat to a school on a mountain. = Người dân được đưa bằng thuyền đến một ngôi trường trên núi.
+A little girl was crying because her dog wasn't with her. = Một bé gái khóc vì chú chó của em không ở bên.
+That night a soldier was going past the village when he saw two small eyes on a roof. = Đêm đó, một chú lính đang đi ngang qua làng thì thấy hai con mắt nhỏ trên mái nhà.
+It was the dog! It was cold and hungry, but it was fine. = Là chú chó! Nó vừa lạnh vừa đói, nhưng vẫn ổn.
+It was rescued, and it was carried to the school in the soldier's coat. = Nó được cứu và được bế về trường trong chiếc áo khoác của chú lính.
+The girl smiled for the first time in two days. = Lần đầu tiên sau hai ngày, cô bé mỉm cười.
+- Người dân được đưa đi bằng gì? | Thuyền | Máy bay | Xe tải | Xe buýt
+- Vì sao cô bé khóc? | Vì chú chó không ở bên | Vì em bị đói | Vì em bị ốm | Vì em bị lạc mẹ
+- Chú chó được tìm thấy ở đâu? | Trên mái nhà | Dưới cầu | Trong trường | Trên cây
+easy
+The window [was] broken by my brother. = Cửa sổ đã bị em trai tôi làm vỡ. | were/did/has
+These songs were [written] by my father. = Những bài hát này do bố tôi viết. | write/wrote/writing
+The car was [stopped] by the police. = Chiếc xe đã bị cảnh sát chặn lại. | stop/stops/stopping
+We [were] invited to the wedding. = Chúng tôi đã được mời dự đám cưới. | was/did/has
+The cake [was] eaten by the dog. = Cái bánh đã bị con chó ăn mất. | were/did/has
+The door was not [closed] last night. = Tối qua cửa không được đóng. | close/closes/closing
+When was this photo [taken]? = Bức ảnh này được chụp khi nào? | take/took/taking
+We weren't [told] the news. = Chúng tôi đã không được báo tin đó. | tell/tells/telling
+mix
+Two bridges were [destroyed] by the flood. = Hai cây cầu đã bị trận lũ phá hủy. | destroy/destroys/destroying
+The children were [rescued] by firefighters. = Bọn trẻ đã được lính cứu hỏa cứu. | rescue/rescues/rescuing
+The school [was] closed after the earthquake. = Trường học đã bị đóng cửa sau trận động đất. | were/did/has
+The roof wasn't [taken] by the tornado. = Mái nhà đã không bị lốc xoáy cuốn đi. | take/took/taking
+The village wasn't [destroyed] by the tsunami. = Ngôi làng đã không bị sóng thần phá hủy. | destroy/destroys/destroying
+The road was not [closed] after the landslide. = Con đường đã không bị chặn sau vụ sạt lở. | close/closes/closing
+This photo of the volcano [was] taken yesterday. = Bức ảnh núi lửa này được chụp hôm qua. | were/did/has
+Water [was] sent to the village after the drought. = Nước đã được gửi tới ngôi làng sau đợt hạn hán. | were/did/has
+The dog survived and [was] found on a roof. = Chú chó sống sót và được tìm thấy trên mái nhà. | were/did/has
+talk
+Was anyone rescued after the earthquake? = Sau trận động đất có ai được cứu không?
+Yes, six people were rescued by soldiers. = Có, sáu người đã được các chú lính cứu.
+And the old bridge? = Còn cây cầu cũ?
+It was destroyed, but everyone survived. = Nó bị phá hủy, nhưng mọi người đều sống sót.
+
+# 78
+desert 🏜️ There is | very little water | in the desert. = Có | rất ít nước | ở sa mạc.
+valley 🏞️ This is the valley | where my grandfather | was born. = Đây là thung lũng | nơi ông tôi | sinh ra.
+waterfall 💦 They are taking photos | in front of | the waterfall. = Họ đang chụp ảnh | trước | thác nước.
+cave 🦇 We found a cave | where a bear | was sleeping. = Chúng tôi tìm thấy một cái hang | nơi có một con gấu | đang ngủ.
+cliff 🧗 Don't stand | too near | the cliff! = Đừng đứng | quá gần | vách đá!
+jungle 🌴 The tiger | is the strongest animal | in the jungle. = Hổ | là con vật khỏe nhất | trong rừng rậm.
+field 🌾 The farmers | are working | in the rice fields. = Các bác nông dân | đang làm việc | trên cánh đồng lúa.
+hill ⛰️ We climbed the hill | to watch | the fireworks. = Chúng tôi leo lên đồi | để xem | pháo hoa.
+coast 🏖️ We drove | along the coast | all day. = Chúng tôi lái xe | dọc bờ biển | suốt cả ngày.
+ocean 🌊 I remember the day | when I first swam | in the ocean. = Tôi nhớ ngày | lần đầu tiên tôi bơi | ở đại dương.
+>
+Do you remember the day when we met? = Bạn có nhớ ngày mình gặp nhau không?
+Yes! We were at the waterfall where I lost my shoe. = Có! Ở cái thác nước nơi mình làm mất chiếc giày.
+I know a man whose dog found it. = Mình biết một người có con chó đã tìm thấy nó.
+Very good! Can he give it to me? = Hay quá! Ông ấy trả lại cho mình được không?
+No, his dog is sleeping in it! = Không, con chó đang ngủ trong đó rồi!
+? Where were you born? = Bạn sinh ra ở đâu?
+I was born in a small city near the coast. I remember the hill where I played with my friends.
+@ Hai cái tên trong hang
+Lan's grandfather was born in a green valley between two hills. = Ông của Lan sinh ra ở một thung lũng xanh giữa hai ngọn đồi.
+Last summer he took her to the village where he was a boy. = Mùa hè năm ngoái, ông đưa cô bé về ngôi làng nơi ông lớn lên.
+"This is the field where I played football," he said. "And that is the river where I lost my new shoes!" = "Đây là cánh đồng nơi ông chơi bóng," ông nói. "Còn kia là con sông nơi ông làm mất đôi giày mới!"
+They climbed a cliff and found a small cave. = Hai ông cháu leo lên vách đá và tìm thấy một cái hang nhỏ.
+"I remember the day when I wrote my name on this wall," he said. = "Ông nhớ ngày ông viết tên mình lên vách hang này," ông nói.
+Lan looked at the wall. There were two names on it! = Lan nhìn lên vách. Trên đó có hai cái tên!
+"Who is the girl whose name is next to yours?" she asked. = "Cô bé có tên cạnh tên ông là ai vậy ạ?" Lan hỏi.
+Her grandfather smiled. "She is at home now, and she is cooking our dinner!" = Ông mỉm cười. "Giờ bà ấy đang ở nhà nấu bữa tối cho hai ông cháu mình đấy!"
+- Ông của Lan sinh ra ở đâu? | Trong một thung lũng | Trên một hòn đảo | Ở thành phố lớn | Gần sa mạc
+- Ông làm mất đôi giày ở đâu? | Ở con sông | Trong hang | Trên đồi | Ngoài cánh đồng
+- Cô bé có tên trên vách hang là ai? | Bà của Lan | Mẹ của Lan | Dì của Lan | Cô giáo của ông
+easy
+This is the school [where] I learn English. = Đây là ngôi trường nơi tôi học tiếng Anh. | when/whose/which
+I know a girl [whose] mother is a singer. = Tôi biết một cô bé có mẹ là ca sĩ. | who/where/that
+Do you remember the day [when] we met? = Bạn có nhớ ngày chúng ta gặp nhau không? | where/whose/who | Do you remember the day we met ; Do you remember the day that we met
+That is the shop [where] I bought my bike. = Đó là cửa hàng nơi tôi mua xe đạp. | when/whose/which
+The man [whose] car is red is my uncle. = Người đàn ông có chiếc ô tô đỏ là chú tôi. | who/where/that
+Summer is the time [when] we go to the beach. = Mùa hè là lúc chúng tôi đi biển. | where/whose/who
+I don't know the city [where] he works. = Tôi không biết thành phố nơi anh ấy làm việc. | when/whose/who
+It is the hotel [where] we met. = Đó là khách sạn nơi chúng tôi gặp nhau. | when/whose/who
+mix
+This is the cave [where] the bear sleeps. = Đây là cái hang nơi con gấu ngủ. | when/whose/who
+I met a man [whose] home is on a hill. = Tôi đã gặp một người có nhà trên đồi. | who/where/that
+It is the valley [where] my mother was born. = Đó là thung lũng nơi mẹ tôi sinh ra. | when/whose/who
+I don't remember the day [when] we swam in the ocean. = Tôi không nhớ ngày chúng tôi bơi ở đại dương. | where/whose/who | I don't remember the day we swam in the ocean
+That is the field [where] they play football. = Đó là cánh đồng nơi họ chơi bóng đá. | when/whose/who
+She has a friend [whose] father works in the desert. = Cô ấy có một người bạn có bố làm việc ở sa mạc. | who/where/that
+Do you remember the waterfall [where] we took photos? = Bạn có nhớ thác nước nơi chúng ta chụp ảnh không? | when/whose/who
+He isn't the man [whose] boat is on the coast. = Ông ấy không phải người có chiếc thuyền ở bờ biển. | who/where/that
+We are in the jungle [where] they found the tiger. = Chúng ta đang ở khu rừng rậm nơi họ tìm thấy con hổ. | when/whose/who
+talk
+Where were you born? = Bạn sinh ra ở đâu?
+In a valley where there are a lot of flowers. = Ở một thung lũng có rất nhiều hoa.
+Do you know the man whose home is on the hill? = Bạn có biết ông có nhà trên đồi không?
+Yes, he is the man whose boat we borrowed! = Có, đó là người có chiếc thuyền mình đã mượn!

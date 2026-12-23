@@ -39,12 +39,28 @@
   add('n', 'printer, headphones, website, password, police officer, firefighter, engineer, pilot, soldier, waiter, lawyer, artist, businessman, secretary, basketball, tennis, volleyball, badminton, player, team');
   add('n', 'goal, race, winner, stadium, guitar, piano, drum, violin, band, concert, theater, photo, painting, cartoon, glasses, ring, necklace, earring, gloves, belt');
   add('n', 'scarf, wallet, jacket, boots, skirt, sweater, uniform, tie, suit, t-shirt, shorts, pajamas, swimsuit, pocket, gift, candle, balloon, fireworks, wedding, christmas');
-  add('n', 'card, lantern, parade, costume, trip, passport, suitcase, tourist, tent, postcard, souvenir, vacation, reservation');
-  add('adj', 'big, small, new, heavy, light, full, empty, dirty, dry, wet, healthy');
+  add('n', 'card, lantern, parade, costume, trip, passport, suitcase, tourist, tent, postcard, souvenir, vacation, reservation, relationship, couple, husband, wife, cousin, uncle, aunt');
+  add('n', 'nephew, niece, relative, birth, childhood, teenager, youth, marriage, divorce, retirement, generation, funeral, death, office, desk, meeting, boss, colleague, document, file');
+  add('n', 'schedule, deadline, photocopier, resume, interview, salary, experience, skill, employee, employer, promotion, email, message, envelope, stamp, address, signature, internet, network, application');
+  add('n', 'video, link, charger, notification, account, credit card, coin, bill, loan, savings, customer, cashier, shopping cart, receipt, discount, refund, sale, brand, quality, barcode');
+  add('n', 'recipe, ingredient, flour, pan, menu, chef, dessert, tip, napkin, flight, boarding pass, gate, luggage, customs, runway, departure, arrival, delay, seat belt, reception');
+  add('n', 'lobby, elevator, suite, housekeeper, blanket, pillow, view, broom, vacuum cleaner, washing machine, laundry, iron, trash, shelf, drawer, curtain, carpet, cabinet, armchair, wardrobe');
+  add('n', 'ceiling, fan, light bulb, hammer, nail, screwdriver, saw, ladder, rope, scissors, glue, needle, tape, ambulance, emergency, surgeon, operation, wheelchair, injection, bandage');
+  add('n', 'prescription, pharmacy, pill, accident, injury, blood, wound, bruise, crutch, gym, yoga, coach, muscle, weight, diet, energy, environment, pollution, nature, planet');
+  add('n', 'plastic, waste, smoke, disaster, earthquake, flood, tornado, drought, volcano, landslide, tsunami, desert, valley, waterfall, cave, cliff, jungle, field, hill, coast');
+  add('n', 'ocean, farm, barn, sheep, goat, tractor, crop, harvest, seed, soil, fence, building, apartment, skyscraper, tower, construction, crane, brick, cement, wood');
+  add('n', 'stone, newspaper, magazine, article, headline, journalist, reporter, channel, audience, advertisement, actor, actress, director, scene, comedy, novel, author, character, hero, poem');
+  add('n', 'law, crime, thief, police station, prison, judge, witness, victim, university, campus, dormitory, professor, lecture, semester, assignment, degree, scholarship, circle, square, triangle');
+  add('n', 'rectangle, length, height, distance, speed, amount, half');
+  add('adj', 'big, small, new, heavy, light, full, empty, dirty, dry, wet, healthy, honest, lazy, shy, brave, polite, rude, patient, friendly, selfish');
+  add('adj', 'generous, excited, worried, nervous, proud, surprised, disappointed, jealous, lonely, embarrassed, confused, spicy, sour, sweet, delicious, broken, swollen');
   add('v', 'cough, rest, turn, come, leave, arrive, drive, ride, fly, climb, follow, carry, stop, take, give, put, push, pull, throw, catch');
-  add('v', 'hold, cut, touch, say, tell, talk, shout, laugh, cry, smile, whisper, invite, agree, camp');
+  add('v', 'hold, cut, touch, say, tell, talk, shout, laugh, cry, smile, whisper, invite, agree, camp, hire, apply, send, receive, reply, attach');
+  add('v', 'search, download, upload, borrow, lend, withdraw, exchange, boil, fry, bake, mix, slice, stir, order, sweep, mop, fold, repair, burn, bleed');
+  add('v', 'jog, stretch, sweat, litter, recycle, protect, rescue, survive, broadcast, steal, arrest, graduate');
   add('adv', 'straight');
   add('prep', 'near');
+  add('pv', 'check in, check out');
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
   D.pos = P;
   D.posNames = { n: 'danh từ', v: 'động từ', adj: 'tính từ', adv: 'trạng từ', num: 'số từ', int: 'thán từ', phr: 'cụm từ', pv: 'cụm động từ', q: 'từ để hỏi',
