@@ -62,7 +62,8 @@ for (const [lv, name] of LEVELS) {
       out.push(`    W(${q(w.en)}, ${q(w.vi)}, ${q(w.ipa)}, ${q(s.emoji)}, ${q(s.enChunks.join(' '))}, ${q(s.viChunks.join(' '))}, ${arr(s.enChunks)}, ${arr(s.viChunks)}),`);
     });
     const { ask } = l.src;
-    out.push('  ], {', `    dialog: [${l.src.dialog.map((d) => arr(d)).join(', ')}],`,
+    const extra = review ? [] : X.grammar.find((g) => g.no === l.no).allow;
+    out.push('  ], {', ...(extra.length ? [`    extra: ${arr(extra)},`] : []), `    dialog: [${l.src.dialog.map((d) => arr(d)).join(', ')}],`,
       `    ask: { q: ${q(ask.q)}, vi: ${q(ask.vi)}, sample: ${q(ask.sample)} },`, ...(review ? ['    review: true,'] : []), '  });', '');
   }
   X.grammar.filter((g) => ls.some((l) => l.no === g.no)).forEach((g) => out.push(

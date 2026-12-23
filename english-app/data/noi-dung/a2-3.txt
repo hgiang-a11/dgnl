@@ -1,0 +1,556 @@
+// A2, bài 46–55
+# 46
+dictionary 📕 I bought | a small dictionary | yesterday. = Hôm qua | tôi đã mua | một quyển từ điển nhỏ.
+ruler 📏 This ruler | is as long as | my arm. = Cây thước này | dài bằng | cánh tay tôi.
+eraser 🧽 Did you take | my eraser? = Bạn đã lấy | cục tẩy của tôi à?
+calculator 🧮 We can't have | a calculator | in the test. = Chúng tôi không được mang | máy tính cầm tay | vào giờ kiểm tra.
+backpack 🎒 My backpack | is heavier than | my brother! = Ba lô của tôi | nặng hơn | cả em trai tôi!
+blackboard 👩‍🏫 The teacher wrote | her name | on the blackboard. = Cô giáo đã viết | tên mình | lên bảng đen.
+page 📄 Open your book | at page ten. = Hãy mở sách | ở trang mười.
+exercise 📝 Did you do | exercise four? = Bạn đã làm | bài tập bốn chưa?
+mistake ❌ There are | two mistakes | on this page. = Có | hai lỗi sai | trên trang này.
+exam 📋 The English exam | was very long. = Kỳ thi tiếng Anh | rất dài.
+>
+Did you do your homework? = Bạn làm bài tập về nhà chưa?
+Yes, I did. But there were a lot of mistakes. = Rồi. Nhưng có nhiều lỗi sai lắm.
+Did you read page nine? = Bạn đã đọc trang chín chưa?
+No, I didn't. Was it in the exam? = Chưa. Nó có trong bài thi à?
+? What did you do yesterday? = Hôm qua bạn đã làm gì?
+I went to school and did an English exercise. I read two pages of my book.
+@ Ngày thi của Nam
+Today Nam has an English exam. Yesterday he didn't read his books. He played football! = Hôm nay Nam thi tiếng Anh. Hôm qua cậu không đọc sách. Cậu đi đá bóng!
+It is eight o'clock. He opens his backpack. = Tám giờ. Cậu mở ba lô ra.
+"Did I take my pen? Yes, I did. Did I take my ruler and my eraser? Yes!" = "Mình có mang bút không nhỉ? Có. Mình có mang thước với tẩy không? Có!"
+But where is his dictionary? It is at home, on his bed! = Nhưng từ điển đâu rồi? Nó ở nhà, trên giường của cậu!
+The teacher writes on the blackboard: "Page one, ten exercises." = Cô giáo viết lên bảng: "Trang một, mười bài tập."
+Nam looks at page one. He doesn't understand it! = Nam nhìn trang một. Cậu chẳng hiểu gì!
+He does two exercises, and there are five mistakes. = Cậu làm hai bài, và có năm lỗi sai.
+"Did you learn at home, Nam?" "No, I didn't. I am sorry. I will learn today!" = "Ở nhà em có học bài không, Nam?" "Dạ không. Em xin lỗi. Hôm nay em sẽ học ạ!"
+- Hôm qua Nam làm gì? | Chơi bóng đá | Học tiếng Anh | Đọc sách | Đi chợ
+- Trong ba lô của Nam không có gì? | Từ điển | Bút | Thước kẻ | Cục tẩy
+- Nam có mấy lỗi sai? | Năm | Hai | Mười | Một
+easy
+[Did] you eat breakfast today? = Hôm nay bạn ăn sáng chưa? | Are/Were/Does
+Did she [call] you last night? = Tối qua cô ấy có gọi cho bạn không? | called/calls/calling
+Where [did] you go yesterday? = Hôm qua bạn đã đi đâu? | was/were/are
+What did he [buy] at the market? = Anh ấy đã mua gì ở chợ? | bought/buys/buying
+[Did] it rain last night? = Tối qua trời có mưa không? | Was/Does/Is
+When did they [arrive]? = Họ đã đến lúc nào? | arrived/arrives/arriving
+Did your father [cook] dinner? = Bố bạn có nấu bữa tối không? | cooked/cooks/cooking
+Why didn't you [open] the door? = Sao bạn không mở cửa? | opened/opens/opening
+No, she [didn't]. She was tired. = Không. Cô ấy đã rất mệt. | isn't/wasn't/don't
+mix
+[Did] you buy a ruler? = Bạn đã mua thước kẻ chưa? | Are/Were/Does
+Where did you [put] my eraser? = Bạn đã để cục tẩy của tôi ở đâu? | puts/puted/putting
+Did she [do] the exercise? = Cô ấy đã làm bài tập chưa? | did/does/doing
+[Did] he have an exam yesterday? = Hôm qua anh ấy có thi không? | Does/Was/Is
+What did the teacher [write] on the blackboard? = Cô giáo đã viết gì lên bảng? | wrote/writes/writing
+Did you [take] my calculator? = Bạn đã lấy máy tính của tôi à? | took/takes/taking
+Did they [read] page ten? = Họ đã đọc trang mười chưa? | reads/reading/to read
+No, I [didn't]. The dictionary was expensive. = Không. Quyển từ điển đắt quá. | wasn't/am not/isn't
+Why didn't he [carry] his backpack? = Sao cậu ấy không mang ba lô? | carried/carries/carrying
+There is a mistake. [Did] you write this? = Có một lỗi sai. Bạn đã viết câu này à? | Are/Were/Does
+talk
+Did you do the exercise on page six? = Bạn làm bài tập ở trang sáu chưa?
+Yes, I did, but I have two mistakes. = Rồi, nhưng mình bị hai lỗi sai.
+Did you ask the teacher? = Bạn đã hỏi cô giáo chưa?
+No, I didn't. She was very busy. = Chưa. Cô bận lắm.
+
+# 47
+subject 📚 English | is | my favorite subject. = Tiếng Anh | là | môn học tôi thích nhất.
+math ➗ The math homework | is too long. = Bài tập toán | quá dài.
+science 🔬 We have | a science test | tomorrow. = Ngày mai | chúng tôi có | bài kiểm tra khoa học.
+history 🏺 My father | likes to read | history books. = Bố tôi | thích đọc | sách lịch sử.
+geography 🌍 We look at maps | in geography lessons. = Chúng tôi xem bản đồ | trong giờ địa lý.
+art 🎨 There are | a lot of art books | in the library. = Có | rất nhiều sách mỹ thuật | trong thư viện.
+literature 🪶 Lan wants | to study | literature. = Lan muốn | học | văn học.
+chemistry 🧪 The chemistry teacher | is very funny. = Thầy giáo dạy hóa | rất vui tính.
+physics 🧲 He is smart enough | to teach physics. = Anh ấy đủ thông minh | để dạy vật lý.
+biology 🧬 We watched | a movie | in the biology lesson. = Chúng tôi đã xem | một bộ phim | trong giờ sinh học.
+>
+Did you do the math homework? = Bạn làm bài tập toán chưa?
+No, I didn't. It was too long, and I was too tired. = Chưa. Nó dài quá, mà mình thì mệt quá.
+We have enough time now. Let's do it! = Giờ mình có đủ thời gian. Làm luôn đi!
+You are too kind! But I am too hungry. = Bạn tốt quá! Nhưng mình đói quá rồi.
+? What is your favorite subject? = Môn học bạn thích nhất là gì?
+My favorite subject is history. I don't like math because the lessons are too long.
+@ Các môn học của Mai
+Mai's school is big, and there are a lot of subjects. = Trường của Mai rất lớn, và có rất nhiều môn học.
+On Monday she has math and physics. The lessons are too long, and she is always hungry. = Thứ Hai cô bé học toán và vật lý. Giờ học quá dài, nên lúc nào cô bé cũng đói.
+On Tuesday there is chemistry. The room is small, and there aren't enough chairs. = Thứ Ba có môn hóa. Phòng học nhỏ và không có đủ ghế.
+On Wednesday she has geography. The map is too big for the wall! = Thứ Tư có môn địa lý. Tấm bản đồ quá to so với bức tường!
+On Thursday there is biology. Minh touches the frogs, but Mai doesn't. They are too cold and too wet! = Thứ Năm có môn sinh học. Minh chạm vào mấy con ếch, còn Mai thì không. Chúng quá lạnh và quá ướt!
+But on Friday there is art, and Mai is very happy. = Nhưng thứ Sáu có môn mỹ thuật, và Mai rất vui.
+For Mai, one hour of art is not long enough. = Với Mai, một tiếng mỹ thuật là không đủ.
+- Giờ hóa có vấn đề gì? | Không đủ ghế | Quá dài | Phòng quá nóng | Không có bản đồ
+- Vì sao Mai không chạm vào mấy con ếch? | Vì chúng quá lạnh và ướt | Vì chúng quá to | Vì chúng đang ngủ | Vì cô giáo không cho
+- Thứ Sáu Mai học môn gì? | Mỹ thuật | Toán | Địa lý | Hóa học
+easy
+This coffee is [too] hot. = Cà phê này quá nóng. | enough/much/many
+The room is not big [enough]. = Căn phòng không đủ rộng. | too/much/many
+We don't have [enough] money. = Chúng tôi không có đủ tiền. | too/many/as
+It is [too] late. Let's go home. = Muộn quá rồi. Mình về nhà đi. | enough/much/many
+My son is old [enough] to go to school. = Con trai tôi đủ tuổi để đi học rồi. | too/much/as
+The dress is [too] expensive. = Chiếc váy quá đắt. | enough/much/many
+There aren't [enough] chairs in the classroom. = Trong lớp không có đủ ghế. | too/much/as
+You are [too] young to drive. = Bạn còn quá nhỏ để lái xe. | enough/much/as
+I am [too] busy to cook today. = Hôm nay tôi quá bận để nấu ăn. | enough/much/many
+mix
+The math test was [too] long. = Bài kiểm tra toán quá dài. | enough/much/many
+We don't have [enough] science books. = Chúng tôi không có đủ sách khoa học. | too/much/as
+She is smart [enough] to study chemistry. = Cô ấy đủ thông minh để học hóa. | too/much/as
+This history book is [too] heavy. = Quyển sách lịch sử này quá nặng. | enough/much/many
+There isn't [enough] time for art. = Không có đủ thời gian cho môn mỹ thuật. | too/many/as
+Do you have [enough] time to study biology? = Bạn có đủ thời gian để học sinh học không? | too/many/as
+I am [too] tired to study geography. = Tôi quá mệt để học địa lý. | enough/much/many
+The literature lesson isn't long [enough]. = Giờ văn học không đủ dài. | too/much/as
+talk
+Do you like physics? = Bạn có thích vật lý không?
+No, the lessons are too long. = Không, giờ học dài quá.
+And what is your favorite subject? = Thế môn bạn thích nhất là gì?
+Art! But we don't have enough art lessons. = Mỹ thuật! Nhưng trường mình không có đủ giờ mỹ thuật.
+
+# 48
+computer 🖥️ May I use | your computer, | please? = Tôi có thể dùng | máy tính của bạn | được không?
+laptop 💻 My laptop | is lighter than | your book. = Máy tính xách tay của tôi | nhẹ hơn | quyển sách của bạn.
+keyboard ⌨️ The cat | is sleeping | on my keyboard! = Con mèo | đang ngủ | trên bàn phím của tôi!
+screen 📺 Don't touch | the screen | with wet hands. = Đừng chạm vào | màn hình | bằng tay ướt.
+camera 📷 I took my camera | to the beach. = Tôi mang máy ảnh | ra bãi biển.
+battery 🔋 The battery | is empty, | so I can't call. = Pin | hết rồi | nên tôi không gọi được.
+printer 🖨️ Could you open | the printer, | please? = Bạn làm ơn mở | máy in | giúp tôi được không?
+headphones 🎧 She listens | to music | with her headphones. = Cô ấy nghe | nhạc | bằng tai nghe.
+website 🌐 There are | a lot of games | on this website. = Có | rất nhiều trò chơi | trên trang web này.
+password 🔐 Don't tell | your password | to strangers. = Đừng nói | mật khẩu của bạn | cho người lạ.
+>
+Can I use your laptop, please? = Mình dùng máy tính xách tay của bạn được không?
+Yes, but the battery is not full. = Được, nhưng pin không đầy đâu.
+Could you tell me the password? = Bạn cho mình biết mật khẩu được không?
+It is my dog's name. Lucky! = Là tên con chó của mình. Lucky!
+? Can I use your phone? = Mình dùng điện thoại của bạn được không?
+Yes, you can. The password is Lucky. But the battery is not full.
+@ Ông học dùng máy tính
+Nam's grandfather has a new computer. The screen is very big. = Ông của Nam có máy tính mới. Màn hình rất to.
+"Nam, could you help me, please?" "Yes, Grandfather!" = "Nam ơi, cháu giúp ông được không?" "Vâng, thưa ông!"
+"Can I listen to music on this computer?" "Yes, you can. You can use my headphones." = "Ông nghe nhạc trên máy này được không?" "Được ạ. Ông dùng tai nghe của cháu này."
+But there isn't any music. The cat is sitting on the keyboard! = Nhưng chẳng nghe thấy nhạc gì cả. Con mèo đang ngồi trên bàn phím!
+Nam holds the cat, and his grandfather opens a website. = Nam bế con mèo, còn ông mở một trang web.
+"What is my password?" Nam doesn't know. = "Mật khẩu của ông là gì nhỉ?" Nam không biết.
+His grandfather wrote it and put it in his old coat. = Ông đã viết nó ra rồi cất trong chiếc áo khoác cũ.
+And where is the coat? Grandmother washed it this morning! = Thế cái áo đâu rồi? Sáng nay bà giặt mất rồi!
+- Ông mới có gì? | Máy tính | Điện thoại | Máy ảnh | Máy in
+- Con gì ngồi trên bàn phím? | Con mèo | Con chó | Con chuột | Con chim
+- Ông cất mật khẩu ở đâu? | Trong áo khoác cũ | Dưới bàn phím | Trong tủ lạnh | Dưới giường
+easy
+[Can] I open the window? = Tôi mở cửa sổ được không? | Am/Does/Have | May I open the window ; Could I open the window
+Can you [help] me, please? = Bạn giúp tôi được không? | helps/helping/to help | Could you help me, please
+[May] I sit next to you? = Tôi có thể ngồi cạnh bạn không? | Am/Does/Have | Can I sit next to you ; Could I sit next to you
+Could you [close] the door, please? = Bạn làm ơn đóng cửa được không? | closes/closing/to close | Can you close the door, please
+[Could] you wait a minute, please? = Bạn làm ơn chờ một phút được không? | Are/Does/Have | Can you wait a minute, please
+Can I [have] a glass of water? = Cho tôi xin một ly nước được không? | has/having/to have | May I have a glass of water ; Could I have a glass of water
+Can he [come] to my party? = Cậu ấy đến tiệc của tôi được không? | comes/coming/came
+No, you [can't]. It is too late. = Không được đâu. Muộn quá rồi. | aren't/don't/haven't
+You [can't] eat in the classroom. = Bạn không được ăn trong lớp. | aren't/haven't/not
+mix
+[May] I use your computer? = Tôi có thể dùng máy tính của bạn không? | Am/Does/Have | Can I use your computer ; Could I use your computer
+Could you [carry] the printer, please? = Bạn làm ơn mang máy in giúp tôi được không? | carries/carrying/to carry | Can you carry the printer, please
+Can I [use] your headphones? = Tôi dùng tai nghe của bạn được không? | uses/using/to use | May I use your headphones ; Could I use your headphones
+[Could] you tell me the password? = Bạn cho tôi biết mật khẩu được không? | Are/Does/Have | Can you tell me the password
+You can't [touch] the screen. = Bạn không được chạm vào màn hình. | touches/touching/to touch
+Can you [open] this website? = Bạn mở trang web này được không? | opens/opening/to open | Could you open this website
+[Can] I take your laptop to school? = Tôi mang máy tính xách tay của bạn đến trường được không? | Am/Does/Have | May I take your laptop to school ; Could I take your laptop to school
+No, you [can't]. The battery is empty. = Không được đâu. Pin hết rồi. | aren't/don't/haven't
+It is a new camera. Could you [hold] it? = Đó là máy ảnh mới. Bạn cầm giúp tôi được không? | holds/holding/held | It is a new camera. Can you hold it
+talk
+Can I use your computer, please? = Mình dùng máy tính của bạn được không?
+Yes, you can. The password is Lucky. = Được chứ. Mật khẩu là Lucky.
+May I use the printer too? = Mình dùng cả máy in được không?
+No, you can't. It is too old. = Không được đâu. Nó cũ quá rồi.
+
+# 49
+police officer 👮 The police officer | stopped | the truck. = Viên cảnh sát | đã chặn | chiếc xe tải.
+firefighter 🧑‍🚒 The firefighter | climbed | to the roof. = Người lính cứu hỏa | đã leo | lên mái nhà.
+engineer 👷 The engineer | works | in a big factory. = Người kỹ sư | làm việc | trong một nhà máy lớn.
+pilot 🧑‍✈️ The pilot | is going to | fly to the north. = Phi công | sắp | bay ra phía bắc.
+soldier 🪖 The soldiers | are running | across the bridge. = Những người lính | đang chạy | qua cầu.
+waiter 🤵 The waiter | put the soup | on the table. = Người bồi bàn | đặt món súp | lên bàn.
+lawyer ⚖️ My father | is going to meet | a lawyer. = Bố tôi | sắp gặp | một luật sư.
+artist 🧑‍🎨 The artist | is very old | but very busy. = Người họa sĩ | đã rất già | nhưng rất bận rộn.
+businessman 💼 The businessman | has | three phones. = Vị doanh nhân | có | ba chiếc điện thoại.
+secretary 🗂️ Her secretary | called me | this morning. = Sáng nay | thư ký của cô ấy | đã gọi cho tôi.
+>
+What are you going to be, Minh? = Sau này bạn định làm nghề gì, Minh?
+I am going to be a pilot. = Mình định làm phi công.
+But you are scared of planes! = Nhưng bạn sợ máy bay mà!
+I am going to be a firefighter! = Thế thì mình sẽ làm lính cứu hỏa!
+? What are you going to be? = Sau này bạn định làm nghề gì?
+I am going to be an engineer. I am going to study math and physics.
+@ Nghề tương lai
+Today Lan's teacher asks: "What are you going to be?" = Hôm nay cô giáo của Lan hỏi: "Sau này các em định làm nghề gì?"
+Nam is going to be a police officer because he is strong. = Nam định làm cảnh sát vì cậu khỏe mạnh.
+Tom is going to be a pilot. He wants to travel to ten islands. = Tom định làm phi công. Cậu muốn du lịch tới mười hòn đảo.
+Mai is going to be an artist. She isn't going to work in a factory. = Mai định làm họa sĩ. Cô bé không định làm việc trong nhà máy.
+Minh is going to be a businessman. He is going to have a big car and two secretaries! = Minh định làm doanh nhân. Cậu sẽ có một chiếc ô tô to và hai thư ký!
+And Lan? A lawyer? An engineer? She doesn't know. = Còn Lan? Luật sư à? Kỹ sư à? Cô bé không biết.
+"I like cakes, and I like people. I am going to work in a restaurant!" = "Em thích bánh ngọt, và em thích mọi người. Em sẽ làm ở nhà hàng ạ!"
+Her teacher laughs. "Good! We are going to have dinner there!" = Cô giáo cười. "Hay lắm! Cả lớp mình sẽ đến đó ăn tối!"
+- Tom định làm nghề gì? | Phi công | Cảnh sát | Họa sĩ | Luật sư
+- Minh muốn có mấy thư ký? | Hai | Một | Ba | Mười
+- Lan định làm việc ở đâu? | Nhà hàng | Bệnh viện | Nhà máy | Trường học
+easy
+I am [going to] buy a new phone. = Tôi định mua điện thoại mới. | will/go to/going
+She [is] going to learn English. = Cô ấy định học tiếng Anh. | are/be/will
+They are going to [play] football. = Họ sắp chơi bóng đá. | plays/playing/played
+We are not [going to] sell our home. = Chúng tôi không định bán nhà. | will/go to/going
+What are you going to [cook]? = Bạn định nấu món gì? | cooks/cooking/cooked
+[Are] you going to call her? = Bạn có định gọi cho cô ấy không? | Do/Will/Is
+He is not going to [drive] today. = Hôm nay anh ấy không định lái xe. | drives/driving/drove
+Look at the clouds! It is [going to] rain. = Nhìn mây kìa! Trời sắp mưa rồi. | will/go to/going
+mix
+I am going to [be] a pilot. = Tôi định làm phi công. | am/being/is
+She is [going to] meet the lawyer. = Cô ấy sắp gặp luật sư. | will/go to/going
+The firefighter [is] going to climb the wall. = Người lính cứu hỏa sắp leo lên bức tường. | are/be/will
+The artist is going to [work] at night. = Người họa sĩ định làm việc vào ban đêm. | works/working/worked
+They are not [going to] be soldiers. = Họ không định làm lính. | will/go to/going
+The police officer is [going to] stop the car. = Viên cảnh sát sắp chặn chiếc xe. | will/go to/going
+My brother is going to [be] an engineer. = Anh trai tôi định làm kỹ sư. | is/being/was
+[Are] you going to call the waiter? = Bạn có định gọi bồi bàn không? | Do/Will/Is
+He is going to [meet] his secretary. = Anh ấy sắp gặp thư ký của mình. | meets/meeting/met
+talk
+What are you going to be? = Sau này bạn định làm nghề gì?
+I am going to be an engineer. And you? = Mình định làm kỹ sư. Còn bạn?
+I am going to be a singer. = Mình định làm ca sĩ.
+Good! I am going to buy your songs! = Tuyệt! Mình sẽ mua bài hát của bạn!
+
+# 50
+basketball 🏀 Tall people | can play | basketball well. = Người cao | có thể chơi | bóng rổ giỏi.
+tennis 🎾 She plays tennis | with her father | on Sunday. = Chủ nhật | cô ấy chơi quần vợt | với bố.
+volleyball 🏐 We played volleyball | on the beach. = Chúng tôi đã chơi bóng chuyền | trên bãi biển.
+badminton 🏸 My grandmother | plays badminton | very well. = Bà tôi | chơi cầu lông | rất giỏi.
+player ⛹️ The player | ran quickly | to the ball. = Cầu thủ | chạy nhanh | tới quả bóng.
+team 🤝 There are | five players | on our team. = Có | năm cầu thủ | trong đội chúng tôi.
+goal 🥅 That was | a beautiful goal! = Đó là | một bàn thắng đẹp!
+race 🏁 The turtle | walked slowly | in the race. = Con rùa | đi chậm chạp | trong cuộc đua.
+winner 🏆 The winner | smiled | happily. = Người thắng cuộc | mỉm cười | hạnh phúc.
+stadium 🏟️ The stadium | was full | last night. = Tối qua | sân vận động | chật kín người.
+>
+Did our team play well last night? = Tối qua đội mình chơi có tốt không?
+No, they played badly. There weren't any goals. = Không, họ chơi dở lắm. Chẳng có bàn thắng nào.
+But they ran very fast! = Nhưng họ chạy rất nhanh mà!
+Yes, they ran fast to the bus! = Ừ, chạy nhanh ra xe buýt ấy!
+? What sport do you play well? = Bạn chơi giỏi môn thể thao nào?
+I play badminton well, but I play basketball badly. I can't run fast.
+@ Cuộc đua
+There is a big race at the stadium today. = Hôm nay có một cuộc đua lớn ở sân vận động.
+Nam runs very fast. Minh runs slowly, but he works hard. = Nam chạy rất nhanh. Minh chạy chậm, nhưng cậu chăm chỉ.
+Nam runs quickly past the trees. He looks at Minh and laughs. = Nam chạy vụt qua hàng cây. Cậu nhìn Minh rồi cười.
+"I have enough time for an ice cream!" = "Mình có đủ thời gian để ăn một cây kem!"
+He sits under a tree and eats slowly. He closes his eyes. = Cậu ngồi dưới gốc cây, thong thả ăn kem. Rồi cậu nhắm mắt lại.
+Minh doesn't stop. He runs slowly past Nam. = Minh không dừng lại. Cậu chạy chầm chậm ngang qua Nam.
+Nam opens his eyes and runs fast, but it is too late. = Nam mở mắt ra rồi chạy thật nhanh, nhưng đã quá muộn.
+Minh is the winner! He smiles happily, and he eats an ice cream too. = Minh thắng cuộc! Cậu mỉm cười hạnh phúc, và cũng ăn một cây kem.
+- Ai chạy chậm nhưng chăm chỉ? | Minh | Nam | Tom | Lan
+- Nam dừng lại làm gì? | Ăn kem | Uống nước | Gọi điện thoại | Chờ Minh
+- Ai thắng cuộc? | Minh | Nam | Tom | Không ai cả
+easy
+She speaks English [well]. = Cô ấy nói tiếng Anh giỏi. | good/goodly/nice
+My grandfather walks [slowly]. = Ông tôi đi chậm. | slow/slower/slowest
+He drives too [fast]. = Anh ấy lái xe quá nhanh. | fastly/quick/faster
+The baby is sleeping [well]. = Em bé đang ngủ ngon. | good/goodly/nice
+I dance [badly]. = Tôi nhảy dở. | bad/worst/badder
+The dog ran home [quickly]. = Con chó chạy nhanh về nhà. | quick/quicker/more quick | The dog quickly ran home ; The dog ran home fast ; The dog ran quickly home
+My mother works [hard]. = Mẹ tôi làm việc chăm chỉ. | hardly/harder/hardest
+I can't swim [fast]. = Tôi không bơi nhanh được. | fastly/quick/faster
+He doesn't eat [slowly]. = Cậu ấy không ăn chậm. | slow/slower/slowest
+mix
+The team played [badly] yesterday. = Hôm qua đội bóng chơi dở. | bad/worst/badder
+She plays tennis very [well]. = Cô ấy chơi quần vợt rất giỏi. | good/goodly/nice
+The players ran [quickly] to the ball. = Các cầu thủ chạy nhanh tới quả bóng. | quick/quicker/more quick | The players ran fast to the ball ; The players quickly ran to the ball ; The players ran to the ball quickly
+He is tall, so he plays basketball [well]. = Cậu ấy cao nên chơi bóng rổ giỏi. | good/goodly/nice
+The winner smiled [happily]. = Người thắng cuộc mỉm cười hạnh phúc. | happy/happier/happiest
+You can't run [slowly] in a race. = Bạn không thể chạy chậm trong cuộc đua. | slow/slower/slowest
+The badminton players work very [hard]. = Các cầu thủ cầu lông tập rất chăm chỉ. | hardly/harder/hardest
+It is a beautiful goal! He ran [fast]. = Đó là một bàn thắng đẹp! Cậu ấy đã chạy nhanh. | fastly/quick/faster
+People are walking [slowly] to the stadium. = Mọi người đang đi chậm rãi đến sân vận động. | slow/slower/slowest
+talk
+Do you play badminton? = Bạn có chơi cầu lông không?
+I play badminton, but I play badly. = Mình có chơi cầu lông, nhưng dở lắm.
+My team has a good teacher. Come on Saturday! = Đội mình có thầy giỏi. Thứ Bảy đến nhé!
+Thank you! I will work hard! = Cảm ơn bạn! Mình sẽ tập chăm chỉ!
+
+# 51
+guitar 🎸 He plays | the guitar | every evening. = Tối nào | anh ấy cũng chơi | ghi-ta.
+piano 🎹 My sister | is playing the piano | now. = Bây giờ | chị tôi | đang chơi dương cầm.
+drum 🥁 The baby | is playing | with my drum. = Em bé | đang chơi | với cái trống của tôi.
+violin 🎻 She carries | her violin | to school every day. = Ngày nào | cô ấy cũng mang | đàn vĩ cầm đến trường.
+band 🎤 There are | four people | in the band. = Có | bốn người | trong ban nhạc.
+concert 🎶 The concert | was too long, | but I liked it. = Buổi hòa nhạc | quá dài | nhưng tôi thích.
+theater 🎭 They are waiting | in front of | the theater. = Họ đang chờ | ở phía trước | nhà hát.
+photo 🖼️ He took | a photo | of the lion. = Anh ấy đã chụp | một bức ảnh | sư tử.
+painting 🎨 There is | a big painting | on the wall. = Có | một bức tranh to | trên tường.
+cartoon 🐭 The children | are watching | a cartoon. = Bọn trẻ | đang xem | phim hoạt hình.
+>
+Listen! Is that a violin? = Nghe kìa! Có phải tiếng vĩ cầm không?
+Yes, my sister is playing it now. = Ừ, chị mình đang chơi đấy.
+Does she play every day? = Ngày nào chị ấy cũng chơi à?
+Yes, and every day our cat runs to the garden! = Ừ, và ngày nào con mèo nhà mình cũng chạy ra vườn!
+? Do you play music? = Bạn có chơi nhạc không?
+Yes, I play the guitar every day. My brother is playing the drums now.
+@ Ban nhạc gia đình
+Every Saturday there is a concert in Tom's living room. = Thứ Bảy nào cũng có một buổi hòa nhạc trong phòng khách nhà Tom.
+His father plays the guitar, and his mother plays the piano. = Bố chơi ghi-ta, còn mẹ chơi dương cầm.
+Tom plays the drums. He plays well, but he plays too hard! = Tom chơi trống. Cậu chơi giỏi, nhưng đánh mạnh quá!
+His sister has a violin, but today she isn't playing it. = Em gái cậu có đàn vĩ cầm, nhưng hôm nay cô bé không chơi.
+She is watching a cartoon, and she is eating ice cream. = Cô bé đang xem phim hoạt hình và ăn kem.
+Now their neighbor is at the door. Is she angry? = Giờ thì cô hàng xóm đang đứng ở cửa. Cô ấy giận à?
+No! She is holding a camera. "May I take a photo of your band?" = Không! Cô ấy đang cầm máy ảnh. "Tôi chụp ban nhạc nhà mình một bức được không?"
+Now the photo is on the wall, next to a painting of their cat. = Giờ bức ảnh ở trên tường, cạnh bức tranh vẽ con mèo.
+- Buổi hòa nhạc diễn ra vào thứ mấy? | Thứ Bảy | Thứ Sáu | Chủ nhật | Thứ Hai
+- Em gái Tom đang làm gì? | Xem phim hoạt hình | Chơi vĩ cầm | Chơi trống | Chụp ảnh
+- Cô hàng xóm muốn làm gì? | Chụp ảnh ban nhạc | Chơi dương cầm | Mua bức tranh | Gọi cảnh sát
+easy
+She [drinks] coffee every morning. = Sáng nào cô ấy cũng uống cà phê. | drink/is drinking/drinking
+Look! It [is raining]. = Nhìn kìa! Trời đang mưa. | rains/rain/raining
+I [am reading] a book now. = Bây giờ tôi đang đọc một quyển sách. | read/reads/reading
+He [walks] to school every day. = Ngày nào cậu ấy cũng đi bộ đến trường. | walk/is walking/walking
+They [are sleeping] now. = Bây giờ họ đang ngủ. | sleep/sleeps/sleeping
+I [like] this song. = Tôi thích bài hát này. | am liking/likes/liking
+We usually [eat] dinner at seven. = Chúng tôi thường ăn tối lúc bảy giờ. | eats/are eating/eating
+She [is cooking] dinner now. = Bây giờ cô ấy đang nấu bữa tối. | cook/cooks/cooking
+He [knows] my name. = Anh ấy biết tên tôi. | is knowing/know/knowing
+mix
+He [plays] the drums every evening. = Tối nào cậu ấy cũng chơi trống. | play/is playing/playing
+Listen! She [is playing] the violin. = Nghe kìa! Cô ấy đang chơi vĩ cầm. | play/plays/playing
+The children [are watching] a cartoon now. = Bây giờ bọn trẻ đang xem phim hoạt hình. | watch/watches/watching
+I [want] a photo of the band. = Tôi muốn một bức ảnh của ban nhạc. | am wanting/wants/wanting
+We often [go] to a concert on Sunday. = Chúng tôi hay đi xem hòa nhạc vào Chủ nhật. | are going/goes/going
+He [is carrying] the piano now! = Bây giờ anh ấy đang khiêng cây dương cầm! | carry/carries/carrying
+They [are waiting] in front of the theater now. = Bây giờ họ đang chờ trước nhà hát. | wait/waits/waiting
+She [likes] your painting. = Cô ấy thích bức tranh của bạn. | is liking/like/liking
+Our band [works] hard every weekend. = Cuối tuần nào ban nhạc chúng tôi cũng tập chăm chỉ. | work/is working/working
+talk
+What are you doing now? = Bây giờ bạn đang làm gì vậy?
+I am playing the guitar. = Mình đang chơi ghi-ta.
+Do you play every day? = Ngày nào bạn cũng chơi à?
+Yes, and I play with a band on Sunday. = Ừ, và Chủ nhật mình chơi cùng ban nhạc.
+
+# 52
+glasses 👓 My father | has to wear | glasses. = Bố tôi | phải đeo | kính.
+ring 💍 This ring | is mine, | and that ring is yours. = Chiếc nhẫn này | là của tôi, | còn chiếc kia là của bạn.
+necklace 📿 The necklace | is more expensive than | the ring. = Sợi dây chuyền | đắt hơn | chiếc nhẫn.
+earring ✨ She is wearing | beautiful earrings | today. = Hôm nay | cô ấy đeo | đôi bông tai rất đẹp.
+gloves 🧤 It is cold, | so I want | warm gloves. = Trời lạnh | nên tôi muốn | một đôi găng tay ấm.
+belt 🥋 Your belt | is longer than | mine. = Thắt lưng của bạn | dài hơn | của tôi.
+scarf 🧣 The red scarf | on the chair | is hers. = Cái khăn đỏ | trên ghế | là của cô ấy.
+wallet 👛 There isn't | any money | in my wallet. = Không có | đồng nào | trong ví của tôi.
+jacket 🧥 Is this jacket | his or yours? = Cái áo khoác này | của anh ấy hay của bạn?
+boots 🥾 The farmer's boots | are very dirty. = Đôi ủng của bác nông dân | rất bẩn.
+>
+Is this wallet yours? = Cái ví này của bạn à?
+No, mine is black. Ask Nam. = Không, ví của mình màu đen. Hỏi Nam xem.
+Nam, is it yours? It is empty! = Nam, của bạn à? Nó trống không!
+Yes, it is mine. My wallet is always empty! = Ừ, của mình đấy. Ví mình lúc nào chẳng trống!
+? Is this jacket yours? = Áo khoác này của bạn à?
+No, it isn't mine. Mine is blue. It is my brother's jacket.
+@ Tan tiệc
+Mai's party was very good. Now the guests are going home. = Bữa tiệc của Mai rất vui. Giờ khách đang ra về.
+But there are a lot of clothes on Mai's bed! = Nhưng trên giường của Mai có cả đống quần áo!
+"Is this scarf yours, Lan?" "No, mine is red. That scarf is Tom's." = "Cái khăn này của bạn à, Lan?" "Không, của mình màu đỏ. Khăn đó là của Tom."
+"And the boots?" "They are mine! Thank you!" = "Còn đôi ủng?" "Của mình đấy! Cảm ơn bạn!"
+Nam is wearing a big jacket. "Nam, that isn't yours! It is my father's!" = Nam đang mặc một cái áo khoác rộng thùng thình. "Nam ơi, đó không phải của bạn! Của bố mình mà!"
+Tom is holding a necklace. "This isn't mine!" Mai laughs. "It is my mother's." = Tom đang cầm một sợi dây chuyền. "Cái này đâu phải của mình!" Mai cười. "Của mẹ mình đấy."
+Now there are two gloves on the floor. They aren't Lan's, and they aren't Tom's. = Giờ còn một đôi găng tay trên sàn. Không phải của Lan, cũng không phải của Tom.
+Lucky takes the gloves and runs. Now they are his! = Lucky ngậm lấy rồi chạy mất. Giờ thì chúng là của nó!
+- Khăn của Lan màu gì? | Đỏ | Xanh | Đen | Vàng
+- Áo khoác Nam đang mặc là của ai? | Bố của Mai | Tom | Nam | Lan
+- Cuối cùng ai lấy đôi găng tay? | Lucky | Tom | Mai | Lan
+easy
+This bag is [mine]. = Cái túi này là của tôi. | my/me/I
+Is this pen [yours]? = Cái bút này của bạn à? | your/you/you're
+The red car is [hers]. = Chiếc ô tô đỏ là của cô ấy. | her/she/her's
+That dog is not [ours]. = Con chó đó không phải của chúng tôi. | our/we/our's
+My room is smaller than [yours]. = Phòng tôi nhỏ hơn phòng bạn. | your/you/you're | My room is smaller than your room
+That blue bike is [his]. = Chiếc xe đạp xanh đó là của anh ấy. | he/him/he's
+This home is [theirs]. = Ngôi nhà này là của họ. | their/they/they're
+It is not [my] phone. It is yours. = Đó không phải điện thoại của tôi. Nó là của bạn. | mine/me/I
+mix
+The black gloves are [mine]. = Đôi găng tay đen là của tôi. | my/me/I
+Is that necklace [yours]? = Sợi dây chuyền đó của bạn à? | your/you/you're
+The boots are not [his]. = Đôi ủng không phải của anh ấy. | he/him/he's
+Her ring is bigger than [mine]. = Nhẫn của cô ấy to hơn nhẫn của tôi. | my/me/I | Her ring is bigger than my ring
+These earrings are [hers]. = Đôi bông tai này là của cô ấy. | her/she/her's
+It is [my] belt. Yours is on the bed. = Đó là thắt lưng của tôi. Của bạn ở trên giường. | mine/me/I
+The jackets are [theirs], not ours. = Mấy cái áo khoác là của họ, không phải của chúng tôi. | their/they/they're
+My glasses are newer than [yours]. = Kính của tôi mới hơn kính của bạn. | your/you/you're | My glasses are newer than your glasses
+The wallet is not [ours]. = Cái ví không phải của chúng tôi. | our/we/our's
+talk
+Is this jacket yours? = Áo khoác này của bạn à?
+No, mine is blue. = Không, của mình màu xanh.
+And the wallet? = Còn cái ví?
+The wallet is mine! Thank you! = Cái ví là của mình! Cảm ơn bạn!
+
+# 53
+skirt 👗 My sister | gave me | this skirt. = Chị tôi | đã cho tôi | chiếc chân váy này.
+sweater 🧶 My grandmother | bought him | a warm sweater. = Bà tôi | đã mua cho cậu ấy | một chiếc áo len ấm.
+uniform 🎽 We have to wear | a uniform | at school. = Chúng tôi phải mặc | đồng phục | ở trường.
+tie 👔 My father | has | ten ties. = Bố tôi | có | mười cái cà vạt.
+suit 🕴️ He looks tall | in his black suit. = Anh ấy trông cao | trong bộ vest đen.
+T-shirt 👕 This T-shirt | is too small | for me. = Cái áo thun này | quá nhỏ | so với tôi.
+shorts 🩳 The boys | are wearing shorts | today. = Hôm nay | mấy cậu bé | mặc quần đùi.
+pajamas 🛌 The baby | is sleeping | in blue pajamas. = Em bé | đang ngủ | trong bộ đồ ngủ màu xanh.
+swimsuit 🩱 I put my swimsuit | in the bag. = Tôi đã cho đồ bơi | vào túi.
+pocket 👖 There is | a key | in your pocket. = Có | một chiếc chìa khóa | trong túi áo của bạn.
+>
+Look at this sweater! Do you like it? = Nhìn cái áo len này! Bạn có thích nó không?
+Yes, I like it, but it is too big for me. = Có, mình thích, nhưng nó quá rộng với mình.
+Your father is tall. You can buy it for him. = Bố bạn cao mà. Bạn mua cho bố đi.
+Good! And these ties? I will buy them too. = Hay đấy! Còn mấy cái cà vạt này? Mình mua luôn.
+? Do you like your school uniform? = Bạn có thích đồng phục của trường mình không?
+Yes, I like it. It is a white shirt and a blue skirt. My mother washes it for me.
+@ Bố đi mua quần áo
+Nam's father is in a big shop. He is buying clothes for his family. = Bố của Nam đang ở một cửa hàng lớn. Bố mua quần áo cho cả nhà.
+For Nam, he buys a T-shirt and shorts. He will give them to him on Sunday. = Bố mua cho Nam một cái áo thun và một cái quần đùi. Chủ nhật bố sẽ tặng cậu.
+For his daughter, he wants a skirt. "Is it too short for her?" = Bố muốn mua cho con gái một chiếc chân váy. "Nó có ngắn quá với con bé không?"
+For Nam's mother, he buys a red sweater. She will like it. = Bố mua cho mẹ Nam một chiếc áo len đỏ. Mẹ sẽ thích nó.
+He looks at a suit and a tie, but he doesn't buy them. They are too expensive. = Bố ngắm một bộ vest và một chiếc cà vạt, nhưng không mua. Chúng quá đắt.
+He puts his hand in his pocket. It is empty! Where is his wallet? = Bố thò tay vào túi. Trống không! Cái ví đâu rồi?
+His daughter runs into the shop. "Your wallet was in your pajamas!" = Con gái bố chạy vào cửa hàng. "Ví của bố ở trong bộ đồ ngủ mà!"
+Her father laughs and gives her an ice cream. = Bố cười và mua cho cô bé một cây kem.
+- Bố mua gì cho Nam? | Áo thun và quần đùi | Bộ vest | Áo len | Đồ bơi
+- Vì sao bố không mua bộ vest? | Vì quá đắt | Vì quá nhỏ | Vì quá dài | Vì quá cũ
+- Cái ví của bố ở đâu? | Trong bộ đồ ngủ | Trong ba lô | Trong xe | Trên bàn
+easy
+My mother loves [me]. = Mẹ yêu tôi. | I/my/mine
+I don't know [him]. = Tôi không biết anh ấy. | he/his/he's
+Please help [us]. = Làm ơn giúp chúng tôi. | we/our/ours
+She is calling [them]. = Cô ấy đang gọi cho họ. | they/their/theirs
+The dog followed [her]. = Con chó đi theo cô ấy. | she/hers/she's
+I bought a cake. Do you want [it]? = Tôi đã mua một cái bánh. Bạn có muốn ăn nó không? | its/them/it's
+He gave [me] a book. = Anh ấy đã tặng tôi một quyển sách. | I/my/mine | He gave a book to me
+[They] are waiting for us. = Họ đang chờ chúng tôi. | Them/Their/Theirs
+I like these shoes. I will buy [them]. = Tôi thích đôi giày này. Tôi sẽ mua chúng. | it/they/their
+mix
+This T-shirt is dirty. Please wash [it]. = Cái áo thun này bẩn rồi. Làm ơn giặt nó. | its/them/it's
+These shorts are too small for [him]. = Cái quần đùi này quá nhỏ so với cậu ấy. | he/his/he's
+The suit is not for [me]. = Bộ vest không phải cho tôi. | I/my/mine
+My pajamas are wet. Don't touch [them]. = Đồ ngủ của tôi bị ướt. Đừng chạm vào chúng. | it/they/their
+She bought [us] new swimsuits. = Cô ấy đã mua cho chúng tôi đồ bơi mới. | we/our/ours | She bought new swimsuits for us
+He is wearing a tie. I gave it to [him]. = Anh ấy đang đeo cà vạt. Tôi đã tặng nó cho anh ấy. | he/his/he's
+The uniform is too big for [her]. = Bộ đồng phục quá rộng so với cô ấy. | she/hers/she's
+The key is in my pocket. Take [it]. = Chìa khóa ở trong túi áo của tôi. Lấy nó đi. | its/them/it's
+I don't like this skirt. Do you like [it]? = Tôi không thích chiếc chân váy này. Bạn có thích nó không? | its/them/it's
+talk
+Is this sweater for me? = Cái áo len này cho mình à?
+Yes, I bought it for you. = Ừ, mình mua nó cho bạn đó.
+And the two T-shirts? = Còn hai cái áo thun?
+The T-shirts are for my brothers. They like them. = Áo thun là cho hai em trai mình. Tụi nó thích lắm.
+
+# 54
+gift 🎁 Everyone | gave her | a gift. = Mọi người | đều tặng cô ấy | một món quà.
+candle 🕯️ There are | six candles | on the cake. = Có | sáu cây nến | trên bánh.
+balloon 🎈 The balloon | is flying | above the trees. = Quả bóng bay | đang bay | phía trên hàng cây.
+fireworks 🎆 Everyone | is watching | the fireworks. = Mọi người | đang xem | pháo hoa.
+wedding 💒 My sister's wedding | is on Saturday. = Đám cưới của chị tôi | vào thứ Bảy.
+Christmas 🎄 At Christmas, | we give cards | to our friends. = Vào lễ Giáng sinh, | chúng tôi tặng thiệp | cho bạn bè.
+card 💌 I wrote | something funny | in the card. = Tôi đã viết | một điều vui vui | vào tấm thiệp.
+lantern 🏮 The children | are carrying | red lanterns. = Bọn trẻ | đang rước | đèn lồng đỏ.
+parade 🎊 There were | a lot of people | at the parade. = Đã có | rất nhiều người | ở cuộc diễu hành.
+costume 🎃 His costume | is funnier than | mine. = Bộ đồ hóa trang của cậu ấy | vui hơn | của tôi.
+>
+Did anyone give you a gift? = Có ai tặng quà cho bạn không?
+Yes! Someone put something in my bag. = Có! Ai đó đã để thứ gì đó vào túi mình.
+What is it? A card? A candle? = Gì thế? Thiệp à? Nến à?
+No, it is a frog! It is not funny! = Không, là một con ếch! Chẳng vui chút nào!
+? What do you do at Christmas? = Bạn làm gì vào lễ Giáng sinh?
+I give everyone a card. We eat something good and listen to music.
+@ Đêm hội đèn lồng
+It is the night of the lanterns. Everyone is on the street. = Đêm nay là đêm hội đèn lồng. Mọi người đều ra đường.
+The children are wearing funny costumes, and someone is playing a big drum. = Bọn trẻ mặc đồ hóa trang ngộ nghĩnh, và có ai đó đang đánh trống to.
+Minh is a lion, and Mai is a butterfly. = Minh là sư tử, còn Mai là bươm bướm.
+Lan has a beautiful lantern, but there is nothing in it! = Lan có một chiếc đèn lồng rất đẹp, nhưng bên trong chẳng có gì!
+"Does anyone have a candle?" Nam has something in his pocket. It is a small candle! = "Có ai có nến không?" Nam có cái gì đó trong túi áo. Là một cây nến nhỏ!
+Now Lan's lantern is the most beautiful lantern in the parade. = Giờ đèn lồng của Lan là chiếc đẹp nhất trong đoàn diễu hành.
+At nine o'clock there are fireworks in the sky, and everyone is looking at them. = Chín giờ có pháo hoa trên trời, và mọi người đều ngắm.
+Someone is eating Minh's cake, but he doesn't know. It is Lucky, in a cat costume! = Có ai đó đang ăn bánh của Minh mà cậu không biết. Là Lucky, trong bộ đồ mèo!
+- Minh hóa trang thành con gì? | Sư tử | Bướm | Mèo | Hổ
+- Lan cần thứ gì cho chiếc đèn lồng? | Cây nến | Quả bóng bay | Tấm thiệp | Cái trống
+- Ai đang ăn bánh của Minh? | Lucky | Nam | Mai | Lan
+easy
+[Someone] is at the door. = Có ai đó ở cửa. | Anyone/Something/Some
+I want [something] to drink. = Tôi muốn uống thứ gì đó. | someone/anyone/some
+There isn't [anything] in the fridge. = Trong tủ lạnh không có gì. | nothing/something/anyone | There is nothing in the fridge
+[Everyone] likes music. = Mọi người đều thích âm nhạc. | All/Every/Anything
+Is [anyone] at home? = Có ai ở nhà không? | something/any/every
+There is [nothing] in my bag. = Trong túi tôi không có gì. | anything/anyone/no | There isn't anything in my bag
+Everyone [is] happy today. = Hôm nay mọi người đều vui. | are/be/am
+I didn't say [anything]. = Tôi đã không nói gì cả. | nothing/something/anyone | I said nothing
+[Someone] took my umbrella. = Ai đó đã lấy ô của tôi. | Anyone/Something/Some
+mix
+[Someone] gave me a balloon. = Ai đó đã cho tôi một quả bóng bay. | Anyone/Something/Some
+Everyone [is] looking at the fireworks. = Mọi người đang ngắm pháo hoa. | are/be/am | Everyone is watching the fireworks
+There isn't [anything] in the lantern. = Trong đèn lồng không có gì. | nothing/something/anyone | There is nothing in the lantern
+Did [anyone] buy candles? = Có ai mua nến chưa? | something/any/every
+There is [something] in the card. = Có thứ gì đó trong tấm thiệp. | anything/someone/some
+[Everyone] wore a costume at the party. = Ở bữa tiệc mọi người đều mặc đồ hóa trang. | All/Every/Anything
+I bought [nothing] for the wedding. = Tôi chẳng mua gì cho đám cưới. | anything/anyone/no | I didn't buy anything for the wedding
+Everyone [gives] cards at Christmas. = Mọi người đều tặng thiệp vào lễ Giáng sinh. | give/giving/to give
+I don't know [anyone] in the parade. = Tôi không biết ai trong đoàn diễu hành. | someone/nothing/any
+talk
+Is there anything in this gift? = Trong món quà này có gì không?
+Yes, there is something for you. = Có, có thứ dành cho bạn.
+Did everyone buy it? = Mọi người cùng mua à?
+Yes, and someone wrote a funny card. = Ừ, và có người viết một tấm thiệp vui lắm.
+
+# 55
+trip 🗺️ We had | a trip | to the mountains. = Chúng tôi đã có | một chuyến đi | lên núi.
+passport 🛂 My passport | is in the blue bag. = Hộ chiếu của tôi | ở trong cái túi xanh.
+suitcase 🧳 The suitcase | is too heavy | to carry. = Cái va li | quá nặng | để mang đi.
+tourist 📸 The tourists | are taking photos | of the church. = Khách du lịch | đang chụp ảnh | nhà thờ.
+tent ⛺ We slept | in a tent | near the lake. = Chúng tôi đã ngủ | trong lều | gần hồ.
+postcard 🏞️ I wrote | a postcard | to my grandmother. = Tôi đã viết | một tấm bưu thiếp | cho bà.
+souvenir 🗿 She bought | souvenirs | for everyone. = Cô ấy đã mua | quà lưu niệm | cho mọi người.
+camp 🏕️ You mustn't | camp | on this beach. = Bạn không được | cắm trại | ở bãi biển này.
+vacation 🏝️ Every summer | we go to the sea | for our vacation. = Mùa hè nào | chúng tôi cũng đi biển | vào kỳ nghỉ.
+reservation 📝 We have | a reservation | at this hotel. = Chúng tôi có | đặt phòng trước | ở khách sạn này.
+>
+Do we have to buy a tent? = Mình có phải mua lều không?
+No, we don't. My brother has a big one. = Không cần. Anh mình có một cái to rồi.
+Good! And the passports? = Tốt quá! Còn hộ chiếu?
+They are in my suitcase. We mustn't lose them! = Ở trong va li của mình. Mình không được làm mất đâu đấy!
+? Where do you want to go on your vacation? = Bạn muốn đi đâu vào kỳ nghỉ?
+I want to go to the sea. I don't have to get up early, and I can swim every day.
+@ Chuyến cắm trại
+Nam's family is on a trip to a small island. = Gia đình Nam đang đi chơi ở một hòn đảo nhỏ.
+They don't have to find a hotel because they have a big tent. = Họ không cần tìm khách sạn vì đã có một chiếc lều to.
+Nam's mother gives everyone a job. "Nam, you mustn't lose the passports!" = Mẹ Nam giao việc cho mọi người. "Nam, con không được làm mất hộ chiếu đấy!"
+Nam puts them in his pocket and runs to the beach. = Nam cất hộ chiếu vào túi quần rồi chạy ra bãi biển.
+He doesn't have to study today, so he swims for three hours. = Hôm nay cậu không phải học nên cậu bơi suốt ba tiếng.
+In the evening he puts his hand in his pocket. The passports are wet! = Buổi tối cậu thò tay vào túi. Hộ chiếu ướt hết!
+His father puts them next to a candle, and everyone waits. = Bố đặt chúng cạnh cây nến, và cả nhà ngồi chờ.
+Nam writes a postcard to Lan: "You mustn't swim with your passport!" = Nam viết bưu thiếp cho Lan: "Bạn không được mang hộ chiếu đi bơi đâu nhé!"
+- Gia đình Nam ngủ ở đâu? | Trong lều | Ở khách sạn | Trên thuyền | Trong xe
+- Nam phải giữ thứ gì? | Hộ chiếu | Va li | Bưu thiếp | Cái lều
+- Chuyện gì đã xảy ra với hộ chiếu? | Bị ướt | Bị mất | Bị cháy | Bị rách
+easy
+You [mustn't] run on the stairs. = Bạn không được chạy trên cầu thang. | don't have to/don't must/not must
+It is Sunday. I [don't have to] get up early. = Hôm nay là Chủ nhật. Tôi không cần dậy sớm. | mustn't/doesn't have to/not have to
+She [doesn't have to] cook today. = Hôm nay cô ấy không cần nấu ăn. | don't have to/mustn't/hasn't to
+We mustn't [swim] in this lake. = Chúng ta không được bơi ở hồ này. | swims/swimming/to swim
+You [don't have to] buy a ticket. = Bạn không cần mua vé. | mustn't/doesn't have to/not have to
+Children [mustn't] play with knives. = Trẻ em không được nghịch dao. | don't have to/don't must/not must
+He doesn't have to [wear] a uniform. = Anh ấy không cần mặc đồng phục. | wears/wearing/to wear
+You mustn't [touch] that dog. = Bạn không được chạm vào con chó đó. | touches/touching/to touch
+mix
+We [mustn't] lose our passports. = Chúng ta không được làm mất hộ chiếu. | don't have to/don't must/not must
+Tourists [mustn't] camp near the river. = Khách du lịch không được cắm trại gần sông. | don't have to/don't must/not must
+I [don't have to] carry the suitcase. = Tôi không cần mang va li. | mustn't/doesn't have to/not have to
+He [doesn't have to] buy a tent. = Anh ấy không cần mua lều. | don't have to/mustn't/hasn't to
+We are on vacation, so we [don't have to] study. = Chúng tôi đang đi nghỉ nên không cần học. | mustn't/doesn't have to/not have to
+You don't have to [buy] souvenirs for everyone. = Bạn không cần mua quà lưu niệm cho mọi người. | buys/buying/to buy
+She [doesn't have to] write a postcard. = Cô ấy không cần viết bưu thiếp. | don't have to/mustn't/hasn't to
+You mustn't [swim] at night on this trip. = Trong chuyến đi này bạn không được bơi vào ban đêm. | swims/swimming/to swim
+We have a reservation, so we [don't have to] wait. = Chúng tôi đã đặt chỗ nên không cần chờ. | mustn't/doesn't have to/not have to
+talk
+Do we have to buy a tent? = Mình có phải mua lều không?
+No, we don't. We have a hotel reservation. = Không cần. Mình đã đặt khách sạn rồi.
+And my passport? = Còn hộ chiếu của mình?
+You mustn't lose it! Put it in your suitcase. = Không được làm mất nhé! Cất vào va li đi.

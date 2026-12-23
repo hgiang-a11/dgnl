@@ -27,6 +27,24 @@
   add('n', 'question, answer, pen, pencil, notebook, classroom, homework, lesson, test, english, chicken, meat, vegetable, fruit, banana');
   add('n', 'cake, soup, salt, sugar, sandwich, hour, minute, month, birthday, party, holiday, weekend');
   // ===== TỪ BÀI 26: tạo tự động bởi scripts/build-content.mjs, không sửa tay =====
+  add('n', 'man, woman, boy, girl, child, adult, people, neighbor, guest, stranger, kitchen, knife, fork, spoon, plate, bowl, cup, glass, bottle, oven');
+  add('n', 'bedroom, bathroom, living room, garden, wall, floor, roof, stairs, key, mirror, shower, soap, towel, toothbrush, toothpaste, toilet, comb, shampoo, bathtub, tissue');
+  add('n', 'potato, tomato, carrot, onion, corn, mushroom, cucumber, garlic, pepper, bean, grape, lemon, mango, strawberry, pineapple, watermelon, peach, coconut, pear, cherry');
+  add('n', 'cheese, butter, noodles, pizza, beef, pork, seafood, salad, chocolate, ice cream, face, neck, shoulder, finger, knee, back, tooth, stomach, skin, heart');
+  add('n', 'medicine, fever, headache, toothache, pain, dentist, appointment, lion, tiger, elephant, monkey, bear, wolf, giraffe, kangaroo, crocodile, zebra, bee, ant, butterfly');
+  add('n', 'spider, mosquito, frog, mouse, turtle, worm, snail, mountain, river, sea, beach, forest, lake, island, tree, flower, grass, weather, sky, star');
+  add('n', 'moon, storm, fog, lightning, thunder, temperature, umbrella, bridge, church, museum, library, airport, station, factory, hotel, post office, corner, road, traffic, traffic light');
+  add('n', 'helmet, truck, ship, subway, passenger, parking lot, gas station, left, right, north, south, east, west, map, dictionary, ruler, eraser, calculator, backpack, blackboard');
+  add('n', 'page, exercise, mistake, exam, subject, math, science, history, geography, art, literature, chemistry, physics, biology, computer, laptop, keyboard, screen, camera, battery');
+  add('n', 'printer, headphones, website, password, police officer, firefighter, engineer, pilot, soldier, waiter, lawyer, artist, businessman, secretary, basketball, tennis, volleyball, badminton, player, team');
+  add('n', 'goal, race, winner, stadium, guitar, piano, drum, violin, band, concert, theater, photo, painting, cartoon, glasses, ring, necklace, earring, gloves, belt');
+  add('n', 'scarf, wallet, jacket, boots, skirt, sweater, uniform, tie, suit, t-shirt, shorts, pajamas, swimsuit, pocket, gift, candle, balloon, fireworks, wedding, christmas');
+  add('n', 'card, lantern, parade, costume, trip, passport, suitcase, tourist, tent, postcard, souvenir, vacation, reservation');
+  add('adj', 'big, small, new, heavy, light, full, empty, dirty, dry, wet, healthy');
+  add('v', 'cough, rest, turn, come, leave, arrive, drive, ride, fly, climb, follow, carry, stop, take, give, put, push, pull, throw, catch');
+  add('v', 'hold, cut, touch, say, tell, talk, shout, laugh, cry, smile, whisper, invite, agree, camp');
+  add('adv', 'straight');
+  add('prep', 'near');
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
   D.pos = P;
   D.posNames = { n: 'danh từ', v: 'động từ', adj: 'tính từ', adv: 'trạng từ', num: 'số từ', int: 'thán từ', phr: 'cụm từ', pv: 'cụm động từ', q: 'từ để hỏi',

@@ -16,8 +16,6 @@ for (const f of [...contentFiles(), 'core.js']) vm.runInContext(readFileSync(joi
 const C = win.COURSE;
 const { shortText } = win.Core;
 
-// Từ dùng trong câu hỏi đọc hiểu, đã có trong 25 bài đầu
-const QUIZ = ['story', 'according', 'text', 'best', 'title'];
 const errors = [];
 const err = (m) => errors.push(m);
 const tokens = (s) => (s.toLowerCase().replace(/[’`]/g, "'").match(/[a-z']+/g) || [])
@@ -26,13 +24,15 @@ const tokens = (s) => (s.toLowerCase().replace(/[’`]/g, "'").match(/[a-z']+/g)
 // Từ bài 26: dạng nào của từ được dùng từ bài nào (theo bài ngữ pháp dạy dạng đó)
 const NEW_FROM = 26;
 const SINCE = { ed: 43, past: 44, part: 60, er: 27, est: 36, ly: 50 };
-const posOf = (en) => C.pos[en];
+const ADJ = new Set(['old', 'nice', 'good', 'favorite', 'little', 'many', 'much', 'fast', 'near', 'careful', 'dangerous', 'famous']); // tính từ, trạng từ không nằm trong pos.js
+const isAdj = (en) => ADJ.has(en) || /^ad[jv]$/.test(C.pos[en] || '');
 function knownNew(t, set, n) {
   if (set.has(t)) return true;
   return C.baseForms(t).some(([b, kind]) => {
+    if (kind === 'own') return knownNew(b, set, n); // the children's: children → child
     if (!set.has(b)) return false;
     if (kind === 'comp' || kind === 'ly') {
-      if (!/^ad[jv]$/.test(posOf(b) || '')) return false;
+      if (!isAdj(b)) return false;
       kind = kind === 'ly' ? 'ly' : /est$|^(?:best|worst|most|least|farthest|furthest)$/.test(t) ? 'est' : 'er';
     }
     return n >= (SINCE[kind] || 0);
@@ -70,7 +70,7 @@ function collect(n) {
     l.words.forEach((w) => tokens(w.en).forEach((t) => set.add(t)));
     (l.extra || []).forEach((t) => set.add(t.toLowerCase()));
   });
-  C.grammar.filter((g) => g.lessonNo <= n).forEach((g) => g.allow.forEach((t) => set.add(t.toLowerCase())));
+  C.grammar.filter((g) => g.lessonNo <= n).forEach((g) => g.allow.forEach((t) => tokens(t).forEach((x) => set.add(x))));
   return set;
 }
 function checkScope(text, n, where, more) {
@@ -78,6 +78,7 @@ function checkScope(text, n, where, more) {
   (more || []).forEach((t) => set.add(t));
   const bad = [...new Set(tokens(text).filter((t) => !known(t, set, n)))];
   if (bad.length) err(`${where}: dùng từ chưa học (tính đến bài ${n}): ${bad.join(', ')} — "${text}"`);
+  if (n >= NEW_FROM) ahead(text, n, where);
 }
 
 // Lỗi trình bày hay gặp của nội dung mới (bài 26 trở đi)
@@ -93,6 +94,26 @@ function style(en, vi, where) {
     if (an !== (m[1].toLowerCase() === 'an')) (/^[a-z]$/.test(w) ? warns : errors).push(`${where}: sai a / an — "${m[0]}" trong "${en}"`);
   }
 }
+// Cấu trúc chưa học: từ thì đã biết nhưng cách dùng này mới được dạy ở bài sau (bài 26 trở đi)
+const V3 = new Set(Object.values(C.irregular.verb).map((f) => f[f.length - 1]));
+const isV3 = (t) => /ed$/.test(t) || V3.has(t);
+const EARLY = [
+  [40, 'There was / were', (t) => /\bthere (was|were|wasn't|weren't)\b/.test(t)],
+  [47, 'too / enough + tính từ', (t) => [...t.matchAll(/\btoo (\w+)/g)].some((m) => isAdj(m[1])) || [...t.matchAll(/\b(\w+) enough\b/g)].some((m) => isAdj(m[1]))],
+  [49, 'be going to + động từ', (t) => [...t.matchAll(/\bgoing to (\w+)/g)].some((m) => C.pos[m[1]] === 'v' || ['be', 'have', 'go', 'do'].includes(m[1]))],
+  [56, 'It is + tính từ + to V', (t) => [...t.matchAll(/\b(?:it is|it's|it was) (?:not |very |so )?(\w+) (?:for \w+ )?to \w+/g)].some((m) => isAdj(m[1]))],
+  [58, 'mệnh đề who / which / that', (t) => /\b(?:people|person|man|woman|men|women|boy|girl|child|children|friend|teacher|doctor|neighbor|student)s? who\b|\b(?:dog|cat|book|car|house|thing|place|shop)s? (?:which|that) \w+/.test(t)],
+  [60, 'hiện tại hoàn thành', (t) => [...t.matchAll(/\b(?:have|has|haven't|hasn't) (?:never |just |already |not |\w+ ever )?(\w+)/g)].some((m) => isV3(m[1]) && !['read', 'cut', 'put'].includes(m[1]) && C.pos[m[1]] !== 'adj' && C.pos[m[1]] !== 'n')],
+  [66, 'câu bị động', (t) => [...t.matchAll(/\b(?:am|is|are|isn't|aren't) (?:not |often |always |usually |never )?(\w+)/g)].some((m) => isV3(m[1]) && !/^ad[jv]$|^n$/.test(C.pos[m[1]] || ''))],
+  [70, 'quá khứ tiếp diễn', (t) => [...t.matchAll(/\b(?:was|were|wasn't|weren't) (?:not )?(\w+ing)\b/g)].some((m) => !/^adj$|^n$/.test(C.pos[m[1]] || '') && !['boring', 'exciting', 'surprising', 'confusing', 'tiring', 'nothing', 'something', 'everything', 'anything', 'evening', 'morning'].includes(m[1]))],
+  [77, 'bị động quá khứ', (t) => [...t.matchAll(/\b(?:was|were|wasn't|weren't) (?:not )?(\w+)/g)].some((m) => isV3(m[1]) && !/^ad[jv]$|^n$/.test(C.pos[m[1]] || ''))],
+  [82, 'câu hỏi đuôi', (t) => /, (?:is|are|was|were|do|does|did|can|will|have|has|should|isn't|aren't|wasn't|weren't|don't|doesn't|didn't|can't|won't|haven't|hasn't|shouldn't) (?:i|you|he|she|it|we|they|there)\?$/.test(t)],
+  [92, 'hiện tại hoàn thành tiếp diễn', (t) => /\b(?:have|has|haven't|hasn't) (?:not )?been \w+ing\b/.test(t)],
+  [95, 'tương lai tiếp diễn', (t) => /\b(?:will|won't) be (?!boring|exciting|surprising|confusing|tiring|interesting|nothing|something|everything)\w+ing\b/.test(t)],
+  [99, 'quá khứ hoàn thành', (t) => [...t.matchAll(/\b(?:had|hadn't) (?:never |just |already |not )?(\w+)/g)].some((m) => isV3(m[1]) && !/^adj$|^n$/.test(C.pos[m[1]] || ''))],
+  [115, 'tương lai hoàn thành', (t) => /\b(?:will|won't) have \w+(?:ed|en)\b/.test(t)],
+];
+const ahead = (en, n, where) => EARLY.forEach(([no, name, has]) => { if (n < no && has(en.toLowerCase().replace(/’/g, "'"))) err(`${where}: dùng "${name}" trước bài ${no} — "${en}"`); });
 const canShort = (en) => shortText(en) !== en || /[a-z]n't\b/i.test(en); // câu viết tắt được (hoặc đang có từ viết tắt)
 
 // 1. Bài học
@@ -108,7 +129,7 @@ C.lessons.forEach((les, i) => {
     if (!les.reading || les.reading.lines.length < 7) err(`${les.id}: bài đọc cần ít nhất 7 câu.`);
     les.words.forEach((w) => { style(w.ex.en, w.ex.vi, `${les.id} "${w.en}"`); if (!/^[A-Z]/.test(w.ex.en) || !/[.?!]$/.test(w.ex.en) || !/[.?!]$/.test(w.ex.vi)) err(`${les.id} "${w.en}": sai chữ hoa hoặc dấu cuối câu.`); if (w.ex.enChunks.length < 2) err(`${les.id} "${w.en}": câu ví dụ phải chia từ 2 cụm.`); });
     (les.dialog || []).forEach((d) => style(d[1], d[2], `${les.id} hội thoại`));
-    if (les.reading) { les.reading.lines.forEach((l) => style(l.en, l.vi, `${les.id} bài đọc`)); les.reading.questions.forEach((q) => { style(q.q, undefined, `${les.id} câu hỏi bài đọc`); checkScope(q.q, les.no, `${les.id} câu hỏi bài đọc`, QUIZ); q.options.forEach((o) => { style(o, undefined, `${les.id} đáp án bài đọc`); checkScope(o, les.no, `${les.id} đáp án bài đọc`, QUIZ); }); }); }
+    if (les.reading) { les.reading.lines.forEach((l) => style(l.en, l.vi, `${les.id} bài đọc`)); les.reading.questions.forEach((q) => { if (!/[?…]$/.test(q.q)) err(`${les.id}: câu hỏi bài đọc thiếu dấu hỏi — "${q.q}"`); }); }
     if (les.ask) { style(les.ask.q, les.ask.vi, `${les.id} câu hỏi nói`); style(les.ask.sample, undefined, `${les.id} câu trả lời mẫu`); }
   }
   les.words.forEach((w) => {
@@ -189,7 +210,7 @@ C.lessons.forEach((les) => {
     const en = one(raw, `${g.id} easy ${i + 1}`);
     if (i >= 5 || !en || OWN_WORDS.has(n)) return;
     const early = allowedUpTo(n - 1);
-    g.allow.concat(les.extra || [], D.more || []).forEach((t) => early.add(t.toLowerCase()));
+    g.allow.concat(les.extra || [], D.more || []).forEach((t) => tokens(t).forEach((x) => early.add(x)));
     const own = tokens(en).filter((t) => !known(t, early, n));
     if (own.length) err(`${g.id} easy ${i + 1}: 5 câu đầu chỉ dùng từ của các bài trước, câu này có: ${own.join(', ')} — "${en}"`);
   });

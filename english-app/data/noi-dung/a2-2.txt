@@ -1,0 +1,558 @@
+// A2, bài 36–45
+# 36
+lion 🦁 The lion | is the strongest animal | in the zoo. = Sư tử | là con vật khỏe nhất | trong sở thú.
+tiger 🐯 That tiger | has | beautiful eyes. = Con hổ đó | có | đôi mắt đẹp.
+elephant 🐘 Elephants | have | big ears. = Voi | có | đôi tai to.
+monkey 🐒 The monkey | is eating | a banana. = Con khỉ | đang ăn | chuối.
+bear 🐻 Bears | sleep a lot | in winter. = Gấu | ngủ rất nhiều | vào mùa đông.
+wolf 🐺 The wolf | looks like | a big dog. = Chó sói | trông giống | một con chó to.
+giraffe 🦒 The giraffe | has | the longest neck. = Hươu cao cổ | có | cái cổ dài nhất.
+kangaroo 🦘 The kangaroo | is jumping | with its baby. = Chuột túi | đang nhảy | cùng con của nó.
+crocodile 🐊 The crocodile | is sleeping | in the water. = Cá sấu | đang ngủ | dưới nước.
+zebra 🦓 Zebras | are black | and white. = Ngựa vằn | có màu đen | và trắng.
+>
+Look at that lion! It is sleeping. = Nhìn con sư tử kìa! Nó đang ngủ.
+It is the most beautiful animal in the zoo. = Nó là con vật đẹp nhất sở thú.
+I like the monkeys. They are the funniest. = Mình thích mấy con khỉ. Chúng vui nhộn nhất.
+Don't open your bag! They want your banana! = Đừng mở túi! Chúng muốn lấy chuối của bạn đấy!
+? What is the biggest animal in the zoo? = Con vật nào to nhất trong sở thú?
+The elephant is the biggest animal. The giraffe is the tallest animal.
+@ Một ngày ở sở thú
+Lan and her father are at the zoo today. = Hôm nay Lan và bố đi sở thú.
+It is the biggest zoo in the city, and it is full of children. = Đây là sở thú lớn nhất thành phố, và có rất đông trẻ em.
+The elephants are the heaviest animals. They are eating bananas. = Voi là con vật nặng nhất. Chúng đang ăn chuối.
+The giraffe is the tallest animal. Its head is above the wall! = Hươu cao cổ là con vật cao nhất. Đầu nó cao hơn cả bức tường!
+The zebras are black and white, and the lion is sleeping in the sun. = Ngựa vằn có màu đen trắng, còn sư tử đang ngủ dưới nắng.
+Lan is scared of the wolf, but she likes the baby kangaroo. = Lan sợ chó sói, nhưng cô bé thích chuột túi con.
+Where is the monkey? It is on the roof, and it has Lan's hat! = Con khỉ đâu rồi? Nó ở trên mái nhà, và nó đang cầm mũ của Lan!
+Lan is not angry. It is the best day of the week! = Lan không giận. Hôm nay là ngày vui nhất trong tuần!
+- Con vật nào cao nhất? | Hươu cao cổ | Voi | Ngựa vằn | Chuột túi
+- Lan sợ con gì? | Chó sói | Sư tử | Khỉ | Voi
+- Con khỉ lấy gì của Lan? | Cái mũ | Cái túi | Quả chuối | Chiếc giày
+easy
+He is the [tallest] boy in our school. = Cậu ấy là cậu bé cao nhất trường chúng tôi. | taller/most tall/tall
+It is the [biggest] hospital in the city. = Đó là bệnh viện lớn nhất thành phố. | bigger/most big/big
+Sunday is the [best] day of the week. = Chủ nhật là ngày tuyệt nhất trong tuần. | good/better/most good
+That is the [most] expensive coat in the shop. = Đó là chiếc áo khoác đắt nhất cửa hàng. | more/much/many
+My grandfather is the [oldest] man on our street. = Ông tôi là người đàn ông lớn tuổi nhất phố. | older/most old/old
+It was the [coldest] day of the winter. = Đó là ngày lạnh nhất của mùa đông. | colder/most cold/cold
+Who is the [smartest] student? = Ai là học sinh thông minh nhất? | smarter/most smart/smart
+This is the [worst] coffee in the city! = Đây là cà phê dở nhất thành phố! | bad/worse/most bad
+She is the [most] beautiful woman at the party. = Cô ấy là người phụ nữ đẹp nhất bữa tiệc. | more/much/many
+mix
+Giraffes are the [tallest] animals in the zoo. = Hươu cao cổ là loài vật cao nhất trong sở thú. | taller/most tall/tall
+The elephant is the [heaviest] animal in the zoo. = Voi là con vật nặng nhất trong sở thú. | heavier/most heavy/heavy
+It is the [most] beautiful tiger in the zoo. = Đó là con hổ đẹp nhất sở thú. | more/much/many
+Monkeys are the [funniest] animals. = Khỉ là loài vật vui nhộn nhất. | funnier/most funny/funny
+That is the [longest] crocodile in the zoo! = Đó là con cá sấu dài nhất sở thú! | longer/most long/long
+He is the [strongest] bear in the zoo. = Nó là con gấu khỏe nhất sở thú. | stronger/most strong/strong
+The baby kangaroo is the [smallest] animal there. = Chuột túi con là con vật nhỏ nhất ở đó. | smaller/most small/small
+She is the [youngest] zebra in the zoo. = Nó là con ngựa vằn nhỏ tuổi nhất sở thú. | younger/most young/young
+Which lion is the [best] father? = Con sư tử nào là người bố tốt nhất? | good/better/most good
+talk
+Is the elephant the biggest animal in the zoo? = Voi là con vật to nhất sở thú à?
+Yes, and the giraffe is the tallest. = Ừ, còn hươu cao cổ thì cao nhất.
+What is your favorite animal? = Con vật bạn thích nhất là gì?
+The monkey. It is the funniest animal! = Con khỉ. Nó là con vật vui nhộn nhất!
+
+# 37
+bee 🐝 The bee | is as busy as | my mother. = Con ong | bận rộn như | mẹ tôi.
+ant 🐜 There are | a lot of ants | on the cake! = Có | rất nhiều kiến | trên cái bánh!
+butterfly 🦋 The butterfly | is as light as | a tissue. = Con bướm | nhẹ như | một tờ khăn giấy.
+spider 🕷️ The spider | is as big as | my hand. = Con nhện | to bằng | bàn tay tôi.
+mosquito 🦟 There is | a mosquito | on your arm. = Có | một con muỗi | trên tay bạn.
+frog 🐸 The green frog | is sitting | in the rain. = Con ếch xanh | đang ngồi | dưới mưa.
+mouse 🐭 The cat | is watching | the mouse. = Con mèo | đang rình | con chuột.
+turtle 🐢 The turtle | is as old as | my grandfather. = Con rùa | già bằng | ông tôi.
+worm 🪱 The bird | is eating | a worm. = Con chim | đang ăn | một con giun.
+snail 🐌 The snail | is as small as | my finger. = Con ốc sên | nhỏ bằng | ngón tay tôi.
+>
+Look! There is a spider on the wall! = Nhìn kìa! Có con nhện trên tường!
+It isn't as big as the spider in my bathroom. = Nó không to bằng con nhện trong phòng tắm nhà mình.
+Are you scared of spiders? = Bạn có sợ nhện không?
+No, I am not. But I don't like mosquitoes! = Không. Nhưng mình không thích muỗi!
+? Are you scared of spiders? = Bạn có sợ nhện không?
+No, I am not. A spider is as small as a bean. But I don't like mosquitoes.
+@ Trong vườn của bà
+It is a hot afternoon. Minh is in his grandmother's garden. = Một buổi chiều nóng nực. Minh đang ở trong vườn của bà.
+There is a blue butterfly above the beans. It is as light as a tissue. = Có một con bướm xanh bay phía trên luống đậu. Nó nhẹ như tờ khăn giấy.
+The bees are as busy as his mother on Monday morning. = Mấy con ong bận rộn như mẹ cậu vào sáng thứ Hai.
+A big frog is sitting next to the water. It is as green as a cucumber. = Một con ếch to đang ngồi cạnh vũng nước. Nó xanh như dưa chuột.
+A snail and a turtle are walking. The snail isn't as big as the turtle, but it is not scared. = Ốc sên và rùa đang đi. Ốc sên không to bằng rùa, nhưng nó chẳng sợ.
+Now there is a mouse under Minh's chair! = Giờ thì có một con chuột dưới ghế của Minh!
+Minh jumps on the chair. His face is as white as milk. = Minh nhảy lên ghế. Mặt cậu trắng bệch như sữa.
+But his grandmother is not scared. She is as strong as a bear! = Nhưng bà thì không sợ. Bà khỏe như gấu!
+- Con ếch màu gì? | Xanh lá | Nâu | Vàng | Đen
+- Con gì ở dưới ghế của Minh? | Con chuột | Con nhện | Con rùa | Con rắn
+- Ai không sợ chuột? | Bà | Minh | Mẹ | Bố
+easy
+My sister is as tall [as] my mother. = Chị tôi cao bằng mẹ tôi. | than/like/more
+This phone is as [expensive] as a bike. = Cái điện thoại này đắt bằng một chiếc xe đạp. | more expensive/most expensive/expensiver
+He isn't [as] old as my father. = Ông ấy không già bằng bố tôi. | than/more/too
+The blue bag is as [big] as the red bag. = Cái túi xanh to bằng cái túi đỏ. | bigger/biggest/more big
+Winter is not as [hot] as summer. = Mùa đông không nóng bằng mùa hè. | hotter/hottest/more hot
+Is your room as [clean] as the kitchen? = Phòng bạn có sạch bằng nhà bếp không? | cleaner/cleanest/more clean
+Nam is as [strong] as his brother. = Nam khỏe bằng anh trai cậu ấy. | stronger/strongest/more strong
+The bus isn't as cheap [as] the bike. = Xe buýt không rẻ bằng xe đạp. | than/like/more
+mix
+The ant is as [small] as a bean. = Con kiến nhỏ như hạt đậu. | smaller/smallest/more small
+The spider is not as [big] as the frog. = Con nhện không to bằng con ếch. | bigger/biggest/more big
+This butterfly is as [beautiful] as a bird. = Con bướm này đẹp như một con chim. | more beautiful/most beautiful/beautifuler
+The worm is as [long] as my finger. = Con giun dài bằng ngón tay tôi. | longer/longest/more long
+He is as busy [as] a bee. = Anh ấy bận rộn như một con ong. | than/like/more
+The mouse isn't as [heavy] as the cat. = Con chuột không nặng bằng con mèo. | heavier/heaviest/more heavy
+The turtle is [as] old as my grandmother. = Con rùa già bằng bà tôi. | than/more/too
+It is as [light] as a mosquito. = Nó nhẹ như một con muỗi. | lighter/lightest/more light
+The snail is not as big [as] the turtle. = Con ốc sên không to bằng con rùa. | than/like/more
+talk
+Is that a mouse or a frog? = Đó là chuột hay ếch vậy?
+A mouse! It is as big as a cat! = Chuột! Nó to bằng con mèo!
+Are you scared? = Bạn có sợ không?
+No, but the cat is scared! = Không, nhưng con mèo thì sợ!
+
+# 38
+mountain ⛰️ There is | a small home | on the mountain. = Có | một ngôi nhà nhỏ | trên núi.
+river 🏞️ The river | is near | our school. = Dòng sông | ở gần | trường chúng tôi.
+sea 🌊 The sea | is very beautiful | today. = Hôm nay | biển | rất đẹp.
+beach 🏖️ The children | are playing | on the beach. = Bọn trẻ | đang chơi | trên bãi biển.
+forest 🌲 There are | bears and wolves | in the forest. = Có | gấu và chó sói | trong rừng.
+lake 🦢 We can swim | in this lake. = Chúng ta có thể bơi | ở hồ này.
+island 🏝️ It is | a very small island. = Đó là | một hòn đảo rất nhỏ.
+tree 🌳 The cat | is sitting | in the tree. = Con mèo | đang ngồi | trên cây.
+flower 🌼 My mother | likes | red flowers. = Mẹ tôi | thích | hoa màu đỏ.
+grass 🌱 The cows | are eating | the grass. = Đàn bò | đang ăn | cỏ.
+>
+Do you like the sea or the mountains? = Bạn thích biển hay núi?
+I like the sea. It is near my home. = Mình thích biển. Biển ở gần nhà mình.
+Is there a beach there? = Ở đó có bãi tắm không?
+Yes, there is a beach. The beach is very long. = Có, có một bãi biển. Bãi biển ấy rất dài.
+? Do you like the sea or the mountains? = Bạn thích biển hay núi?
+I like the mountains. There are trees, flowers and a river. The river is very cold.
+@ Hòn đảo nhỏ
+Look at this island. It is very small, and it is in a big lake. = Nhìn hòn đảo này xem. Nó rất nhỏ và nằm giữa một cái hồ lớn.
+There is a mountain on the island, and there is a forest next to the mountain. = Trên đảo có một ngọn núi, và cạnh núi có một khu rừng.
+The forest is very old. The trees are as tall as a hospital! = Khu rừng rất già. Cây trong rừng cao như cả tòa bệnh viện!
+There is a man on the island. The man has a dog, a cow and a boat. = Trên đảo có một người đàn ông. Ông có một con chó, một con bò và một chiếc thuyền.
+The cow eats grass, and the dog swims in the river. = Con bò ăn cỏ, còn con chó bơi ở sông.
+In the evening, the man sits under a tree near the beach. = Buổi tối, người đàn ông ngồi dưới một cái cây gần bãi cát.
+He plays music, and the birds listen to it. = Ông chơi nhạc, và đàn chim ngồi nghe.
+There are flowers, birds and music. He is a very happy man. = Có hoa, có chim, có nhạc. Ông là người rất hạnh phúc.
+- Hòn đảo nằm ở đâu? | Trong một cái hồ lớn | Ngoài biển | Trên núi | Giữa thành phố
+- Con chó bơi ở đâu? | Ở sông | Ở biển | Trong bồn tắm | Ở hồ bơi
+- Buổi tối người đàn ông ngồi ở đâu? | Dưới một cái cây | Trên thuyền | Trên núi | Trong bếp
+easy
+There is [a] cat on the roof. = Có một con mèo trên mái nhà. | an/the/two
+I have a dog. [The] dog is very old. = Tôi có một con chó. Con chó ấy rất già. | A/An/Two
+[The] sun is very hot today. = Hôm nay mặt trời nóng lắm. | A/An/Two
+He is eating [an] apple. = Cậu ấy đang ăn một quả táo. | a/the/two
+I like [music]. = Tôi thích âm nhạc. | a music/an music/musics
+My mother is in [the] kitchen. = Mẹ tôi đang ở trong bếp. | a/an/two
+[Cats] don't like water. = Mèo không thích nước. | Cat/A cat/An cat
+It is [a] big city. The city is very old. = Đó là một thành phố lớn. Thành phố ấy rất cổ. | an/the/two
+mix
+There is [a] tree near my home. = Có một cái cây gần nhà tôi. | an/the/two
+The children are swimming in [the] sea. = Bọn trẻ đang bơi ở biển. | a/an/two
+My grandmother likes [flowers]. = Bà tôi thích hoa. | flower/a flower/an flowers
+Cows eat [grass]. = Bò ăn cỏ. | a grass/an grass/grasses
+It is [an] island. The island is very small. = Đó là một hòn đảo. Hòn đảo ấy rất nhỏ. | a/the/two
+There is a lake there. [The] lake is very cold. = Ở đó có một cái hồ. Cái hồ ấy rất lạnh. | A/An/Two
+[The] mountain near our city is very beautiful. = Ngọn núi gần thành phố chúng tôi rất đẹp. | A/An/Two
+There is [a] beach near the river. = Có một bãi biển gần con sông. | an/the/two
+Is there [a] forest near your home? = Gần nhà bạn có khu rừng nào không? | an/the/two
+talk
+Is there a lake near your home? = Gần nhà bạn có hồ nào không?
+No, but there is a river. = Không, nhưng có một con sông.
+Can you swim in the river? = Bạn bơi ở sông được không?
+No, the river is very cold! = Không, nước sông lạnh lắm!
+
+# 39
+weather 🌤️ The weather | will be hot | tomorrow. = Ngày mai | thời tiết | sẽ nóng.
+sky 🌌 There isn't | a cloud | in the sky. = Không có | một gợn mây | trên trời.
+star ⭐ There are | a lot of stars | in the sky. = Có | rất nhiều ngôi sao | trên bầu trời.
+moon 🌙 Look! | The moon | is very big. = Nhìn kìa! | Mặt trăng | to quá.
+storm 🌪️ There will be | a storm | in the evening. = Buổi tối | sẽ có | một cơn bão.
+fog 🌫️ There is | a lot of fog | in the morning. = Buổi sáng | có | rất nhiều sương mù.
+lightning ⚡ My dog | is scared of | lightning. = Con chó của tôi | sợ | tia chớp.
+thunder ⛈️ Listen! | That is thunder. | It will rain. = Nghe kìa! | Tiếng sấm đấy. | Trời sẽ mưa.
+temperature 🌡️ What is | the temperature | today? = Hôm nay | nhiệt độ | là bao nhiêu?
+umbrella ☂️ It is raining, | but I don't have | an umbrella. = Trời đang mưa | mà tôi không có | cái ô nào.
+>
+Look at the sky! There will be a storm. = Nhìn trời kìa! Sẽ có bão đấy.
+But my umbrella is at home! = Nhưng ô của mình để ở nhà rồi!
+I have a big umbrella. We will walk home with it. = Mình có cái ô to đây. Mình sẽ cùng đi về bằng nó.
+Thank you! Now I won't be wet. = Cảm ơn bạn! Thế là mình không bị ướt rồi.
+? Will it rain tomorrow? = Ngày mai trời có mưa không?
+No, it won't rain tomorrow. The weather will be hot and dry.
+@ Đêm có bão
+It is Friday night. Lan and her brother are at the window. = Tối thứ Sáu. Lan và em trai đang đứng bên cửa sổ.
+The sky is black. There is no moon, and there are no stars. = Trời tối đen. Không có trăng, cũng chẳng có sao.
+Look, lightning! And now listen, thunder! = Nhìn kìa, chớp! Rồi nghe này, sấm!
+Lan's brother is scared. "Will the storm be very strong?" = Em trai Lan sợ. "Bão có mạnh lắm không chị?"
+"No, it won't. And I will sit next to your bed." = "Không đâu. Với lại chị sẽ ngồi cạnh giường em."
+Their mother is in the kitchen. They will have some hot milk. = Mẹ đang ở trong bếp. Hai chị em sẽ được uống sữa nóng.
+Tomorrow the weather will be better. The morning will be cold, but the afternoon will be warm. = Ngày mai thời tiết sẽ đẹp hơn. Buổi sáng sẽ lạnh, nhưng buổi chiều trời sẽ ấm.
+Now Lan's brother is not scared. He is sleeping. = Giờ em trai Lan không sợ nữa. Em ngủ rồi.
+- Hôm nay là tối thứ mấy? | Thứ Sáu | Thứ Bảy | Chủ nhật | Thứ Hai
+- Em trai Lan sợ điều gì? | Cơn bão | Con chó | Bài kiểm tra | Nha sĩ
+- Ngày mai thời tiết thế nào? | Đẹp hơn | Bão mạnh hơn | Có tuyết | Lạnh hơn
+easy
+I [will] help you tomorrow. = Ngày mai tôi sẽ giúp bạn. | am/was/have
+It will [rain] in the afternoon. = Buổi chiều trời sẽ mưa. | rains/raining/to rain
+She [won't] be late. = Cô ấy sẽ không đến muộn. | isn't/doesn't/not
+We will [buy] a new car. = Chúng tôi sẽ mua một chiếc ô tô mới. | buys/buying/to buy
+[Will] you be at home tomorrow? = Ngày mai bạn có ở nhà không? | Are/Do/Were
+They will [be] happy. = Họ sẽ vui. | are/is/being
+He won't [drink] that coffee. = Anh ấy sẽ không uống ly cà phê đó. | drinks/drinking/to drink
+I [will] call you in the evening. = Buổi tối tôi sẽ gọi cho bạn. | am/was/have
+mix
+The weather [will] be better tomorrow. = Ngày mai thời tiết sẽ đẹp hơn. | is/was/does
+There will [be] a big storm tomorrow. = Ngày mai sẽ có một cơn bão lớn. | is/are/have
+I will [buy] a new umbrella. = Tôi sẽ mua một cái ô mới. | buys/buying/to buy
+There [won't] be any stars in the sky. = Trên trời sẽ không có ngôi sao nào. | isn't/aren't/don't
+There [will] be fog in the morning. = Buổi sáng sẽ có sương mù. | is/are/has
+[Will] the moon be full tomorrow? = Ngày mai trăng có tròn không? | Is/Does/Are
+The sky will [be] blue in the morning. = Buổi sáng bầu trời sẽ xanh. | is/are/being
+There is thunder, so the baby won't [sleep]. = Có sấm nên em bé sẽ không ngủ đâu. | sleeps/sleeping/to sleep
+talk
+Will it rain tomorrow? = Ngày mai trời có mưa không nhỉ?
+Yes, there will be a storm. = Có, sẽ có bão đấy.
+But we have a football game tomorrow! = Nhưng mai mình có trận bóng đá mà!
+I will buy two umbrellas! = Mình sẽ mua hai cái ô!
+
+# 40
+bridge 🌉 The bridge | is above | the river. = Cây cầu | ở phía trên | dòng sông.
+church ⛪ There was | an old church | near the park. = Ngày trước có | một nhà thờ cổ | gần công viên.
+museum 🏛️ The museum | opens | at nine o'clock. = Bảo tàng | mở cửa | lúc chín giờ.
+library 📚 We read | a lot of books | in the library. = Chúng tôi đọc | rất nhiều sách | ở thư viện.
+airport 🛫 There were | a lot of people | at the airport. = Hôm đó có | rất nhiều người | ở sân bay.
+station 🚉 The bus station | is next to | the market. = Trạm xe buýt | ở cạnh | chợ.
+factory 🏭 My father's factory | is very big. = Nhà máy của bố tôi | rất lớn.
+hotel 🏨 There is | a beautiful hotel | near the beach. = Có | một khách sạn đẹp | gần bãi biển.
+post office 🏤 The post office | is between | the bank and the school. = Bưu điện | ở giữa | ngân hàng và trường học.
+corner 🛑 There is | a small shop | on the corner. = Có | một cửa hàng nhỏ | ở góc phố.
+>
+Grandfather, was there a bridge on this river? = Ông ơi, ngày xưa sông này có cầu không ạ?
+No, there wasn't. There was a boat. = Không có. Chỉ có một chiếc thuyền thôi.
+Were there any hotels in the city? = Trong thành phố có khách sạn nào không ạ?
+There was one hotel, next to the station. = Có một khách sạn, ở cạnh nhà ga.
+? What was there in your city ten years ago? = Mười năm trước thành phố của bạn có gì?
+There was an old market and a small post office. There weren't any hotels.
+@ Thành phố ngày xưa
+Nam is walking in the city with his grandmother. = Nam đang đi dạo trong thành phố cùng bà.
+"Look at this corner, Nam. There was a small church there." = "Nam này, cháu nhìn góc phố này xem. Ngày xưa ở đó có một nhà thờ nhỏ."
+Now it is a big hotel. = Giờ nó là một khách sạn lớn.
+There were two factories near the river, so the water was very dirty. = Ngày xưa có hai nhà máy gần sông nên nước sông rất bẩn.
+Now there is a park, and children swim in the river. = Giờ ở đó là công viên, và bọn trẻ bơi dưới sông.
+"Was there an airport, Grandmother?" "No, there wasn't. There was one old station." = "Có sân bay không hả bà?" "Không có. Chỉ có một nhà ga cũ thôi."
+"And was there a library?" "Yes! Your grandfather and I were always there." = "Thế có thư viện không ạ?" "Có chứ! Ông cháu và bà lúc nào cũng ở đó."
+The library is there today too. It is the most beautiful library in the city. = Đến hôm nay thư viện vẫn còn đó. Đó là thư viện đẹp nhất thành phố.
+- Nhà thờ nhỏ ngày xưa giờ là gì? | Khách sạn | Thư viện | Công viên | Nhà máy
+- Vì sao ngày xưa nước sông bẩn? | Vì có hai nhà máy ở gần | Vì có nhiều thuyền | Vì có chợ | Vì có bão
+- Ngày xưa ông bà hay ở đâu? | Thư viện | Sân bay | Nhà thờ | Khách sạn
+easy
+There [was] a dog in the garden yesterday. = Hôm qua có một con chó trong vườn. | were/is/are
+There [were] five eggs in the fridge yesterday. = Hôm qua trong tủ lạnh có năm quả trứng. | was/are/is
+There [wasn't] any bread last night. = Tối qua không còn chút bánh mì nào. | weren't/isn't/aren't
+[Was] there a test yesterday? = Hôm qua có bài kiểm tra không? | Were/Is/Are
+There [were] many guests last weekend. = Cuối tuần trước có nhiều khách. | was/are/is | There were a lot of guests last weekend
+There [weren't] any cars on the street yesterday. = Hôm qua trên phố không có chiếc ô tô nào. | wasn't/aren't/isn't
+[Were] there many students in the park yesterday? = Hôm qua trong công viên có nhiều học sinh không? | Was/Are/Is
+There [was] a little milk yesterday. = Hôm qua còn một chút sữa. | were/are/is
+mix
+Last year there [was] a church on this corner. = Năm ngoái ở góc này có một nhà thờ. | were/is/are
+There [were] two factories near the river ten years ago. = Mười năm trước có hai nhà máy gần sông. | was/are/is
+There [wasn't] an airport in our city ten years ago. = Mười năm trước thành phố chúng tôi không có sân bay. | weren't/isn't/aren't
+[Was] there a library near the station last year? = Năm ngoái gần nhà ga có thư viện không? | Were/Is/Are
+There [were] many people at the museum yesterday. = Hôm qua ở bảo tàng có nhiều người. | was/are/is | There were a lot of people at the museum yesterday
+There [weren't] any hotels on the beach last year. = Năm ngoái trên bãi biển không có khách sạn nào. | wasn't/aren't/isn't
+There [was] an old bridge five years ago. = Năm năm trước có một cây cầu cũ. | were/is/are
+[Were] there two post offices ten years ago? = Mười năm trước có hai bưu điện phải không? | Was/Are/Is
+There [wasn't] a bus at the station last night. = Tối qua ở trạm không có chiếc xe buýt nào. | weren't/isn't/aren't
+talk
+Was there a hotel on this corner? = Ngày trước ở góc này có khách sạn à?
+No, there was a post office. = Không, ngày trước có bưu điện.
+And were there many cars? = Thế có nhiều ô tô không?
+No, but there were a lot of bikes. = Không, nhưng có rất nhiều xe đạp.
+
+# 41
+road 🛣️ There is | a long road | between the two cities. = Có | một con đường dài | giữa hai thành phố.
+traffic 🚗 There is | a lot of traffic | in the morning. = Buổi sáng | giao thông | rất đông đúc.
+traffic light 🚦 The traffic light | is red, | so we must wait. = Đèn giao thông | đang đỏ | nên chúng ta phải đợi.
+helmet ⛑️ You must wear | a helmet | on a motorbike. = Bạn phải đội | mũ bảo hiểm | khi đi xe máy.
+truck 🚚 The truck | is bigger than | our car. = Xe tải | to hơn | ô tô nhà mình.
+ship 🚢 There were | many people | on the ship. = Hôm đó có | rất nhiều người | trên tàu.
+subway 🚇 I go to school | by subway. = Tôi đi học | bằng tàu điện ngầm.
+passenger 💺 The passengers | are waiting for | the train. = Hành khách | đang chờ | tàu.
+parking lot 🅿️ The parking lot | is full, | so we have to wait. = Bãi đỗ xe | đầy rồi | nên chúng tôi phải chờ.
+gas station ⛽ We have to find | a gas station. = Chúng ta phải tìm | một trạm xăng.
+>
+We are late! There is a lot of traffic. = Mình muộn rồi! Đường đông quá.
+We have to find a parking lot too. = Mình còn phải tìm bãi đỗ xe nữa.
+There is a parking lot behind the gas station. = Có một bãi đỗ xe phía sau trạm xăng.
+Good! But we must wait at the traffic light. = Tốt quá! Nhưng mình phải chờ đèn giao thông đã.
+? What must you wear on a motorbike? = Khi đi xe máy bạn phải đội gì?
+I must wear a helmet. My mother has to wear a helmet too.
+@ Chiếc xe tải của bố
+Tom's father is a truck driver. = Bố của Tom là tài xế xe tải.
+He has to get up at four o'clock. = Bố phải dậy lúc bốn giờ.
+There isn't a lot of traffic on the road early in the morning. = Sáng sớm, đường không đông xe.
+He has to find a gas station because the truck is always thirsty! = Bố phải tìm trạm xăng, vì chiếc xe tải lúc nào cũng khát!
+He must wait at the red traffic lights, but he is never angry. = Bố phải chờ đèn đỏ, nhưng bố không bao giờ bực.
+He has to be at the ship at seven o'clock. The passengers want their bags! = Bảy giờ bố phải có mặt ở chỗ con tàu. Hành khách đang cần hành lý của họ!
+His truck is as big as five cars, so the parking lot is always full. = Chiếc xe tải của bố to bằng năm chiếc ô tô nên bãi đỗ xe lúc nào cũng chật.
+Today Tom is with his father. He has to wear a helmet near the ship, and he is very happy. = Hôm nay Tom đi cùng bố. Cậu phải đội mũ bảo hiểm khi ở gần tàu, và cậu vui lắm.
+- Bố của Tom làm nghề gì? | Tài xế xe tải | Bác sĩ | Nông dân | Đầu bếp
+- Bố phải dậy lúc mấy giờ? | Bốn giờ | Sáu giờ | Bảy giờ | Mười giờ
+- Chiếc xe tải to bằng mấy ô tô? | Năm | Hai | Ba | Mười
+easy
+I [have to] go to school. = Tôi phải đi học. | has to/must to/have | I must go to school
+She [has to] wash the plates. = Cô ấy phải rửa đĩa. | have to/must to/has | She must wash the plates
+You [must] close the door. = Bạn phải đóng cửa lại. | must to/has to/have | You have to close the door
+He has to [call] the doctor. = Anh ấy phải gọi bác sĩ. | calls/calling/to call | He must call the doctor
+We must [wait] in the living room. = Chúng ta phải chờ trong phòng khách. | waits/waiting/to wait | We have to wait in the living room
+[Do] you have to get up early? = Bạn có phải dậy sớm không? | Are/Does/Have
+My father [has to] buy medicine. = Bố tôi phải mua thuốc. | have to/must to/has | My father must buy medicine
+It is late. I [must] go home. = Muộn rồi. Tôi phải về nhà. | must to/has to/have | It is late. I have to go home
+She is sick, so she [has to] rest. = Cô ấy bị ốm nên phải nghỉ ngơi. | have to/must to/has | She is sick, so she must rest
+mix
+You [must] wear a helmet. = Bạn phải đội mũ bảo hiểm. | must to/has to/have | You have to wear a helmet
+The traffic light is red, so he [has to] wait. = Đèn giao thông đỏ nên anh ấy phải chờ. | have to/must to/has | The traffic light is red, so he must wait
+They have to [find] a gas station. = Họ phải tìm một trạm xăng. | finds/finding/to find | They must find a gas station
+The passengers [have to] wait for the ship. = Hành khách phải chờ tàu. | has to/must to/have | The passengers must wait for the ship
+There is a lot of traffic. We [must] wait. = Đường đông xe quá. Chúng ta phải chờ. | must to/has to/have | There is a lot of traffic. We have to wait
+My mother [has to] go by subway. = Mẹ tôi phải đi bằng tàu điện ngầm. | have to/must to/has | My mother must go by subway
+Does he have to [wash] the truck? = Anh ấy có phải rửa xe tải không? | washes/washing/to wash | Must he wash the truck
+The parking lot is full. I [have to] wait. = Bãi đỗ xe đầy rồi. Tôi phải chờ. | has to/must to/having to | The parking lot is full. I must wait
+I am late, but I [have to] buy a helmet. = Tôi muộn rồi nhưng tôi phải mua mũ bảo hiểm. | has to/must to/having to | I am late, but I must buy a helmet
+She is a passenger, so she [has to] buy a ticket. = Cô ấy là hành khách nên cô ấy phải mua vé. | have to/must to/has | She is a passenger, so she must buy a ticket
+talk
+Why are you late? = Sao bạn đến muộn vậy?
+There is a lot of traffic on the road. = Đường đông xe quá.
+You have to go by subway. = Bạn phải đi tàu điện ngầm thôi.
+Yes, and I have to get up early! = Ừ, và mình phải dậy sớm nữa!
+
+# 42
+left ⬅️ The bank | is on the left. = Ngân hàng | ở bên trái.
+right ➡️ Turn right | at the traffic light. = Rẽ phải | ở chỗ đèn giao thông.
+straight ⬆️ Go straight | along this road. = Đi thẳng | dọc theo con đường này.
+north 🧭 In winter, | the north | is very cold. = Vào mùa đông, | miền bắc | rất lạnh.
+south 🌴 The birds | are going | to the south. = Đàn chim | đang bay | về phía nam.
+east 🌅 The airport | is in the east | of the city. = Sân bay | ở phía đông | thành phố.
+west 🌇 Our school | is in the west | of the city. = Trường chúng tôi | ở phía tây | thành phố.
+map 🗺️ Look at | the map, | please. = Làm ơn | nhìn vào | bản đồ.
+turn ↩️ Turn left | and walk | past the church. = Rẽ trái | rồi đi bộ | qua nhà thờ.
+near 📍 Is there | a hotel | near the beach? = Có | khách sạn nào | gần bãi biển không?
+>
+Hello! Where is the museum, please? = Chào bạn! Cho mình hỏi bảo tàng ở đâu?
+Go straight along this road and turn right. = Bạn đi thẳng đường này rồi rẽ phải.
+Is it near the river? = Nó có gần sông không?
+Yes. Walk across the bridge. It is on the left. = Có. Bạn đi bộ qua cầu. Nó ở bên trái.
+? Where is your school? = Trường của bạn ở đâu?
+Go straight and turn left at the park. My school is on the right, near the market.
+@ Tấm bản đồ của Minh
+Minh has a map. He wants to find the old library. = Minh có một tấm bản đồ. Cậu muốn tìm thư viện cũ.
+"Go north, past the post office and through the market." = "Đi về phía bắc, qua bưu điện rồi xuyên qua chợ."
+"Turn left at the bank and walk along the river." = "Đến ngân hàng thì rẽ trái và đi dọc bờ sông."
+Minh walks straight, but he turns right at the traffic light. = Minh đi thẳng, nhưng đến đèn giao thông cậu lại rẽ phải.
+He walks across the bridge and into the forest. = Cậu đi qua cầu rồi vào rừng.
+There aren't any books there, but there are a lot of monkeys! = Ở đó chẳng có quyển sách nào, chỉ có rất nhiều khỉ!
+"The library is in the west, but I am in the east!" = "Thư viện ở phía tây, mà mình lại đang ở phía đông!"
+He has to walk home, and he is very tired. = Cậu phải đi bộ về nhà, và mệt lử.
+- Minh muốn tìm gì? | Thư viện cũ | Bảo tàng | Khu rừng | Cái chợ
+- Ở đèn giao thông, Minh đi hướng nào? | Rẽ phải | Rẽ trái | Đi thẳng | Quay về
+- Trong rừng có gì? | Rất nhiều khỉ | Rất nhiều sách | Một nhà thờ | Một cái chợ
+easy
+He is walking [across] the street. = Anh ấy đang đi bộ băng qua đường. | into/between/above
+The dog is running [along] the river. = Con chó đang chạy dọc bờ sông. | into/between/above
+She is walking [into] the kitchen. = Cô ấy đang đi vào bếp. | across/along/past
+The bus goes [past] my school. = Xe buýt chạy ngang qua trường tôi. | into/between/above
+The cat can jump [through] the window. = Con mèo có thể nhảy qua cửa sổ. | along/between/under
+Walk [past] the hospital, please. = Làm ơn đi ngang qua bệnh viện. | into/between/above
+Let's walk [along] the beach. = Mình đi dạo dọc bãi biển đi. | into/between/above
+They are swimming [across] the lake. = Họ đang bơi ngang qua hồ. | into/between/above
+mix
+Turn [left] at the post office. = Rẽ trái ở chỗ bưu điện. | right/straight/across
+Go straight [along] the river. = Đi thẳng dọc theo bờ sông. | into/between/above
+Walk [across] the bridge and turn right. = Đi bộ qua cầu rồi rẽ phải. | into/between/next to
+The train goes [through] the forest to the north. = Tàu hỏa chạy xuyên qua rừng về phía bắc. | between/above/next to
+Go [past] the church and turn left. = Đi ngang qua nhà thờ rồi rẽ trái. | into/between/above
+It is on the map, [near] the lake. = Nó ở trên bản đồ, gần cái hồ. | into/through/across
+The truck is going [into] the parking lot on the right. = Xe tải đang đi vào bãi đỗ xe bên phải. | along/across/between
+The road goes [along] the sea to the south. = Con đường chạy dọc theo biển về phía nam. | into/between/above
+He is walking [along] the river to the east. = Anh ấy đang đi bộ dọc bờ sông về phía đông. | into/between/above
+Don't turn [into] this street. = Đừng rẽ vào phố này. | along/across/between
+talk
+Where is the station, please? = Cho mình hỏi nhà ga ở đâu?
+Go straight and turn left. = Bạn đi thẳng rồi rẽ trái.
+Is it near the market? = Nó có gần chợ không?
+Yes, walk past the market. It is on the right. = Có, bạn đi ngang qua chợ. Nó ở bên phải.
+
+# 43
+come 🚶 Come | to my home | tomorrow! = Ngày mai | đến nhà tôi | nhé!
+leave 👋 The train | leaves | at five o'clock. = Tàu | rời ga | lúc năm giờ.
+arrive 🛬 We arrived | at the hotel | late. = Chúng tôi đến | khách sạn | muộn.
+drive 🚗 My father | drives | a big truck. = Bố tôi | lái | một chiếc xe tải lớn.
+ride 🚴 She rides | a bike | to school. = Cô ấy đạp | xe | đến trường.
+fly 🕊️ Birds can fly, | but dogs can't. = Chim biết bay, | còn chó thì không.
+climb 🧗 The cat | climbed | the tree. = Con mèo | đã trèo | lên cây.
+follow 👣 The dog | followed | the boy home. = Con chó | đi theo | cậu bé về nhà.
+carry 📦 He carried | the heavy bags | to the car. = Anh ấy mang | mấy cái túi nặng | ra xe.
+stop 🛑 The bus | stopped | in front of the school. = Xe buýt | dừng lại | trước trường học.
+>
+Why are you late? = Sao bạn đến muộn vậy?
+The bus stopped on the bridge, so I walked. = Xe buýt dừng trên cầu nên mình đi bộ.
+Is that your dog? = Con chó kia là của bạn à?
+No! It followed my bag. There is meat in it. = Không! Nó đi theo cái túi của mình. Trong túi có thịt mà.
+? Where were you last Sunday? = Chủ nhật trước bạn ở đâu?
+Last Sunday I was at home. I cleaned my room and watched a movie.
+@ Chuyến leo núi
+Last Sunday Lan's family climbed a mountain. = Chủ nhật trước, gia đình Lan đi leo núi.
+They arrived at six o'clock in the morning. = Họ đến nơi lúc sáu giờ sáng.
+Her father carried the water, and her brother carried the sandwiches. = Bố mang nước, còn em trai mang bánh mì kẹp.
+A small dog followed Lan's family. It was thin and hungry. = Một chú chó nhỏ đi theo cả nhà. Nó gầy và đói.
+They walked and walked, and the dog walked too. = Cả nhà đi mãi, và chú chó cũng đi theo.
+At ten o'clock they stopped under a big tree. = Đến mười giờ, họ dừng lại dưới một cái cây to.
+Lan's brother opened his bag. There weren't any sandwiches in it! = Em trai Lan mở túi ra. Trong túi chẳng còn cái bánh nào!
+They looked at the dog. It wasn't hungry now! = Cả nhà nhìn chú chó. Giờ nó hết đói rồi!
+- Ai mang nước? | Bố | Lan | Em trai | Mẹ
+- Họ dừng lại ở đâu? | Dưới một cái cây to | Cạnh dòng sông | Trên mái nhà | Ở khách sạn
+- Ai đã ăn bánh mì kẹp? | Chú chó | Em trai | Lan | Bố
+easy
+I [walked] to school yesterday. = Hôm qua tôi đi bộ đến trường. | walk/walks/walking
+She [played] football last Sunday. = Chủ nhật trước cô ấy chơi bóng đá. | play/plays/playing
+We [watched] a movie last night. = Tối qua chúng tôi xem phim. | watch/watches/watching
+He [washed] the car yesterday. = Hôm qua anh ấy đã rửa xe. | wash/washes/washing
+My mother [cooked] fish last night. = Tối qua mẹ tôi nấu cá. | cook/cooks/cooking
+They [called] the doctor two hours ago. = Họ đã gọi bác sĩ hai tiếng trước. | call/calls/calling
+It [rained] last week. = Tuần trước trời mưa. | rain/rains/raining
+It is clean. I [washed] it yesterday. = Nó sạch mà. Hôm qua tôi đã rửa nó. | wash/washes/washing
+He is tired because he [danced] a lot. = Anh ấy mệt vì đã nhảy rất nhiều. | dance/dances/dancing
+mix
+We [arrived] at the airport at seven o'clock. = Chúng tôi đã đến sân bay lúc bảy giờ. | arrive/arrives/arriving
+He [carried] his son to bed. = Anh ấy đã bế con trai lên giường. | carry/carries/carrying
+The cat [climbed] the wall. = Con mèo đã leo lên bức tường. | climb/climbs/climbing
+The taxi [stopped] at the red light. = Chiếc taxi đã dừng lại ở đèn đỏ. | stop/stops/stopping
+The ducks [followed] their mother. = Đàn vịt đã đi theo mẹ. | follow/follows/following
+They [arrived] late, so we are angry. = Họ đã đến muộn nên chúng tôi giận. | arrive/arrives/arriving
+He is tired because he [carried] a heavy bag. = Anh ấy mệt vì đã mang một cái túi nặng. | carry/carries/carrying
+She drives a truck, but yesterday she [walked]. = Cô ấy lái xe tải, nhưng hôm qua cô ấy đi bộ. | walk/walks/walking
+I can ride a bike. I [learned] last summer. = Tôi biết đi xe đạp. Tôi đã học hè năm ngoái. | learn/learns/learning
+That bird can't fly, so we [helped] it. = Con chim đó không bay được nên chúng tôi đã giúp nó. | help/helps/helping
+talk
+Where were you yesterday? = Hôm qua bạn ở đâu vậy?
+We climbed a mountain! = Chúng mình đi leo núi!
+Was your bag heavy? = Túi của bạn có nặng không?
+Yes, but my father carried it. = Có, nhưng bố mình mang nó.
+
+# 44
+take 🤲 She took | my umbrella | yesterday. = Hôm qua | cô ấy đã lấy | ô của tôi.
+give 🎁 My father | gave me | a new bike. = Bố tôi | đã cho tôi | một chiếc xe đạp mới.
+put 📥 Put | the milk | in the fridge, please. = Làm ơn cất | sữa | vào tủ lạnh.
+push 🛒 Don't push | the door. | Pull it! = Đừng đẩy | cửa. | Kéo nó ra!
+pull 🪢 Two horses | pulled | the old car. = Hai con ngựa | đã kéo | chiếc xe cũ.
+throw 🤾 Don't throw | the ball | in the living room! = Đừng ném | bóng | trong phòng khách!
+catch 🥎 The cat | caught a mouse | last night. = Tối qua | con mèo | đã bắt được một con chuột.
+hold 🤝 Hold | my hand, | please. = Hãy nắm | tay tôi | nhé.
+cut ✂️ She cut | the cake | with a big knife. = Cô ấy đã cắt | bánh | bằng một con dao to.
+touch 👆 Don't touch | the oven! | It is hot. = Đừng chạm vào | lò nướng! | Nó nóng đấy.
+>
+Where is my chocolate? = Sô-cô-la của mình đâu rồi?
+I put it in the fridge. = Mình để nó trong tủ lạnh mà.
+But the fridge is empty! = Nhưng tủ lạnh trống không!
+Look at Nam's face. He took it and ate it! = Nhìn mặt Nam kìa. Cậu ấy lấy rồi ăn mất rồi!
+? Who gave you your phone? = Ai cho bạn chiếc điện thoại?
+My mother gave me my phone. We bought it last summer.
+@ Quả bóng đỏ
+Yesterday Nam's father gave Nam a red ball. = Hôm qua bố tặng Nam một quả bóng đỏ.
+Nam took the ball and went to the park with Lucky. = Nam cầm bóng đi ra công viên cùng Lucky.
+He threw the ball, and Lucky caught it. = Cậu ném bóng, và Lucky bắt được.
+Lucky was so happy, and he threw the ball into the lake! = Lucky mừng quá, quăng luôn quả bóng xuống hồ!
+He jumped into the cold water. = Nó nhảy xuống làn nước lạnh.
+He held the ball in his mouth, but a big duck pulled it! = Nó ngậm được quả bóng, nhưng một con vịt to lại kéo bóng đi!
+Nam put some bread on the grass. The duck saw the bread and went to it. = Nam đặt ít bánh mì lên cỏ. Con vịt thấy bánh liền đi tới.
+Now Lucky had the ball, and the duck had lunch! = Thế là Lucky có bóng, còn con vịt có bữa trưa!
+- Ai tặng Nam quả bóng? | Bố | Mẹ | Ông | Lan
+- Quả bóng rơi xuống đâu? | Hồ | Sông | Biển | Vườn
+- Nam dùng gì để dụ con vịt? | Bánh mì | Cá | Cơm | Táo
+easy
+We [went] to the beach last summer. = Hè năm ngoái chúng tôi đi biển. | go/goes/goed
+I [ate] two eggs yesterday. = Hôm qua tôi ăn hai quả trứng. | eat/eats/eated
+She [bought] a new dress last week. = Tuần trước cô ấy mua một chiếc váy mới. | buy/buys/buyed
+He [saw] a snake in the garden. = Anh ấy đã thấy một con rắn trong vườn. | see/sees/seed
+They [had] a party last night. = Tối qua họ có một bữa tiệc. | have/has/haved
+I [took] my umbrella yesterday. = Hôm qua tôi mang theo ô. | take/takes/taked
+My mother [gave] me an apple. = Mẹ đã cho tôi một quả táo. | give/gives/gived
+He is happy because he [caught] a fish. = Cậu ấy vui vì đã bắt được một con cá. | catch/catches/catched
+It is cold because you [put] it in the fridge. = Nó lạnh vì bạn đã để nó trong tủ lạnh. | puts/puted/putting
+mix
+Tom [threw] the ball to me. = Tom đã ném quả bóng cho tôi. | throw/throws/throwed
+I [caught] the ball with one hand. = Tôi đã bắt bóng bằng một tay. | catch/catches/catched
+She [put] the key in her bag. = Cô ấy đã để chìa khóa vào túi. | puts/puted/putting
+He [held] the baby in his arms. = Anh ấy đã bế em bé trong tay. | hold/holds/holded
+My brother [cut] his finger yesterday. = Hôm qua em trai tôi bị đứt tay. | cuts/cutted/cutting
+I [gave] Lan a flower. = Tôi đã tặng Lan một bông hoa. | give/gives/gived | I gave a flower to Lan
+She is angry because he [took] her phone. = Cô ấy giận vì anh ấy đã lấy điện thoại của cô ấy. | take/takes/taked
+We are tired because we [pulled] the boat. = Chúng tôi mệt vì đã kéo thuyền. | pull/pulls/pulling
+It is dirty because the dog [touched] it. = Nó bẩn vì con chó đã chạm vào nó. | touch/touches/touching
+talk
+Where is your ball? = Bóng của bạn đâu rồi?
+I threw it, and Lucky caught it. = Mình ném, rồi Lucky bắt được nó.
+And where is Lucky? = Thế Lucky đâu?
+He took the ball and went home! = Nó lấy bóng rồi về nhà mất!
+
+# 45
+say 💬 Say hello | to your grandmother. = Hãy nói lời chào | với bà đi.
+tell 📖 Tell me | your name, | please. = Làm ơn cho tôi biết | tên | của bạn.
+talk 🗨️ They are talking | in the kitchen. = Họ đang nói chuyện | trong bếp.
+shout 📢 Don't shout! | The baby | is sleeping. = Đừng la! | Em bé | đang ngủ.
+laugh 😆 The children | laughed | a lot. = Bọn trẻ | đã cười | rất nhiều.
+cry 😭 The girl cried | because | her cat was sick. = Cô bé khóc | vì | con mèo của cô bị ốm.
+smile 😊 She always | smiles | in the morning. = Buổi sáng | cô ấy luôn | mỉm cười.
+whisper 🤫 They whispered | in the library. = Họ thì thầm | trong thư viện.
+invite 💌 I invited | ten friends | to my party. = Tôi đã mời | mười người bạn | đến bữa tiệc của tôi.
+agree 👍 My mother | didn't agree | with my father. = Mẹ tôi | không đồng ý | với bố tôi.
+>
+Why are you sad? = Sao bạn buồn vậy?
+Mai didn't invite me to her party. = Mai không mời mình đến tiệc của bạn ấy.
+She didn't tell you? The party is at your home! = Bạn ấy không nói với bạn à? Tiệc ở nhà bạn mà!
+At my home? Today? But my room is dirty! = Ở nhà mình á? Hôm nay á? Nhưng phòng mình bẩn lắm!
+? Were you at home last night? = Tối qua bạn có ở nhà không?
+Yes, I was. I didn't go to the park. I talked with my mother.
+@ Bí mật của Tom
+Yesterday was Lan's birthday, but Tom didn't say "Happy birthday". = Hôm qua là sinh nhật Lan, nhưng Tom không nói "Chúc mừng sinh nhật".
+He didn't smile, and he didn't talk to Lan. = Cậu không cười, cũng không nói chuyện với Lan.
+He whispered to Nam and Mai in the classroom. = Cậu thì thầm với Nam và Mai trong lớp.
+Lan was very sad. She went home and cried. = Lan buồn lắm. Cô bé về nhà và khóc.
+Her mother smiled. "Open the living room door, Lan." = Mẹ mỉm cười. "Con mở cửa phòng khách đi, Lan."
+"Happy birthday!" Tom, Nam and Mai shouted. = "Chúc mừng sinh nhật!" Tom, Nam và Mai hét lên.
+There was a big cake on the table, and her mother laughed. = Trên bàn có một chiếc bánh to, và mẹ cô bé cười vang.
+"We invited ten friends, but we didn't tell you!" = "Bọn mình mời mười người bạn, nhưng không nói cho bạn biết!"
+- Hôm qua là ngày gì của Lan? | Sinh nhật | Ngày thi | Ngày nghỉ | Ngày đầu đi học
+- Tom thì thầm với ai trong lớp? | Nam và Mai | Lan | Mẹ của Lan | Cô giáo
+- Có mấy người bạn được mời? | Mười | Ba | Năm | Bảy
+easy
+I [didn't] eat breakfast yesterday. = Hôm qua tôi không ăn sáng. | don't/wasn't/doesn't
+She didn't [buy] the dress. = Cô ấy đã không mua chiếc váy. | bought/buys/buying
+We [didn't] watch the movie last night. = Tối qua chúng tôi không xem bộ phim. | don't/weren't/doesn't
+He didn't [go] to school yesterday. = Hôm qua cậu ấy không đi học. | went/goes/going
+They didn't [sleep] last night. = Đêm qua họ không ngủ. | slept/sleeps/sleeping
+It [didn't] rain last week. = Tuần trước trời không mưa. | doesn't/wasn't/isn't
+I didn't [have] any money yesterday. = Hôm qua tôi không có đồng nào. | had/has/having
+My father [didn't] drive yesterday. = Hôm qua bố tôi không lái xe. | doesn't/wasn't/don't
+You didn't [call] me last night. = Tối qua bạn không gọi cho tôi. | called/calls/calling
+mix
+He [didn't] say goodbye. = Anh ấy đã không chào tạm biệt. | wasn't/isn't/don't
+She didn't [tell] me her name. = Cô ấy đã không nói cho tôi biết tên. | told/tells/telling
+We didn't [talk] in the library. = Chúng tôi đã không nói chuyện trong thư viện. | talked/talks/talking
+The baby [didn't] cry on the plane. = Em bé đã không khóc trên máy bay. | wasn't/isn't/don't
+The students didn't [laugh]. = Các học sinh đã không cười. | laughed/laughs/laughing
+I [didn't] shout at my brother. = Tôi đã không quát em trai tôi. | wasn't/am not/doesn't
+He didn't [smile], but he was happy. = Anh ấy không mỉm cười, nhưng anh ấy đã rất vui. | smiled/smiles/smiling
+My mother didn't [agree], so I was sad. = Mẹ tôi không đồng ý nên tôi buồn. | agreed/agrees/agreeing
+Tom [didn't] invite me to his party. = Tom đã không mời tôi đến bữa tiệc của cậu ấy. | wasn't/isn't/don't
+She whispered, so I [didn't] understand. = Cô ấy thì thầm nên tôi không hiểu. | wasn't/am not/doesn't
+talk
+Were you at the party last night? = Tối qua bạn có ở bữa tiệc không?
+No, Tom didn't invite me. = Không, Tom không mời mình.
+He didn't tell you? It was very funny! = Cậu ấy không nói với bạn à? Vui lắm!
+I didn't know. Now I want to cry! = Mình không biết. Giờ mình muốn khóc đây!

@@ -1,0 +1,551 @@
+// A2, bài 26–35. Cách viết: xem scripts/content-source.mjs
+# 26
+man 👨 That man | is | my teacher. = Người đàn ông đó | là | thầy giáo của tôi.
+woman 👩 The woman | in the red coat | is a nurse. = Người phụ nữ | mặc áo khoác đỏ | là y tá.
+boy 👦 The boy | is playing | with his dog. = Cậu bé | đang chơi | với con chó của mình.
+girl 👧 That girl | is reading | a book. = Cô bé đó | đang đọc | một quyển sách.
+child 🧒 The child | wants | some milk. = Đứa trẻ | muốn uống | một ít sữa.
+adult 🧑 Adults drink | coffee, | and children drink milk. = Người lớn uống | cà phê, | còn trẻ em uống sữa.
+people 👥 There are | five people | in my family. = Có | năm người | trong gia đình tôi.
+neighbor 🏘️ Our neighbor | has | two cats. = Hàng xóm của chúng tôi | có | hai con mèo.
+guest 🎁 We have | a guest | for dinner. = Nhà tôi | có khách | đến ăn tối.
+stranger 🕵️ There is | a stranger | at the door. = Có | một người lạ | ở cửa.
+>
+Who is that man? = Người đàn ông kia là ai vậy?
+He is Lan's father. = Đó là bố của Lan.
+And the boy with the dog? = Còn cậu bé dắt chó kia?
+He is my neighbor's son. = Cậu ấy là con trai hàng xóm nhà mình.
+? Who is your neighbor? = Hàng xóm của bạn là ai?
+My neighbor is a teacher. My neighbor's name is Mai. She is kind.
+@ Hàng xóm của Nam
+Nam's home is on a long street. = Nhà Nam ở trên một con phố dài.
+His neighbors are kind people. = Hàng xóm của cậu là những người tốt bụng.
+The man in the white shirt is a doctor, and the young woman is a singer. = Người đàn ông mặc áo sơ mi trắng là bác sĩ, còn cô gái trẻ là ca sĩ.
+The singer's cat is black. The doctor's dog is brown. = Mèo của cô ca sĩ màu đen. Chó của bác sĩ màu nâu.
+Tom is Nam's friend. He is a funny boy, and his sister is a smart girl. = Tom là bạn của Nam. Cậu ấy vui tính, còn em gái cậu là một cô bé thông minh.
+Today there is a party at Tom's home. = Hôm nay có tiệc ở nhà Tom.
+The guests are adults and children. The children's cake is on the table. = Khách có cả người lớn lẫn trẻ em. Bánh của bọn trẻ ở trên bàn.
+There is a woman at the door. Is she a stranger? No, she is Nam's mother! = Có một người phụ nữ ở cửa. Người lạ à? Không, đó là mẹ của Nam!
+- Con mèo màu đen là của ai? | Cô ca sĩ | Bác sĩ | Nam | Tom
+- Hôm nay có gì ở nhà Tom? | Một bữa tiệc | Một bài kiểm tra | Một buổi học tiếng Anh | Một trận bóng đá
+- Người phụ nữ ở cửa là ai? | Mẹ của Nam | Một người lạ | Cô ca sĩ | Em gái Tom
+easy
+This is my [mother's] bag. = Đây là túi của mẹ tôi. | mother/mother is/of mother
+[Nam's] shirt is white. = Áo sơ mi của Nam màu trắng. | Nam/Nam is/Of Nam
+My [brother's] bike is red. = Xe đạp của anh trai tôi màu đỏ. | brother/brother is/of brother
+It is the [teacher's] car. = Đó là ô tô của thầy giáo. | teacher/teacher is/of teacher | It is my teacher's car ; That is the teacher's car
+The [students'] books are on the table. = Sách của các học sinh ở trên bàn. | student/student is/of students
+That is not my [sister's] phone. = Đó không phải là điện thoại của chị tôi. | sister/sister is/of sister | It is not my sister's phone
+Is this your [friend's] notebook? = Đây có phải là vở của bạn cậu không? | friend/friend is/of friend
+My [grandmother's] cat is sleeping. = Con mèo của bà tôi đang ngủ. | grandmother/grandmother is/of grandmother
+The [baby's] eyes are blue. = Mắt của em bé màu xanh dương. | baby/baby is/of baby | The baby has blue eyes
+mix
+The [boy's] dog is funny. = Con chó của cậu bé vui nhộn. | boy/boy is/of boy
+It is the [woman's] coat. = Đó là áo khoác của người phụ nữ ấy. | woman/woman is/of woman | It is that woman's coat ; That is the woman's coat
+That is my [neighbor's] car. = Đó là ô tô của hàng xóm nhà tôi. | neighbor/neighbor is/of neighbor | It is my neighbor's car
+The [children's] shoes are at the door. = Giày của bọn trẻ ở cửa. | children/child/of children
+There is a stranger in [Lan's] room. = Có một người lạ trong phòng của Lan. | Lan/Lan is/Lans
+The [guests'] bags are on the bed. = Túi của các vị khách ở trên giường. | guest/guest is/of guests
+The [girl's] mother is a nurse. = Mẹ của cô bé là y tá. | girl/girl is/of girl
+Is that [man's] hat black? = Mũ của người đàn ông đó màu đen phải không? | man/man is/of man
+The people in [Tom's] family are tall. = Mọi người trong nhà Tom đều cao. | Tom/Tom is/Toms
+talk
+Is that your bike? = Đó là xe đạp của bạn à?
+No, it is my neighbor's bike. = Không, đó là xe của hàng xóm nhà mình.
+And the dog? = Còn con chó kia?
+It is the boy's dog. = Đó là chó của cậu bé đằng kia.
+
+# 27
+big 🐘 This couch | is bigger than | my bed. = Cái ghế sofa này | to hơn | giường của tôi.
+small 🐜 The baby's hands | are small. = Bàn tay em bé | nhỏ xíu.
+new 🆕 I have | a new phone. = Tôi có | một chiếc điện thoại mới.
+heavy 🏋️ Today | my school bag | is heavy. = Hôm nay | cặp sách của tôi | nặng lắm.
+light 🪶 The book | is thin | and light. = Quyển sách | mỏng | và nhẹ.
+full 🚌 The bus | is full | today. = Hôm nay | xe buýt | đầy khách.
+empty 🫙 The fridge | is empty. = Tủ lạnh | trống rỗng.
+dirty 🧦 Your socks | are dirty. = Tất của bạn | bẩn rồi.
+dry 🌵 My clothes | are dry | now. = Quần áo của tôi | giờ | đã khô.
+wet 💧 It is raining, | and my hair | is wet. = Trời đang mưa, | tóc tôi | bị ướt.
+>
+Is this your new bag? = Đây là túi mới của bạn à?
+Yes. It is bigger than my old bag. = Ừ. Nó to hơn cái túi cũ của mình.
+Is it heavy? = Nó có nặng không?
+No, it is light. It is empty now! = Không, nhẹ lắm. Giờ nó đang trống không mà!
+? Is your phone new or old? = Điện thoại của bạn mới hay cũ?
+My phone is new. It is bigger than my mother's phone.
+@ Chiếc xe đạp mới của Minh
+Minh has two bikes: a red bike and a blue bike. = Minh có hai chiếc xe đạp: một chiếc màu đỏ và một chiếc màu xanh.
+The red bike is old and heavy. It is dirty too. = Chiếc màu đỏ vừa cũ vừa nặng. Nó còn bẩn nữa.
+The blue bike is new. It is lighter than the red bike. = Chiếc màu xanh mới tinh. Nó nhẹ hơn chiếc màu đỏ.
+It is more expensive too. = Nó cũng đắt hơn.
+Today it is raining, and the street is wet. = Hôm nay trời mưa, đường phố ướt hết.
+Minh goes to school on the old bike. = Minh đi học bằng chiếc xe cũ.
+His shoes are wet, but he is happy. = Giày cậu bị ướt, nhưng cậu vẫn vui.
+His new bike is at home. It is clean and dry! = Chiếc xe mới đang ở nhà. Nó vẫn sạch và khô!
+- Chiếc xe nào nhẹ hơn? | Chiếc màu xanh | Chiếc màu đỏ | Hai chiếc bằng nhau | Chiếc màu đen
+- Hôm nay trời thế nào? | Trời mưa | Trời nắng | Trời có tuyết | Trời nóng
+- Vì sao chiếc xe mới vẫn khô? | Vì nó ở nhà | Vì trời nắng | Vì Minh vừa lau nó | Vì đường không ướt
+easy
+My father is [taller] than my mother. = Bố tôi cao hơn mẹ tôi. | tall/more tall/tallest
+Summer is [hotter] than winter. = Mùa hè nóng hơn mùa đông. | hot/more hot/hottest
+The shirt is [cheaper] than the coat. = Áo sơ mi rẻ hơn áo khoác. | cheap/more cheap/cheapest
+The car is [more] expensive than the bike. = Ô tô đắt hơn xe đạp. | much/too/many
+My brother is younger [than] Nam. = Em trai tôi nhỏ tuổi hơn Nam. | then/that/and
+He is not [older] than my teacher. = Ông ấy không già hơn thầy tôi. | old/more old/oldest
+It is [colder] than yesterday. = Trời lạnh hơn hôm qua. | cold/more cold/coldest | It is colder today than yesterday ; Today is colder than yesterday
+This song is [better] than that song. = Bài hát này hay hơn bài hát kia. | good/gooder/more good
+mix
+The couch is [bigger] than the bed. = Ghế sofa to hơn cái giường. | big/more big/biggest
+Your phone is [newer] than my phone. = Điện thoại của bạn mới hơn điện thoại của tôi. | new/more new/newest
+The table is [heavier] than the chair. = Cái bàn nặng hơn cái ghế. | heavy/more heavy/heaviest
+It is [lighter] than my old bag. = Nó nhẹ hơn cái túi cũ của tôi. | light/more light/lightest
+Your room is [smaller] than the classroom. = Phòng bạn nhỏ hơn lớp học. | small/more small/smallest
+My socks are [dirtier] than your socks. = Tất của tôi bẩn hơn tất của bạn. | dirty/more dirty/dirtiest
+He is [wetter] than his dog! = Anh ấy còn ướt hơn cả con chó của mình! | wet/more wet/wettest
+The red shirt is [drier] than the blue shirt. = Áo sơ mi đỏ khô hơn áo sơ mi xanh. | dry/more dry/driest
+It is [more] expensive, but it is not bigger. = Nó đắt hơn nhưng không to hơn. | better/much/many
+talk
+Is your new room big? = Phòng mới của bạn có to không?
+Yes, it is bigger than my old room. = Có, nó to hơn phòng cũ của mình.
+Is the bed heavy? = Cái giường có nặng không?
+Yes, it is heavier than the table! = Có, nó nặng hơn cả cái bàn!
+
+# 28
+kitchen 🍳 My mother | is cooking | in the kitchen. = Mẹ tôi | đang nấu ăn | trong bếp.
+knife 🔪 Don't play | with the knife! = Đừng nghịch | con dao!
+fork 🍴 I eat cake | with a fork. = Tôi ăn bánh ngọt | bằng nĩa.
+spoon 🥄 The baby | is playing | with a spoon. = Em bé | đang chơi | với cái thìa.
+plate 🍽️ There is | some cake | on the plate. = Có | ít bánh ngọt | trên đĩa.
+bowl 🥣 I want | a big bowl | of soup. = Tôi muốn | một bát to | đầy súp.
+cup ☕ He is drinking | a cup | of tea. = Anh ấy đang uống | một tách | trà.
+glass 🥛 A glass | of water, | please. = Cho tôi | một ly | nước.
+bottle 🍾 The water bottle | is empty. = Chai nước | cạn rồi.
+oven 🔥 The chicken | is in the oven. = Gà | đang ở trong lò nướng.
+>
+I am hungry. Let's cook dinner! = Mình đói rồi. Mình nấu bữa tối đi!
+Yes! Wash the vegetables, please. = Ừ! Bạn rửa rau giúp mình nhé.
+Where is the big knife? = Con dao to ở đâu?
+It is in the kitchen. Don't run with it! = Ở trong bếp ấy. Đừng cầm dao chạy nhé!
+? What is in your kitchen? = Trong bếp nhà bạn có gì?
+There is a fridge and an oven. There are plates, cups and glasses.
+@ Cùng nấu bữa tối
+It is Saturday evening. Lan and Nam are in the kitchen. = Tối thứ Bảy. Lan và Nam đang ở trong bếp.
+"Let's cook dinner for our mother and father!" = "Mình nấu bữa tối cho bố mẹ đi!"
+Nam washes the bowls and the plates. = Nam rửa bát và đĩa.
+The water is cold, and his hands are wet. = Nước thì lạnh, tay cậu ướt hết.
+"Don't open the oven, Nam! It is hot!" = "Nam ơi, đừng mở lò nướng! Nóng đấy!"
+There are four glasses, four forks and four spoons on the table. = Trên bàn có bốn cái ly, bốn cái nĩa và bốn cái thìa.
+Their mother and father are at the door. = Bố mẹ đang đứng ở cửa.
+"Look! It is dinner time! Please sit, and let's eat!" = "Bố mẹ nhìn này! Tới giờ ăn tối rồi! Mời bố mẹ ngồi, mình ăn thôi!"
+- Ai đang ở trong bếp? | Lan và Nam | Bố và mẹ | Nam và bà | Lan và bố
+- Vì sao Nam không nên mở lò nướng? | Vì nó nóng | Vì nó trống | Vì nó bẩn | Vì nó cũ
+- Trên bàn có mấy cái nĩa? | Bốn | Hai | Ba | Năm
+easy
+[Close] the door, please. = Làm ơn đóng cửa lại. | Closes/Closing/To close
+[Don't] run in the classroom! = Đừng chạy trong lớp học! | Not/No/Doesn't
+[Let's] go to the park. = Chúng ta hãy đi công viên nhé. | Let/Let's to/We let's
+Don't [open] the window. It is cold. = Đừng mở cửa sổ. Trời lạnh đấy. | opens/opening/to open
+Let's [play] football. = Mình chơi bóng đá đi. | plays/playing/to play
+Please [wait] a minute. = Làm ơn chờ một phút. | waits/waiting/to wait
+[Don't] drink that water. It is dirty. = Đừng uống nước đó. Nước bẩn đấy. | Not/No/Doesn't
+Let's [listen] to music. We are bored. = Mình nghe nhạc đi. Chúng mình đang chán mà. | listens/listening/to listen
+Don't [call] the doctor. I am fine. = Đừng gọi bác sĩ. Tôi ổn mà. | calls/calling/to call
+mix
+[Wash] the plates, please. = Làm ơn rửa mấy cái đĩa. | Washes/Washing/To wash
+Let's [clean] the kitchen. = Chúng ta dọn bếp nào. | cleans/cleaning/to clean
+Don't [open] the oven. It is hot. = Đừng mở lò nướng. Nó nóng đấy. | opens/opening/to open
+[Don't] play with that knife! = Đừng nghịch con dao đó! | Not/No/Doesn't
+[Let's] buy a new bowl. = Mình mua một cái bát mới đi. | Let/Let's to/We let's
+[Drink] a glass of water. You are thirsty. = Uống một ly nước đi. Bạn đang khát mà. | Drinks/Drinking/To drink
+[Eat] your soup with a spoon. = Hãy ăn súp bằng thìa. | Eats/Eating/To eat | Eat the soup with a spoon
+Don't [eat] rice with a fork. = Đừng ăn cơm bằng nĩa. | eats/eating/to eat
+Let's [wash] the bottles. They are dirty. = Mình rửa mấy cái chai đi. Chúng bẩn rồi. | washes/washing/to wash
+talk
+Dinner is late. Let's cook! = Bữa tối muộn rồi. Mình nấu đi!
+Yes, let's cook fish. = Ừ, mình nấu cá đi.
+Where are the plates? = Mấy cái đĩa ở đâu?
+On the table. Don't open the oven! = Ở trên bàn ấy. Đừng mở lò nướng nhé!
+
+# 29
+bedroom 🛏️ My bedroom | is small | but warm. = Phòng ngủ của tôi | nhỏ | nhưng ấm.
+bathroom 🛁 The bathroom | is next to | the kitchen. = Phòng tắm | ở cạnh | nhà bếp.
+living room 🛋️ We watch movies | in the living room. = Chúng tôi xem phim | trong phòng khách.
+garden 🌷 My grandfather | is sitting | in the garden. = Ông tôi | đang ngồi | trong vườn.
+wall 🧱 The wall | behind the bed | is blue. = Bức tường | phía sau giường | màu xanh.
+floor 🪵 The cat | is sleeping | on the floor. = Con mèo | đang ngủ | trên sàn nhà.
+roof 🏠 There is | a bird | on the roof. = Có | một con chim | trên mái nhà.
+stairs 🪜 Don't run | on the stairs. = Đừng chạy | trên cầu thang.
+key 🔑 The key | is under | the book. = Chìa khóa | ở dưới | quyển sách.
+mirror 🪞 She is looking at | her hair | in the mirror. = Cô ấy đang ngắm | tóc mình | trong gương.
+>
+Where is the bathroom? = Phòng tắm ở đâu vậy?
+It is next to my bedroom, behind the stairs. = Ở cạnh phòng ngủ của mình, phía sau cầu thang.
+Is there a mirror in the bathroom? = Trong phòng tắm có gương không?
+Yes, it is on the wall, next to the window. = Có, ở trên tường, cạnh cửa sổ.
+? Where is your bedroom? = Phòng ngủ của bạn ở đâu?
+My bedroom is between the living room and the bathroom.
+@ Chìa khóa ở đâu?
+Mai has a new home. There is a garden in front of it. = Mai có nhà mới. Phía trước nhà có một khu vườn.
+The kitchen is between the living room and the bathroom. = Nhà bếp nằm giữa phòng khách và phòng tắm.
+Mai's bedroom is above the living room. = Phòng ngủ của Mai ở phía trên phòng khách.
+There is a mirror on the wall, next to her bed. = Có một chiếc gương trên tường, cạnh giường của cô bé.
+Now Mai is at the door, but she doesn't have the key! = Giờ Mai đang đứng ở cửa, nhưng cô bé không có chìa khóa!
+Is it in her bag? No. Is it under the chair? No. = Nó ở trong túi à? Không. Ở dưới ghế à? Cũng không.
+"Lan, do you have my key?" "No, but look at your cat!" = "Lan ơi, bạn có cầm chìa khóa của mình không?" "Không, nhưng nhìn con mèo của bạn kìa!"
+The cat is on the roof, and the key is in its mouth! = Con mèo đang ở trên mái nhà, miệng ngậm chìa khóa!
+- Nhà bếp nằm ở đâu? | Giữa phòng khách và phòng tắm | Phía trên phòng khách | Trong vườn | Cạnh phòng ngủ
+- Mai không có gì trong tay? | Chìa khóa | Cái túi | Cái gương | Con mèo
+- Con mèo đang ở đâu? | Trên mái nhà | Dưới ghế | Trong vườn | Trong bếp
+easy
+The cat is [under] the table. = Con mèo ở dưới cái bàn. | above/behind/between
+The lamp is [next to] the bed. = Cái đèn ở cạnh giường. | under/behind/between | The lamp is by the bed
+The bank is [between] the shop and the school. = Ngân hàng ở giữa cửa hàng và trường học. | next to/behind/under
+He is [behind] the door. = Cậu ấy ở phía sau cánh cửa. | in front of/above/between
+The car is [in front of] the school. = Chiếc ô tô ở phía trước trường học. | behind/next to/above
+The lamp is [above] the table. = Cái đèn ở phía trên cái bàn. | under/behind/between
+It is not [next to] the hospital. = Nó không ở cạnh bệnh viện. | between/in front of/above
+My dog is [between] Lan and Nam. = Con chó của tôi ở giữa Lan và Nam. | under/behind/above
+Is your school [behind] the park? = Trường bạn ở phía sau công viên phải không? | in front of/next to/under
+mix
+The bathroom is [next to] my bedroom. = Phòng tắm ở cạnh phòng ngủ của tôi. | under/between/behind
+The key is [under] the chair. = Chìa khóa ở dưới cái ghế. | above/between/behind
+The garden is [behind] the kitchen. = Khu vườn ở phía sau nhà bếp. | in front of/above/between
+The mirror is [between] the door and the window. = Cái gương ở giữa cửa ra vào và cửa sổ. | under/behind/in front of
+There is a dog [in front of] the stairs. = Có một con chó ở trước cầu thang. | behind/above/between
+It is [above] the living room. = Nó ở phía trên phòng khách. | under/next to/behind
+The couch is not [next to] the wall. = Ghế sofa không ở cạnh tường. | between/above/under
+He is sitting on the floor [behind] the couch. = Cậu ấy đang ngồi trên sàn nhà sau ghế sofa. | above/between/in front of
+talk
+Where is my key? = Chìa khóa của mình đâu nhỉ?
+It is under the mirror. = Nó ở dưới cái gương ấy.
+And where is Lucky? = Còn Lucky đâu?
+He is behind you! = Nó ở ngay sau bạn kìa!
+
+# 30
+shower 🚿 I have a shower | in the morning. = Tôi tắm vòi sen | vào buổi sáng.
+soap 🧼 Wash your hands | with soap. = Hãy rửa tay | bằng xà phòng.
+towel 🧖 The towel | behind the door | is dry. = Khăn tắm | phía sau cửa | khô rồi.
+toothbrush 🪥 My toothbrush | is blue. = Bàn chải đánh răng của tôi | màu xanh.
+toothpaste 🦷 There isn't | any toothpaste. = Không còn | chút kem đánh răng nào.
+toilet 🚽 The toilet | is next to | the stairs. = Nhà vệ sinh | ở cạnh | cầu thang.
+comb 💇 There is | a comb | in my bag. = Có | một cái lược | trong túi của tôi.
+shampoo 🧴 This shampoo | is good | for dry hair. = Dầu gội này | tốt | cho tóc khô.
+bathtub 🛁 The dog | is sitting | in the bathtub. = Con chó | đang ngồi | trong bồn tắm.
+tissue 🤧 Do you have | a tissue? = Bạn có | khăn giấy không?
+>
+When do you usually have a shower? = Bạn thường tắm lúc nào?
+I always have a shower in the morning. And you? = Mình luôn tắm vào buổi sáng. Còn bạn?
+I usually have a shower in the evening. = Mình thường tắm vào buổi tối.
+Do you often wash your hair? = Bạn có hay gội đầu không?
+Yes, but sometimes there isn't any shampoo! = Có, nhưng đôi khi lại hết dầu gội!
+? When do you usually have a shower? = Bạn thường tắm vào lúc nào?
+I usually have a shower in the evening. I never have a cold shower.
+@ Bố trong phòng tắm
+My father always gets up at six o'clock. = Bố tôi luôn dậy lúc sáu giờ.
+He usually has a hot shower. = Bố thường tắm nước nóng.
+He often listens to music in the bathroom. = Bố hay nghe nhạc trong phòng tắm.
+Sometimes he is in the bathroom for one hour! = Có hôm bố ở trong phòng tắm cả tiếng đồng hồ!
+I wait at the door with my towel and my toothbrush. = Tôi đứng đợi ở cửa với khăn tắm và bàn chải đánh răng.
+Today there isn't any toothpaste, and the soap is on the floor. = Hôm nay hết kem đánh răng, còn xà phòng thì nằm dưới sàn.
+My father's comb is in the bathtub. = Lược của bố thì ở trong bồn tắm.
+Our bathroom is never clean in the morning, but my father is always happy! = Buổi sáng phòng tắm nhà tôi chẳng bao giờ sạch, nhưng bố thì lúc nào cũng vui!
+- Bố luôn dậy lúc mấy giờ? | Sáu giờ | Bảy giờ | Tám giờ | Năm giờ
+- Bố hay làm gì trong phòng tắm? | Nghe nhạc | Đọc sách | Uống cà phê | Gọi điện thoại
+- Cái lược của bố ở đâu? | Trong bồn tắm | Dưới sàn nhà | Trên bàn | Trong túi
+easy
+I [always] get up at six. = Tôi luôn dậy lúc sáu giờ. | never/sometimes/often | I always get up at six o'clock
+He [never] drinks coffee. = Anh ấy không bao giờ uống cà phê. | always/usually/sometimes
+We [usually] walk to school. = Chúng tôi thường đi bộ đến trường. | never/always/sometimes | We often walk to school
+She is [often] late. = Cô ấy hay đi muộn. | never/always/sometimes | She is usually late
+They are [never] at home on Sunday. = Chủ nhật họ không bao giờ ở nhà. | always/usually/often
+My sister [sometimes] cooks dinner. = Chị tôi thỉnh thoảng nấu bữa tối. | always/never/usually | Sometimes my sister cooks dinner
+I am [always] hungry in the morning. = Buổi sáng tôi lúc nào cũng đói. | never/sometimes/often
+It [usually] rains in summer. = Mùa hè trời thường mưa. | never/always/sometimes | It often rains in summer ; It usually rains in the summer
+Do you [often] play football? = Bạn có hay chơi bóng đá không? | never/always/many | Do you usually play football
+mix
+I [always] wash my hands with soap. = Tôi luôn rửa tay bằng xà phòng. | never/sometimes/usually
+He [usually] has a shower in the evening. = Anh ấy thường tắm vào buổi tối. | never/always/sometimes | He often has a shower in the evening
+The towels are [never] dry! = Mấy cái khăn tắm chẳng bao giờ khô! | always/usually/often
+She is [always] in the bathtub. = Lúc nào cô ấy cũng ở trong bồn tắm. | never/sometimes/often
+The toilet is [often] dirty. = Nhà vệ sinh hay bị bẩn. | never/always/sometimes | The toilet is usually dirty
+My comb is [sometimes] in the fridge! = Đôi khi cái lược của tôi lại ở trong tủ lạnh! | always/never/usually | Sometimes my comb is in the fridge
+He doesn't [usually] buy this shampoo. = Anh ấy thường không mua loại dầu gội này. | never/always/sometimes | He doesn't often buy this shampoo
+It is [always] next to the toothpaste. = Nó luôn ở cạnh tuýp kem đánh răng. | never/sometimes/usually
+I [always] have a tissue in my bag. = Tôi luôn có khăn giấy trong túi. | never/sometimes/often
+talk
+Do you always get up early? = Bạn có luôn dậy sớm không?
+Yes, I always get up at six. = Có, mình luôn dậy lúc sáu giờ.
+Do you have a shower in the morning? = Buổi sáng bạn có tắm không?
+No, I usually have a shower at night. = Không, mình thường tắm buổi tối.
+
+# 31
+potato 🥔 My brother | likes | hot potatoes. = Em trai tôi | thích | khoai tây nóng.
+tomato 🍅 How many tomatoes | do you want? = Bạn muốn | bao nhiêu quả cà chua?
+carrot 🥕 The rabbit | is eating | a carrot. = Con thỏ | đang ăn | cà rốt.
+onion 🧅 I don't like | onions | in my soup. = Tôi không thích | có hành tây | trong món súp.
+corn 🌽 There is | some corn | on the plate. = Có | ít ngô | trên đĩa.
+mushroom 🍄 This soup | has | many mushrooms. = Món súp này | có | nhiều nấm.
+cucumber 🥒 We eat | cucumbers | in summer. = Chúng tôi ăn | dưa chuột | vào mùa hè.
+garlic 🧄 There isn't | much garlic | in the kitchen. = Không còn | nhiều tỏi | trong bếp.
+pepper 🌶️ Do you want | some pepper | on your egg? = Bạn có muốn | rắc chút tiêu | lên trứng không?
+bean 🫘 My mother | is washing | the beans. = Mẹ tôi | đang rửa | đậu.
+>
+Let's cook vegetable soup! How many carrots do we have? = Mình nấu súp rau đi! Nhà mình có mấy củ cà rốt?
+Three carrots, but there aren't many potatoes. = Ba củ, nhưng không còn nhiều khoai tây.
+How much garlic do you want? = Bạn muốn bao nhiêu tỏi?
+Not much, please! = Ít thôi nhé!
+? Do you eat many vegetables? = Bạn có ăn nhiều rau không?
+Yes, I do. I like carrots and corn, but I don't eat much garlic.
+@ Món súp của bà
+My grandmother is cooking soup in the kitchen. = Bà tôi đang nấu súp trong bếp.
+How many vegetables are there in her soup? Let's look! = Trong món súp của bà có bao nhiêu loại rau? Cùng xem nào!
+There are four carrots, five potatoes and two onions. = Có bốn củ cà rốt, năm củ khoai tây và hai củ hành tây.
+There are many mushrooms and many beans too. = Còn có nhiều nấm và nhiều đậu nữa.
+There isn't much garlic. My grandfather doesn't like it. = Không có nhiều tỏi. Ông tôi không thích tỏi.
+How much pepper does she want? Not much! = Bà muốn bao nhiêu hạt tiêu? Một chút thôi!
+Now the soup is hot. How many bowls do we want? = Giờ súp đã nóng. Cả nhà cần mấy bát đây?
+I want three bowls! I am always hungry at my grandmother's home. = Tôi muốn ba bát! Ở nhà bà lúc nào tôi cũng đói.
+- Món súp có mấy củ khoai tây? | Năm | Bốn | Hai | Ba
+- Vì sao súp không có nhiều tỏi? | Vì ông không thích tỏi | Vì nhà hết tỏi | Vì tỏi đắt | Vì bà không thích tỏi
+- Bạn nhỏ muốn ăn mấy bát? | Ba | Một | Hai | Năm
+easy
+How [many] books do you have? = Bạn có bao nhiêu quyển sách? | much/old/any
+How [much] water do you drink? = Bạn uống bao nhiêu nước? | many/old/any
+There aren't [many] cars on the street. = Trên phố không có nhiều ô tô. | much/a/more
+We don't have [much] time. = Chúng tôi không có nhiều thời gian. | many/a/an
+Do you have [many] friends? = Bạn có nhiều bạn không? | much/a/too | Do you have a lot of friends
+She doesn't eat [much] rice. = Cô ấy không ăn nhiều cơm. | many/a/an
+How [many] hours do you sleep? = Bạn ngủ bao nhiêu tiếng? | much/old/any
+There isn't [much] milk in the fridge. = Trong tủ lạnh không còn nhiều sữa. | many/a/one
+mix
+How [many] tomatoes do you want? = Bạn muốn bao nhiêu quả cà chua? | much/old/any | How many tomatoes would you like
+How [much] corn do we have? = Chúng ta có bao nhiêu ngô? | many/old/any
+There isn't [much] garlic in the soup. = Không có nhiều tỏi trong món súp. | many/a/one
+We don't have [many] potatoes. = Chúng ta không có nhiều khoai tây. | much/a/more
+How [many] onions are there in the bag? = Trong túi có bao nhiêu củ hành tây? | much/old/any
+I don't want [much] pepper. = Tôi không muốn nhiều hạt tiêu. | many/a/an
+Do rabbits eat [many] carrots? = Thỏ có ăn nhiều cà rốt không? | much/a/more
+There aren't [many] mushrooms in the fridge. = Trong tủ lạnh không có nhiều nấm. | much/a/more
+talk
+How many potatoes do we have? = Nhà mình còn bao nhiêu củ khoai tây?
+We have five potatoes. = Mình có năm củ khoai tây.
+And how much garlic? = Còn tỏi thì sao?
+There isn't much garlic. = Không còn nhiều tỏi đâu.
+
+# 32
+grape 🍇 There are | a few grapes | in the bowl. = Có | vài quả nho | trong bát.
+lemon 🍋 I want | a little lemon | in my tea. = Tôi muốn | thêm chút chanh | vào trà.
+mango 🥭 There are | a lot of mangoes | at the market. = Có | rất nhiều xoài | ở chợ.
+strawberry 🍓 She likes | strawberry cake. = Cô ấy thích | bánh dâu tây.
+pineapple 🍍 This pineapple | is bigger than | my head! = Quả dứa này | to hơn | cả đầu tôi!
+watermelon 🍉 We eat | a lot of watermelon | in summer. = Chúng tôi ăn | rất nhiều dưa hấu | vào mùa hè.
+peach 🍑 These peaches | are cheaper | today. = Mấy quả đào này | hôm nay | rẻ hơn.
+coconut 🥥 He is drinking | coconut water. = Anh ấy đang uống | nước dừa.
+pear 🍐 There is | a pear | on the table. = Có | một quả lê | trên bàn.
+cherry 🍒 The cherry | on the cake | is red. = Quả anh đào | trên bánh | màu đỏ.
+>
+I have a lot of strawberries! Do you want some? = Mình có rất nhiều dâu tây! Bạn ăn không?
+Yes, a few, please. = Có, cho mình vài quả nhé.
+Do you want some juice too? = Bạn uống nước ép nữa không?
+A little, please. Thank you! = Một chút thôi. Cảm ơn bạn!
+? What fruit do you like? = Bạn thích trái cây nào?
+I like mangoes and grapes. I eat a lot of watermelon in summer.
+@ Ly nước ép của Mai
+Mai is in the kitchen. There is a lot of fruit on the table. = Mai đang ở trong bếp. Trên bàn có rất nhiều trái cây.
+There are a few grapes, a few strawberries and a big watermelon. = Có vài quả nho, vài quả dâu tây và một quả dưa hấu to.
+Mai wants a big glass of fruit juice. = Mai muốn một ly nước ép trái cây thật to.
+One mango, two peaches and a little lemon. Good! = Một quả xoài, hai quả đào và một chút chanh. Ngon rồi!
+"Do you want a little sugar, Minh?" = "Em có muốn một chút đường không, Minh?"
+But Minh doesn't want a little sugar. He wants a lot of sugar! = Nhưng Minh không muốn một chút đường. Cậu muốn thật nhiều đường cơ!
+Mai drinks a little juice, and she is not happy. = Mai uống một chút và không vui chút nào.
+But Minh is happy. He drinks five glasses! = Còn Minh thì vui lắm. Cậu uống liền năm ly!
+- Quả nào to? | Dưa hấu | Nho | Đào | Dâu tây
+- Minh muốn gì? | Thật nhiều đường | Một chút chanh | Thật nhiều muối | Không có đường
+- Minh uống mấy ly? | Năm | Một | Hai | Ba
+easy
+She has [a lot of] friends. = Cô ấy có rất nhiều bạn. | a little/a lot/much of | She has many friends
+I want [a little] milk in my coffee. = Tôi muốn một chút sữa trong cà phê. | a few/many/a lot
+There are [a few] eggs in the fridge. = Có vài quả trứng trong tủ lạnh. | a little/much/a lot | There are some eggs in the fridge
+We have [a little] time. = Chúng tôi có một chút thời gian. | a few/many/a lot | We have some time
+He drinks [a lot of] water. = Anh ấy uống rất nhiều nước. | a few/many/a lot
+It is [a little] cold today. = Hôm nay trời hơi lạnh. | a few/many/a lot of | Today it is a little cold
+There are [a few] students in the classroom. = Có vài học sinh trong lớp. | a little/much/a lot
+I am reading [a few] books. = Tôi đang đọc vài quyển sách. | a little/much/a lot | I am reading some books
+mix
+There are [a few] grapes on the plate. = Có vài quả nho trên đĩa. | a little/much/a lot | There are some grapes on the plate
+She buys [a lot of] strawberries. = Cô ấy mua rất nhiều dâu tây. | a little/much/a lot | She buys many strawberries
+I want [a little] lemon juice. = Tôi muốn một chút nước chanh. | a few/many/a lot | I want some lemon juice ; I would like a little lemon juice
+We have [a lot of] mangoes in the garden. = Vườn nhà tôi có rất nhiều xoài. | a little/much/a lot
+He is eating [a few] cherries. = Anh ấy đang ăn vài quả anh đào. | a little/much/a lot | He is eating some cherries
+There is [a little] pineapple in this cake. = Trong bánh này có một chút dứa. | a few/many/a lot
+It is hot. Let's buy [a few] coconuts. = Trời nóng quá. Mình mua vài quả dừa đi. | a little/much/a lot
+She doesn't eat [a lot of] watermelon. = Cô ấy không ăn nhiều dưa hấu. | a few/many/a lot | She doesn't eat much watermelon
+They are washing [a few] peaches. = Họ đang rửa vài quả đào. | a little/much/a lot | They are washing some peaches
+talk
+Do you like fruit? = Bạn có thích trái cây không?
+Yes, I eat a lot of mangoes. = Có, mình ăn rất nhiều xoài.
+Do you want some grapes? = Bạn ăn nho không?
+Yes, a few grapes, please. = Có, cho mình vài quả nho nhé.
+
+# 33
+cheese 🧀 I would like | some bread | and cheese. = Tôi muốn | một ít bánh mì | và phô mai.
+butter 🧈 There is | a little butter | in the fridge. = Còn | một chút bơ | trong tủ lạnh.
+noodles 🍜 We usually eat | noodles | for breakfast. = Chúng tôi thường ăn | phở | vào bữa sáng.
+pizza 🍕 Let's order | a big pizza! = Mình gọi | một cái pizza to đi!
+beef 🥩 This restaurant | has | good beef. = Nhà hàng này | có | thịt bò ngon.
+pork 🥓 Pork | is cheaper | than beef. = Thịt heo | rẻ hơn | thịt bò.
+seafood 🦐 My father | doesn't eat | seafood. = Bố tôi | không ăn | hải sản.
+salad 🥗 Would you like | some salad? = Bạn có muốn | ăn chút rau trộn không?
+chocolate 🍫 My sister | eats a lot of | chocolate. = Em gái tôi | ăn rất nhiều | sô-cô-la.
+ice cream 🍦 The children | are eating | ice cream. = Bọn trẻ | đang ăn | kem.
+>
+Good evening. Would you like to order? = Chào buổi tối. Anh chị muốn gọi món chưa ạ?
+Yes, please. I would like beef noodles. = Vâng. Cho tôi một phần phở bò.
+Would you like some tea? = Anh có muốn uống trà không ạ?
+No, thank you. I would like some water. = Không, cảm ơn. Cho tôi xin chút nước.
+? What would you like to eat? = Bạn muốn ăn gì?
+I would like a pizza with cheese and tomatoes. I would like some ice cream too.
+@ Sinh nhật ở nhà hàng
+It is Nam's birthday. His family is at a restaurant. = Hôm nay là sinh nhật Nam. Cả nhà cậu đang ở nhà hàng.
+His father would like beef and a big salad. = Bố muốn ăn thịt bò và một đĩa rau trộn lớn.
+His mother would like to eat seafood. = Mẹ muốn ăn hải sản.
+His grandmother doesn't like seafood. She would like pork noodles. = Bà không thích hải sản. Bà muốn ăn mì thịt heo.
+And Nam? He would like a pizza with a lot of cheese. = Còn Nam? Cậu muốn một chiếc pizza thật nhiều phô mai.
+"Would you like some ice cream too, Nam?" = "Con có muốn ăn kem nữa không, Nam?"
+"Yes, please! I would like chocolate ice cream!" = "Có ạ! Con muốn kem sô-cô-la!"
+And look! There is a big birthday cake behind the door! = Và nhìn kìa! Phía sau cánh cửa có một chiếc bánh sinh nhật thật to!
+- Mẹ muốn ăn gì? | Hải sản | Thịt bò | Pizza | Mì thịt heo
+- Ai không thích hải sản? | Bà | Bố | Mẹ | Nam
+- Nam muốn ăn kem vị gì? | Sô-cô-la | Dâu tây | Xoài | Dừa
+easy
+I [would] like a cup of tea. = Tôi muốn một tách trà. | am/was/have | I want a cup of tea
+[Would] you like some juice? = Bạn có muốn uống chút nước ép không? | Are/Do/Have | Do you want some juice
+We would like [to sit] by the window. = Chúng tôi muốn ngồi cạnh cửa sổ. | sit/sitting/sits
+He would like [to buy] a new car. = Anh ấy muốn mua một chiếc ô tô mới. | buy/buying/buys | He wants to buy a new car
+What would you like [to eat]? = Bạn muốn ăn gì? | eat/eating/eats | What do you want to eat
+She [would] like to learn English. = Cô ấy muốn học tiếng Anh. | is/does/has | She wants to learn English
+I would like [to order] lunch, please. = Cho tôi gọi bữa trưa. | order/ordering/orders
+Would you like [to dance]? = Bạn có muốn nhảy không? | dance/dancing/dances | Do you want to dance
+mix
+I would like [to eat] pizza. = Tôi muốn ăn pizza. | eat/eating/eats | I want to eat pizza
+[Would] you like some salad? = Bạn có muốn ăn chút rau trộn không? | Are/Do/Have | Do you want some salad
+We would like [to order] beef noodles. = Chúng tôi muốn gọi phở bò. | order/ordering/orders | We want to order beef noodles
+She would like [some] cheese. = Cô ấy muốn một ít phô mai. | to/a/many | She wants some cheese ; She would like a little cheese
+He [would] like a chocolate cake. = Anh ấy muốn một cái bánh sô-cô-la. | is/does/has | He wants a chocolate cake
+Would you like [an] ice cream? = Bạn có muốn ăn một cây kem không? | a/to/many | Do you want an ice cream
+They would like [to cook] seafood today. = Hôm nay họ muốn nấu hải sản. | cook/cooking/cooks
+I would like pork, and she [would] like fish. = Tôi muốn thịt heo, còn cô ấy muốn cá. | is/does/has
+talk
+What would you like to eat? = Bạn muốn ăn gì nào?
+I would like a pizza, please. = Cho mình một chiếc pizza nhé.
+Would you like some ice cream too? = Bạn có muốn ăn kem nữa không?
+Yes, please. I would like chocolate ice cream. = Có. Cho mình kem sô-cô-la nhé.
+
+# 34
+face 😀 Wash your face | with cold water. = Hãy rửa mặt | bằng nước lạnh.
+neck 🧣 The cat | has | a white neck. = Con mèo | có | cái cổ trắng.
+shoulder 💪 The bird | is sitting | on his shoulder. = Con chim | đang đậu | trên vai anh ấy.
+finger ☝️ The baby has | ten small fingers. = Em bé có | mười ngón tay nhỏ xíu.
+knee 🦵 The boy's knee | is dirty. = Đầu gối cậu bé | bị bẩn.
+back 🎒 The bag | on his back | is heavy. = Cái ba lô | trên lưng anh ấy | nặng lắm.
+tooth 🦷 The baby | has | one tooth. = Em bé | có | một cái răng.
+stomach 🍽️ My stomach | is empty, | so I am hungry. = Bụng tôi | trống rỗng | nên tôi đói.
+skin 🧴 My skin | is dry | in winter. = Da tôi | bị khô | vào mùa đông.
+heart ❤️ She has | a kind heart. = Cô ấy có | một trái tim nhân hậu.
+>
+Why are you sitting? Let's play! = Sao bạn lại ngồi thế? Mình chơi đi!
+I want to play, but my back is tired. = Mình cũng muốn chơi, nhưng lưng mình mỏi quá.
+Is it because your bag is heavy? = Có phải vì cặp bạn nặng không?
+Yes, so I am sitting and drinking juice. = Ừ, nên mình ngồi uống nước ép đây.
+? Why do you wash your face in the morning? = Vì sao bạn rửa mặt vào buổi sáng?
+I wash my face because I am tired, and the water is cold.
+@ Chiếc răng đầu tiên
+My sister's baby has a new tooth! = Em bé nhà chị tôi có một chiếc răng mới!
+His face is small, but his mouth is big. = Mặt em nhỏ nhưng miệng thì to.
+He is always hungry, so his fingers are always in his mouth. = Em lúc nào cũng đói, nên ngón tay lúc nào cũng ở trong miệng.
+My grandmother is happy because the baby is strong. = Bà tôi vui vì em bé khỏe mạnh.
+The baby likes to sit on my father's shoulders. = Em bé thích ngồi trên vai bố tôi.
+My father's back is tired, but his heart is warm. = Lưng bố tôi mỏi, nhưng lòng bố thì ấm áp.
+The baby wants to run, but his knees are not strong. = Em bé muốn chạy, nhưng đầu gối em chưa vững.
+So we walk and walk, and he is happy. = Vì vậy hai cậu cháu cứ đi bộ mãi, và em rất vui.
+- Em bé mới có gì? | Một chiếc răng | Một đôi giày | Một quả bóng | Một chiếc mũ
+- Em bé thích ngồi ở đâu? | Trên vai | Trên giường | Trên ghế | Dưới sàn nhà
+- Vì sao em bé chưa chạy được? | Đầu gối chưa vững | Em đang ngủ | Em đang đói | Em bị ốm
+easy
+I am tired, [so] I go to bed early. = Tôi mệt nên tôi đi ngủ sớm. | because/but/or
+She is sad [because] her dog is sick. = Cô ấy buồn vì con chó của cô ấy bị ốm. | so/but/or
+He is old, [but] he is strong. = Ông ấy già nhưng khỏe. | so/because/or | He is old but strong
+I like tea, [and] my sister likes coffee. = Tôi thích trà, còn chị tôi thích cà phê. | so/because/or | I like tea, but my sister likes coffee
+It is raining, [so] we are at home. = Trời đang mưa nên chúng tôi ở nhà. | because/but/or
+We are happy [because] it is Sunday. = Chúng tôi vui vì hôm nay là Chủ nhật. | so/but/or | We are happy because today is Sunday
+The car is old, [but] it is clean. = Chiếc xe cũ nhưng sạch. | so/because/or | The car is old but clean
+I can swim, [but] I can't dance. = Tôi biết bơi nhưng không biết nhảy. | so/because/or
+mix
+His back is tired [because] the bag is heavy. = Lưng anh ấy mỏi vì cái túi nặng. | so/but/or
+My skin is dry, [so] I drink a lot of water. = Da tôi khô nên tôi uống nhiều nước. | because/but/or
+My stomach is full, [but] I want some ice cream. = Bụng tôi no rồi nhưng tôi vẫn muốn ăn kem. | so/because/or
+She is happy [because] her baby has a tooth. = Cô ấy vui vì con cô ấy đã có răng. | so/but/or
+He has strong shoulders, [but] he can't swim. = Anh ấy có đôi vai khỏe nhưng không biết bơi. | so/because/or
+I can't play [because] my fingers are cold. = Tôi không chơi được vì ngón tay tôi lạnh. | so/but/or
+It is cold, [so] my face is red. = Trời lạnh nên mặt tôi đỏ lên. | because/but/or
+His neck is cold, [so] he wants a warm coat. = Cổ anh ấy lạnh nên anh ấy muốn một chiếc áo khoác ấm. | because/but/or
+talk
+Why are you tired? = Sao bạn mệt thế?
+Because my bag is heavy. My back is tired. = Vì cặp mình nặng. Lưng mình mỏi quá.
+Do you want to sit? = Bạn muốn ngồi không?
+Yes, I do, but we are late! = Có chứ, nhưng mình muộn rồi!
+
+# 35
+medicine 💊 The medicine | is on the table. = Thuốc | ở trên bàn.
+fever 🤒 The child | has | a fever. = Đứa trẻ | bị | sốt.
+cough 😷 My father | coughs a lot | at night. = Bố tôi | ho nhiều | vào ban đêm.
+headache 🤕 I have | a headache, | so I can't read. = Tôi bị | đau đầu | nên không đọc được.
+toothache 😖 He has | a toothache, | so he can't eat. = Cậu ấy bị | đau răng | nên không ăn được.
+pain 😣 I have | a pain | in my knee. = Tôi bị | một cơn đau | ở đầu gối.
+rest 🛌 You should rest | at home | today. = Hôm nay | bạn nên nghỉ ngơi | ở nhà.
+healthy 🥦 My grandfather | is old | but healthy. = Ông tôi | già | nhưng khỏe mạnh.
+dentist 🧑‍⚕️ The dentist | is looking at | my teeth. = Nha sĩ | đang khám | răng của tôi.
+appointment 📅 I have | an appointment | with the doctor. = Tôi có | một cuộc hẹn | với bác sĩ.
+>
+Are you sick, Nam? = Bạn ốm à, Nam?
+Yes, I have a fever and a headache. = Ừ, mình bị sốt và đau đầu.
+You should call a doctor. You shouldn't go to school. = Bạn nên gọi bác sĩ. Bạn không nên đi học đâu.
+But we have an English test today! = Nhưng hôm nay mình có bài kiểm tra tiếng Anh!
+? You have a headache. What should you do? = Bạn bị đau đầu. Bạn nên làm gì?
+I should rest and drink a lot of water. I shouldn't watch movies.
+@ Minh đi khám răng
+Minh has a toothache today. = Hôm nay Minh bị đau răng.
+He has a headache too, so he can't sleep. = Cậu còn bị đau đầu nên không ngủ được.
+"Minh, you should go to the dentist." = "Minh, con nên đi khám nha sĩ."
+But Minh is scared of the dentist! = Nhưng Minh sợ nha sĩ!
+The dentist is a young woman. She is kind and funny. = Nha sĩ là một cô còn trẻ, vừa hiền vừa vui tính.
+"You eat a lot of chocolate, Minh. You shouldn't eat it at night." = "Cháu ăn nhiều sô-cô-la quá, Minh à. Cháu không nên ăn vào ban đêm."
+"You should eat vegetables and fruit. They are healthy." = "Cháu nên ăn rau và trái cây. Chúng tốt cho sức khỏe."
+Now Minh's tooth is fine, and he isn't scared. = Giờ răng Minh ổn rồi, và cậu cũng hết sợ.
+- Vì sao Minh không ngủ được? | Vì đau răng và đau đầu | Vì trời nóng | Vì đói bụng | Vì có bài kiểm tra
+- Nha sĩ là người thế nào? | Hiền và vui tính | Già và khó tính | Buồn bã | Bận rộn
+- Minh không nên làm gì? | Ăn sô-cô-la vào ban đêm | Uống sữa | Ăn rau | Đi ngủ sớm
+easy
+You [should] drink more water. = Bạn nên uống nhiều nước hơn. | are/do/should to
+You should [go] to bed early. = Bạn nên đi ngủ sớm. | goes/to go/going
+He [shouldn't] eat a lot of sugar. = Anh ấy không nên ăn nhiều đường. | should/don't/isn't | He shouldn't eat much sugar
+She should [call] her mother. = Cô ấy nên gọi cho mẹ. | calls/to call/calling
+We shouldn't [wait]. It is late. = Chúng ta không nên chờ. Muộn rồi. | waits/to wait/waiting
+[Should] I buy this coat? = Tôi có nên mua chiếc áo khoác này không? | Do/Am/Have
+What should I [wear]? = Tôi nên mặc gì? | wears/to wear/wearing
+You [shouldn't] run on the stairs. = Bạn không nên chạy trên cầu thang. | should/aren't/not
+mix
+You [should] rest today. = Hôm nay bạn nên nghỉ ngơi. | are/do/have
+She should [call] the dentist. = Cô ấy nên gọi cho nha sĩ. | calls/to call/calling
+You have a fever, so you [shouldn't] swim. = Bạn bị sốt nên bạn không nên bơi. | should/don't/aren't
+He has a headache. He should [sleep]. = Anh ấy đau đầu. Anh ấy nên ngủ. | sleeps/to sleep/sleeping
+Children [shouldn't] play with medicine. = Trẻ em không nên nghịch thuốc. | should/don't/aren't
+You cough a lot. You [should] drink hot tea. = Bạn ho nhiều quá. Bạn nên uống trà nóng. | are/do/have
+He is not healthy, so he [should] walk more. = Ông ấy không khỏe nên ông ấy cần đi bộ nhiều hơn. | is/does/has
+I have an appointment. [Should] I wait? = Tôi có lịch hẹn. Tôi có nên chờ không? | Do/Am/Have
+She has a pain in her back. She shouldn't [dance]. = Cô ấy bị đau lưng. Cô ấy không nên nhảy. | dances/to dance/dancing
+talk
+I have a fever and a headache. = Mình bị sốt và đau đầu.
+You should rest at home. = Bạn nên nghỉ ở nhà.
+Should I go to school? = Mình có nên đi học không?
+No, you shouldn't. Call the doctor! = Không nên đâu. Gọi bác sĩ đi!
