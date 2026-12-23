@@ -2,6 +2,7 @@
 // Khóa là chính emoji mà mã nguồn dùng; ảnh xuất ra www/img/pic/<mã>.webp nên pic('🎧') tự lấy đúng hình.
 import { P, C, E, R, Pth, L, Ln, T, at, svg, person, head, baby, star, heart, spark, CAST } from './kit.mjs';
 import * as O from './objs.mjs';
+import { ICONS2 } from './icons2.mjs';
 
 const thumbUp = (fill = P.yellow, fill2 = P.yellow2) => Pth('M62 92Q70 72 82 52Q88 40 98 44Q108 48 104 64L98 84H140Q154 84 152 98L144 148Q140 160 126 160H74Q64 160 62 150Z', fill) + Pth('M128 84H140Q154 84 152 98L144 148Q140 160 126 160H112Q130 156 134 140L142 100Q142 88 128 84Z', fill2, ' opacity=".7"') + R(32, 88, 28, 76, 8, P.blue) + R(32, 88, 10, 76, 5, P.blue2) + Ln('M104 106h40M102 126h36', fill2, 3);
 const bookIcon = (c, c2) => at(100, 104, 1.9, O.book(0, 0, 1, c, c2));
@@ -108,3 +109,5 @@ export const ICONS = {
 };
 // Các emoji cùng hình
 ICONS['⏱️'] = ICONS['⏱'];
+// Biểu tượng bài 26–165 (icons2.mjs); biểu tượng đã có ở trên thì giữ nguyên
+for (const [e, s] of Object.entries(ICONS2)) if (!ICONS[e]) ICONS[e] = s;

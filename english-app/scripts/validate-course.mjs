@@ -4,7 +4,7 @@
 // Biến thể -s, -es, -ing, -ed, 's của từ đã học được chấp nhận. Từ bài 26: các dạng khác (quá khứ, so sánh hơn, -ly…) chỉ được dùng
 // từ bài dạy dạng đó trở đi (bảng SINCE). Lỗi → thoát với mã 1.
 //   --warn   in thêm những chỗ nên đọc lại (không chặn đóng gói)
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import vm from 'node:vm';
 import { WWW, contentFiles } from './content-files.mjs';
@@ -281,15 +281,15 @@ if (errors.length) {
 }
 const words = C.lessons.reduce((n, l) => n + l.words.length, 0);
 const byPhase = C.phases.filter((p) => !p.soon).map((p) => `${p.id}: ${C.lessons.filter((l) => l.phase === p.id).length} bài`).join(', ');
-// Ảnh 3D cho emoji của từ (không chặn build: thiếu ảnh thì app hiện emoji chữ)
-new Function('window', readFileSync(join(dir, 'pics.js'), 'utf8'))(win);
-const picKey = (e) => [...String(e)].map((c) => c.codePointAt(0).toString(16)).filter((h) => h !== 'fe0f').join('-');
-const pics = C.lessons.flatMap((l) => l.words.map((w) => w.emoji)).filter(Boolean);
-const noPic = [...new Set(pics.filter((e) => !win.PICS.has(picKey(e))))];
 if (process.argv.includes('--warn')) warns.forEach((w) => console.warn('Đọc lại: ' + w));
-if (noPic.length && process.argv.includes('--warn')) console.warn('Chú ý: các emoji chưa có ảnh 3D (chạy lại scripts/make-pics.mjs): ' + noPic.join(' '));
-// Từ của bài học chưa có ảnh vẽ (art.js): app tạm hiện emoji
-new Function('window', readFileSync(join(dir, 'art.js'), 'utf8'))(win);
-const noArt = C.lessons.flatMap((l) => l.words.filter((w) => !win.ART.has(win.Core.artSlug(w.en))).map((w) => w.en));
-if (noArt.length) console.warn(`Chú ý: ${noArt.length} từ chưa có ảnh (tạm hiện emoji): ${noArt.slice(0, 30).join(', ')}${noArt.length > 30 ? '…' : ''}`);
+// Hình vẽ (không chặn việc đóng gói: thiếu hình thì app tạm hiện emoji)
+const load = (f) => new Function('window', readFileSync(join(dir, f), 'utf8'))(win);
+load('pics.js'); load('art.js');
+const list = (a) => a.slice(0, 30).join(', ') + (a.length > 30 ? '…' : '');
+const img = join(dir, '..', '..', 'img');
+const picKey = (e) => [...String(e)].map((c) => c.codePointAt(0).toString(16)).filter((h) => h !== 'fe0f').join('-');
+const noArt = C.lessons.flatMap((l) => l.words.map((w) => [w.en, win.Core.artSlug(w.en)])).filter(([, k]) => !win.ART.has(k) || !existsSync(join(img, 'art', k + '.webp'))).map(([en]) => en);
+if (noArt.length) console.warn(`Chú ý: ${noArt.length} từ chưa có ảnh, chạy scripts/make-art.mjs (tạm hiện emoji): ${list(noArt)}`);
+const noIcon = C.lessons.filter((l) => !win.PICS.has(picKey(l.icon)) || !existsSync(join(img, 'pic', picKey(l.icon) + '.webp'))).map((l) => l.id + ' ' + l.icon);
+if (noIcon.length) console.warn(`Chú ý: ${noIcon.length} bài chưa có hình biểu tượng, chạy scripts/make-pics.mjs: ${list(noIcon)}`);
 console.log(`Nội dung hợp lệ: ${C.lessons.length} bài (${byPhase}), ${words} từ, ${C.grammar.length} ngữ pháp, ${C.lessons.filter((l) => l.reading).length} bài đọc, ${C.talks.length} hội thoại nhập vai, ${drillCount} câu luyện ngữ pháp, ${bankCount} từ trong kho.`);
