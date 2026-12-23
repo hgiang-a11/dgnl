@@ -146,4 +146,157 @@
     review: true,
   });
 
+  L(124, 'Sinh học', '🧬', 'g74', [
+    W('cell', 'tế bào', '/sel/', '🔬', 'We looked at a skin cell through the microscope.', 'Chúng tôi đã xem một tế bào da qua kính hiển vi.', ['We looked at', 'a skin cell', 'through the microscope.'], ['Chúng tôi đã xem', 'một tế bào da', 'qua kính hiển vi.']),
+    W('organism', 'sinh vật', '/ˈɔːrɡənɪzəm/', '🪱', 'Every organism needs water.', 'Mọi sinh vật đều cần nước.', ['Every organism', 'needs', 'water.'], ['Mọi sinh vật', 'đều cần', 'nước.']),
+    W('species', 'loài', '/ˈspiːʃiz/', '🦋', 'There are many species of butterflies in this jungle.', 'Có nhiều loài bướm trong khu rừng này.', ['There are', 'many species of butterflies', 'in this jungle.'], ['Có', 'nhiều loài bướm', 'trong khu rừng này.']),
+    W('bacteria', 'vi khuẩn', '/bækˈtɪriə/', '🦠', 'Some bacteria help us digest milk.', 'Một số vi khuẩn giúp chúng ta tiêu hóa sữa.', ['Some bacteria', 'help us', 'digest milk.'], ['Một số vi khuẩn', 'giúp chúng ta', 'tiêu hóa sữa.']),
+    W('gene', 'gen', '/dʒiːn/', '🧬', 'Half of your genes come from your mother.', 'Một nửa số gen của bạn đến từ mẹ.', ['Half of your genes', 'come', 'from your mother.'], ['Một nửa số gen của bạn', 'đến', 'từ mẹ.']),
+    W('chromosome', 'nhiễm sắc thể', '/ˈkroʊməsoʊm/', '➰', 'Genes are found on chromosomes.', 'Gen nằm trên nhiễm sắc thể.', ['Genes', 'are found', 'on chromosomes.'], ['Gen', 'nằm', 'trên nhiễm sắc thể.']),
+    W('mutation', 'đột biến', '/mjuːˈteɪʃn/', '🐸', 'Because of a mutation, this frog has five legs.', 'Vì một đột biến, con ếch này có năm chân.', ['Because of a mutation,', 'this frog', 'has five legs.'], ['Vì một đột biến,', 'con ếch này', 'có năm chân.']),
+    W('evolution', 'sự tiến hóa', '/ˌevəˈluːʃn/', '🐒', 'The museum has an exhibition on evolution.', 'Bảo tàng có một cuộc triển lãm về sự tiến hóa.', ['The museum has', 'an exhibition', 'on evolution.'], ['Bảo tàng có', 'một cuộc triển lãm', 'về sự tiến hóa.']),
+    W('habitat', 'môi trường sống', '/ˈhæbətæt/', '🏞️', "Deforestation destroyed the tiger's habitat.", 'Nạn phá rừng đã phá hủy môi trường sống của loài hổ.', ['Deforestation', 'destroyed', "the tiger's habitat."], ['Nạn phá rừng', 'đã phá hủy', 'môi trường sống của loài hổ.']),
+    W('predator', 'động vật săn mồi', '/ˈpredətər/', '🦅', 'The predator was sleeping when the zebras arrived.', 'Con thú săn mồi đang ngủ khi đàn ngựa vằn đến.', ['The predator', 'was sleeping', 'when the zebras arrived.'], ['Con thú săn mồi', 'đang ngủ', 'khi đàn ngựa vằn đến.']),
+  ], {
+    dialog: [['A', 'What were you doing when I called?', 'Lúc mình gọi bạn đang làm gì vậy?'], ['B', 'I was looking at bacteria through a microscope.', 'Mình đang xem vi khuẩn qua kính hiển vi.'], ['A', 'Where did you find them?', 'Bạn tìm thấy chúng ở đâu?'], ['B', "On my brother's sandwich. He was eating it while I was looking!", 'Trên bánh mì của anh mình. Anh ấy vẫn ăn trong lúc mình xem!']],
+    ask: { q: 'What were you doing when it started raining?', vi: 'Lúc trời bắt đầu mưa bạn đang làm gì?', sample: 'I was riding my bike in the park when it started raining. While I was waiting under a big tree, I saw three different species of birds.' },
+    review: true,
+  });
+
+  L(125, 'Vật lý và hóa học', '⚛️', 'g75', [
+    W('atom', 'nguyên tử', '/ˈætəm/', '⚛️', 'Everything is made of atoms.', 'Mọi thứ đều được tạo nên từ nguyên tử.', ['Everything', 'is made', 'of atoms.'], ['Mọi thứ', 'đều được tạo nên', 'từ nguyên tử.']),
+    W('molecule', 'phân tử', '/ˈmɑːləkjuːl/', '💧', 'A water molecule has three atoms.', 'Một phân tử nước có ba nguyên tử.', ['A water molecule', 'has', 'three atoms.'], ['Một phân tử nước', 'có', 'ba nguyên tử.']),
+    W('particle', 'hạt', '/ˈpɑːrtəkl/', '✨', 'They built a tunnel to study these particles.', 'Họ đã xây một đường hầm để nghiên cứu những hạt này.', ['They built a tunnel', 'to study', 'these particles.'], ['Họ đã xây một đường hầm', 'để nghiên cứu', 'những hạt này.']),
+    W('liquid', 'chất lỏng', '/ˈlɪkwəd/', '🧪', "Don't drink that liquid. It isn't juice!", 'Đừng uống chất lỏng đó. Nó không phải là nước ép đâu!', ["Don't drink that liquid.", "It isn't", 'juice!'], ['Đừng uống chất lỏng đó.', 'Nó không phải là', 'nước ép đâu!']),
+    W('solid', 'chất rắn', '/ˈsɑːləd/', '🧊', 'Ice is a solid, but it melts in the sun.', 'Nước đá là chất rắn, nhưng nó tan ra dưới nắng.', ['Ice is a solid,', 'but it melts', 'in the sun.'], ['Nước đá là chất rắn,', 'nhưng nó tan ra', 'dưới nắng.']),
+    W('acid', 'axit', '/ˈæsəd/', '🍋', 'There is a weak acid in lemons.', 'Có một loại axit yếu trong quả chanh.', ['There is', 'a weak acid', 'in lemons.'], ['Có', 'một loại axit yếu', 'trong quả chanh.']),
+    W('magnet', 'nam châm', '/ˈmæɡnət/', '🧲', 'She keeps the photo on the fridge with a magnet.', 'Cô ấy gắn tấm ảnh lên tủ lạnh bằng nam châm.', ['She keeps', 'the photo on the fridge', 'with a magnet.'], ['Cô ấy gắn', 'tấm ảnh lên tủ lạnh', 'bằng nam châm.']),
+    W('radiation', 'bức xạ', '/ˌreɪdiˈeɪʃn/', '☢️', 'The doctor went outside to avoid the radiation.', 'Bác sĩ đã ra ngoài để tránh bức xạ.', ['The doctor', 'went outside', 'to avoid the radiation.'], ['Bác sĩ', 'đã ra ngoài', 'để tránh bức xạ.']),
+    W('friction', 'ma sát', '/ˈfrɪkʃn/', '🔥', 'Friction makes your hands warm in winter.', 'Ma sát làm tay bạn ấm lên vào mùa đông.', ['Friction makes', 'your hands warm', 'in winter.'], ['Ma sát làm', 'tay bạn ấm lên', 'vào mùa đông.']),
+    W('velocity', 'vận tốc', '/vəˈlɑːsəti/', '🚀', 'They changed the velocity of the spacecraft.', 'Họ đã thay đổi vận tốc của tàu vũ trụ.', ['They changed', 'the velocity', 'of the spacecraft.'], ['Họ đã thay đổi', 'vận tốc', 'của tàu vũ trụ.']),
+  ], {
+    dialog: [['A', 'Why are you putting a magnet in your pocket?', 'Sao bạn bỏ nam châm vào túi thế?'], ['B', 'To find my keys faster.', 'Để tìm chìa khóa nhanh hơn.'], ['A', 'Does it work?', 'Có hiệu quả không?'], ['B', "Yes, but now I can't leave the fridge!", 'Có, nhưng giờ mình không rời khỏi cái tủ lạnh được!']],
+    ask: { q: 'Why do you study science?', vi: 'Vì sao bạn học khoa học?', sample: 'I study science to understand nature. I also want to get a good job, so I do experiments at home every weekend in order to learn faster.' },
+    review: true,
+  });
+
+  L(126, 'Y học', '🩺', 'g76', [
+    W('stethoscope', 'ống nghe (y tế)', '/ˈsteθəskoʊp/', '🩺', 'The doctor put the cold stethoscope on my back.', 'Bác sĩ đặt cái ống nghe lạnh lên lưng tôi.', ['The doctor put', 'the cold stethoscope', 'on my back.'], ['Bác sĩ đặt', 'cái ống nghe lạnh', 'lên lưng tôi.']),
+    W('tumor', 'khối u', '/ˈtuːmər/', '🎗️', 'The surgeon took out the tumor.', 'Bác sĩ phẫu thuật đã lấy ra khối u.', ['The surgeon', 'took out', 'the tumor.'], ['Bác sĩ phẫu thuật', 'đã lấy ra', 'khối u.']),
+    W('stroke', 'cơn đột quỵ', '/stroʊk/', '🧠', "After the stroke, my grandfather couldn't speak.", 'Sau cơn đột quỵ, ông tôi không nói được.', ['After the stroke,', 'my grandfather', "couldn't speak."], ['Sau cơn đột quỵ,', 'ông tôi', 'không nói được.']),
+    W('paralysis', 'chứng liệt', '/pəˈræləsəs/', '🧑‍🦼', 'Therapy can help people with paralysis.', 'Trị liệu có thể giúp người bị liệt.', ['Therapy', 'can help', 'people with paralysis.'], ['Trị liệu', 'có thể giúp', 'người bị liệt.']),
+    W('transplant', 'ca cấy ghép', '/trænˈsplænt/', '🫀', 'The kidney transplant took six hours.', 'Ca cấy ghép thận kéo dài sáu tiếng.', ['The kidney transplant', 'took', 'six hours.'], ['Ca cấy ghép thận', 'kéo dài', 'sáu tiếng.']),
+    W('anesthesia', 'sự gây mê', '/ˌænɪsˈθiːʒə/', '💤', "Because of the anesthesia, I didn't have any pain.", 'Nhờ được gây mê, tôi không thấy đau chút nào.', ['Because of the anesthesia,', "I didn't have", 'any pain.'], ['Nhờ được gây mê,', 'tôi không thấy', 'đau chút nào.']),
+    W('rehabilitation', 'sự phục hồi chức năng', '/ˌriːhəˌbɪləˈteɪʃn/', '🦿', 'After the accident, she needed six months of rehabilitation.', 'Sau tai nạn, cô ấy cần sáu tháng phục hồi chức năng.', ['After the accident,', 'she needed', 'six months of rehabilitation.'], ['Sau tai nạn,', 'cô ấy cần', 'sáu tháng phục hồi chức năng.']),
+    W('immune', 'miễn dịch', '/ɪˈmjuːn/', '🛡️', 'This vaccine makes you immune to the disease.', 'Vắc-xin này giúp bạn miễn dịch với căn bệnh.', ['This vaccine', 'makes you immune', 'to the disease.'], ['Vắc-xin này', 'giúp bạn miễn dịch', 'với căn bệnh.']),
+    W('chronic', 'mãn tính', '/ˈkrɑːnɪk/', '⏳', 'My uncle has chronic pain in his back.', 'Chú tôi bị đau mãn tính ở lưng.', ['My uncle', 'has chronic pain', 'in his back.'], ['Chú tôi', 'bị đau mãn tính', 'ở lưng.']),
+    W('contagious', 'dễ lây lan', '/kənˈteɪdʒəs/', '🤧', 'Yawning is more contagious than a cold.', 'Ngáp còn dễ lây hơn cả cảm lạnh.', ['Yawning', 'is more contagious', 'than a cold.'], ['Ngáp', 'còn dễ lây hơn', 'cả cảm lạnh.']),
+  ], {
+    dialog: [['A', 'Doctor, is my cough contagious?', 'Bác sĩ ơi, bệnh ho của cháu có lây không ạ?'], ['B', 'Yes. If you go to school, everyone will be sick.', 'Có. Nếu cháu đi học, mọi người sẽ ốm hết.'], ['A', "So I can't take my exam tomorrow? I am so sad!", 'Vậy mai cháu không thi được ạ? Cháu buồn quá!'], ['B', 'If you are so sad, why are you smiling?', 'Buồn thế sao cháu lại cười?']],
+    ask: { q: 'What will you do if you have a fever tomorrow?', vi: 'Nếu ngày mai bị sốt, bạn sẽ làm gì?', sample: "If I have a fever, I will drink a lot of water and rest in bed. If it isn't better in two days, I will call the doctor because the disease may be contagious." },
+    review: true,
+  });
+
+  L(127, 'Tâm lý học', '💭', 'g77', [
+    W('empathy', 'sự đồng cảm', '/ˈempəθi/', '🫂', 'A good nurse has a lot of empathy.', 'Một y tá giỏi có rất nhiều sự đồng cảm.', ['A good nurse', 'has', 'a lot of empathy.'], ['Một y tá giỏi', 'có', 'rất nhiều sự đồng cảm.']),
+    W('resilience', 'khả năng vượt khó', '/rɪˈzɪliəns/', '🌱', "The children's resilience surprised their doctors.", 'Khả năng vượt khó của bọn trẻ đã làm ngạc nhiên các bác sĩ.', ["The children's resilience", 'surprised', 'their doctors.'], ['Khả năng vượt khó của bọn trẻ', 'đã làm ngạc nhiên', 'các bác sĩ.']),
+    W('perception', 'nhận thức, cảm nhận', '/pərˈsepʃn/', '👁️', 'Our perception of time is different when we are bored.', 'Cảm nhận của chúng ta về thời gian sẽ khác khi ta buồn chán.', ['Our perception of time', 'is different', 'when we are bored.'], ['Cảm nhận của chúng ta về thời gian', 'sẽ khác', 'khi ta buồn chán.']),
+    W('intuition', 'trực giác', '/ˌɪntuːˈɪʃn/', '🔮', "My grandmother's intuition is better than the weather channel.", 'Trực giác của bà tôi còn chuẩn hơn cả kênh thời tiết.', ["My grandmother's intuition", 'is better', 'than the weather channel.'], ['Trực giác của bà tôi', 'còn chuẩn hơn', 'cả kênh thời tiết.']),
+    W('temperament', 'khí chất, tính khí', '/ˈtemprəmənt/', '🌶️', 'The two brothers have very different temperaments.', 'Hai anh em có tính khí rất khác nhau.', ['The two brothers', 'have', 'very different temperaments.'], ['Hai anh em', 'có', 'tính khí rất khác nhau.']),
+    W('impulse', 'sự bốc đồng, thôi thúc', '/ˈɪmpəls/', '🛍️', 'She bought ten hats on impulse.', 'Cô ấy đã mua mười cái mũ vì phút bốc đồng.', ['She bought', 'ten hats', 'on impulse.'], ['Cô ấy đã mua', 'mười cái mũ', 'vì phút bốc đồng.']),
+    W('obsession', 'nỗi ám ảnh', '/əbˈseʃn/', '🧦', 'His obsession with socks started in childhood.', 'Nỗi ám ảnh về tất của anh ấy bắt đầu từ thời thơ ấu.', ['His obsession with socks', 'started', 'in childhood.'], ['Nỗi ám ảnh về tất của anh ấy', 'bắt đầu', 'từ thời thơ ấu.']),
+    W('phobia', 'chứng sợ hãi', '/ˈfoʊbiə/', '🕷️', 'Because of her phobia, she takes the stairs, not the elevator.', 'Vì chứng sợ hãi, cô ấy đi cầu thang bộ, không đi thang máy.', ['Because of her phobia,', 'she takes the stairs,', 'not the elevator.'], ['Vì chứng sợ hãi,', 'cô ấy đi cầu thang bộ,', 'không đi thang máy.']),
+    W('trauma', 'sang chấn', '/ˈtrɔːmə/', '🩹', 'Therapy helped the soldiers overcome their trauma.', 'Trị liệu đã giúp những người lính vượt qua sang chấn.', ['Therapy', 'helped the soldiers', 'overcome their trauma.'], ['Trị liệu', 'đã giúp những người lính', 'vượt qua sang chấn.']),
+    W('subconscious', 'tiềm thức', '/səbˈkɑːnʃəs/', '🌙', 'Your subconscious works while you are sleeping.', 'Tiềm thức của bạn vẫn làm việc trong lúc bạn ngủ.', ['Your subconscious', 'works', 'while you are sleeping.'], ['Tiềm thức của bạn', 'vẫn làm việc', 'trong lúc bạn ngủ.']),
+  ], {
+    dialog: [['A', 'Why was your phone found in the fridge?', 'Sao điện thoại của bạn lại được tìm thấy trong tủ lạnh?'], ['B', 'My subconscious must have put it there!', 'Chắc là tiềm thức của mình để nó ở đó!'], ['A', 'And where is the milk?', 'Thế sữa đâu rồi?'], ['B', 'In my backpack. It was taken to school!', 'Trong ba lô của mình. Nó được mang đến trường rồi!']],
+    ask: { q: 'What were you afraid of when you were a child?', vi: 'Hồi nhỏ bạn sợ gì?', sample: 'When I was a child, I was afraid of dogs because I was attacked by one. I was helped by my uncle, whose dog was very small and friendly.' },
+    review: true,
+  });
+
+  L(128, 'Công nghệ tương lai', '🛸', 'g78', [
+    W('automation', 'sự tự động hóa', '/ɔːtəˈmeɪʃn/', '🦾', 'Automation has changed this factory.', 'Sự tự động hóa đã thay đổi nhà máy này.', ['Automation', 'has changed', 'this factory.'], ['Sự tự động hóa', 'đã thay đổi', 'nhà máy này.']),
+    W('algorithm', 'thuật toán', '/ˈælɡərɪðəm/', '🧮', 'The algorithm suggests songs that I love.', 'Thuật toán gợi ý những bài hát mà tôi thích.', ['The algorithm', 'suggests songs', 'that I love.'], ['Thuật toán', 'gợi ý những bài hát', 'mà tôi thích.']),
+    W('drone', 'máy bay không người lái', '/droʊn/', '🛸', 'A drone delivered the pizza to our window.', 'Một chiếc máy bay không người lái đã giao pizza đến tận cửa sổ nhà tôi.', ['A drone', 'delivered the pizza', 'to our window.'], ['Một chiếc máy bay không người lái', 'đã giao pizza', 'đến tận cửa sổ nhà tôi.']),
+    W('hologram', 'ảnh nổi ba chiều', '/ˈhɑːləɡræm/', '👻', 'The singer on the stage was a hologram.', 'Ca sĩ trên sân khấu là một ảnh nổi ba chiều.', ['The singer', 'on the stage', 'was a hologram.'], ['Ca sĩ', 'trên sân khấu', 'là một ảnh nổi ba chiều.']),
+    W('virtual reality', 'thực tế ảo', '/ˈvɜːrtʃuːəl riːˈælətiː/', '🥽', 'In virtual reality, my grandmother climbed a volcano.', 'Trong thực tế ảo, bà tôi đã leo lên một ngọn núi lửa.', ['In virtual reality,', 'my grandmother', 'climbed a volcano.'], ['Trong thực tế ảo,', 'bà tôi', 'đã leo lên một ngọn núi lửa.']),
+    W('simulation', 'sự mô phỏng', '/ˌsɪmjəˈleɪʃn/', '🕹️', 'Pilots use simulations before they fly a plane.', 'Phi công dùng mô phỏng trước khi lái máy bay.', ['Pilots', 'use simulations', 'before they fly a plane.'], ['Phi công', 'dùng mô phỏng', 'trước khi lái máy bay.']),
+    W('circuit', 'mạch điện', '/ˈsɜːrkət/', '🔌', "There is a broken circuit in the robot's arm.", 'Có một mạch điện bị hỏng trong cánh tay rô-bốt.', ['There is', 'a broken circuit', "in the robot's arm."], ['Có', 'một mạch điện bị hỏng', 'trong cánh tay rô-bốt.']),
+    W('semiconductor', 'chất bán dẫn', '/ˌsemikənˈdʌktər/', '💾', 'Every phone needs semiconductors.', 'Mọi chiếc điện thoại đều cần chất bán dẫn.', ['Every phone', 'needs', 'semiconductors.'], ['Mọi chiếc điện thoại', 'đều cần', 'chất bán dẫn.']),
+    W('biotechnology', 'công nghệ sinh học', '/baɪoʊtekˈnɑːlədʒi/', '🧫', 'Biotechnology helps farmers protect their crops.', 'Công nghệ sinh học giúp nông dân bảo vệ mùa màng.', ['Biotechnology', 'helps farmers', 'protect their crops.'], ['Công nghệ sinh học', 'giúp nông dân', 'bảo vệ mùa màng.']),
+    W('nanotechnology', 'công nghệ nano', '/nænoʊtekˈnɑːlədʒiː/', '🔬', 'This shirt never gets dirty because of nanotechnology.', 'Chiếc áo này không bao giờ bẩn nhờ công nghệ nano.', ['This shirt never gets dirty', 'because of', 'nanotechnology.'], ['Chiếc áo này không bao giờ bẩn', 'nhờ', 'công nghệ nano.']),
+  ], {
+    dialog: [['A', 'Is this the room where you play virtual reality games?', 'Đây là phòng bạn chơi trò chơi thực tế ảo à?'], ['B', 'Yes. Yesterday I was a king whose castle was attacked by robots.', 'Ừ. Hôm qua mình là một vị vua có lâu đài bị rô-bốt tấn công.'], ['A', 'Is your castle safe now?', 'Giờ lâu đài của bạn an toàn chưa?'], ['B', "Yes, but I broke my mother's favorite lamp!", 'Rồi, nhưng mình đã làm vỡ cái đèn yêu thích của mẹ!']],
+    ask: { q: 'Which city would you visit in virtual reality?', vi: 'Bạn muốn thăm thành phố nào trong thực tế ảo?', sample: 'I would visit an ancient city where there were no cars. I would also meet a king whose castle was built on a cliff.' },
+    review: true,
+  });
+
+  L(129, 'Kiến trúc', '🏛️', 'g79', [
+    W('blueprint', 'bản thiết kế', '/ˈbluːprɪnt/', '📐', 'The architect forgot the stairs in the blueprint.', 'Kiến trúc sư đã quên cầu thang trong bản thiết kế.', ['The architect', 'forgot the stairs', 'in the blueprint.'], ['Kiến trúc sư', 'đã quên cầu thang', 'trong bản thiết kế.']),
+    W('skyline', 'đường chân trời thành phố', '/ˈskaɪlaɪn/', '🌆', "We can watch the city's skyline from the bridge.", 'Chúng ta có thể ngắm đường chân trời của thành phố từ trên cầu.', ['We can watch', "the city's skyline", 'from the bridge.'], ['Chúng ta có thể ngắm', 'đường chân trời của thành phố', 'từ trên cầu.']),
+    W('facade', 'mặt tiền', '/fəˈsɑːd/', '🏛️', 'The facade of the theater is made of glass.', 'Mặt tiền của nhà hát được làm bằng kính.', ['The facade', 'of the theater', 'is made of glass.'], ['Mặt tiền', 'của nhà hát', 'được làm bằng kính.']),
+    W('column', 'cột trụ; chuyên mục', '/ˈkɑːləm/', '🗼', 'Ten stone columns hold the roof.', 'Mười cột đá đỡ mái nhà.', ['Ten stone columns', 'hold', 'the roof.'], ['Mười cột đá', 'đỡ', 'mái nhà.']),
+    W('dome', 'mái vòm', '/doʊm/', '🕌', 'The museum has a big glass dome.', 'Bảo tàng có một mái vòm lớn bằng kính.', ['The museum', 'has', 'a big glass dome.'], ['Bảo tàng', 'có', 'một mái vòm lớn bằng kính.']),
+    W('arch', 'cổng vòm', '/ɑːrtʃ/', '⛩️', 'The couple took a photo under the arch.', 'Cặp đôi đã chụp ảnh dưới cổng vòm.', ['The couple', 'took a photo', 'under the arch.'], ['Cặp đôi', 'đã chụp ảnh', 'dưới cổng vòm.']),
+    W('courtyard', 'sân trong', '/ˈkɔːrtjɑːrd/', '🌳', 'The children play in the courtyard after lunch.', 'Bọn trẻ chơi ở sân trong sau bữa trưa.', ['The children play', 'in the courtyard', 'after lunch.'], ['Bọn trẻ chơi', 'ở sân trong', 'sau bữa trưa.']),
+    W('chandelier', 'đèn chùm', '/ʃændəˈlɪr/', '💎', 'The chandelier in the lobby is heavier than a car.', 'Đèn chùm trong sảnh còn nặng hơn cả ô tô.', ['The chandelier', 'in the lobby', 'is heavier than a car.'], ['Đèn chùm', 'trong sảnh', 'còn nặng hơn cả ô tô.']),
+    W('mosaic', 'tranh khảm', '/moʊˈzeɪɪk/', '🧩', 'This ancient mosaic is made of small stones.', 'Bức tranh khảm cổ này được ghép từ những viên đá nhỏ.', ['This ancient mosaic', 'is made', 'of small stones.'], ['Bức tranh khảm cổ này', 'được ghép', 'từ những viên đá nhỏ.']),
+    W('scaffolding', 'giàn giáo', '/ˈskæfəldɪŋ/', '🪜', 'There is scaffolding in front of the church.', 'Có giàn giáo ở phía trước nhà thờ.', ['There is scaffolding', 'in front of', 'the church.'], ['Có giàn giáo', 'ở phía trước', 'nhà thờ.']),
+  ], {
+    dialog: [['A', 'Although this hotel is expensive, the lobby is beautiful.', 'Mặc dù khách sạn này đắt, sảnh lại rất đẹp.'], ['B', 'Yes, look at that chandelier!', 'Ừ, nhìn cái đèn chùm kìa!'], ['A', 'It is beautiful, but is it safe?', 'Đẹp đấy, nhưng có an toàn không?'], ['B', 'No! That is why I am wearing a helmet!', 'Không! Vì thế mình mới đội mũ bảo hiểm!']],
+    ask: { q: 'Which building in your city do you like the most?', vi: 'Bạn thích tòa nhà nào nhất ở thành phố của mình?', sample: 'I like the old library the most. Although it is small, it has a beautiful courtyard and a mosaic on the floor.' },
+    review: true,
+  });
+
+  L(130, 'Văn học', '📚', 'g80', [
+    W('genre', 'thể loại', '/ˈʒɑːnrə/', '🎭', 'Comedy is my favorite genre.', 'Hài là thể loại yêu thích của tôi.', ['Comedy', 'is', 'my favorite genre.'], ['Hài', 'là', 'thể loại yêu thích của tôi.']),
+    W('plot', 'cốt truyện; âm mưu', '/plɑːt/', '🕸️', 'The plot was so confusing that I stopped reading.', 'Cốt truyện khó hiểu đến mức tôi bỏ đọc luôn.', ['The plot', 'was so confusing', 'that I stopped reading.'], ['Cốt truyện', 'khó hiểu đến mức', 'tôi bỏ đọc luôn.']),
+    W('narrator', 'người kể chuyện', '/ˈnereɪtər/', '🗣️', 'The narrator of this novel is a cat.', 'Người kể chuyện trong quyển tiểu thuyết này là một con mèo.', ['The narrator', 'of this novel', 'is a cat.'], ['Người kể chuyện', 'trong quyển tiểu thuyết này', 'là một con mèo.']),
+    W('protagonist', 'nhân vật chính', '/proʊˈtæɡənəst/', '🦸', 'The protagonist loses her memory on page ten.', 'Nhân vật chính mất trí nhớ ở trang mười.', ['The protagonist', 'loses her memory', 'on page ten.'], ['Nhân vật chính', 'mất trí nhớ', 'ở trang mười.']),
+    W('biography', 'tiểu sử', '/baɪˈɑːɡrəfi/', '📖', 'I have just finished a biography of a famous scientist.', 'Tôi vừa đọc xong một cuốn tiểu sử của một nhà khoa học nổi tiếng.', ['I have just finished', 'a biography', 'of a famous scientist.'], ['Tôi vừa đọc xong', 'một cuốn tiểu sử', 'của một nhà khoa học nổi tiếng.']),
+    W('fable', 'truyện ngụ ngôn', '/ˈfeɪbl/', '🐢', 'In this fable, the turtle won the race.', 'Trong truyện ngụ ngôn này, chú rùa đã thắng cuộc đua.', ['In this fable,', 'the turtle', 'won the race.'], ['Trong truyện ngụ ngôn này,', 'chú rùa', 'đã thắng cuộc đua.']),
+    W('tragedy', 'bi kịch', '/ˈtrædʒədi/', '😢', 'The audience cried during the tragedy.', 'Khán giả đã khóc trong lúc xem vở bi kịch.', ['The audience', 'cried', 'during the tragedy.'], ['Khán giả', 'đã khóc', 'trong lúc xem vở bi kịch.']),
+    W('manuscript', 'bản thảo', '/ˈmænjəskrɪpt/', '📜', 'The author left her manuscript on the train.', 'Tác giả đã để quên bản thảo trên tàu.', ['The author', 'left her manuscript', 'on the train.'], ['Tác giả', 'đã để quên bản thảo', 'trên tàu.']),
+    W('metaphor', 'phép ẩn dụ', '/ˈmetəfɔːr/', '🌊', 'In this poem, the river is a metaphor for life.', 'Trong bài thơ này, dòng sông là phép ẩn dụ cho cuộc đời.', ['In this poem,', 'the river', 'is a metaphor for life.'], ['Trong bài thơ này,', 'dòng sông', 'là phép ẩn dụ cho cuộc đời.']),
+    W('irony', 'sự mỉa mai, trớ trêu', '/ˈaɪrəni/', '🙃', "The irony is that the swimming teacher can't swim.", 'Điều trớ trêu là giáo viên dạy bơi lại không biết bơi.', ['The irony is', 'that the swimming teacher', "can't swim."], ['Điều trớ trêu là', 'giáo viên dạy bơi', 'lại không biết bơi.']),
+  ], {
+    dialog: [['A', 'Have you finished your novel yet?', 'Bạn viết xong quyển tiểu thuyết chưa?'], ['B', 'I finished it last night. It is a tragedy.', 'Mình viết xong tối qua. Nó là một bi kịch.'], ['A', 'What happened? Did the protagonist lose everything?', 'Chuyện gì xảy ra? Nhân vật chính mất hết mọi thứ à?'], ['B', 'No, I did! I forgot the password for my laptop!', 'Không, mình mới là người mất hết! Mình quên mật khẩu máy tính rồi!']],
+    ask: { q: 'What is the best book you have ever read?', vi: 'Quyển sách hay nhất bạn từng đọc là gì?', sample: 'The best book I have ever read is a biography of a famous pilot. I read it last summer, and I have already lent it to three friends.' },
+    review: true,
+  });
+
+  L(131, 'Khảo cổ', '🏺', 'g81', [
+    W('archaeologist', 'nhà khảo cổ học', '/ˌɑːrkiˈɑːlədʒɪst/', '🤠', 'The archaeologist cleaned the statue with a toothbrush.', 'Nhà khảo cổ học đã làm sạch bức tượng bằng bàn chải đánh răng.', ['The archaeologist', 'cleaned the statue', 'with a toothbrush.'], ['Nhà khảo cổ học', 'đã làm sạch bức tượng', 'bằng bàn chải đánh răng.']),
+    W('excavation', 'cuộc khai quật', '/ˌekskəˈveɪʃn/', '⛏️', 'The excavation started under a parking lot.', 'Cuộc khai quật bắt đầu dưới một bãi đỗ xe.', ['The excavation', 'started', 'under a parking lot.'], ['Cuộc khai quật', 'bắt đầu', 'dưới một bãi đỗ xe.']),
+    W('artifact', 'cổ vật', '/ˈɑːrtəfækt/', '🏺', 'The artifacts are kept behind glass.', 'Các cổ vật được giữ sau tấm kính.', ['The artifacts', 'are kept', 'behind glass.'], ['Các cổ vật', 'được giữ', 'sau tấm kính.']),
+    W('fossil', 'hóa thạch', '/ˈfɑːsl/', '🦴', 'My son found a fossil on the beach.', 'Con trai tôi đã tìm thấy một hóa thạch trên bãi biển.', ['My son', 'found a fossil', 'on the beach.'], ['Con trai tôi', 'đã tìm thấy một hóa thạch', 'trên bãi biển.']),
+    W('ruins', 'tàn tích', '/ˈruːənz/', '🏚️', 'The goats walk through the ruins every evening.', 'Đàn dê đi qua khu tàn tích mỗi buổi tối.', ['The goats', 'walk through the ruins', 'every evening.'], ['Đàn dê', 'đi qua khu tàn tích', 'mỗi buổi tối.']),
+    W('relic', 'di vật', '/ˈrelɪk/', '🗝️', 'This old key is a relic of the revolution.', 'Chiếc chìa khóa cũ này là một di vật của cuộc cách mạng.', ['This old key', 'is a relic', 'of the revolution.'], ['Chiếc chìa khóa cũ này', 'là một di vật', 'của cuộc cách mạng.']),
+    W('mummy', 'xác ướp', '/ˈmʌmi/', '🧟', 'The mummy wore a beautiful necklace.', 'Xác ướp đeo một chiếc vòng cổ đẹp.', ['The mummy', 'wore', 'a beautiful necklace.'], ['Xác ướp', 'đeo', 'một chiếc vòng cổ đẹp.']),
+    W('hieroglyph', 'chữ tượng hình', '/ˌhaɪroʊˈɡlɪf/', '🔣', 'Just a few people can read hieroglyphs.', 'Chỉ một ít người đọc được chữ tượng hình.', ['Just a few people', 'can read', 'hieroglyphs.'], ['Chỉ một ít người', 'đọc được', 'chữ tượng hình.']),
+    W('inscription', 'dòng chữ khắc', '/ɪnˈskrɪpʃn/', '🪨', 'The inscription on the tomb was written by a queen.', 'Dòng chữ khắc trên ngôi mộ do một nữ hoàng viết.', ['The inscription', 'on the tomb', 'was written by a queen.'], ['Dòng chữ khắc', 'trên ngôi mộ', 'do một nữ hoàng viết.']),
+    W('dynasty', 'triều đại', '/ˈdaɪnəsti/', '👑', 'That dynasty had nine kings.', 'Triều đại đó có chín vị vua.', ['That dynasty', 'had', 'nine kings.'], ['Triều đại đó', 'có', 'chín vị vua.']),
+  ], {
+    dialog: [['A', 'The archaeologist said that he had found a mummy in our garden!', 'Nhà khảo cổ nói ông ấy đã tìm thấy một xác ướp trong vườn nhà mình!'], ['B', 'A mummy? What did you tell him?', 'Xác ướp á? Thế bạn nói gì với ông ấy?'], ['A', 'I told him that it was my grandfather. He was sleeping in his blanket!', 'Mình bảo đó là ông nội mình. Ông đang quấn chăn ngủ mà!'], ['B', "I hope he didn't take him to the museum!", 'Mong là ông ấy không đưa ông bạn vào bảo tàng!']],
+    ask: { q: 'What did your best friend tell you yesterday?', vi: 'Hôm qua bạn thân của bạn nói gì với bạn?', sample: 'My best friend told me that she had visited the ruins of an old castle. She said that she would take me there next month.' },
+    review: true,
+  });
+
+  L(132, 'Tín ngưỡng và văn hóa', '🛕', 'g82', [
+    W('temple', 'ngôi đền', '/ˈtempl/', '🛕', 'Take off your shoes in the temple.', 'Hãy cởi giày khi vào ngôi đền.', ['Take off', 'your shoes', 'in the temple.'], ['Hãy cởi', 'giày', 'khi vào ngôi đền.']),
+    W('monk', 'nhà sư', '/mʌŋk/', '🧘', 'The monk gets up at four every morning.', 'Nhà sư thức dậy lúc bốn giờ mỗi sáng.', ['The monk', 'gets up', 'at four every morning.'], ['Nhà sư', 'thức dậy', 'lúc bốn giờ mỗi sáng.']),
+    W('ritual', 'nghi lễ', '/ˈrɪtʃuːəl/', '🕯️', 'My morning coffee is a small ritual.', 'Tách cà phê buổi sáng của tôi là một nghi lễ nhỏ.', ['My morning coffee', 'is', 'a small ritual.'], ['Tách cà phê buổi sáng của tôi', 'là', 'một nghi lễ nhỏ.']),
+    W('pilgrimage', 'cuộc hành hương', '/ˈpɪlɡrəmədʒ/', '🥾', 'Their pilgrimage took ten weeks.', 'Cuộc hành hương của họ kéo dài mười tuần.', ['Their pilgrimage', 'took', 'ten weeks.'], ['Cuộc hành hương của họ', 'kéo dài', 'mười tuần.']),
+    W('heritage', 'di sản', '/ˈherətədʒ/', '🏮', 'This ancient city is our heritage.', 'Thành phố cổ này là di sản của chúng ta.', ['This ancient city', 'is', 'our heritage.'], ['Thành phố cổ này', 'là', 'di sản của chúng ta.']),
+    W('myth', 'thần thoại', '/mɪθ/', '🐉', 'In this myth, the sun is a king.', 'Trong thần thoại này, mặt trời là một vị vua.', ['In this myth,', 'the sun', 'is a king.'], ['Trong thần thoại này,', 'mặt trời', 'là một vị vua.']),
+    W('folklore', 'văn hóa dân gian', '/ˈfoʊklɔːr/', '🧚', 'In our folklore, the turtle is very smart.', 'Trong văn hóa dân gian của chúng tôi, con rùa rất thông minh.', ['In our folklore,', 'the turtle', 'is very smart.'], ['Trong văn hóa dân gian của chúng tôi,', 'con rùa', 'rất thông minh.']),
+    W('superstition', 'sự mê tín', '/ˌsuːpərˈstɪʃn/', '🐈‍⬛', 'Because of superstition, he never opens an umbrella at home.', 'Vì mê tín, anh ấy không bao giờ mở ô ở trong nhà.', ['Because of superstition,', 'he never opens an umbrella', 'at home.'], ['Vì mê tín,', 'anh ấy không bao giờ mở ô', 'ở trong nhà.']),
+    W('worship', 'thờ cúng', '/ˈwɜːrʃəp/', '🙏', 'The ancient people worshiped the sun.', 'Người cổ đại thờ cúng mặt trời.', ['The ancient people', 'worshiped', 'the sun.'], ['Người cổ đại', 'thờ cúng', 'mặt trời.']),
+    W('sacred', 'thiêng liêng', '/ˈseɪkrəd/', '🌳', "You can't cut this tree because it is sacred.", 'Bạn không được chặt cái cây này vì nó thiêng liêng.', ["You can't cut", 'this tree', 'because it is sacred.'], ['Bạn không được chặt', 'cái cây này', 'vì nó thiêng liêng.']),
+  ], {
+    dialog: [['A', "You aren't afraid of black cats, are you?", 'Bạn không sợ mèo đen đấy chứ?'], ['B', "No! That is just a superstition, isn't it?", 'Không! Chỉ là mê tín thôi, phải không?'], ['A', 'Good, because one is sitting behind you.', 'Tốt, vì có một con đang ngồi sau lưng bạn đấy.'], ['B', "It isn't looking at me, is it?", 'Nó không nhìn mình đấy chứ?']],
+    ask: { q: 'Is there a temple near your home?', vi: 'Gần nhà bạn có ngôi đền nào không?', sample: 'Yes, there is an old temple on the hill near my home. People go there to worship, to meet their friends and to enjoy the quiet garden.' },
+    review: true,
+  });
+
 })();

@@ -1,0 +1,414 @@
+// C1, bài 124–132
+# 124
+cell 🔬 We looked at | a skin cell | through the microscope. = Chúng tôi đã xem | một tế bào da | qua kính hiển vi.
+organism 🪱 Every organism | needs | water. = Mọi sinh vật | đều cần | nước.
+species 🦋 There are | many species of butterflies | in this jungle. = Có | nhiều loài bướm | trong khu rừng này.
+bacteria 🦠 Some bacteria | help us | digest milk. = Một số vi khuẩn | giúp chúng ta | tiêu hóa sữa.
+gene 🧬 Half of your genes | come | from your mother. = Một nửa số gen của bạn | đến | từ mẹ.
+chromosome ➰ Genes | are found | on chromosomes. = Gen | nằm | trên nhiễm sắc thể.
+mutation 🐸 Because of a mutation, | this frog | has five legs. = Vì một đột biến, | con ếch này | có năm chân.
+evolution 🐒 The museum has | an exhibition | on evolution. = Bảo tàng có | một cuộc triển lãm | về sự tiến hóa.
+habitat 🏞️ Deforestation | destroyed | the tiger's habitat. = Nạn phá rừng | đã phá hủy | môi trường sống của loài hổ.
+predator 🦅 The predator | was sleeping | when the zebras arrived. = Con thú săn mồi | đang ngủ | khi đàn ngựa vằn đến.
+>
+What were you doing when I called? = Lúc mình gọi bạn đang làm gì vậy?
+I was looking at bacteria through a microscope. = Mình đang xem vi khuẩn qua kính hiển vi.
+Where did you find them? = Bạn tìm thấy chúng ở đâu?
+On my brother's sandwich. He was eating it while I was looking! = Trên bánh mì của anh mình. Anh ấy vẫn ăn trong lúc mình xem!
+? What were you doing when it started raining? = Lúc trời bắt đầu mưa bạn đang làm gì?
+I was riding my bike in the park when it started raining. While I was waiting under a big tree, I saw three different species of birds.
+@ Kẻ săn mồi trong bếp
+Minh loves biology, and last night he was reading a book on evolution in bed. = Minh mê môn sinh học, và tối qua cậu nằm trên giường đọc một quyển sách về sự tiến hóa.
+While he was reading, a noise came from the kitchen. = Trong lúc cậu đang đọc, có tiếng động vọng ra từ bếp.
+"It must be a predator!" he whispered. "The kitchen is its new habitat." = "Chắc chắn là một kẻ săn mồi!" cậu thì thầm. "Nhà bếp là môi trường sống mới của nó."
+He put on his helmet and walked slowly to the door. = Cậu đội mũ bảo hiểm rồi chậm rãi bước tới cửa.
+Something big was standing in front of the fridge, and it was eating. = Có thứ gì đó to lớn đang đứng trước tủ lạnh, và nó đang ăn.
+"What species are you?" shouted Minh, and he turned on the light. = "Ngươi thuộc loài nào?" Minh hét lên rồi bật đèn.
+It was his father, with a chicken leg in each hand. = Đó là bố cậu, mỗi tay một cái đùi gà.
+"Half of your genes come from me," said his father, "so you must be hungry too!" = "Một nửa số gen của con là từ bố," bố nói, "nên chắc con cũng đói rồi!"
+- Minh đang làm gì khi có tiếng động? | Đọc sách về sự tiến hóa | Ngủ | Ăn tối | Xem phim
+- Minh đội gì trước khi ra bếp? | Mũ bảo hiểm | Khăn quàng | Cái nồi | Mũ len
+- "Kẻ săn mồi" thật ra là ai? | Bố của Minh | Con mèo | Tên trộm | Lucky
+mix
+The predator was [sleeping] when we found its habitat. = Con thú săn mồi đang ngủ khi chúng tôi tìm ra môi trường sống của nó. | slept/sleep/sleeps
+While I was [looking] at the cells, the teacher came in. = Trong lúc tôi đang xem các tế bào thì cô giáo bước vào. | looked/look/looks
+They [found] a new species while they were climbing the mountain. = Họ đã tìm ra một loài mới trong lúc đang leo núi. | were finding/find/finds
+We [were] discussing evolution when he yawned. = Chúng tôi đang thảo luận về sự tiến hóa thì anh ấy ngáp. | was/did/are
+They weren't [sleeping] while he was teaching them evolution. = Họ không ngủ trong lúc ông ấy dạy họ về sự tiến hóa. | slept/sleep/sleeps
+The bacteria were [spreading] while we weren't looking. = Vi khuẩn đang lan ra trong lúc chúng tôi không để ý. | spread/spreads/to spread
+While the rabbit was [eating], a predator was watching it. = Trong lúc con thỏ đang ăn, một con thú săn mồi theo dõi nó. | ate/eat/eats
+What were you doing when you [found] this mutation? = Bạn đang làm gì thì tìm ra đột biến này? | were finding/find/finds
+She wasn't [wearing] gloves when she touched the organism. = Cô ấy không đeo găng khi chạm vào sinh vật đó. | wore/wear/wears
+talk
+What were you doing when you found the new species? = Bạn đang làm gì thì tìm ra loài mới?
+I was washing my dog in the garden. = Mình đang tắm cho chó ngoài vườn.
+Was the new organism on your dog? = Sinh vật mới ở trên con chó của bạn à?
+Yes! It was sleeping in its new habitat when I saw it! = Ừ! Nó đang ngủ trong môi trường sống mới thì mình nhìn thấy!
+
+# 125
+atom ⚛️ Everything | is made | of atoms. = Mọi thứ | đều được tạo nên | từ nguyên tử.
+molecule 💧 A water molecule | has | three atoms. = Một phân tử nước | có | ba nguyên tử.
+particle ✨ They built a tunnel | to study | these particles. = Họ đã xây một đường hầm | để nghiên cứu | những hạt này.
+liquid 🧪 Don't drink that liquid. | It isn't | juice! = Đừng uống chất lỏng đó. | Nó không phải là | nước ép đâu!
+solid 🧊 Ice is a solid, | but it melts | in the sun. = Nước đá là chất rắn, | nhưng nó tan ra | dưới nắng.
+acid 🍋 There is | a weak acid | in lemons. = Có | một loại axit yếu | trong quả chanh.
+magnet 🧲 She keeps | the photo on the fridge | with a magnet. = Cô ấy gắn | tấm ảnh lên tủ lạnh | bằng nam châm.
+radiation ☢️ The doctor | went outside | to avoid the radiation. = Bác sĩ | đã ra ngoài | để tránh bức xạ.
+friction 🔥 Friction makes | your hands warm | in winter. = Ma sát làm | tay bạn ấm lên | vào mùa đông.
+velocity 🚀 They changed | the velocity | of the spacecraft. = Họ đã thay đổi | vận tốc | của tàu vũ trụ.
+>
+Why are you putting a magnet in your pocket? = Sao bạn bỏ nam châm vào túi thế?
+To find my keys faster. = Để tìm chìa khóa nhanh hơn.
+Does it work? = Có hiệu quả không?
+Yes, but now I can't leave the fridge! = Có, nhưng giờ mình không rời khỏi cái tủ lạnh được!
+? Why do you study science? = Vì sao bạn học khoa học?
+I study science to understand nature. I also want to get a good job, so I do experiments at home every weekend in order to learn faster.
+@ Quả trứng biến mất
+Mai's science teacher told the students to do an experiment at home. = Cô giáo dạy khoa học bảo các học sinh làm một thí nghiệm ở nhà, và Mai rất háo hức.
+Mai put an egg in a glass of lemon juice in order to study acid. = Mai bỏ một quả trứng vào cốc nước chanh để nghiên cứu axit.
+She wrote "Don't touch!" on the glass so that everyone would be careful. = Cô bé viết "Đừng chạm vào!" lên cốc để mọi người cẩn thận.
+The next morning the glass was empty. There was no solid and no liquid! = Sáng hôm sau, cái cốc trống không. Không còn chất rắn, cũng chẳng còn chất lỏng!
+"The acid has eaten the egg!" shouted Mai. "This is a breakthrough!" = "Axit đã ăn mất quả trứng!" Mai hét lên. "Đây là một bước đột phá!"
+She took her notebook to school to tell her teacher everything. = Cô bé mang vở đến trường để kể hết cho cô giáo.
+That evening her grandfather asked, "Could you make that soup again? It was a little sour, but I slept very well!" = Tối hôm đó, ông hỏi: "Cháu nấu lại món súp đó được không? Hơi chua một chút, nhưng ông ngủ rất ngon!"
+Mai opened her notebook and wrote: "Grandfathers are stronger than acid." = Mai mở vở ra và viết: "Ông mạnh hơn cả axit."
+- Mai bỏ gì vào cốc nước chanh? | Một quả trứng | Một cục nam châm | Một viên đá | Một đồng xu
+- Sáng hôm sau cái cốc thế nào? | Trống không | Bị vỡ | Đầy nước | Có màu xanh
+- Ai đã ăn quả trứng? | Ông của Mai | Cô giáo | Con mèo | Lan
+mix
+She used a magnet [to find] the needle. = Cô ấy dùng nam châm để tìm cây kim. | find/finding/for find
+We wear boots [to walk] on ice because there isn't much friction. = Chúng ta đi ủng để đi trên băng vì ở đó không có nhiều ma sát. | walk/walking/walked
+They heat the solid [so that] it melts. = Họ đun nóng chất rắn để nó tan ra. | in order/to/for
+I wear gloves [so that] the acid doesn't burn me. = Tôi đeo găng để axit không làm bỏng tôi. | in order to/to/for
+They changed the velocity in [order] to reach the moon. = Họ đã thay đổi vận tốc để đến được mặt trăng. | that/so/for
+We use a microscope to [look] at molecules. = Chúng ta dùng kính hiển vi để nhìn các phân tử. | looking/looked/looks
+The doctor left the room [to avoid] radiation. = Bác sĩ đã rời khỏi phòng để tránh bức xạ. | avoid/avoiding/for avoid
+Don't drink this liquid [to lose] weight. = Đừng uống chất lỏng này để giảm cân. | lose/losing/lost
+She speaks slowly so that we [can] understand atoms. = Cô ấy nói chậm để chúng tôi có thể hiểu về nguyên tử. | are/do/have
+talk
+Why are you holding a magnet? = Sao bạn cầm nam châm thế?
+I am using this magnet to find my earring. = Mình dùng nam châm này để tìm bông tai.
+Where did you lose it? = Bạn làm mất nó ở đâu?
+In the soup! I eat slowly so that I can find it! = Trong bát súp! Mình ăn chậm để tìm nó!
+
+# 126
+stethoscope 🩺 The doctor put | the cold stethoscope | on my back. = Bác sĩ đặt | cái ống nghe lạnh | lên lưng tôi.
+tumor 🎗️ The surgeon | took out | the tumor. = Bác sĩ phẫu thuật | đã lấy ra | khối u.
+stroke 🧠 After the stroke, | my grandfather | couldn't speak. = Sau cơn đột quỵ, | ông tôi | không nói được.
+paralysis 🧑‍🦼 Therapy | can help | people with paralysis. = Trị liệu | có thể giúp | người bị liệt.
+transplant 🫀 The kidney transplant | took | six hours. = Ca cấy ghép thận | kéo dài | sáu tiếng.
+anesthesia 💤 Because of the anesthesia, | I didn't have | any pain. = Nhờ được gây mê, | tôi không thấy | đau chút nào.
+rehabilitation 🦿 After the accident, | she needed | six months of rehabilitation. = Sau tai nạn, | cô ấy cần | sáu tháng phục hồi chức năng.
+immune 🛡️ This vaccine | makes you immune | to the disease. = Vắc-xin này | giúp bạn miễn dịch | với căn bệnh.
+chronic ⏳ My uncle | has chronic pain | in his back. = Chú tôi | bị đau mãn tính | ở lưng.
+contagious 🤧 Yawning | is more contagious | than a cold. = Ngáp | còn dễ lây hơn | cả cảm lạnh.
+>
+Doctor, is my cough contagious? = Bác sĩ ơi, bệnh ho của cháu có lây không ạ?
+Yes. If you go to school, everyone will be sick. = Có. Nếu cháu đi học, mọi người sẽ ốm hết.
+So I can't take my exam tomorrow? I am so sad! = Vậy mai cháu không thi được ạ? Cháu buồn quá!
+If you are so sad, why are you smiling? = Buồn thế sao cháu lại cười?
+? What will you do if you have a fever tomorrow? = Nếu ngày mai bị sốt, bạn sẽ làm gì?
+If I have a fever, I will drink a lot of water and rest in bed. If it isn't better in two days, I will call the doctor because the disease may be contagious.
+@ Bác sĩ Mai
+Mai wants to be a doctor, so she has bought a stethoscope to check her rabbit, Mimi. = Mai muốn làm bác sĩ, nên cô bé đã mua một cái ống nghe để khám cho chú thỏ Mimi.
+"If you are quiet, I will give you a carrot," she says. = "Nếu em ngồi yên, chị sẽ cho em một củ cà rốt," cô bé nói.
+She listens to Mimi's heart. It is extremely fast! = Cô bé nghe tim của Mimi. Tim đập cực kỳ nhanh!
+"Your heart is running!" she shouts. "Do you have a chronic disease?" = "Tim em đang chạy này!" cô bé hét lên. "Em bị bệnh mãn tính à?"
+Mimi sneezes, and a minute later Mai sneezes too. = Mimi hắt hơi, và một phút sau Mai cũng hắt hơi.
+"It is contagious! If I go to school, all my friends will sneeze!" = "Bệnh này lây! Nếu mình đi học, các bạn sẽ hắt hơi hết!"
+Her mother looks at the floor and smiles. "There is pepper on the floor. If you clean it, both of you will recover in a minute." = Mẹ nhìn xuống sàn rồi mỉm cười. "Có hạt tiêu trên sàn kìa. Con mà lau đi thì cả hai sẽ khỏi trong một phút."
+Mai cleans the floor, and Mimi gets three carrots. A rabbit's heart is always fast, but it is faster when there is a carrot! = Mai lau sàn, còn Mimi được ba củ cà rốt. Tim thỏ lúc nào cũng đập nhanh, nhưng còn nhanh hơn khi có cà rốt!
+- Mai mua gì để khám cho Mimi? | Ống nghe | Kim tiêm | Áo trắng | Cái giường nhỏ
+- Vì sao Mai và Mimi hắt hơi? | Vì có hạt tiêu trên sàn | Vì bị cảm | Vì trời lạnh | Vì phòng nhiều hoa
+- Mimi được thưởng gì? | Ba củ cà rốt | Một cái bánh | Viên thuốc | Cái chăn mới
+mix
+If the disease [is] contagious, we will close the school. = Nếu bệnh dễ lây lan, chúng tôi sẽ đóng cửa trường. | will be/was/be
+If you get this vaccine, you will [be] immune. = Nếu tiêm vắc-xin này, bạn sẽ được miễn dịch. | are/been/being
+He will recover faster if he [starts] rehabilitation now. = Ông ấy sẽ hồi phục nhanh hơn nếu bắt đầu phục hồi chức năng ngay. | will start/started/start
+If we find the tumor early, the treatment [will] work. = Nếu phát hiện khối u sớm, việc điều trị sẽ có hiệu quả. | does/has/is
+If you [don't] rest, you may have a stroke. = Nếu không nghỉ ngơi, bạn có thể bị đột quỵ. | won't/aren't/didn't
+She won't have any pain if she [is] under anesthesia. = Cô ấy sẽ không đau chút nào nếu được gây mê. | will be/was/be
+He will [leave] the hospital if the transplant is a success. = Ông ấy sẽ ra viện nếu ca cấy ghép thành công. | leaves/left/leaving
+If you have a chronic disease, we [will] help you. = Nếu bạn mắc bệnh mãn tính, chúng tôi sẽ giúp bạn. | are/have/did
+What will the doctor do if she [loses] her stethoscope? = Bác sĩ sẽ làm gì nếu bị mất ống nghe? | will lose/lost/lose
+talk
+Is this disease contagious? = Bệnh này có lây không?
+Yes. If you touch me, you will get it. = Có. Nếu bạn chạm vào mình, bạn sẽ bị lây.
+And if I get it, what will I do? = Thế nếu bị lây thì mình phải làm sao?
+Rest for a week. If you recover, you will be immune! = Nghỉ một tuần. Khỏi rồi thì bạn sẽ được miễn dịch!
+
+# 127
+empathy 🫂 A good nurse | has | a lot of empathy. = Một y tá giỏi | có | rất nhiều sự đồng cảm.
+resilience 🌱 The children's resilience | surprised | their doctors. = Khả năng vượt khó của bọn trẻ | đã làm ngạc nhiên | các bác sĩ.
+perception 👁️ Our perception of time | is different | when we are bored. = Cảm nhận của chúng ta về thời gian | sẽ khác | khi ta buồn chán.
+intuition 🔮 My grandmother's intuition | is better | than the weather channel. = Trực giác của bà tôi | còn chuẩn hơn | cả kênh thời tiết.
+temperament 🌶️ The two brothers | have | very different temperaments. = Hai anh em | có | tính khí rất khác nhau.
+impulse 🛍️ She bought | ten hats | on impulse. = Cô ấy đã mua | mười cái mũ | vì phút bốc đồng.
+obsession 🧦 His obsession with socks | started | in childhood. = Nỗi ám ảnh về tất của anh ấy | bắt đầu | từ thời thơ ấu.
+phobia 🕷️ Because of her phobia, | she takes the stairs, | not the elevator. = Vì chứng sợ hãi, | cô ấy đi cầu thang bộ, | không đi thang máy.
+trauma 🩹 Therapy | helped the soldiers | overcome their trauma. = Trị liệu | đã giúp những người lính | vượt qua sang chấn.
+subconscious 🌙 Your subconscious | works | while you are sleeping. = Tiềm thức của bạn | vẫn làm việc | trong lúc bạn ngủ.
+>
+Why was your phone found in the fridge? = Sao điện thoại của bạn lại được tìm thấy trong tủ lạnh?
+My subconscious must have put it there! = Chắc là tiềm thức của mình để nó ở đó!
+And where is the milk? = Thế sữa đâu rồi?
+In my backpack. It was taken to school! = Trong ba lô của mình. Nó được mang đến trường rồi!
+? What were you afraid of when you were a child? = Hồi nhỏ bạn sợ gì?
+When I was a child, I was afraid of dogs because I was attacked by one. I was helped by my uncle, whose dog was very small and friendly.
+@ Chuyện ở phòng khám
+Tom has a phobia of spiders, and last Friday he was taken to a doctor by his mother. = Tom mắc chứng sợ nhện, và thứ Sáu tuần trước mẹ đưa cậu đến gặp bác sĩ.
+"When did your phobia start?" she asked. "When I was six," said Tom. "My sandwich was stolen by a spider!" = "Cháu sợ nhện từ bao giờ?" bác sĩ hỏi. "Từ hồi sáu tuổi ạ," Tom nói. "Bánh mì của cháu bị một con nhện lấy trộm!"
+"Was it a big spider?" "In my perception, it was bigger than my father!" = "Con nhện đó to không?" "Theo cảm nhận của cháu, nó còn to hơn cả bố cháu!"
+The doctor listened with empathy. While she was writing, a small black spider walked across her desk. = Bác sĩ lắng nghe đầy đồng cảm. Trong lúc cô đang viết, một con nhện đen nhỏ bò ngang bàn.
+Someone shouted, and a chair was thrown across the room. = Có người hét lên, và một cái ghế bị ném ngang phòng.
+A minute later the doctor was standing on the cabinet, and Tom was holding a glass. = Một phút sau, bác sĩ đang đứng trên nóc tủ, còn Tom đang cầm một cái cốc.
+The spider was caught and carried to the garden by a very proud boy. = Con nhện được một cậu bé đầy tự hào bắt lại và mang ra vườn.
+"You have overcome your phobia!" said the doctor. "Could you help me with mine now?" = "Cháu đã vượt qua nỗi sợ của mình rồi!" bác sĩ nói. "Giờ cháu giúp cô vượt qua nỗi sợ của cô nhé?"
+- Tom sợ con gì? | Nhện | Chuột | Chó | Ong
+- Khi con nhện xuất hiện, bác sĩ làm gì? | Đứng lên nóc tủ | Bắt con nhện | Gọi mẹ của Tom | Ngồi viết tiếp
+- Ai mang con nhện ra vườn? | Tom | Bác sĩ | Mẹ của Tom | Y tá
+mix
+The children were [helped] by a woman with a lot of empathy. = Bọn trẻ được một người phụ nữ giàu lòng đồng cảm giúp đỡ. | help/helping/helps
+This book on intuition [was] written by two doctors. = Quyển sách về trực giác này được hai bác sĩ viết. | were/did/has
+Ten hats [were] bought on impulse. = Mười cái mũ đã được mua trong phút bốc đồng. | was/did/have
+His obsession wasn't [understood] by his family. = Nỗi ám ảnh của anh ấy không được gia đình thấu hiểu. | understand/understanding/understands
+The soldiers' trauma was [forgotten] by everyone. = Sang chấn của những người lính đã bị mọi người lãng quên. | forget/forgetting/forgot
+We weren't [told] of her phobia. = Chúng tôi không được cho biết về chứng sợ hãi của cô ấy. | tell/telling/tells
+When was this theory of the subconscious [written]? = Lý thuyết về tiềm thức này được viết khi nào? | write/writing/wrote
+Her perception of the accident [was] changed by the photos. = Cảm nhận của cô ấy về vụ tai nạn đã bị những bức ảnh làm thay đổi. | were/did/has
+The boy's temperament wasn't [changed] by the therapy. = Tính khí của cậu bé không được trị liệu làm thay đổi. | change/changing/changes
+talk
+Why are you afraid of dogs? = Sao bạn sợ chó?
+My phobia started when I was attacked by one. = Chứng sợ của mình bắt đầu từ lúc bị một con tấn công.
+Was it a big dog? = Đó là một con chó to à?
+No. I was attacked by a very small one! = Không. Mình bị một con rất nhỏ tấn công!
+
+# 128
+automation 🦾 Automation | has changed | this factory. = Sự tự động hóa | đã thay đổi | nhà máy này.
+algorithm 🧮 The algorithm | suggests songs | that I love. = Thuật toán | gợi ý những bài hát | mà tôi thích.
+drone 🛸 A drone | delivered the pizza | to our window. = Một chiếc máy bay không người lái | đã giao pizza | đến tận cửa sổ nhà tôi.
+hologram 👻 The singer | on the stage | was a hologram. = Ca sĩ | trên sân khấu | là một ảnh nổi ba chiều.
+virtual reality 🥽 In virtual reality, | my grandmother | climbed a volcano. = Trong thực tế ảo, | bà tôi | đã leo lên một ngọn núi lửa.
+simulation 🕹️ Pilots | use simulations | before they fly a plane. = Phi công | dùng mô phỏng | trước khi lái máy bay.
+circuit 🔌 There is | a broken circuit | in the robot's arm. = Có | một mạch điện bị hỏng | trong cánh tay rô-bốt.
+semiconductor 💾 Every phone | needs | semiconductors. = Mọi chiếc điện thoại | đều cần | chất bán dẫn.
+biotechnology 🧫 Biotechnology | helps farmers | protect their crops. = Công nghệ sinh học | giúp nông dân | bảo vệ mùa màng.
+nanotechnology 🔬 This shirt never gets dirty | because of | nanotechnology. = Chiếc áo này không bao giờ bẩn | nhờ | công nghệ nano.
+>
+Is this the room where you play virtual reality games? = Đây là phòng bạn chơi trò chơi thực tế ảo à?
+Yes. Yesterday I was a king whose castle was attacked by robots. = Ừ. Hôm qua mình là một vị vua có lâu đài bị rô-bốt tấn công.
+Is your castle safe now? = Giờ lâu đài của bạn an toàn chưa?
+Yes, but I broke my mother's favorite lamp! = Rồi, nhưng mình đã làm vỡ cái đèn yêu thích của mẹ!
+? Which city would you visit in virtual reality? = Bạn muốn thăm thành phố nào trong thực tế ảo?
+I would visit an ancient city where there were no cars. I would also meet a king whose castle was built on a cliff.
+@ Ba chiếc pizza bay
+Minh's uncle works for a company whose drones deliver pizza. = Chú của Minh làm cho một công ty có những chiếc máy bay không người lái chuyên giao pizza.
+On Sunday, the day when Minh had his birthday party, his uncle sent him three pizzas. = Chủ nhật, ngày Minh tổ chức tiệc sinh nhật, chú gửi cho cậu ba chiếc pizza.
+The drone's algorithm was new. It looked for the garden where there was the most noise. = Thuật toán của chiếc máy bay còn mới. Nó tìm khu vườn ồn ào nhất.
+But Minh's neighbor is a farmer whose pigs make a lot of noise at lunch. = Nhưng hàng xóm của Minh là một bác nông dân có đàn lợn rất ồn ào vào giờ ăn trưa.
+At noon the children were waiting at the table when they saw the drone above the farm. = Đến trưa, lũ trẻ đang ngồi chờ bên bàn thì thấy chiếc máy bay ở phía trên nông trại.
+"No! That isn't my party!" shouted Minh, but the three pizzas were already in the barn. = "Không! Đó đâu phải tiệc của mình!" Minh hét lên, nhưng ba chiếc pizza đã nằm trong chuồng lợn.
+The farmer laughed and brought them ten sandwiches and a big bowl of strawberries. = Bác nông dân bật cười rồi mang cho lũ trẻ mười chiếc bánh mì và một bát dâu tây to.
+"It is the best birthday I have ever had," said Minh, "and the best one those pigs have ever had!" = "Đây là sinh nhật vui nhất của cháu," Minh nói, "và cũng là sinh nhật vui nhất của mấy chú lợn!"
+- Công ty của chú Minh dùng gì để giao pizza? | Máy bay không người lái | Xe máy | Rô-bốt | Ngựa
+- Thuật toán tìm khu vườn như thế nào? | Ồn ào nhất | Nhiều hoa nhất | Rộng nhất | Gần nhất
+- Ai đã ăn ba chiếc pizza? | Đàn lợn | Các bạn của Minh | Bác nông dân | Chú của Minh
+mix
+This is the factory [where] they make semiconductors. = Đây là nhà máy nơi người ta làm chất bán dẫn. | when/whose/who
+I know a girl [whose] drone won the race. = Tôi biết một cô bé có chiếc máy bay không người lái đã thắng cuộc đua. | who/where/when
+I won't forget the day [when] I met my hologram. = Tôi sẽ không quên ngày tôi gặp ảnh nổi ba chiều của mình. | where/whose/who
+He is the engineer [whose] algorithm was stolen. = Anh ấy là kỹ sư có thuật toán bị đánh cắp. | who/which/where
+It is a laboratory [where] students learn biotechnology. = Đó là phòng thí nghiệm nơi sinh viên học công nghệ sinh học. | when/whose/who
+This is the room [where] we play in virtual reality. = Đây là căn phòng nơi chúng tôi chơi trong thực tế ảo. | when/whose/who
+She works for a company [whose] products use nanotechnology. = Cô ấy làm cho một công ty có sản phẩm dùng công nghệ nano. | who/where/when
+Do you remember the year [when] automation reached our factory? = Bạn có nhớ năm mà tự động hóa đến với nhà máy của chúng ta không? | where/whose/who
+The robot [whose] circuit was broken is fine now. = Con rô-bốt bị hỏng mạch điện giờ đã ổn. | who/where/when
+talk
+Is this the laboratory where you work? = Đây là phòng thí nghiệm nơi bạn làm việc à?
+Yes, this is the room where we test drones. = Đúng, đây là phòng bọn mình thử máy bay không người lái.
+Who is that man on the roof? = Người đàn ông trên mái nhà kia là ai?
+He is the pilot whose drone didn't stop! = Đó là người lái có chiếc máy bay không chịu dừng!
+
+# 129
+blueprint 📐 The architect | forgot the stairs | in the blueprint. = Kiến trúc sư | đã quên cầu thang | trong bản thiết kế.
+skyline 🌆 We can watch | the city's skyline | from the bridge. = Chúng ta có thể ngắm | đường chân trời của thành phố | từ trên cầu.
+facade 🏛️ The facade | of the theater | is made of glass. = Mặt tiền | của nhà hát | được làm bằng kính.
+column 🗼 Ten stone columns | hold | the roof. = Mười cột đá | đỡ | mái nhà.
+dome 🕌 The museum | has | a big glass dome. = Bảo tàng | có | một mái vòm lớn bằng kính.
+arch ⛩️ The couple | took a photo | under the arch. = Cặp đôi | đã chụp ảnh | dưới cổng vòm.
+courtyard 🌳 The children play | in the courtyard | after lunch. = Bọn trẻ chơi | ở sân trong | sau bữa trưa.
+chandelier 💎 The chandelier | in the lobby | is heavier than a car. = Đèn chùm | trong sảnh | còn nặng hơn cả ô tô.
+mosaic 🧩 This ancient mosaic | is made | of small stones. = Bức tranh khảm cổ này | được ghép | từ những viên đá nhỏ.
+scaffolding 🪜 There is scaffolding | in front of | the church. = Có giàn giáo | ở phía trước | nhà thờ.
+>
+Although this hotel is expensive, the lobby is beautiful. = Mặc dù khách sạn này đắt, sảnh lại rất đẹp.
+Yes, look at that chandelier! = Ừ, nhìn cái đèn chùm kìa!
+It is beautiful, but is it safe? = Đẹp đấy, nhưng có an toàn không?
+No! That is why I am wearing a helmet! = Không! Vì thế mình mới đội mũ bảo hiểm!
+? Which building in your city do you like the most? = Bạn thích tòa nhà nào nhất ở thành phố của mình?
+I like the old library the most. Although it is small, it has a beautiful courtyard and a mosaic on the floor.
+@ Lâu đài cho Lucky
+Nam wants to be an architect, and his first client is Lucky, Tom's dog. = Nam muốn làm kiến trúc sư, và khách hàng đầu tiên của cậu là Lucky, chú chó của Tom.
+The blueprint has four columns, a dome, a courtyard and a very small chandelier. = Bản thiết kế có bốn cây cột, một mái vòm, một sân trong và một chiếc đèn chùm rất nhỏ.
+Although the boys have just two hammers and some old wood, they work all weekend. = Mặc dù chỉ có hai cái búa và ít gỗ cũ, hai cậu bé làm việc suốt cuối tuần.
+Tom stands on the scaffolding, which is his mother's kitchen table. = Tom đứng trên giàn giáo, cũng chính là cái bàn bếp của mẹ.
+On Sunday evening the castle is finished, and there is a mosaic of bones above the door. = Tối Chủ nhật, lâu đài hoàn thành, và phía trên cửa có một bức tranh khảm hình những khúc xương.
+"This is your new home!" says Nam, but Lucky looks at it and yawns. = "Đây là nhà mới của em!" Nam nói, nhưng Lucky nhìn nó rồi ngáp.
+Although the castle has a dome and a chandelier, Lucky sleeps under the scaffolding. = Mặc dù lâu đài có mái vòm và đèn chùm, Lucky lại ngủ dưới giàn giáo.
+"Clients!" says Nam, and he shrugs. "They never read the blueprint." = "Khách hàng là thế đấy!" Nam nhún vai nói. "Họ chẳng bao giờ đọc bản thiết kế."
+- Khách hàng đầu tiên của Nam là ai? | Lucky | Mẹ của Tom | Mai | Cô giáo
+- Giàn giáo của Tom thật ra là gì? | Cái bàn bếp của mẹ | Cái thang | Cái ghế | Cái giường
+- Cuối cùng Lucky ngủ ở đâu? | Dưới giàn giáo | Trong lâu đài | Trên mái vòm | Ngoài cổng
+mix
+[Although] the facade is old, it is beautiful. = Mặc dù mặt tiền đã cũ, nó vẫn đẹp. | But/Because/So
+The dome is small, [but] it is very heavy. = Mái vòm nhỏ nhưng rất nặng. | although/because/so
+They climbed the scaffolding [although] it was raining. = Họ đã trèo lên giàn giáo mặc dù trời đang mưa. | but/so/because
+[Although] he lost the blueprint, he built the church. = Mặc dù làm mất bản thiết kế, ông ấy vẫn xây được nhà thờ. | But/Because/So
+The chandelier is expensive, [but] it doesn't give much light. = Đèn chùm đắt tiền nhưng không sáng lắm. | although/because/so
+We didn't sit in the courtyard [although] it was warm. = Chúng tôi không ngồi ở sân trong mặc dù trời ấm. | but/so/because
+[Although] the columns are ancient, they are still strong. = Mặc dù các cột trụ đã cổ, chúng vẫn vững chắc. | But/Because/So
+The mosaic was broken, [but] the artist repaired it. = Bức tranh khảm bị vỡ, nhưng người họa sĩ đã sửa lại nó. | although/because/so
+[Although] our city is small, its skyline is famous. = Mặc dù thành phố của chúng tôi nhỏ, đường chân trời của nó rất nổi tiếng. | But/Because/So
+talk
+Do you like the new library? = Bạn có thích thư viện mới không?
+Yes, although the scaffolding is still in front of the facade! = Có, mặc dù giàn giáo vẫn còn ở trước mặt tiền!
+Is there a courtyard? = Có sân trong không?
+Yes. It is small, but it is very quiet. = Có. Nó nhỏ nhưng rất yên tĩnh.
+
+# 130
+genre 🎭 Comedy | is | my favorite genre. = Hài | là | thể loại yêu thích của tôi.
+plot 🕸️ The plot | was so confusing | that I stopped reading. = Cốt truyện | khó hiểu đến mức | tôi bỏ đọc luôn.
+narrator 🗣️ The narrator | of this novel | is a cat. = Người kể chuyện | trong quyển tiểu thuyết này | là một con mèo.
+protagonist 🦸 The protagonist | loses her memory | on page ten. = Nhân vật chính | mất trí nhớ | ở trang mười.
+biography 📖 I have just finished | a biography | of a famous scientist. = Tôi vừa đọc xong | một cuốn tiểu sử | của một nhà khoa học nổi tiếng.
+fable 🐢 In this fable, | the turtle | won the race. = Trong truyện ngụ ngôn này, | chú rùa | đã thắng cuộc đua.
+tragedy 😢 The audience | cried | during the tragedy. = Khán giả | đã khóc | trong lúc xem vở bi kịch.
+manuscript 📜 The author | left her manuscript | on the train. = Tác giả | đã để quên bản thảo | trên tàu.
+metaphor 🌊 In this poem, | the river | is a metaphor for life. = Trong bài thơ này, | dòng sông | là phép ẩn dụ cho cuộc đời.
+irony 🙃 The irony is | that the swimming teacher | can't swim. = Điều trớ trêu là | giáo viên dạy bơi | lại không biết bơi.
+>
+Have you finished your novel yet? = Bạn viết xong quyển tiểu thuyết chưa?
+I finished it last night. It is a tragedy. = Mình viết xong tối qua. Nó là một bi kịch.
+What happened? Did the protagonist lose everything? = Chuyện gì xảy ra? Nhân vật chính mất hết mọi thứ à?
+No, I did! I forgot the password for my laptop! = Không, mình mới là người mất hết! Mình quên mật khẩu máy tính rồi!
+? What is the best book you have ever read? = Quyển sách hay nhất bạn từng đọc là gì?
+The best book I have ever read is a biography of a famous pilot. I read it last summer, and I have already lent it to three friends.
+@ Tác giả bí mật
+Lan has written many poems, but she had never written a novel until last month. = Lan đã viết nhiều bài thơ, nhưng mãi đến tháng trước cô bé mới viết tiểu thuyết.
+The genre was comedy, and the protagonist was a turtle who wanted to be a pilot. = Thể loại là hài, và nhân vật chính là một chú rùa muốn làm phi công.
+Every night she wrote one page and left the manuscript on the kitchen table. = Tối nào cô bé cũng viết một trang rồi để bản thảo trên bàn bếp.
+But every morning there was another page after hers, and the plot was getting better and better! = Nhưng sáng nào cũng có thêm một trang nữa sau trang của cô bé, và cốt truyện ngày một hay hơn!
+"Have you read my manuscript?" she asked her father. "No," he said, "I haven't read a novel for ten years!" = "Bố đọc bản thảo của con à?" cô bé hỏi bố. "Không," bố nói, "mười năm nay bố có đọc quyển tiểu thuyết nào đâu!"
+One night she waited behind the curtain, and at midnight someone came into the kitchen. = Một đêm nọ, cô bé nấp chờ sau tấm rèm, và đến nửa đêm có người bước vào bếp.
+It was her grandmother, with a pen and a cup of tea! = Đó là bà, với một cây bút và một tách trà!
+"I have always wanted to be an author," smiled the old woman, "but I have never had such a good protagonist." = "Bà lúc nào cũng muốn làm nhà văn," bà mỉm cười, "nhưng chưa bao giờ bà có một nhân vật chính hay đến thế."
+- Nhân vật chính trong truyện của Lan là ai? | Một chú rùa muốn làm phi công | Một con mèo biết bay | Một vị vua | Một cô ca sĩ
+- Lan để bản thảo ở đâu? | Trên bàn bếp | Dưới gối | Trong cặp | Trên giá sách
+- Ai đã viết thêm vào bản thảo? | Bà của Lan | Bố của Lan | Nam | Cô giáo
+mix
+She [wrote] that biography ten years ago. = Cô ấy đã viết cuốn tiểu sử đó mười năm trước. | has written/writes/written
+I have never [finished] a tragedy. = Tôi chưa bao giờ đọc hết một vở bi kịch. | finish/finishing/finishes
+The author [lost] his manuscript last night. = Tối qua tác giả đã làm mất bản thảo. | has lost/loses/losing
+We have already [discussed] the plot. = Chúng tôi đã thảo luận về cốt truyện rồi. | discuss/discussing/discusses
+[Have] you ever met the narrator? = Bạn đã bao giờ gặp người kể chuyện chưa? | Did/Are/Do
+He hasn't [written] in this genre yet. = Anh ấy vẫn chưa viết thể loại này. | write/wrote/writing
+When did you [finish] the fable? = Bạn viết xong truyện ngụ ngôn khi nào? | finished/have finished/finishing
+The teacher [taught] us a new metaphor yesterday. = Hôm qua cô giáo dạy chúng tôi một phép ẩn dụ mới. | has taught/teaches/teach
+I [have] never understood the irony of his poems. = Tôi chưa bao giờ hiểu được sự mỉa mai trong thơ của ông ấy. | did/am/was
+talk
+Have you read this biography? = Bạn đọc cuốn tiểu sử này chưa?
+Yes, I read that biography last summer. = Rồi, mình đọc cuốn tiểu sử đó hè năm ngoái.
+Did you cry? = Bạn có khóc không?
+No, I have never cried because of a book. = Không, mình chưa bao giờ khóc vì một quyển sách.
+
+# 131
+archaeologist 🤠 The archaeologist | cleaned the statue | with a toothbrush. = Nhà khảo cổ học | đã làm sạch bức tượng | bằng bàn chải đánh răng.
+excavation ⛏️ The excavation | started | under a parking lot. = Cuộc khai quật | bắt đầu | dưới một bãi đỗ xe.
+artifact 🏺 The artifacts | are kept | behind glass. = Các cổ vật | được giữ | sau tấm kính.
+fossil 🦴 My son | found a fossil | on the beach. = Con trai tôi | đã tìm thấy một hóa thạch | trên bãi biển.
+ruins 🏚️ The goats | walk through the ruins | every evening. = Đàn dê | đi qua khu tàn tích | mỗi buổi tối.
+relic 🗝️ This old key | is a relic | of the revolution. = Chiếc chìa khóa cũ này | là một di vật | của cuộc cách mạng.
+mummy 🧟 The mummy | wore | a beautiful necklace. = Xác ướp | đeo | một chiếc vòng cổ đẹp.
+hieroglyph 🔣 Just a few people | can read | hieroglyphs. = Chỉ một ít người | đọc được | chữ tượng hình.
+inscription 🪨 The inscription | on the tomb | was written by a queen. = Dòng chữ khắc | trên ngôi mộ | do một nữ hoàng viết.
+dynasty 👑 That dynasty | had | nine kings. = Triều đại đó | có | chín vị vua.
+>
+The archaeologist said that he had found a mummy in our garden! = Nhà khảo cổ nói ông ấy đã tìm thấy một xác ướp trong vườn nhà mình!
+A mummy? What did you tell him? = Xác ướp á? Thế bạn nói gì với ông ấy?
+I told him that it was my grandfather. He was sleeping in his blanket! = Mình bảo đó là ông nội mình. Ông đang quấn chăn ngủ mà!
+I hope he didn't take him to the museum! = Mong là ông ấy không đưa ông bạn vào bảo tàng!
+? What did your best friend tell you yesterday? = Hôm qua bạn thân của bạn nói gì với bạn?
+My best friend told me that she had visited the ruins of an old castle. She said that she would take me there next month.
+@ Cổ vật dưới gốc cây
+On Saturday Nam found an old bowl under a tree, and there was an inscription on it. = Thứ Bảy, Nam tìm thấy một cái bát cũ dưới gốc cây, trên đó có một dòng chữ khắc.
+He told Minh that it was an ancient artifact. = Cậu bảo Minh rằng đó là một cổ vật.
+Minh said that the inscription must be a hieroglyph, and Mai said that they would all be famous. = Minh nói dòng chữ đó chắc hẳn là chữ tượng hình, còn Mai nói cả nhóm sẽ nổi tiếng.
+They started an excavation with three spoons, and after two hours they had found a bone and a sock. = Cả nhóm bắt đầu cuộc khai quật bằng ba cái thìa, và hai tiếng sau họ tìm thấy một khúc xương và một chiếc tất.
+"The bone must be a fossil," whispered Nam, "and the sock is a relic of a lost dynasty!" = "Khúc xương chắc hẳn là hóa thạch," Nam thì thầm, "còn chiếc tất là di vật của một triều đại đã mất!"
+While they were cleaning the bowl, Tom arrived with Lucky. = Trong lúc cả nhóm đang lau cái bát, Tom dẫn Lucky đến.
+Tom read the inscription and laughed. He told them that it was his dog's name. = Tom đọc dòng chữ rồi bật cười. Cậu bảo các bạn rằng đó là tên con chó của cậu.
+Lucky said nothing, but he took his sock and his fossil and ran home. = Lucky chẳng nói gì, nhưng nó ngoạm chiếc tất và khúc hóa thạch của mình rồi chạy về nhà.
+- Nam tìm thấy gì dưới gốc cây? | Một cái bát có khắc chữ | Một bức tượng | Một xác ướp | Một chiếc nhẫn
+- Cả nhóm dùng gì để khai quật? | Ba cái thìa | Cái xẻng | Đôi tay | Cái búa
+- Dòng chữ trên cái bát thật ra là gì? | Tên của Lucky | Tên một vị vua | Tên của Nam | Chữ tượng hình
+mix
+The archaeologist [said] that the mummy was a queen. = Nhà khảo cổ học nói rằng xác ướp đó là một nữ hoàng. | told/talked/spoke
+She [told] us that the relic was stolen. = Cô ấy nói với chúng tôi rằng di vật đã bị đánh cắp. | said/talked/spoke
+He said that the excavation [would] start on Monday. = Ông ấy nói rằng cuộc khai quật sẽ bắt đầu vào thứ Hai. | has/is/did
+She told me that she [couldn't] read hieroglyphs. = Cô ấy nói với tôi rằng cô ấy không đọc được chữ tượng hình. | isn't/hasn't/wasn't
+They didn't [tell] us that the ruins were closed. = Họ không nói với chúng tôi rằng khu tàn tích đóng cửa. | say/talk/speak
+Nam said that he [had] found an artifact. = Nam nói rằng cậu ấy đã tìm thấy một cổ vật. | was/did/is
+The professor told us that the dynasty [had] nine kings. = Giáo sư nói với chúng tôi rằng triều đại đó có chín vị vua. | having/have/was
+He didn't [say] that the inscription was a mistake. = Ông ấy không nói rằng dòng chữ khắc là một sai sót. | tell/told/talk
+My son told me [that] he had touched a mummy. = Con trai tôi kể với tôi rằng nó đã chạm vào một xác ướp. | what/which/who
+talk
+What did the archaeologist tell you? = Nhà khảo cổ học nói gì với bạn?
+He told me that the mummy was a king. = Ông ấy bảo mình rằng xác ướp là một vị vua.
+And what did you say? = Thế bạn nói gì?
+I said that he needed a new bandage! = Mình nói là ngài ấy cần băng mới!
+
+# 132
+temple 🛕 Take off | your shoes | in the temple. = Hãy cởi | giày | khi vào ngôi đền.
+monk 🧘 The monk | gets up | at four every morning. = Nhà sư | thức dậy | lúc bốn giờ mỗi sáng.
+ritual 🕯️ My morning coffee | is | a small ritual. = Tách cà phê buổi sáng của tôi | là | một nghi lễ nhỏ.
+pilgrimage 🥾 Their pilgrimage | took | ten weeks. = Cuộc hành hương của họ | kéo dài | mười tuần.
+heritage 🏮 This ancient city | is | our heritage. = Thành phố cổ này | là | di sản của chúng ta.
+myth 🐉 In this myth, | the sun | is a king. = Trong thần thoại này, | mặt trời | là một vị vua.
+folklore 🧚 In our folklore, | the turtle | is very smart. = Trong văn hóa dân gian của chúng tôi, | con rùa | rất thông minh.
+superstition 🐈‍⬛ Because of superstition, | he never opens an umbrella | at home. = Vì mê tín, | anh ấy không bao giờ mở ô | ở trong nhà.
+worship 🙏 The ancient people | worshiped | the sun. = Người cổ đại | thờ cúng | mặt trời.
+sacred 🌳 You can't cut | this tree | because it is sacred. = Bạn không được chặt | cái cây này | vì nó thiêng liêng.
+>
+You aren't afraid of black cats, are you? = Bạn không sợ mèo đen đấy chứ?
+No! That is just a superstition, isn't it? = Không! Chỉ là mê tín thôi, phải không?
+Good, because one is sitting behind you. = Tốt, vì có một con đang ngồi sau lưng bạn đấy.
+It isn't looking at me, is it? = Nó không nhìn mình đấy chứ?
+? Is there a temple near your home? = Gần nhà bạn có ngôi đền nào không?
+Yes, there is an old temple on the hill near my home. People go there to worship, to meet their friends and to enjoy the quiet garden.
+@ Con mèo của ngôi đền
+There is a small temple on a hill, and its only residents are an old monk and a black cat. = Trên đồi có một ngôi đền nhỏ, và chỉ có một nhà sư già cùng một chú mèo đen ở đó.
+Every morning the monk drinks tea in the courtyard. It is his ritual. = Sáng nào nhà sư cũng uống trà ở sân trong. Đó là nghi lễ của ông.
+One day a tourist stopped at the gate. "You aren't keeping a black cat in a sacred temple, are you?" he asked. = Một hôm, một du khách dừng lại ở cổng. "Ông không nuôi mèo đen trong ngôi đền thiêng liêng đấy chứ?" anh ta hỏi.
+"That is just a superstition, isn't it?" smiled the monk, and he gave him some tea. = "Chỉ là mê tín thôi, phải không?" nhà sư mỉm cười rồi mời anh ta chén trà.
+That night there was a big storm, and the tourist couldn't find the trail. = Đêm đó có bão lớn, và người du khách không tìm được đường mòn.
+He was cold and scared when he saw two small green lights in front of him. = Anh ta đang vừa lạnh vừa sợ thì nhìn thấy hai đốm sáng nhỏ màu xanh trước mặt.
+They were the eyes of the black cat! He followed them back to the temple. = Đó là đôi mắt của chú mèo đen! Anh ta đi theo chúng về lại ngôi đền.
+"This cat is sacred, isn't it?" he asked. "No," said the monk, "it is just hungry. You have a fish in your bag, don't you?" = "Con mèo này linh thiêng, phải không ạ?" anh ta hỏi. "Không," nhà sư nói, "nó chỉ đói thôi. Trong túi anh có cá, đúng không?"
+- Sáng nào nhà sư cũng làm gì? | Uống trà ở sân trong | Leo núi | Bán vé | Quét đường
+- Người du khách nhìn thấy gì trong cơn bão? | Hai đốm sáng màu xanh | Một chiếc xe | Một ngọn nến | Một ngôi làng
+- Theo nhà sư, vì sao chú mèo đi tìm người du khách? | Vì trong túi anh ta có cá | Vì nó linh thiêng | Vì nó sợ bão | Vì nó bị lạc
+mix
+This temple is very old, [isn't] it? = Ngôi đền này rất cổ, phải không? | is/doesn't/wasn't
+You don't worship the moon, [do] you? = Bạn không thờ mặt trăng, đúng không? | don't/are/did
+That is just a superstition, [isn't] it? = Đó chỉ là sự mê tín, phải không? | is/doesn't/aren't
+The monks get up early, [don't] they? = Các nhà sư dậy sớm, đúng không? | do/aren't/didn't
+The pilgrimage didn't take a year, [did] it? = Cuộc hành hương không mất một năm, đúng không? | didn't/does/was
+He loves folklore, [doesn't] he? = Anh ấy thích văn hóa dân gian, phải không? | does/isn't/didn't
+These trees aren't sacred, [are] they? = Những cái cây này không thiêng liêng, phải không? | aren't/do/were
+You can tell us a myth, [can't] you? = Bạn có thể kể cho chúng tôi một thần thoại, đúng không? | can/don't/aren't
+The ritual started at noon, [didn't] it? = Nghi lễ đã bắt đầu lúc trưa, phải không? | did/wasn't/doesn't
+talk
+The temple is beautiful, isn't it? = Ngôi đền đẹp quá, phải không?
+Yes, but we should take off our shoes, shouldn't we? = Ừ, nhưng mình nên cởi giày ra, đúng không?
+You are wearing two different socks, aren't you? = Bạn đang đi hai chiếc tất khác nhau, phải không?
+Yes, it is my morning ritual! = Ừ, nghi lễ buổi sáng của mình đấy!

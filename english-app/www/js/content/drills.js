@@ -3717,6 +3717,186 @@
         ['B', 'Yes, and she told me not to cross the border without it!', 'Có, và bà ấy dặn mình đừng vượt biên giới mà không có nó!'],
       ],
     },
+    // 124. Sinh học (ôn g74)
+    'C1-124': {
+      mix: [
+        ['The predator was [sleeping] when we found its habitat.', 'Con thú săn mồi đang ngủ khi chúng tôi tìm ra môi trường sống của nó.', 'slept/sleep/sleeps'],
+        ['While I was [looking] at the cells, the teacher came in.', 'Trong lúc tôi đang xem các tế bào thì cô giáo bước vào.', 'looked/look/looks'],
+        ['They [found] a new species while they were climbing the mountain.', 'Họ đã tìm ra một loài mới trong lúc đang leo núi.', 'were finding/find/finds'],
+        ['We [were] discussing evolution when he yawned.', 'Chúng tôi đang thảo luận về sự tiến hóa thì anh ấy ngáp.', 'was/did/are'],
+        ["They weren't [sleeping] while he was teaching them evolution.", 'Họ không ngủ trong lúc ông ấy dạy họ về sự tiến hóa.', 'slept/sleep/sleeps'],
+        ["The bacteria were [spreading] while we weren't looking.", 'Vi khuẩn đang lan ra trong lúc chúng tôi không để ý.', 'spread/spreads/to spread'],
+        ['While the rabbit was [eating], a predator was watching it.', 'Trong lúc con thỏ đang ăn, một con thú săn mồi theo dõi nó.', 'ate/eat/eats'],
+        ['What were you doing when you [found] this mutation?', 'Bạn đang làm gì thì tìm ra đột biến này?', 'were finding/find/finds'],
+        ["She wasn't [wearing] gloves when she touched the organism.", 'Cô ấy không đeo găng khi chạm vào sinh vật đó.', 'wore/wear/wears'],
+      ],
+      talk: [
+        ['A', 'What were you doing when you found the new species?', 'Bạn đang làm gì thì tìm ra loài mới?'],
+        ['B', 'I was washing my dog in the garden.', 'Mình đang tắm cho chó ngoài vườn.'],
+        ['A', 'Was the new organism on your dog?', 'Sinh vật mới ở trên con chó của bạn à?'],
+        ['B', 'Yes! It was sleeping in its new habitat when I saw it!', 'Ừ! Nó đang ngủ trong môi trường sống mới thì mình nhìn thấy!'],
+      ],
+    },
+    // 125. Vật lý và hóa học (ôn g75)
+    'C1-125': {
+      mix: [
+        ['She used a magnet [to find] the needle.', 'Cô ấy dùng nam châm để tìm cây kim.', 'find/finding/for find'],
+        ["We wear boots [to walk] on ice because there isn't much friction.", 'Chúng ta đi ủng để đi trên băng vì ở đó không có nhiều ma sát.', 'walk/walking/walked'],
+        ['They heat the solid [so that] it melts.', 'Họ đun nóng chất rắn để nó tan ra.', 'in order/to/for'],
+        ["I wear gloves [so that] the acid doesn't burn me.", 'Tôi đeo găng để axit không làm bỏng tôi.', 'in order to/to/for'],
+        ['They changed the velocity in [order] to reach the moon.', 'Họ đã thay đổi vận tốc để đến được mặt trăng.', 'that/so/for'],
+        ['We use a microscope to [look] at molecules.', 'Chúng ta dùng kính hiển vi để nhìn các phân tử.', 'looking/looked/looks'],
+        ['The doctor left the room [to avoid] radiation.', 'Bác sĩ đã rời khỏi phòng để tránh bức xạ.', 'avoid/avoiding/for avoid'],
+        ["Don't drink this liquid [to lose] weight.", 'Đừng uống chất lỏng này để giảm cân.', 'lose/losing/lost'],
+        ['She speaks slowly so that we [can] understand atoms.', 'Cô ấy nói chậm để chúng tôi có thể hiểu về nguyên tử.', 'are/do/have'],
+      ],
+      talk: [
+        ['A', 'Why are you holding a magnet?', 'Sao bạn cầm nam châm thế?'],
+        ['B', 'I am using this magnet to find my earring.', 'Mình dùng nam châm này để tìm bông tai.'],
+        ['A', 'Where did you lose it?', 'Bạn làm mất nó ở đâu?'],
+        ['B', 'In the soup! I eat slowly so that I can find it!', 'Trong bát súp! Mình ăn chậm để tìm nó!'],
+      ],
+    },
+    // 126. Y học (ôn g76)
+    'C1-126': {
+      mix: [
+        ['If the disease [is] contagious, we will close the school.', 'Nếu bệnh dễ lây lan, chúng tôi sẽ đóng cửa trường.', 'will be/was/be'],
+        ['If you get this vaccine, you will [be] immune.', 'Nếu tiêm vắc-xin này, bạn sẽ được miễn dịch.', 'are/been/being'],
+        ['He will recover faster if he [starts] rehabilitation now.', 'Ông ấy sẽ hồi phục nhanh hơn nếu bắt đầu phục hồi chức năng ngay.', 'will start/started/start'],
+        ['If we find the tumor early, the treatment [will] work.', 'Nếu phát hiện khối u sớm, việc điều trị sẽ có hiệu quả.', 'does/has/is'],
+        ["If you [don't] rest, you may have a stroke.", 'Nếu không nghỉ ngơi, bạn có thể bị đột quỵ.', "won't/aren't/didn't"],
+        ["She won't have any pain if she [is] under anesthesia.", 'Cô ấy sẽ không đau chút nào nếu được gây mê.', 'will be/was/be'],
+        ['He will [leave] the hospital if the transplant is a success.', 'Ông ấy sẽ ra viện nếu ca cấy ghép thành công.', 'leaves/left/leaving'],
+        ['If you have a chronic disease, we [will] help you.', 'Nếu bạn mắc bệnh mãn tính, chúng tôi sẽ giúp bạn.', 'are/have/did'],
+        ['What will the doctor do if she [loses] her stethoscope?', 'Bác sĩ sẽ làm gì nếu bị mất ống nghe?', 'will lose/lost/lose'],
+      ],
+      talk: [
+        ['A', 'Is this disease contagious?', 'Bệnh này có lây không?'],
+        ['B', 'Yes. If you touch me, you will get it.', 'Có. Nếu bạn chạm vào mình, bạn sẽ bị lây.'],
+        ['A', 'And if I get it, what will I do?', 'Thế nếu bị lây thì mình phải làm sao?'],
+        ['B', 'Rest for a week. If you recover, you will be immune!', 'Nghỉ một tuần. Khỏi rồi thì bạn sẽ được miễn dịch!'],
+      ],
+    },
+    // 127. Tâm lý học (ôn g77)
+    'C1-127': {
+      mix: [
+        ['The children were [helped] by a woman with a lot of empathy.', 'Bọn trẻ được một người phụ nữ giàu lòng đồng cảm giúp đỡ.', 'help/helping/helps'],
+        ['This book on intuition [was] written by two doctors.', 'Quyển sách về trực giác này được hai bác sĩ viết.', 'were/did/has'],
+        ['Ten hats [were] bought on impulse.', 'Mười cái mũ đã được mua trong phút bốc đồng.', 'was/did/have'],
+        ["His obsession wasn't [understood] by his family.", 'Nỗi ám ảnh của anh ấy không được gia đình thấu hiểu.', 'understand/understanding/understands'],
+        ["The soldiers' trauma was [forgotten] by everyone.", 'Sang chấn của những người lính đã bị mọi người lãng quên.', 'forget/forgetting/forgot'],
+        ["We weren't [told] of her phobia.", 'Chúng tôi không được cho biết về chứng sợ hãi của cô ấy.', 'tell/telling/tells'],
+        ['When was this theory of the subconscious [written]?', 'Lý thuyết về tiềm thức này được viết khi nào?', 'write/writing/wrote'],
+        ['Her perception of the accident [was] changed by the photos.', 'Cảm nhận của cô ấy về vụ tai nạn đã bị những bức ảnh làm thay đổi.', 'were/did/has'],
+        ["The boy's temperament wasn't [changed] by the therapy.", 'Tính khí của cậu bé không được trị liệu làm thay đổi.', 'change/changing/changes'],
+      ],
+      talk: [
+        ['A', 'Why are you afraid of dogs?', 'Sao bạn sợ chó?'],
+        ['B', 'My phobia started when I was attacked by one.', 'Chứng sợ của mình bắt đầu từ lúc bị một con tấn công.'],
+        ['A', 'Was it a big dog?', 'Đó là một con chó to à?'],
+        ['B', 'No. I was attacked by a very small one!', 'Không. Mình bị một con rất nhỏ tấn công!'],
+      ],
+    },
+    // 128. Công nghệ tương lai (ôn g78)
+    'C1-128': {
+      mix: [
+        ['This is the factory [where] they make semiconductors.', 'Đây là nhà máy nơi người ta làm chất bán dẫn.', 'when/whose/who'],
+        ['I know a girl [whose] drone won the race.', 'Tôi biết một cô bé có chiếc máy bay không người lái đã thắng cuộc đua.', 'who/where/when'],
+        ["I won't forget the day [when] I met my hologram.", 'Tôi sẽ không quên ngày tôi gặp ảnh nổi ba chiều của mình.', 'where/whose/who'],
+        ['He is the engineer [whose] algorithm was stolen.', 'Anh ấy là kỹ sư có thuật toán bị đánh cắp.', 'who/which/where'],
+        ['It is a laboratory [where] students learn biotechnology.', 'Đó là phòng thí nghiệm nơi sinh viên học công nghệ sinh học.', 'when/whose/who'],
+        ['This is the room [where] we play in virtual reality.', 'Đây là căn phòng nơi chúng tôi chơi trong thực tế ảo.', 'when/whose/who'],
+        ['She works for a company [whose] products use nanotechnology.', 'Cô ấy làm cho một công ty có sản phẩm dùng công nghệ nano.', 'who/where/when'],
+        ['Do you remember the year [when] automation reached our factory?', 'Bạn có nhớ năm mà tự động hóa đến với nhà máy của chúng ta không?', 'where/whose/who'],
+        ['The robot [whose] circuit was broken is fine now.', 'Con rô-bốt bị hỏng mạch điện giờ đã ổn.', 'who/where/when'],
+      ],
+      talk: [
+        ['A', 'Is this the laboratory where you work?', 'Đây là phòng thí nghiệm nơi bạn làm việc à?'],
+        ['B', 'Yes, this is the room where we test drones.', 'Đúng, đây là phòng bọn mình thử máy bay không người lái.'],
+        ['A', 'Who is that man on the roof?', 'Người đàn ông trên mái nhà kia là ai?'],
+        ['B', "He is the pilot whose drone didn't stop!", 'Đó là người lái có chiếc máy bay không chịu dừng!'],
+      ],
+    },
+    // 129. Kiến trúc (ôn g79)
+    'C1-129': {
+      mix: [
+        ['[Although] the facade is old, it is beautiful.', 'Mặc dù mặt tiền đã cũ, nó vẫn đẹp.', 'But/Because/So'],
+        ['The dome is small, [but] it is very heavy.', 'Mái vòm nhỏ nhưng rất nặng.', 'although/because/so'],
+        ['They climbed the scaffolding [although] it was raining.', 'Họ đã trèo lên giàn giáo mặc dù trời đang mưa.', 'but/so/because'],
+        ['[Although] he lost the blueprint, he built the church.', 'Mặc dù làm mất bản thiết kế, ông ấy vẫn xây được nhà thờ.', 'But/Because/So'],
+        ["The chandelier is expensive, [but] it doesn't give much light.", 'Đèn chùm đắt tiền nhưng không sáng lắm.', 'although/because/so'],
+        ["We didn't sit in the courtyard [although] it was warm.", 'Chúng tôi không ngồi ở sân trong mặc dù trời ấm.', 'but/so/because'],
+        ['[Although] the columns are ancient, they are still strong.', 'Mặc dù các cột trụ đã cổ, chúng vẫn vững chắc.', 'But/Because/So'],
+        ['The mosaic was broken, [but] the artist repaired it.', 'Bức tranh khảm bị vỡ, nhưng người họa sĩ đã sửa lại nó.', 'although/because/so'],
+        ['[Although] our city is small, its skyline is famous.', 'Mặc dù thành phố của chúng tôi nhỏ, đường chân trời của nó rất nổi tiếng.', 'But/Because/So'],
+      ],
+      talk: [
+        ['A', 'Do you like the new library?', 'Bạn có thích thư viện mới không?'],
+        ['B', 'Yes, although the scaffolding is still in front of the facade!', 'Có, mặc dù giàn giáo vẫn còn ở trước mặt tiền!'],
+        ['A', 'Is there a courtyard?', 'Có sân trong không?'],
+        ['B', 'Yes. It is small, but it is very quiet.', 'Có. Nó nhỏ nhưng rất yên tĩnh.'],
+      ],
+    },
+    // 130. Văn học (ôn g80)
+    'C1-130': {
+      mix: [
+        ['She [wrote] that biography ten years ago.', 'Cô ấy đã viết cuốn tiểu sử đó mười năm trước.', 'has written/writes/written'],
+        ['I have never [finished] a tragedy.', 'Tôi chưa bao giờ đọc hết một vở bi kịch.', 'finish/finishing/finishes'],
+        ['The author [lost] his manuscript last night.', 'Tối qua tác giả đã làm mất bản thảo.', 'has lost/loses/losing'],
+        ['We have already [discussed] the plot.', 'Chúng tôi đã thảo luận về cốt truyện rồi.', 'discuss/discussing/discusses'],
+        ['[Have] you ever met the narrator?', 'Bạn đã bao giờ gặp người kể chuyện chưa?', 'Did/Are/Do'],
+        ["He hasn't [written] in this genre yet.", 'Anh ấy vẫn chưa viết thể loại này.', 'write/wrote/writing'],
+        ['When did you [finish] the fable?', 'Bạn viết xong truyện ngụ ngôn khi nào?', 'finished/have finished/finishing'],
+        ['The teacher [taught] us a new metaphor yesterday.', 'Hôm qua cô giáo dạy chúng tôi một phép ẩn dụ mới.', 'has taught/teaches/teach'],
+        ['I [have] never understood the irony of his poems.', 'Tôi chưa bao giờ hiểu được sự mỉa mai trong thơ của ông ấy.', 'did/am/was'],
+      ],
+      talk: [
+        ['A', 'Have you read this biography?', 'Bạn đọc cuốn tiểu sử này chưa?'],
+        ['B', 'Yes, I read that biography last summer.', 'Rồi, mình đọc cuốn tiểu sử đó hè năm ngoái.'],
+        ['A', 'Did you cry?', 'Bạn có khóc không?'],
+        ['B', 'No, I have never cried because of a book.', 'Không, mình chưa bao giờ khóc vì một quyển sách.'],
+      ],
+    },
+    // 131. Khảo cổ (ôn g81)
+    'C1-131': {
+      mix: [
+        ['The archaeologist [said] that the mummy was a queen.', 'Nhà khảo cổ học nói rằng xác ướp đó là một nữ hoàng.', 'told/talked/spoke'],
+        ['She [told] us that the relic was stolen.', 'Cô ấy nói với chúng tôi rằng di vật đã bị đánh cắp.', 'said/talked/spoke'],
+        ['He said that the excavation [would] start on Monday.', 'Ông ấy nói rằng cuộc khai quật sẽ bắt đầu vào thứ Hai.', 'has/is/did'],
+        ["She told me that she [couldn't] read hieroglyphs.", 'Cô ấy nói với tôi rằng cô ấy không đọc được chữ tượng hình.', "isn't/hasn't/wasn't"],
+        ["They didn't [tell] us that the ruins were closed.", 'Họ không nói với chúng tôi rằng khu tàn tích đóng cửa.', 'say/talk/speak'],
+        ['Nam said that he [had] found an artifact.', 'Nam nói rằng cậu ấy đã tìm thấy một cổ vật.', 'was/did/is'],
+        ['The professor told us that the dynasty [had] nine kings.', 'Giáo sư nói với chúng tôi rằng triều đại đó có chín vị vua.', 'having/have/was'],
+        ["He didn't [say] that the inscription was a mistake.", 'Ông ấy không nói rằng dòng chữ khắc là một sai sót.', 'tell/told/talk'],
+        ['My son told me [that] he had touched a mummy.', 'Con trai tôi kể với tôi rằng nó đã chạm vào một xác ướp.', 'what/which/who'],
+      ],
+      talk: [
+        ['A', 'What did the archaeologist tell you?', 'Nhà khảo cổ học nói gì với bạn?'],
+        ['B', 'He told me that the mummy was a king.', 'Ông ấy bảo mình rằng xác ướp là một vị vua.'],
+        ['A', 'And what did you say?', 'Thế bạn nói gì?'],
+        ['B', 'I said that he needed a new bandage!', 'Mình nói là ngài ấy cần băng mới!'],
+      ],
+    },
+    // 132. Tín ngưỡng và văn hóa (ôn g82)
+    'C1-132': {
+      mix: [
+        ["This temple is very old, [isn't] it?", 'Ngôi đền này rất cổ, phải không?', "is/doesn't/wasn't"],
+        ["You don't worship the moon, [do] you?", 'Bạn không thờ mặt trăng, đúng không?', "don't/are/did"],
+        ["That is just a superstition, [isn't] it?", 'Đó chỉ là sự mê tín, phải không?', "is/doesn't/aren't"],
+        ["The monks get up early, [don't] they?", 'Các nhà sư dậy sớm, đúng không?', "do/aren't/didn't"],
+        ["The pilgrimage didn't take a year, [did] it?", 'Cuộc hành hương không mất một năm, đúng không?', "didn't/does/was"],
+        ["He loves folklore, [doesn't] he?", 'Anh ấy thích văn hóa dân gian, phải không?', "does/isn't/didn't"],
+        ["These trees aren't sacred, [are] they?", 'Những cái cây này không thiêng liêng, phải không?', "aren't/do/were"],
+        ["You can tell us a myth, [can't] you?", 'Bạn có thể kể cho chúng tôi một thần thoại, đúng không?', "can/don't/aren't"],
+        ["The ritual started at noon, [didn't] it?", 'Nghi lễ đã bắt đầu lúc trưa, phải không?', "did/wasn't/doesn't"],
+      ],
+      talk: [
+        ['A', "The temple is beautiful, isn't it?", 'Ngôi đền đẹp quá, phải không?'],
+        ['B', "Yes, but we should take off our shoes, shouldn't we?", 'Ừ, nhưng mình nên cởi giày ra, đúng không?'],
+        ['A', "You are wearing two different socks, aren't you?", 'Bạn đang đi hai chiếc tất khác nhau, phải không?'],
+        ['B', 'Yes, it is my morning ritual!', 'Ừ, nghi lễ buổi sáng của mình đấy!'],
+      ],
+    },
   });
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();

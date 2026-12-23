@@ -2426,5 +2426,167 @@
       ['Hiệp ước được viết ở đâu?', 'Trên khăn giấy', 'Trên tường', 'Trong quyển vở', 'Trên bảng'],
     ],
   });
+  R(124, {
+    title: 'Kẻ săn mồi trong bếp',
+    text: [
+      ['Minh loves biology, and last night he was reading a book on evolution in bed.', 'Minh mê môn sinh học, và tối qua cậu nằm trên giường đọc một quyển sách về sự tiến hóa.'],
+      ['While he was reading, a noise came from the kitchen.', 'Trong lúc cậu đang đọc, có tiếng động vọng ra từ bếp.'],
+      ['"It must be a predator!" he whispered. "The kitchen is its new habitat."', '"Chắc chắn là một kẻ săn mồi!" cậu thì thầm. "Nhà bếp là môi trường sống mới của nó."'],
+      ['He put on his helmet and walked slowly to the door.', 'Cậu đội mũ bảo hiểm rồi chậm rãi bước tới cửa.'],
+      ['Something big was standing in front of the fridge, and it was eating.', 'Có thứ gì đó to lớn đang đứng trước tủ lạnh, và nó đang ăn.'],
+      ['"What species are you?" shouted Minh, and he turned on the light.', '"Ngươi thuộc loài nào?" Minh hét lên rồi bật đèn.'],
+      ['It was his father, with a chicken leg in each hand.', 'Đó là bố cậu, mỗi tay một cái đùi gà.'],
+      ['"Half of your genes come from me," said his father, "so you must be hungry too!"', '"Một nửa số gen của con là từ bố," bố nói, "nên chắc con cũng đói rồi!"'],
+    ],
+    qs: [
+      ['Minh đang làm gì khi có tiếng động?', 'Đọc sách về sự tiến hóa', 'Ngủ', 'Ăn tối', 'Xem phim'],
+      ['Minh đội gì trước khi ra bếp?', 'Mũ bảo hiểm', 'Khăn quàng', 'Cái nồi', 'Mũ len'],
+      ['"Kẻ săn mồi" thật ra là ai?', 'Bố của Minh', 'Con mèo', 'Tên trộm', 'Lucky'],
+    ],
+  });
+  R(125, {
+    title: 'Quả trứng biến mất',
+    text: [
+      ["Mai's science teacher told the students to do an experiment at home.", 'Cô giáo dạy khoa học bảo các học sinh làm một thí nghiệm ở nhà, và Mai rất háo hức.'],
+      ['Mai put an egg in a glass of lemon juice in order to study acid.', 'Mai bỏ một quả trứng vào cốc nước chanh để nghiên cứu axit.'],
+      ["She wrote \"Don't touch!\" on the glass so that everyone would be careful.", 'Cô bé viết "Đừng chạm vào!" lên cốc để mọi người cẩn thận.'],
+      ['The next morning the glass was empty. There was no solid and no liquid!', 'Sáng hôm sau, cái cốc trống không. Không còn chất rắn, cũng chẳng còn chất lỏng!'],
+      ['"The acid has eaten the egg!" shouted Mai. "This is a breakthrough!"', '"Axit đã ăn mất quả trứng!" Mai hét lên. "Đây là một bước đột phá!"'],
+      ['She took her notebook to school to tell her teacher everything.', 'Cô bé mang vở đến trường để kể hết cho cô giáo.'],
+      ['That evening her grandfather asked, "Could you make that soup again? It was a little sour, but I slept very well!"', 'Tối hôm đó, ông hỏi: "Cháu nấu lại món súp đó được không? Hơi chua một chút, nhưng ông ngủ rất ngon!"'],
+      ['Mai opened her notebook and wrote: "Grandfathers are stronger than acid."', 'Mai mở vở ra và viết: "Ông mạnh hơn cả axit."'],
+    ],
+    qs: [
+      ['Mai bỏ gì vào cốc nước chanh?', 'Một quả trứng', 'Một cục nam châm', 'Một viên đá', 'Một đồng xu'],
+      ['Sáng hôm sau cái cốc thế nào?', 'Trống không', 'Bị vỡ', 'Đầy nước', 'Có màu xanh'],
+      ['Ai đã ăn quả trứng?', 'Ông của Mai', 'Cô giáo', 'Con mèo', 'Lan'],
+    ],
+  });
+  R(126, {
+    title: 'Bác sĩ Mai',
+    text: [
+      ['Mai wants to be a doctor, so she has bought a stethoscope to check her rabbit, Mimi.', 'Mai muốn làm bác sĩ, nên cô bé đã mua một cái ống nghe để khám cho chú thỏ Mimi.'],
+      ['"If you are quiet, I will give you a carrot," she says.', '"Nếu em ngồi yên, chị sẽ cho em một củ cà rốt," cô bé nói.'],
+      ["She listens to Mimi's heart. It is extremely fast!", 'Cô bé nghe tim của Mimi. Tim đập cực kỳ nhanh!'],
+      ['"Your heart is running!" she shouts. "Do you have a chronic disease?"', '"Tim em đang chạy này!" cô bé hét lên. "Em bị bệnh mãn tính à?"'],
+      ['Mimi sneezes, and a minute later Mai sneezes too.', 'Mimi hắt hơi, và một phút sau Mai cũng hắt hơi.'],
+      ['"It is contagious! If I go to school, all my friends will sneeze!"', '"Bệnh này lây! Nếu mình đi học, các bạn sẽ hắt hơi hết!"'],
+      ['Her mother looks at the floor and smiles. "There is pepper on the floor. If you clean it, both of you will recover in a minute."', 'Mẹ nhìn xuống sàn rồi mỉm cười. "Có hạt tiêu trên sàn kìa. Con mà lau đi thì cả hai sẽ khỏi trong một phút."'],
+      ["Mai cleans the floor, and Mimi gets three carrots. A rabbit's heart is always fast, but it is faster when there is a carrot!", 'Mai lau sàn, còn Mimi được ba củ cà rốt. Tim thỏ lúc nào cũng đập nhanh, nhưng còn nhanh hơn khi có cà rốt!'],
+    ],
+    qs: [
+      ['Mai mua gì để khám cho Mimi?', 'Ống nghe', 'Kim tiêm', 'Áo trắng', 'Cái giường nhỏ'],
+      ['Vì sao Mai và Mimi hắt hơi?', 'Vì có hạt tiêu trên sàn', 'Vì bị cảm', 'Vì trời lạnh', 'Vì phòng nhiều hoa'],
+      ['Mimi được thưởng gì?', 'Ba củ cà rốt', 'Một cái bánh', 'Viên thuốc', 'Cái chăn mới'],
+    ],
+  });
+  R(127, {
+    title: 'Chuyện ở phòng khám',
+    text: [
+      ['Tom has a phobia of spiders, and last Friday he was taken to a doctor by his mother.', 'Tom mắc chứng sợ nhện, và thứ Sáu tuần trước mẹ đưa cậu đến gặp bác sĩ.'],
+      ['"When did your phobia start?" she asked. "When I was six," said Tom. "My sandwich was stolen by a spider!"', '"Cháu sợ nhện từ bao giờ?" bác sĩ hỏi. "Từ hồi sáu tuổi ạ," Tom nói. "Bánh mì của cháu bị một con nhện lấy trộm!"'],
+      ['"Was it a big spider?" "In my perception, it was bigger than my father!"', '"Con nhện đó to không?" "Theo cảm nhận của cháu, nó còn to hơn cả bố cháu!"'],
+      ['The doctor listened with empathy. While she was writing, a small black spider walked across her desk.', 'Bác sĩ lắng nghe đầy đồng cảm. Trong lúc cô đang viết, một con nhện đen nhỏ bò ngang bàn.'],
+      ['Someone shouted, and a chair was thrown across the room.', 'Có người hét lên, và một cái ghế bị ném ngang phòng.'],
+      ['A minute later the doctor was standing on the cabinet, and Tom was holding a glass.', 'Một phút sau, bác sĩ đang đứng trên nóc tủ, còn Tom đang cầm một cái cốc.'],
+      ['The spider was caught and carried to the garden by a very proud boy.', 'Con nhện được một cậu bé đầy tự hào bắt lại và mang ra vườn.'],
+      ['"You have overcome your phobia!" said the doctor. "Could you help me with mine now?"', '"Cháu đã vượt qua nỗi sợ của mình rồi!" bác sĩ nói. "Giờ cháu giúp cô vượt qua nỗi sợ của cô nhé?"'],
+    ],
+    qs: [
+      ['Tom sợ con gì?', 'Nhện', 'Chuột', 'Chó', 'Ong'],
+      ['Khi con nhện xuất hiện, bác sĩ làm gì?', 'Đứng lên nóc tủ', 'Bắt con nhện', 'Gọi mẹ của Tom', 'Ngồi viết tiếp'],
+      ['Ai mang con nhện ra vườn?', 'Tom', 'Bác sĩ', 'Mẹ của Tom', 'Y tá'],
+    ],
+  });
+  R(128, {
+    title: 'Ba chiếc pizza bay',
+    text: [
+      ["Minh's uncle works for a company whose drones deliver pizza.", 'Chú của Minh làm cho một công ty có những chiếc máy bay không người lái chuyên giao pizza.'],
+      ['On Sunday, the day when Minh had his birthday party, his uncle sent him three pizzas.', 'Chủ nhật, ngày Minh tổ chức tiệc sinh nhật, chú gửi cho cậu ba chiếc pizza.'],
+      ["The drone's algorithm was new. It looked for the garden where there was the most noise.", 'Thuật toán của chiếc máy bay còn mới. Nó tìm khu vườn ồn ào nhất.'],
+      ["But Minh's neighbor is a farmer whose pigs make a lot of noise at lunch.", 'Nhưng hàng xóm của Minh là một bác nông dân có đàn lợn rất ồn ào vào giờ ăn trưa.'],
+      ['At noon the children were waiting at the table when they saw the drone above the farm.', 'Đến trưa, lũ trẻ đang ngồi chờ bên bàn thì thấy chiếc máy bay ở phía trên nông trại.'],
+      ["\"No! That isn't my party!\" shouted Minh, but the three pizzas were already in the barn.", '"Không! Đó đâu phải tiệc của mình!" Minh hét lên, nhưng ba chiếc pizza đã nằm trong chuồng lợn.'],
+      ['The farmer laughed and brought them ten sandwiches and a big bowl of strawberries.', 'Bác nông dân bật cười rồi mang cho lũ trẻ mười chiếc bánh mì và một bát dâu tây to.'],
+      ['"It is the best birthday I have ever had," said Minh, "and the best one those pigs have ever had!"', '"Đây là sinh nhật vui nhất của cháu," Minh nói, "và cũng là sinh nhật vui nhất của mấy chú lợn!"'],
+    ],
+    qs: [
+      ['Công ty của chú Minh dùng gì để giao pizza?', 'Máy bay không người lái', 'Xe máy', 'Rô-bốt', 'Ngựa'],
+      ['Thuật toán tìm khu vườn như thế nào?', 'Ồn ào nhất', 'Nhiều hoa nhất', 'Rộng nhất', 'Gần nhất'],
+      ['Ai đã ăn ba chiếc pizza?', 'Đàn lợn', 'Các bạn của Minh', 'Bác nông dân', 'Chú của Minh'],
+    ],
+  });
+  R(129, {
+    title: 'Lâu đài cho Lucky',
+    text: [
+      ["Nam wants to be an architect, and his first client is Lucky, Tom's dog.", 'Nam muốn làm kiến trúc sư, và khách hàng đầu tiên của cậu là Lucky, chú chó của Tom.'],
+      ['The blueprint has four columns, a dome, a courtyard and a very small chandelier.', 'Bản thiết kế có bốn cây cột, một mái vòm, một sân trong và một chiếc đèn chùm rất nhỏ.'],
+      ['Although the boys have just two hammers and some old wood, they work all weekend.', 'Mặc dù chỉ có hai cái búa và ít gỗ cũ, hai cậu bé làm việc suốt cuối tuần.'],
+      ["Tom stands on the scaffolding, which is his mother's kitchen table.", 'Tom đứng trên giàn giáo, cũng chính là cái bàn bếp của mẹ.'],
+      ['On Sunday evening the castle is finished, and there is a mosaic of bones above the door.', 'Tối Chủ nhật, lâu đài hoàn thành, và phía trên cửa có một bức tranh khảm hình những khúc xương.'],
+      ['"This is your new home!" says Nam, but Lucky looks at it and yawns.', '"Đây là nhà mới của em!" Nam nói, nhưng Lucky nhìn nó rồi ngáp.'],
+      ['Although the castle has a dome and a chandelier, Lucky sleeps under the scaffolding.', 'Mặc dù lâu đài có mái vòm và đèn chùm, Lucky lại ngủ dưới giàn giáo.'],
+      ['"Clients!" says Nam, and he shrugs. "They never read the blueprint."', '"Khách hàng là thế đấy!" Nam nhún vai nói. "Họ chẳng bao giờ đọc bản thiết kế."'],
+    ],
+    qs: [
+      ['Khách hàng đầu tiên của Nam là ai?', 'Lucky', 'Mẹ của Tom', 'Mai', 'Cô giáo'],
+      ['Giàn giáo của Tom thật ra là gì?', 'Cái bàn bếp của mẹ', 'Cái thang', 'Cái ghế', 'Cái giường'],
+      ['Cuối cùng Lucky ngủ ở đâu?', 'Dưới giàn giáo', 'Trong lâu đài', 'Trên mái vòm', 'Ngoài cổng'],
+    ],
+  });
+  R(130, {
+    title: 'Tác giả bí mật',
+    text: [
+      ['Lan has written many poems, but she had never written a novel until last month.', 'Lan đã viết nhiều bài thơ, nhưng mãi đến tháng trước cô bé mới viết tiểu thuyết.'],
+      ['The genre was comedy, and the protagonist was a turtle who wanted to be a pilot.', 'Thể loại là hài, và nhân vật chính là một chú rùa muốn làm phi công.'],
+      ['Every night she wrote one page and left the manuscript on the kitchen table.', 'Tối nào cô bé cũng viết một trang rồi để bản thảo trên bàn bếp.'],
+      ['But every morning there was another page after hers, and the plot was getting better and better!', 'Nhưng sáng nào cũng có thêm một trang nữa sau trang của cô bé, và cốt truyện ngày một hay hơn!'],
+      ["\"Have you read my manuscript?\" she asked her father. \"No,\" he said, \"I haven't read a novel for ten years!\"", '"Bố đọc bản thảo của con à?" cô bé hỏi bố. "Không," bố nói, "mười năm nay bố có đọc quyển tiểu thuyết nào đâu!"'],
+      ['One night she waited behind the curtain, and at midnight someone came into the kitchen.', 'Một đêm nọ, cô bé nấp chờ sau tấm rèm, và đến nửa đêm có người bước vào bếp.'],
+      ['It was her grandmother, with a pen and a cup of tea!', 'Đó là bà, với một cây bút và một tách trà!'],
+      ['"I have always wanted to be an author," smiled the old woman, "but I have never had such a good protagonist."', '"Bà lúc nào cũng muốn làm nhà văn," bà mỉm cười, "nhưng chưa bao giờ bà có một nhân vật chính hay đến thế."'],
+    ],
+    qs: [
+      ['Nhân vật chính trong truyện của Lan là ai?', 'Một chú rùa muốn làm phi công', 'Một con mèo biết bay', 'Một vị vua', 'Một cô ca sĩ'],
+      ['Lan để bản thảo ở đâu?', 'Trên bàn bếp', 'Dưới gối', 'Trong cặp', 'Trên giá sách'],
+      ['Ai đã viết thêm vào bản thảo?', 'Bà của Lan', 'Bố của Lan', 'Nam', 'Cô giáo'],
+    ],
+  });
+  R(131, {
+    title: 'Cổ vật dưới gốc cây',
+    text: [
+      ['On Saturday Nam found an old bowl under a tree, and there was an inscription on it.', 'Thứ Bảy, Nam tìm thấy một cái bát cũ dưới gốc cây, trên đó có một dòng chữ khắc.'],
+      ['He told Minh that it was an ancient artifact.', 'Cậu bảo Minh rằng đó là một cổ vật.'],
+      ['Minh said that the inscription must be a hieroglyph, and Mai said that they would all be famous.', 'Minh nói dòng chữ đó chắc hẳn là chữ tượng hình, còn Mai nói cả nhóm sẽ nổi tiếng.'],
+      ['They started an excavation with three spoons, and after two hours they had found a bone and a sock.', 'Cả nhóm bắt đầu cuộc khai quật bằng ba cái thìa, và hai tiếng sau họ tìm thấy một khúc xương và một chiếc tất.'],
+      ['"The bone must be a fossil," whispered Nam, "and the sock is a relic of a lost dynasty!"', '"Khúc xương chắc hẳn là hóa thạch," Nam thì thầm, "còn chiếc tất là di vật của một triều đại đã mất!"'],
+      ['While they were cleaning the bowl, Tom arrived with Lucky.', 'Trong lúc cả nhóm đang lau cái bát, Tom dẫn Lucky đến.'],
+      ["Tom read the inscription and laughed. He told them that it was his dog's name.", 'Tom đọc dòng chữ rồi bật cười. Cậu bảo các bạn rằng đó là tên con chó của cậu.'],
+      ['Lucky said nothing, but he took his sock and his fossil and ran home.', 'Lucky chẳng nói gì, nhưng nó ngoạm chiếc tất và khúc hóa thạch của mình rồi chạy về nhà.'],
+    ],
+    qs: [
+      ['Nam tìm thấy gì dưới gốc cây?', 'Một cái bát có khắc chữ', 'Một bức tượng', 'Một xác ướp', 'Một chiếc nhẫn'],
+      ['Cả nhóm dùng gì để khai quật?', 'Ba cái thìa', 'Cái xẻng', 'Đôi tay', 'Cái búa'],
+      ['Dòng chữ trên cái bát thật ra là gì?', 'Tên của Lucky', 'Tên một vị vua', 'Tên của Nam', 'Chữ tượng hình'],
+    ],
+  });
+  R(132, {
+    title: 'Con mèo của ngôi đền',
+    text: [
+      ['There is a small temple on a hill, and its only residents are an old monk and a black cat.', 'Trên đồi có một ngôi đền nhỏ, và chỉ có một nhà sư già cùng một chú mèo đen ở đó.'],
+      ['Every morning the monk drinks tea in the courtyard. It is his ritual.', 'Sáng nào nhà sư cũng uống trà ở sân trong. Đó là nghi lễ của ông.'],
+      ["One day a tourist stopped at the gate. \"You aren't keeping a black cat in a sacred temple, are you?\" he asked.", 'Một hôm, một du khách dừng lại ở cổng. "Ông không nuôi mèo đen trong ngôi đền thiêng liêng đấy chứ?" anh ta hỏi.'],
+      ["\"That is just a superstition, isn't it?\" smiled the monk, and he gave him some tea.", '"Chỉ là mê tín thôi, phải không?" nhà sư mỉm cười rồi mời anh ta chén trà.'],
+      ["That night there was a big storm, and the tourist couldn't find the trail.", 'Đêm đó có bão lớn, và người du khách không tìm được đường mòn.'],
+      ['He was cold and scared when he saw two small green lights in front of him.', 'Anh ta đang vừa lạnh vừa sợ thì nhìn thấy hai đốm sáng nhỏ màu xanh trước mặt.'],
+      ['They were the eyes of the black cat! He followed them back to the temple.', 'Đó là đôi mắt của chú mèo đen! Anh ta đi theo chúng về lại ngôi đền.'],
+      ["\"This cat is sacred, isn't it?\" he asked. \"No,\" said the monk, \"it is just hungry. You have a fish in your bag, don't you?\"", '"Con mèo này linh thiêng, phải không ạ?" anh ta hỏi. "Không," nhà sư nói, "nó chỉ đói thôi. Trong túi anh có cá, đúng không?"'],
+    ],
+    qs: [
+      ['Sáng nào nhà sư cũng làm gì?', 'Uống trà ở sân trong', 'Leo núi', 'Bán vé', 'Quét đường'],
+      ['Người du khách nhìn thấy gì trong cơn bão?', 'Hai đốm sáng màu xanh', 'Một chiếc xe', 'Một ngọn nến', 'Một ngôi làng'],
+      ['Theo nhà sư, vì sao chú mèo đi tìm người du khách?', 'Vì trong túi anh ta có cá', 'Vì nó linh thiêng', 'Vì nó sợ bão', 'Vì nó bị lạc'],
+    ],
+  });
   // ===== HẾT PHẦN TẠO TỰ ĐỘNG =====
 })();
